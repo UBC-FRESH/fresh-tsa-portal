@@ -37,6 +37,16 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 
 ## Quick start
 
+Runtime data is distributed separately from git (about 1.3 GB unpacked, 327 MB
+compressed):
+
+```bash
+tar -xzf dist/instances-YYYYMMDD.tar.gz
+pip install -e ".[dev]"
+./scripts/run_portal.sh
+# http://127.0.0.1:8794/
+```
+
 For a network deployment:
 
 ```bash
@@ -44,32 +54,16 @@ HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
 ./scripts/check_deployment.sh http://<host-ip>:8080
 ```
 
-See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging.
+See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging. Port 8000 is
+occupied by JupyterHub in the shared development container; use 8080 or any free
+port there.
+
+To rebuild the instances from public data:
 
 ```bash
-cd fresh-tsa-portal
-python -m venv .venv
-. .venv/bin/activate
-pip install -e ".[dev]"
-
-# 1. Build the catalog from FADM_TSA + config/tsa_aac.csv
-python scripts/build_catalog.py
-
-# 2. Build all 37 screening WS4 + FHOPS instances
-python scripts/build_all.py
-
-# 3. Promote the available full archive datasets
-python scripts/promote_full_instances.py
-
-# 4. Verify all 37 instances and portal routes
-python scripts/verify.py
-
-# 5. Run the automated tests
-python -m pytest -q
-
-# 6. Serve the portal
-./scripts/run_portal.sh
-# http://127.0.0.1:8794/
+make full    # full VRI -> FEMIC -> VDYP -> TIPSY -> Patchworks -> WS4
+make thlb    # Proxy THLB split + even-flow schedules
+make qa      # validate datasets and refresh the QA report
 ```
 
 ## Design
@@ -99,11 +93,12 @@ Each `instances/tsa-XX/` contains:
 ```text
 instance.json
 ws4/
-  build/compiled/          # screening compiled dataset
-  build/compiled-full      # symlink to a full archive dataset (full instances)
+  recipe.xml
   fragments.geojson
-  schedules/screening.csv  # or full_sample.csv
-  runs/screening/          # or full_harvest/
+  build/compiled/          # retained legacy screening dataset
+  build/compiled-full/     # full dataset used by the portal
+  schedules/optimized.csv  # 100-year even-flow schedule
+  runs/full_harvest/
   summary.json
 fhops/
   scenario.yaml
@@ -123,30 +118,24 @@ Full instances are either promoted from existing FEMIC/WS4 archive datasets with
 - The FHOPS scenario is a first-period integration pilot, not a production operating plan.
 - TFLs are out of scope; this portal covers the 37 TSAs.
 
-## Roadmap to full instances
+## Rebuilding instances
 
-1. Promote the 10 full archive instances (done).
-2. Use the full-pipeline pilot in [`docs/FULL_PIPELINE.md`](docs/FULL_PIPELINE.md) as the template for the remaining 27.
-3. Scale the full pipeline from sampled VRI to full VRI per TSA.
-4. Add optimized AAC schedules and multi-year FHOPS plans.
-5. Add carbon, old-growth, and wildfire scenario layers.
-
-Batch full builds:
+The full build path is documented in [`docs/FULL_PIPELINE.md`](docs/FULL_PIPELINE.md).
+The short version:
 
 ```bash
 # Full VRI for one or more TSAs
 python scripts/build_full_batch.py --only tsa-02,tsa-03 --jobs 1
 
-# Deliberate sample for a fast pipeline check
-python scripts/build_full_batch.py --only tsa-02 --vri-rows 500
+# Proxy THLB + even-flow schedules for all local builds
+python scripts/promote_thlb_optimized_batch.py --jobs 4
+
+# Validate and refresh the QA report
+python scripts/qa_report.py
 ```
 
-The batch script builds VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.
-For the Proxy THLB split and even-flow schedule, run:
+For a deliberate sample during pipeline development:
 
 ```bash
-python scripts/promote_thlb_optimized_batch.py --jobs 4
+python scripts/build_full_batch.py --only tsa-02 --vri-rows 500
 ```
-
-The portal reads the same `instance.json` contract and WS4/FHOPS paths for every
-instance. Production deployment is documented in `docs/DEPLOYMENT.md`.
