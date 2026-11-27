@@ -102,9 +102,9 @@ The full-tier harvest series is a **diagnostic sample**, not an optimized AAC pl
 
 | Tier | Inventory | Yield | Schedule | FHOPS | Status |
 |---|---|---|---|---|---|
-| 0 | none | generic | volume-paced | pilot | 1 screening instance |
+| 0 | none | generic | volume-paced | pilot | 0 screening instances |
 | 1 | full VRI | VDYP + TIPSY | diagnostic sample | pilot | TSA 01 completed full build |
-| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 36 full instances (10 archive + 26 new) |
+| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 37 full instances (10 archive + 27 new) |
 | 3 | FEMIC + TSR | local + scenarios | optimized AAC | multi-year | remaining 27 TSAs |
 
 ## Failure modes

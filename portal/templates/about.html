@@ -5,9 +5,9 @@
   <p class="eyebrow">Methods &amp; limits</p>
   <h1>Open by default.<br><em>Honest about maturity.</em></h1>
   <p class="lede">
-    This portal is a BC-scale screening prototype. It proves the catalog, the WS4 build,
-    the FHOPS hand-off, and the portal contract across all 37 TSAs. It does not claim to
-    be a calibrated timber supply analysis.
+    This portal is a BC-scale full-coverage research prototype. All 37 TSAs use
+    public-data FEMIC/VRI/VDYP/TIPSY WS4 instances, the FHOPS hand-off, and the same
+    portal contract. It does not claim to be a calibrated timber supply analysis.
   </p>
 </section>
 
@@ -16,8 +16,8 @@
     <h2>What is built</h2>
     <ul>
       <li><strong>Catalog:</strong> 37 current TSAs, real FADM_TSA boundaries, current Chief Forester AAC values, and effective dates.</li>
-      <li><strong>Full WS4:</strong> lab-archive FEMIC/VRI/VDYP/TIPSY datasets for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48, imported into the portal contract.</li>
-      <li><strong>Screening WS4:</strong> a grid clipped to each remaining TSA boundary, a generic natural/managed yield curve, a CC treatment, and a 100-year volume-paced baseline.</li>
+      <li><strong>Full WS4:</strong> FEMIC/VRI/VDYP/TIPSY datasets for all 37 TSAs. Ten come from the lab archive (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48); the other 27 were built from full VRI at TSA scale.</li>
+      <li><strong>Yield and harvest:</strong> VDYP natural curves, TIPSY managed curves, a Patchworks/Woodstock model, and a 100-year diagnostic harvest sample.</li>
       <li><strong>FHOPS:</strong> a first-period four-role ground-based pilot with a 120,000 m³ planning slice and a heuristic solution.</li>
       <li><strong>Portal:</strong> a province map, searchable catalog, per-TSA pages, model summaries, and downloadable instance files.</li>
     </ul>
@@ -27,7 +27,7 @@
     <ul>
       <li>No optimized AAC plan or full TSA operating plan.</li>
       <li>No carbon, old-growth, wildfire, or climate-sensitive growth-and-yield model.</li>
-      <li>No province-wide replacement of every screening instance with a full FEMIC build yet.</li>
+      <li>No calibrated local inventory or ground-truthed growth-and-yield adjustment.</li>
       <li>No operational deployment; this is a research portal.</li>
     </ul>
   </div>
@@ -44,8 +44,8 @@
     <ul>
       <li><strong>TSA boundaries:</strong> BC Geographic Warehouse <code>WHSE_ADMIN_BOUNDARIES.FADM_TSA</code>.</li>
       <li><strong>AAC:</strong> Province of BC, <em>Allowable Annual Cut – Timber Supply Areas</em>, current values accessed November 2026. Total represented: {{ "{:,.0f}".format(catalog.aac_total_m3) }} m³/yr.</li>
-      <li><strong>Yield curve:</strong> generic screening curve written into the WS4 recipe. It is not a local growth-and-yield estimate.</li>
-      <li><strong>Grid:</strong> square cells clipped to the real TSA boundary, sized to roughly 160 target cells per TSA (typically ~180 blocks after clipping).</li>
+      <li><strong>Yield curves:</strong> FEMIC/VDYP natural curves and TIPSY managed curves from public inventory attributes. They are not calibrated to local permanent sample plots.</li>
+      <li><strong>Spatial units:</strong> VRI-derived forest fragments clipped to each TSA boundary, ranging from roughly 16,000 to 458,000 blocks per instance.</li>
     </ul>
   </div>
 </section>
@@ -65,17 +65,17 @@
     fragments.csv
     fragments.geojson
     build/compiled/
-    schedules/screening.csv   # or full_sample.csv
-    runs/screening/           # or full_harvest/
+    schedules/full_sample.csv # diagnostic harvest sample
+    runs/full_harvest/
   fhops/
     scenario.yaml
     data/*.csv
     heur_solution.csv
     summary.json</pre>
     <p>
-      A full FEMIC/VRI/VDYP/TIPSY instance can replace a screening instance by writing
-      the same <code>instance.json</code> contract and WS4/FHOPS paths. The portal does
-      not care which maturity tier produced the model.
+      Every instance writes the same <code>instance.json</code> contract, WS4 dataset,
+      schedule, and FHOPS paths. The harvest series is a diagnostic sample, not an
+      optimized AAC plan.
     </p>
   </div>
 </section>
@@ -83,9 +83,9 @@
 <section class="limits">
   <strong>Use limits</strong>
   <ul>
-    <li>Do not use these screening models for AAC determinations, operational planning, or carbon claims.</li>
+    <li>Do not use these models for AAC determinations, operational planning, or carbon claims.</li>
     <li>The current AAC is a policy limit, not a harvest forecast; actual harvest is constrained by mills, roads, workforce, and markets.</li>
-    <li>The screening grid is not VRI and the generic curve is not a local yield model.</li>
+    <li>These are public-data VRI/VDYP/TIPSY builds, not calibrated operational inventories; harvest is a diagnostic sample.</li>
   </ul>
 </section>
 {% endblock %}

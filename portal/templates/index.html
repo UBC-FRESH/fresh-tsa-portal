@@ -2,13 +2,12 @@
 {% block title %}All 37 TSAs · BC Open Wood Supply Portal{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">BC-scale open wood supply portal · full + screening tiers</p>
+  <p class="eyebrow">BC-scale open wood supply portal · full public-data tier</p>
   <h1>One open portal.<br><em>Every timber supply area.</em></h1>
   <p class="lede">
     A public, reproducible view of wood supply across all 37 BC TSAs. Each area has a
     real TSA boundary, its current AAC, a WS4 model, and a FHOPS operational pilot.
-    Full public-data FEMIC/VRI/VDYP/TIPSY instances are used where available; the rest
-    are explicitly labelled screening instances.
+    Every model is a full public-data FEMIC/VRI/VDYP/TIPSY instance.
   </p>
   <div class="hero-actions">
     <a class="button primary" href="#catalog">Browse the 37 TSAs</a>
@@ -24,7 +23,7 @@
 </section>
 
 <div class="build-totals">
-  <span><strong>{{ full_count }}</strong> full{% if full_sample_count %} · <strong>{{ full_sample_count }}</strong> full-sample{% endif %} · <strong>{{ screening_count }}</strong> screening</span>
+  <span><strong>{{ full_count }}</strong> full{% if full_sample_count %} · <strong>{{ full_sample_count }}</strong> full-sample{% endif %}{% if screening_count %} · <strong>{{ screening_count }}</strong> screening{% endif %}</span>
   <span><strong>{{ "{:,}".format(total_blocks) }}</strong> WS4 blocks</span>
   <span><strong>{{ "{:,.0f}".format(total_scheduled_m3) }}</strong> m³ scheduled over 100 years</span>
   <span><strong>{{ "{:,}".format(total_fhops_rows) }}</strong> FHOPS assignments</span>
@@ -97,9 +96,9 @@
 </section>
 
 <section class="note">
-  <strong>What this is not.</strong> Full instances use FEMIC/WS4 datasets with a diagnostic harvest
-  sample. Screening instances use a generic yield curve and a deterministic grid. Neither is a basis
-  for AAC decisions or operational plans.
+  <strong>What this is not.</strong> Full instances use FEMIC/WS4 datasets with a diagnostic
+  harvest sample. The series is not an optimized AAC plan and is not a basis for AAC decisions
+  or operational plans.
 </section>
 {% endblock %}
 

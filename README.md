@@ -10,7 +10,7 @@ Each TSA gets:
 - a FHOPS operational scenario and heuristic solution for the first period;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
-This is a **mixed-tier research portal**, not a calibrated TSA timber supply analysis. Thirty-six TSAs use full WS4 datasets (ten from the lab archive plus TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 15, 17, 18, 20, 23, 25, 26, 30, 31, 38, 39, 43, 44, and 45 built at full VRI scale), and TSA 22 uses a screening instance with a generic yield curve and deterministic age mosaic. Full FEMIC/VDYP/TIPSY builds can replace any screening instance without changing the portal.
+This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. All 37 TSAs use full WS4 datasets: ten from the lab archive (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48) and 27 built at full VRI scale through FEMIC, VDYP, TIPSY, Patchworks, and WS4 (TSA 01–05, 07, 09–15, 17, 18, 20, 22, 23, 25, 26, 30, 31, 38, 39, 43, 44, 45).
 
 ![Portal catalog](docs/screenshots/index.png)
 
@@ -19,11 +19,11 @@ This is a **mixed-tier research portal**, not a calibrated TSA timber supply ana
 - Catalog: **37/37** current TSAs.
 - Provinces AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
-- Full WS4: **36/37** — TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 25, 26, 27, 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48.
-- Screening WS4: **1/37** — TSA 22 (full build in progress).
+- Full WS4: **37/37** — every TSA in the catalog.
+- Screening WS4: **0/37**.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
 - Routes: `/`, `/tsa/<slug>`, `/about`, `/api/catalog`, `/api/health`, `/docs`.
-- Maturity: mixed. Full instances are archive datasets with diagnostic harvest samples; screening instances are generic. Do not use for AAC decisions, operational planning, or carbon claims.
+- Maturity: full public-data builds with diagnostic harvest samples. Do not use for AAC decisions, operational planning, or carbon claims.
 
 ## Requirements
 
@@ -78,9 +78,8 @@ python -m pytest -q
 
 - **TSA boundaries:** BC Geographic Warehouse `WHSE_ADMIN_BOUNDARIES.FADM_TSA`, local mirror at `../femic/external/femic-public-data/data/bc/tsa/FADM_TSA.gdb`.
 - **AAC:** Province of BC, *Allowable Annual Cut – Timber Supply Areas* (current values, accessed November 2026). TSA 44 Pacific combines the published GBR and non-GBR AAC components.
-- **Full WS4 data:** lab-archive FEMIC/VRI/VDYP/TIPSY datasets for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48.
-- **Screening yield curve:** generic screening curve, not a local VDYP/TIPSY estimate.
-- **Spatial units:** full instances use their archive VRI/fragments; screening instances use generated grid cells clipped to the TSA boundary. Gross TSA area is the dissolved FADM_TSA polygon area and may exceed BC's land area because it includes water and administrative extent.
+- **Full WS4 data:** FEMIC/VRI/VDYP/TIPSY builds for all 37 TSAs; ten come from the lab archive, the rest from the full-VRI batch pipeline.
+- **Spatial units:** full instances use their VRI-derived fragments. Gross TSA area is the dissolved FADM_TSA polygon area and may exceed BC's land area because it includes water and administrative extent.
 
 ## Model contract
 
@@ -102,7 +101,7 @@ fhops/
   summary.json
 ```
 
-Screening instances are built with `ws4 build`, validated with `ws4 validate`, and simulated with `ws4 simulate`. Full instances are promoted from existing FEMIC/WS4 archive datasets by `scripts/promote_full_instances.py`; the full-model harvest series is a diagnostic sample schedule. The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
+Full instances are either promoted from existing FEMIC/WS4 archive datasets with `scripts/promote_full_instances.py` or built at full VRI scale with `scripts/build_full_batch.py`. The full-model harvest series is a diagnostic sample schedule. The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
 
 ## Limitations
 
