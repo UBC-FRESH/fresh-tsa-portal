@@ -93,6 +93,11 @@ python scripts/build_full_batch.py --only tsa-02,tsa-03 --jobs 1
 ```
 
 Omit `--vri-rows` for full VRI. Use `--vri-rows N` only for a deliberate sample.
+By default the batch extracts VRI candidates with GDAL's C++ spatial filter on the
+TSA bounding box; FEMIC then applies the exact TSA boundary during data prep.
+This avoids materialising millions of provincial polygons in geopandas and makes
+large northern TSAs practical. `--thlb-split` additionally runs the slower Proxy
+THLB overlay.
 
 ## Status
 
