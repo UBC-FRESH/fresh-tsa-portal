@@ -1,0 +1,25 @@
+[Unit]
+Description=BC Open Wood Supply Portal
+Documentation=file:///opt/fresh-tsa-portal/docs/DEPLOYMENT.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=portal
+Group=portal
+WorkingDirectory=/opt/fresh-tsa-portal
+Environment=HOST=0.0.0.0
+Environment=PORT=8080
+ExecStart=/opt/fresh-tsa-portal/.venv/bin/python -m uvicorn portal.app:app --host ${HOST} --port ${PORT} --proxy-headers
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/fresh-tsa-portal/instances
+ReadOnlyPaths=/opt/fresh-tsa-portal/data
+
+[Install]
+WantedBy=multi-user.target

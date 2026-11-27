@@ -37,6 +37,15 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 
 ## Quick start
 
+For a network deployment:
+
+```bash
+HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
+./scripts/check_deployment.sh http://<host-ip>:8080
+```
+
+See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging.
+
 ```bash
 cd fresh-tsa-portal
 python -m venv .venv

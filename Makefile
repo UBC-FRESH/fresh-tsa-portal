@@ -2,7 +2,7 @@ SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
 
-.PHONY: all catalog instances full thlb qa package serve test verify clean
+.PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify clean
 
 all: catalog instances
 
@@ -26,6 +26,12 @@ package:
 
 serve:
 	./scripts/run_portal.sh
+
+serve-public:
+	HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
+
+check-deploy:
+	./scripts/check_deployment.sh $${BASE_URL:-http://127.0.0.1:8794}
 
 test:
 	$(PYTHON) -m pytest -q

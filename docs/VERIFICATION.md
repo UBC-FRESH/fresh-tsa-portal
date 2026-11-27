@@ -99,6 +99,36 @@ QA summary: **37 valid**, **37 optimized**, **9 flagged** for review. See
 `docs/QA.md` for the instance-level table and `data/qa_report.json` for the
 machine-readable report.
 
+## Network deployment
+
+The portal was bound on all IPv4 interfaces and verified from the container's
+non-loopback address (`10.232.253.210`). Port 8000 is already occupied by
+JupyterHub in this environment, so the deployment uses 8080.
+
+```bash
+HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
+./scripts/check_deployment.sh http://10.232.253.210:8080
+```
+
+```text
+OK   /api/health (HTTP 200, contains "full_count":37)
+OK   /api/qa (HTTP 200, contains "optimized":37)
+OK   /qa (HTTP 200, contains Instance metrics)
+OK   /tsa/tsa-22 (HTTP 200, contains Okanagan)
+OK   /   (HTTP 200, contains All 37 TSAs)
+```
+
+```text
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     10.232.253.210:49612 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     10.232.253.210:49616 - "GET /qa HTTP/1.1" 200 OK
+INFO:     10.232.253.210:49618 - "GET /tsa/tsa-22 HTTP/1.1" 200 OK
+```
+
+A hardened systemd unit is provided at `deploy/fresh-tsa-portal.service`, and
+`deploy/nginx.conf` is a reverse-proxy starting point. Docker files are present
+but were not built in this environment because the Docker CLI is unavailable.
+
 ## Tests and lint
 
 ```bash
