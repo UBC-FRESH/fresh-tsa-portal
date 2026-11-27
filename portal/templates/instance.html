@@ -4,11 +4,11 @@
 <div class="breadcrumb"><a href="/">All TSAs</a> / {{ row.tsa_code }} {{ row.tsa_name }}</div>
 <section class="instance-head">
   <div>
-    <p class="eyebrow">{{ row.region }} region · screening instance</p>
+    <p class="eyebrow">{{ row.region }} region · {{ instance.model_status }} instance</p>
     <h1>{{ row.tsa_code }} · {{ row.tsa_name }}</h1>
     <p>Current AAC {{ "{:,.0f}".format(row.aac_m3) }} m³/yr · effective {{ row.effective_date }}</p>
   </div>
-  <span class="badge">{{ instance.model_status|upper }}</span>
+  <span class="badge {{ instance.model_status }}">{{ instance.model_status|upper }}</span>
 </section>
 
 <div class="grid-4">
@@ -20,12 +20,23 @@
 
 <div class="two-col">
   <div class="card">
-    <h2>WS4 screening model</h2>
+    <h2>WS4 {{ instance.model_status }} model</h2>
+    {% if instance.model_status == "full" %}
+    <p>
+      A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs in the lab
+      archive. The harvest series shown is a diagnostic sample schedule, not an optimized
+      AAC plan.
+    </p>
+    {% if instance.full_source %}
+    <p class="mono" style="font-size:11px; word-break:break-all;">Source: {{ instance.full_source }}</p>
+    {% endif %}
+    {% else %}
     <p>
       A spatially explicit grid clipped to the real TSA boundary, with a deterministic
       age mosaic and a generic public yield curve. The baseline schedule paces harvest
       at the current AAC over 100 years.
     </p>
+    {% endif %}
     <div class="kv">
       <span>Standing volume</span><span>{{ "{:,.0f}".format(instance.ws4.standing_volume_m3) }} m³</span>
       <span>Scheduled blocks</span><span>{{ instance.ws4.scheduled_blocks }}</span>
@@ -75,8 +86,8 @@
     <h3>Model files</h3>
     <div class="links">
       <a href="/tsa/{{ row.slug }}/files/instance.json">instance.json</a>
-      <a href="/tsa/{{ row.slug }}/files/ws4/summary.json">WS4 summary</a>
-      <a href="/tsa/{{ row.slug }}/files/ws4/schedules/screening.csv">WS4 schedule</a>
+      <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.summary }}">WS4 summary</a>
+      <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.schedule }}">WS4 schedule</a>
       <a href="/tsa/{{ row.slug }}/files/fhops/scenario.yaml">FHOPS scenario</a>
       <a href="/tsa/{{ row.slug }}/files/fhops/heur_solution.csv">FHOPS solution</a>
       <a href="/tsa/{{ row.slug }}/files/fhops/summary.json">FHOPS summary</a>

@@ -2,13 +2,13 @@
 {% block title %}All 37 TSAs · BC Open Wood Supply Portal{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">BC-scale screening prototype</p>
+  <p class="eyebrow">BC-scale open wood supply portal · full + screening tiers</p>
   <h1>One open portal.<br><em>Every timber supply area.</em></h1>
   <p class="lede">
     A public, reproducible view of wood supply across all 37 BC TSAs. Each area has a
-    real TSA boundary, its current AAC, a WS4 screening model, and a FHOPS operational
-    pilot. The models are deliberately labelled screening: they are a platform for the
-    full FEMIC/VRI/VDYP/TIPSY build, not a substitute for it.
+    real TSA boundary, its current AAC, a WS4 model, and a FHOPS operational pilot.
+    Full public-data FEMIC/VRI/VDYP/TIPSY instances are used where available; the rest
+    are explicitly labelled screening instances.
   </p>
   <div class="hero-actions">
     <a class="button primary" href="#catalog">Browse the 37 TSAs</a>
@@ -24,6 +24,7 @@
 </section>
 
 <div class="build-totals">
+  <span><strong>{{ full_count }}</strong> full · <strong>{{ screening_count }}</strong> screening</span>
   <span><strong>{{ "{:,}".format(total_blocks) }}</strong> WS4 blocks</span>
   <span><strong>{{ "{:,.0f}".format(total_scheduled_m3) }}</strong> m³ scheduled over 100 years</span>
   <span><strong>{{ "{:,}".format(total_fhops_rows) }}</strong> FHOPS assignments</span>
@@ -77,10 +78,10 @@
           <td><span class="pill {{ row.region|lower }}">{{ row.region }}</span></td>
           <td class="num">{{ "{:,.0f}".format(row.area_ha) }}</td>
           <td class="num">{{ "{:,.0f}".format(row.aac_m3) }}</td>
-          <td class="num">{{ row.blocks if row.blocks is not none else "—" }}</td>
+          <td class="num">{{ "{:,}".format(row.blocks) if row.blocks is not none else "—" }}</td>
           <td>
             {% if row.ready %}
-            <span class="status ready">Screening</span>
+            <span class="status {{ row.model_status }}">{{ row.model_status|capitalize }}</span>
             {% else %}
             <span class="status pending">Pending</span>
             {% endif %}
@@ -94,10 +95,9 @@
 </section>
 
 <section class="note">
-  <strong>What this is not.</strong> The screening instances use a generic yield curve and a
-  deterministic grid. They are not calibrated TSA timber supply analyses, not operational plans,
-  and not a basis for AAC decisions. The portal is the contract and the workflow; the full
-  instance is the next maturity tier.
+  <strong>What this is not.</strong> Full instances use existing lab-archive FEMIC/WS4 datasets with a
+  diagnostic harvest sample. Screening instances use a generic yield curve and a deterministic grid.
+  Neither is a basis for AAC decisions or operational plans.
 </section>
 {% endblock %}
 

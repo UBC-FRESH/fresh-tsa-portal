@@ -16,7 +16,8 @@
     <h2>What is built</h2>
     <ul>
       <li><strong>Catalog:</strong> 37 current TSAs, real FADM_TSA boundaries, current Chief Forester AAC values, and effective dates.</li>
-      <li><strong>WS4:</strong> a grid clipped to each TSA boundary, a generic natural/managed yield curve, a CC treatment, a compiled dataset, and a 100-year volume-paced baseline schedule.</li>
+      <li><strong>Full WS4:</strong> lab-archive FEMIC/VRI/VDYP/TIPSY datasets for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48, imported into the portal contract.</li>
+      <li><strong>Screening WS4:</strong> a grid clipped to each remaining TSA boundary, a generic natural/managed yield curve, a CC treatment, and a 100-year volume-paced baseline.</li>
       <li><strong>FHOPS:</strong> a first-period four-role ground-based pilot with a 120,000 m³ planning slice and a heuristic solution.</li>
       <li><strong>Portal:</strong> a province map, searchable catalog, per-TSA pages, model summaries, and downloadable instance files.</li>
     </ul>
@@ -24,10 +25,10 @@
   <div class="card">
     <h2>What is not built</h2>
     <ul>
-      <li>No VRI-based inventory or FEMIC stand stratification.</li>
-      <li>No VDYP/TIPSY local yield curves.</li>
       <li>No optimized AAC plan or full TSA operating plan.</li>
       <li>No carbon, old-growth, wildfire, or climate-sensitive growth-and-yield model.</li>
+      <li>No province-wide replacement of every screening instance with a full FEMIC build yet.</li>
+      <li>No operational deployment; this is a research portal.</li>
     </ul>
   </div>
 </div>
@@ -64,8 +65,8 @@
     fragments.csv
     fragments.geojson
     build/compiled/
-    schedules/screening.csv
-    runs/screening/
+    schedules/screening.csv   # or full_sample.csv
+    runs/screening/           # or full_harvest/
   fhops/
     scenario.yaml
     data/*.csv

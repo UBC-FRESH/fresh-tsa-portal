@@ -18,6 +18,8 @@ def test_api_health_and_catalog() -> None:
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["tsa_count"] == 37
+    assert health.json()["full_count"] == 10
+    assert health.json()["screening_count"] == 27
     catalog = client.get("/api/catalog")
     assert catalog.status_code == 200
     assert len(catalog.json()["catalog"]["tsas"]) == 37
@@ -32,6 +34,14 @@ def test_instance_page_and_geojson() -> None:
     fragments = client.get("/tsa/tsa-01/fragments.geojson")
     assert fragments.status_code == 200
     assert fragments.json()["type"] == "FeatureCollection"
+
+
+def test_full_instance_page() -> None:
+    client = TestClient(app)
+    page = client.get("/tsa/tsa-24")
+    assert page.status_code == 200
+    assert "WS4 full model" in page.text
+    assert "458,708" in page.text or "458708" in page.text
 
 
 def test_instance_file_download() -> None:

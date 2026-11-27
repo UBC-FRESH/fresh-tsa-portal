@@ -83,14 +83,29 @@ The portal only depends on `instance.json`, `ws4/summary.json`, `ws4/fragments.g
 
 The hard part of a BC-scale portal is not one model. It is the **repeatable contract** across 37 jurisdictions, the catalog, the build orchestration, the file layout, the portal, and the provenance. The screening tier proves all of that in one pass. Full FEMIC/VRI/VDYP/TIPSY builds can then replace instances one at a time, with the portal unchanged.
 
+## Full-instance promotion
+
+`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48.
+
+For each full instance it:
+
+- points `ws4/build/compiled-full` at the archive dataset;
+- uses an existing full run where available (TSA 24, 27, 29), or runs a diagnostic sample schedule on the full dataset;
+- extracts standing volume, harvested volume, and harvest events;
+- writes a 5,000-feature sampled block map;
+- builds a FHOPS first-period pilot from the full block table;
+- writes the same `instance.json` contract as a screening instance, with `model_status: "full"`.
+
+The full-tier harvest series is a **diagnostic sample**, not an optimized AAC plan. The full compiled dataset is the important artifact; the schedule is a portal summary. The full-pipeline pilot in `docs/FULL_PIPELINE.md` shows how a new TSA can be built from public VRI when an archive dataset does not exist.
+
 ## Maturity ladder
 
 | Tier | Inventory | Yield | Schedule | FHOPS | Status |
 |---|---|---|---|---|---|
-| 0 | none | generic | volume-paced | pilot | current screening |
-| 1 | VRI clip | VDYP natural | volume-paced | pilot | next |
-| 2 | FEMIC | VDYP + TIPSY | WS4 optimized | tactical/operational | target |
-| 3 | FEMIC + TSR | local + scenarios | multi-objective | multi-year | future |
+| 0 | none | generic | volume-paced | pilot | 27 screening instances |
+| 1 | VRI clip | VDYP natural | volume-paced | pilot | TSA 01 full-pipeline pilot (sampled) |
+| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 10 full archive instances |
+| 3 | FEMIC + TSR | local + scenarios | optimized AAC | multi-year | remaining 27 TSAs |
 
 ## Failure modes
 

@@ -75,11 +75,14 @@ def index(request: Request) -> HTMLResponse:
         int((row["instance"] or {}).get("fhops", {}).get("solution_rows", 0))
         for row in ready
     )
+    full_count = sum(1 for row in ready if row["model_status"] == "full")
     context = {
         "request": request,
         "catalog": catalog,
         "rows": rows,
         "ready_count": len(ready),
+        "full_count": full_count,
+        "screening_count": len(ready) - full_count,
         "total_blocks": total_blocks,
         "total_scheduled_m3": total_scheduled,
         "total_fhops_rows": total_fhops,
@@ -131,11 +134,14 @@ def api_catalog() -> JSONResponse:
 @app.get("/api/health")
 def api_health() -> JSONResponse:
     rows = _catalog_rows()
+    ready = [row for row in rows if row["ready"]]
     return JSONResponse(
         {
             "status": "ok",
             "tsa_count": len(rows),
-            "ready_count": sum(1 for row in rows if row["ready"]),
+            "ready_count": len(ready),
+            "full_count": sum(1 for row in ready if row["model_status"] == "full"),
+            "screening_count": sum(1 for row in ready if row["model_status"] == "screening"),
         }
     )
 

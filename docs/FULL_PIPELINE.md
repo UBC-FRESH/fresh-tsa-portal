@@ -1,0 +1,70 @@
+# Full-pipeline pilot: TSA 01
+
+This note records the reproducible FEMIC → VDYP → TIPSY → Patchworks → WS4 path used to create a real-inventory pilot instance. It is a **sampled full-pipeline pilot**, not a full TSA-wide run. The purpose is to prove that the portal's full tier can be regenerated from public data, not only imported from the lab archive.
+
+## Inputs
+
+- TSA 01 boundary from `data/catalog/tsa_boundaries.gpkg`.
+- Provincial VRI 2025 and VDYP7 input from `femic/external/femic-public-data/data`.
+- Proxy THLB from `fresh-community-forests/data/downloads/proxy_thlb`.
+- TIPSY 4.5 source database and the lab's TIPSY manifest.
+- 500 VRI stands, 12 target strata, BEC grouping by zone.
+
+## Commands
+
+```bash
+femic instance init --instance-root /tmp/femic-tsa01-custom --yes --no-download-bc-vri
+
+# AOI + clipped VRI
+python fresh-community-forests/scripts/prepare_vri.py \
+  --instance-root /tmp/femic-tsa01-custom \
+  --shared-root femic/external/femic-public-data/data
+
+# FEMIC inventory + VDYP curves + TIPSY handoff
+FEMIC_EXTERNAL_DATA_ROOT=/tmp/femic-tsa01-custom/data/external \
+  femic run --instance-root /tmp/femic-tsa01-custom \
+  --run-config config/run_profile.tsa01_fast.yaml --tsa 01
+
+# Managed curves from the public TIPSY table engine
+python fresh-community-forests/scripts/tipsy_bridge.py \
+  --instance-root /tmp/femic-tsa01-custom --tsa 01 \
+  --source /srv/shared-data/gep/iversen-jamie-msc-thesis/btc_install_wine/Database \
+  --catalog fresh-community-forests/data/tipsy/manifest.json \
+  --overrides config/species_overrides.yaml
+
+# Post-TIPSY bundle
+FEMIC_ALLOW_STALE_TIPSY_OUTPUT=1 femic tsa post-tipsy \
+  --instance-root /tmp/femic-tsa01-custom \
+  --run-config config/run_profile.tsa01_fast.yaml --tsa 01
+
+# Patchworks, THLB, fragments, WS4
+femic export patchworks --instance-root /tmp/femic-tsa01-custom --tsa 01 \
+  --bundle-dir data/model_input_bundle --output-dir output/patchworks \
+  --ifm-mode legacy_binary --ifm-threshold -1
+python fresh-community-forests/scripts/prepare_thlb.py \
+  --instance-root /tmp/femic-tsa01-custom \
+  --gdb fresh-community-forests/data/downloads/proxy_thlb/provincial_pthlb.gdb
+python fresh-community-forests/scripts/clip_fragments.py \
+  --instance-root /tmp/femic-tsa01-custom
+ws4 build --xml output/patchworks/forestmodel.xml \
+  --fragments output/patchworks/fragments/fragments_clipped.shp \
+  --out ws4/build/compiled
+```
+
+## Result
+
+```text
+VRI clip: 106,471 polygons, 1,285,625.60 ha
+Patchworks export: 434 fragments, 401 curves, 12 AUs
+THLB: 388,834.77 ha of 1,285,627.80 ha (30.2%), 211,385 polygons
+Clipped + THLB split: 725 rows, 6,096.15 ha sampled
+WS4 build: compiled dataset written
+```
+
+The sample is deliberately small: 500 VRI stands and 12 strata keep the pilot fast enough to reproduce. A full TSA run would use the full clipped VRI and a larger stratification target. The portal's 10 full archive instances are the production-scale examples; this pilot is the reproducibility proof for the build path.
+
+## Status
+
+- Full archive instances: TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
+- Full-pipeline pilot: TSA 01 (sampled).
+- Screening instances: the remaining TSAs, pending full VRI builds.
