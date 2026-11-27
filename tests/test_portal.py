@@ -32,11 +32,11 @@ def test_api_health_and_catalog() -> None:
 
 def test_instance_page_and_geojson() -> None:
     client = TestClient(app)
-    page = client.get("/tsa/tsa-03")
+    page = client.get("/tsa/tsa-04")
     assert page.status_code == 200
-    assert "Bulkley" in page.text
+    assert "Cassiar" in page.text
     assert "WS4 screening model" in page.text
-    fragments = client.get("/tsa/tsa-03/fragments.geojson")
+    fragments = client.get("/tsa/tsa-04/fragments.geojson")
     assert fragments.status_code == 200
     assert fragments.json()["type"] == "FeatureCollection"
 
