@@ -69,7 +69,7 @@ The portal only depends on `instance.json`, `ws4/summary.json`, `ws4/fragments.g
 ## Screening model
 
 1. Load the real TSA boundary in EPSG:3005.
-2. Build a square grid over the bounding box and intersect it with the boundary.
+2. Build a square grid over the bounding box and intersect it with the boundary (target ~160 cells; the clipped result is typically ~180 blocks).
 3. Keep cells with at least 15% of the nominal cell area.
 4. Assign ages from a deterministic spatial hash over `(40, 60, 80, 100, 120, 140)`.
 5. Write `fragments.csv` and `fragments.geojson`.

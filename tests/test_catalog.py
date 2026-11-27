@@ -15,6 +15,8 @@ def test_catalog_has_all_current_tsas() -> None:
     assert len(rows) == 37
     assert len({row["tsa_code"] for row in rows}) == 37
     assert len({row["slug"] for row in rows}) == 37
+    assert all(float(row["area_ha"]) > 0 for row in rows)
+    assert all(int(row["aac_m3"]) > 0 for row in rows)
 
 
 def test_catalog_aac_total_matches_province() -> None:
