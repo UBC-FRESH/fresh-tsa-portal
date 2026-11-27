@@ -115,6 +115,16 @@ def _normalize_species_codes_in_gpkg(path: Path, layer: str) -> None:
     """Apply species proxy mappings in place with SQL, avoiding a geometry rewrite."""
     connection = sqlite3.connect(path)
     try:
+        # GeoPackage rtree triggers reference these SQL functions on any UPDATE.
+        # The attributes we change never touch OBJECTID or Shape, so stubs are safe.
+        for name, value in (
+            ("ST_IsEmpty", 1),
+            ("ST_MinX", 0.0),
+            ("ST_MaxX", 0.0),
+            ("ST_MinY", 0.0),
+            ("ST_MaxY", 0.0),
+        ):
+            connection.create_function(name, 1, lambda _value, _v=value: _v)
         table = layer.replace('"', '""')
         columns = [
             row[1]
