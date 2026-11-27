@@ -106,7 +106,7 @@ THLB overlay.
 - New full-scale builds: TSA 02 (101,811 blocks), TSA 03 (45,587), TSA 05 (102,159),
   TSA 07 (55,573), TSA 09 (58,055), TSA 10 (45,097), TSA 12 (38,961), TSA 13 (65,531),
   TSA 14 (106,042), TSA 15 (78,778), TSA 17 (36,583), TSA 20 (68,812), TSA 25 (68,844), TSA 26 (110,079), TSA 30 (87,129), TSA 23 (79,947), TSA 43 (23,789),
-  TSA 44 (32,026), TSA 45 (16,557), TSA 38 (81,390), and TSA 18 (76,910), all imported and verified.
+  TSA 44 (32,026), TSA 45 (16,557), TSA 38 (81,390), TSA 18 (76,910), and TSA 39 (59,995), all imported and verified.
 - TSA 01 — full build completed: 75,885 blocks, 518,118,678 m3 standing, 51 AUs.
 - Full-scale TSA 01 build: completed from the full 106,471-polygon VRI clip.
 - TSA 18 required a FEMIC AU-gap fix: when an AU table carries only some SI levels,

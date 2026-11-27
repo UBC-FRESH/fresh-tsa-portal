@@ -10,7 +10,7 @@ Each TSA gets:
 - a FHOPS operational scenario and heuristic solution for the first period;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
-This is a **mixed-tier research portal**, not a calibrated TSA timber supply analysis. Thirty-three TSAs use full WS4 datasets (ten from the lab archive plus TSA 01, 02, 03, 04, 05, 07, 09, 10, 12, 13, 14, 15, 17, 18, 20, 23, 25, 26, 30, 38, 43, 44, and 45 built at full VRI scale), and the other 4 use screening instances with a generic yield curve and deterministic age mosaic. Full FEMIC/VDYP/TIPSY builds can replace any screening instance without changing the portal.
+This is a **mixed-tier research portal**, not a calibrated TSA timber supply analysis. Thirty-four TSAs use full WS4 datasets (ten from the lab archive plus TSA 01, 02, 03, 04, 05, 07, 09, 10, 12, 13, 14, 15, 17, 18, 20, 23, 25, 26, 30, 38, 39, 43, 44, and 45 built at full VRI scale), and the other 3 use screening instances with a generic yield curve and deterministic age mosaic. Full FEMIC/VDYP/TIPSY builds can replace any screening instance without changing the portal.
 
 ![Portal catalog](docs/screenshots/index.png)
 
@@ -19,8 +19,8 @@ This is a **mixed-tier research portal**, not a calibrated TSA timber supply ana
 - Catalog: **37/37** current TSAs.
 - Provinces AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
-- Full WS4: **33/37** — TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 25, 26, 27, 29, 30, 38, 40, 41, 43, 44, 45, 46, 47, 48.
-- Screening WS4: **4/37** — TSA 11, 22, 31, 39.
+- Full WS4: **34/37** — TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 25, 26, 27, 29, 30, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48.
+- Screening WS4: **3/37** — TSA 11, 22, 31.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
 - Routes: `/`, `/tsa/<slug>`, `/about`, `/api/catalog`, `/api/health`, `/docs`.
 - Maturity: mixed. Full instances are archive datasets with diagnostic harvest samples; screening instances are generic. Do not use for AAC decisions, operational planning, or carbon claims.
