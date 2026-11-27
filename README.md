@@ -10,7 +10,7 @@ Each TSA gets:
 - a FHOPS operational scenario and heuristic solution for the first period;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
-This is a **mixed-tier research portal**, not a calibrated TSA timber supply analysis. Twenty-three TSAs use full WS4 datasets (ten from the lab archive plus TSA 02, 03, 05, 07, 09, 10, 12, 13, 14, 15, and 17 built at full VRI scale), TSA 01 is a full-pipeline sample, and the other 13 use screening instances with a generic yield curve and deterministic age mosaic. Full FEMIC/VDYP/TIPSY builds can replace any screening instance without changing the portal.
+This is a **mixed-tier research portal**, not a calibrated TSA timber supply analysis. Twenty-three TSAs use full WS4 datasets (ten from the lab archive plus TSA 02, 03, 05, 07, 09, 10, 12, 13, 14, 15, 17, 20, and 25 built at full VRI scale), TSA 01 is a full-pipeline sample, and the other 13 use screening instances with a generic yield curve and deterministic age mosaic. Full FEMIC/VDYP/TIPSY builds can replace any screening instance without changing the portal.
 
 ![Portal catalog](docs/screenshots/index.png)
 
@@ -19,7 +19,7 @@ This is a **mixed-tier research portal**, not a calibrated TSA timber supply ana
 - Catalog: **37/37** current TSAs.
 - Provinces AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
-- Full WS4: **23/37** — TSA 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 24, 27, 29, 40, 41, 46, 47, 48.
+- Full WS4: **23/37** — TSA 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 20, 24, 25, 27, 29, 40, 41, 46, 47, 48.
 - Full-pipeline sample: **1/37** — TSA 01.
 - Screening WS4: **13/37**.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.

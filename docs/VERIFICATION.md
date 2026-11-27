@@ -16,6 +16,8 @@ TSA 13 Kootenay Lake:  65,531 blocks, 486,902,149 m3 standing
 TSA 14 Lakes:         106,042 blocks, 449,581,472 m3 standing
 TSA 15 Lillooet:       78,778 blocks, 356,433,604 m3 standing
 TSA 17 Robson Valley:  36,583 blocks, 412,152,135 m3 standing
+TSA 20 Morice:         68,812 blocks, 456,777,750 m3 standing
+TSA 25 Haida Gwaii:    68,844 blocks, 1,880,236,648 m3 standing
 ```
 
 Pipeline: full VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.

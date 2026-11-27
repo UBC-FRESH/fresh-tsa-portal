@@ -85,7 +85,7 @@ The hard part of a BC-scale portal is not one model. It is the **repeatable cont
 
 ## Full-instance promotion
 
-`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances; TSA 02, 03, 05, 07, 09, 10, 12, 13, 14, 15, and 17 are the first completed full-scale builds.
+`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances; TSA 02, 03, 05, 07, 09, 10, 12, 13, 14, 15, 17, 20, and 25 are the first completed full-scale builds.
 
 For each full instance it:
 
