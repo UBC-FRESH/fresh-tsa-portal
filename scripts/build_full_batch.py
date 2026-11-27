@@ -49,7 +49,7 @@ SYMLINKS = (
 )
 SPECIES_OVERRIDES = {
     # Pine
-    "P": "PLI", "PA": "PLI", "PJ": "PLI", "PL": "PLI", "PLC": "PLI",
+    "JR": "PLI", "P": "PLI", "PA": "PLI", "PJ": "PLI", "PL": "PLI", "PLC": "PLI",
     "PLI": "PLI", "PM": "PLI", "PW": "PLI", "PY": "PLI", "PX": "PLI",
     # Spruce / fir / hemlock / cedar
     "S": "SW", "SB": "SW", "SE": "SW", "SN": "SW", "SS": "SS", "SW": "SW",
@@ -68,6 +68,11 @@ SPECIES_OVERRIDES = {
     "L": "FDI", "LA": "FDI", "LS": "FDI", "LT": "FDI", "LW": "SW",
     "DR": "DR", "NC": "NC",
 }
+# Codes that FEMIC's SITEPROD/TIPSY lookup tables do not know. Remap them in the
+# clipped VRI so data prep can assign site productivity and TIPSY can find a
+# species curve. JR (Rocky Mountain juniper) is proxied to interior pine; U
+# (unknown) is cleared.
+SPECIES_CODE_FIXES = {"JR": "PLI", "U": None}
 
 
 def _run(cmd: list[str], *, cwd: Path, log: Path, env: dict[str, str] | None = None) -> None:
@@ -98,6 +103,13 @@ def _symlink(source: Path, target: Path) -> None:
     target.symlink_to(source)
 
 
+def _normalize_species_codes(frame: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Apply proxy mappings for codes missing from FEMIC lookup tables."""
+    for column in (c for c in frame.columns if str(c).startswith("SPECIES_CD_")):
+        frame[column] = frame[column].replace(SPECIES_CODE_FIXES)
+    return frame
+
+
 def _clip_vri(root: Path, aoi: gpd.GeoDataFrame, max_rows: int | None) -> Path:
     vri_gdb = SHARED_DATA / VRI_REL
     if not vri_gdb.exists():
@@ -111,6 +123,7 @@ def _clip_vri(root: Path, aoi: gpd.GeoDataFrame, max_rows: int | None) -> Path:
     clipped = clipped[clipped.geometry.area > 0].copy()
     if clipped.empty:
         raise RuntimeError("VRI clip is empty")
+    clipped = _normalize_species_codes(clipped)
     out = root / "data" / "external" / "bc" / "vri" / "2025" / "VEG_COMP_LYR_R1_POLY_2025.gpkg"
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():

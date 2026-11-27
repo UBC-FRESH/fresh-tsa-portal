@@ -85,7 +85,7 @@ The hard part of a BC-scale portal is not one model. It is the **repeatable cont
 
 ## Full-instance promotion
 
-`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances; TSA 02, 03, 05, and 09 are the first completed full-scale builds.
+`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances; TSA 02, 03, 05, 07, 09, 10, 12, and 13 are the first completed full-scale builds.
 
 For each full instance it:
 
@@ -102,9 +102,9 @@ The full-tier harvest series is a **diagnostic sample**, not an optimized AAC pl
 
 | Tier | Inventory | Yield | Schedule | FHOPS | Status |
 |---|---|---|---|---|---|
-| 0 | none | generic | volume-paced | pilot | 22 screening instances |
+| 0 | none | generic | volume-paced | pilot | 18 screening instances |
 | 1 | VRI clip | VDYP natural | volume-paced | pilot | TSA 01 full-pipeline sample |
-| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 14 full instances (10 archive + TSA 02/03/05/09) |
+| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 18 full instances (10 archive + 8 new) |
 | 3 | FEMIC + TSR | local + scenarios | optimized AAC | multi-year | remaining 27 TSAs |
 
 ## Failure modes

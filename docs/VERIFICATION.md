@@ -8,7 +8,11 @@ Run from `fresh-tsa-portal/`.
 TSA 02 Boundary:      101,811 blocks, 293,928,232 m3 standing
 TSA 03 Bulkley:        45,587 blocks, 309,689,720 m3 standing
 TSA 05 Cranbrook:     102,159 blocks, 484,893,055 m3 standing
+TSA 07 Golden:         55,573 blocks, 372,766,479 m3 standing
 TSA 09 Invermere:      58,055 blocks, 331,989,218 m3 standing
+TSA 10 Kalum:          45,097 blocks, 511,493,037 m3 standing
+TSA 12 Kispiox:        38,961 blocks, 609,751,995 m3 standing
+TSA 13 Kootenay Lake:  65,531 blocks, 486,902,149 m3 standing
 ```
 
 Pipeline: full VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.
@@ -83,7 +87,7 @@ ruff check scripts portal tests
 
 - TSA 01 full-scale build is running; it is currently `full_sample`.
 - Batch TSA 07/10/13 is running.
-- 22 TSAs remain screening after the current batch.
+- 18 TSAs remain screening after the current batch.
 
 ## Screenshots
 

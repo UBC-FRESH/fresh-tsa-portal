@@ -97,7 +97,9 @@ Omit `--vri-rows` for full VRI. Use `--vri-rows N` only for a deliberate sample.
 ## Status
 
 - Full archive instances: TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
-- New full-scale builds: TSA 02 (101,811 blocks), TSA 03 (45,587), TSA 05 (102,159), TSA 09 (58,055), all imported and verified.
+- New full-scale builds: TSA 02 (101,811 blocks), TSA 03 (45,587), TSA 05 (102,159),
+  TSA 07 (55,573), TSA 09 (58,055), TSA 10 (45,097), TSA 12 (38,961), and TSA 13 (65,531),
+  all imported and verified.
 - Full-pipeline sample: TSA 01 — 434 blocks, 6,096 ha sampled.
 - Full-scale TSA 01 build: in progress from the full 106,471-polygon VRI clip.
 - Screening instances: the remaining TSAs, pending full VRI builds.
