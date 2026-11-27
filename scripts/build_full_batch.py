@@ -48,12 +48,25 @@ SYMLINKS = (
     Path("misc.thlb.tif"),
 )
 SPECIES_OVERRIDES = {
-    "LW": "SW", "SE": "SW", "BL": "AT", "SX": "SW", "PL": "PLI",
-    "FD": "FDI", "FDC": "FDC", "HW": "HWI", "HWC": "HWC", "CW": "CW",
-    "YC": "CW", "DR": "DR", "AT": "AT", "SS": "SS", "SW": "SW",
-    "PLI": "PLI", "FDI": "FDI", "HWI": "HWI", "NC": "NC", "HM": "HWI",
-    "BA": "FDI", "BG": "FDI", "BP": "FDI", "EB": "AT", "WA": "AT",
-    "WD": "AT", "WP": "AT", "WS": "AT", "AC": "AT", "ACT": "AT",
+    # Pine
+    "P": "PLI", "PA": "PLI", "PJ": "PLI", "PL": "PLI", "PLC": "PLI",
+    "PLI": "PLI", "PM": "PLI", "PW": "PLI", "PY": "PLI", "PX": "PLI",
+    # Spruce / fir / hemlock / cedar
+    "S": "SW", "SB": "SW", "SE": "SW", "SN": "SW", "SS": "SS", "SW": "SW",
+    "SX": "SW", "SXE": "SW", "SXL": "SW", "SXW": "SW",
+    "B": "FDI", "BA": "FDI", "BB": "FDI", "BG": "FDI", "BL": "AT",
+    "BM": "FDI", "BP": "FDI", "FD": "FDI", "FDC": "FDC", "FDI": "FDI",
+    "H": "HWI", "HM": "HWI", "HWI": "HWI", "HWC": "HWC", "HW": "HWI",
+    "C": "CW", "CW": "CW", "YC": "CW",
+    # Hardwoods / other
+    "AC": "AT", "ACB": "AT", "ACT": "AT", "AD": "AT", "AT": "AT", "AX": "AT",
+    "D": "AT", "E": "AT", "EA": "AT", "EB": "AT", "EE": "AT", "EP": "AT",
+    "EW": "AT", "EXP": "AT", "GP": "AT", "M": "AT", "MB": "AT", "MV": "AT",
+    "Q": "AT", "V": "AT", "W": "AT", "WA": "AT", "WB": "AT", "WD": "AT",
+    "WP": "AT", "WS": "AT",
+    # Larch / Douglas-fir / other conifers
+    "L": "FDI", "LA": "FDI", "LS": "FDI", "LT": "FDI", "LW": "SW",
+    "DR": "DR", "NC": "NC",
 }
 
 
