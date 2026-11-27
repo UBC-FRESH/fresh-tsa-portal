@@ -5,6 +5,7 @@ Run from `fresh-tsa-portal/`.
 ## Full-scale builds completed
 
 ```text
+TSA 01 Arrow:          75,885 blocks, 518,118,678 m3 standing
 TSA 02 Boundary:      101,811 blocks, 293,928,232 m3 standing
 TSA 03 Bulkley:        45,587 blocks, 309,689,720 m3 standing
 TSA 05 Cranbrook:     102,159 blocks, 484,893,055 m3 standing
@@ -98,7 +99,7 @@ ruff check scripts portal tests
 
 - TSA 01 full-scale build is running; it is currently `full_sample`.
 - Batch TSA 07/10/13 is running.
-- 6 TSAs remain screening after the current batch.
+- 6 TSAs remain screening: TSA 11, 18, 22, 31, 38, 39.
 
 ## Screenshots
 

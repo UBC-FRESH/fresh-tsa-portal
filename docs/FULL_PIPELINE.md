@@ -107,8 +107,8 @@ THLB overlay.
   TSA 07 (55,573), TSA 09 (58,055), TSA 10 (45,097), TSA 12 (38,961), TSA 13 (65,531),
   TSA 14 (106,042), TSA 15 (78,778), TSA 17 (36,583), TSA 20 (68,812), TSA 25 (68,844), TSA 26 (110,079), TSA 30 (87,129), TSA 23 (79,947), TSA 43 (23,789),
   TSA 44 (32,026), and TSA 45 (16,557), all imported and verified.
-- Full-pipeline sample: TSA 01 — 434 blocks, 6,096 ha sampled.
-- Full-scale TSA 01 build: in progress from the full 106,471-polygon VRI clip.
+- TSA 01 — full build completed: 75,885 blocks, 518,118,678 m3 standing, 51 AUs.
+- Full-scale TSA 01 build: completed from the full 106,471-polygon VRI clip.
 - TSA 18 required a FEMIC AU-gap fix: when an AU table carries only some SI levels,
   the middle SI rows are now assigned to the nearest allowed level.
 - Screening instances: the remaining TSAs, pending full VRI builds.

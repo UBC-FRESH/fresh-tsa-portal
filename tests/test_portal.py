@@ -56,11 +56,12 @@ def test_instance_page_and_geojson() -> None:
     assert fragments.json()["type"] == "FeatureCollection"
 
 
-def test_full_sample_instance_page() -> None:
+def test_full_pipeline_instance_page() -> None:
     client = TestClient(app)
     page = client.get("/tsa/tsa-01")
     assert page.status_code == 200
-    assert "WS4 full sample model" in page.text
+    assert "WS4 full model" in page.text
+    assert "75,885" in page.text or "75885" in page.text
 
 
 def test_full_instance_page() -> None:
