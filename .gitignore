@@ -8,3 +8,4 @@ full-builds/
 instances/
 !instances/.gitkeep
 data/catalog/tsa_boundaries.gpkg
+dist/

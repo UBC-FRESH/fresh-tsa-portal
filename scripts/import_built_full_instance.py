@@ -26,9 +26,15 @@ from build_screening_instance import _write_fhops
 from promote_full_instances import _full_map, _parse_run, _run, _sample_schedule
 
 
-def import_built(slug: str, source_root: Path) -> dict[str, object]:
+def import_built(
+    slug: str,
+    source_root: Path,
+    dataset_name: str = "compiled",
+    schedule_path: Path | None = None,
+    schedule_summary: Path | None = None,
+) -> dict[str, object]:
     source_root = source_root.resolve()
-    dataset = source_root / "ws4" / "build" / "compiled"
+    dataset = source_root / "ws4" / "build" / dataset_name
     if not (dataset / "manifest.json").exists():
         raise SystemExit(f"missing compiled WS4 dataset: {dataset}")
     root = INSTANCES / slug
@@ -55,12 +61,19 @@ def import_built(slug: str, source_root: Path) -> dict[str, object]:
         cwd=root,
         log_path=root / "build.log",
     )
-    schedule = _sample_schedule(dataset, aac)
-    schedule_path = schedules / "full_sample.csv"
-    schedule.to_csv(schedule_path, index=False)
+    if schedule_path is not None:
+        schedule = pd.read_csv(schedule_path)
+        schedule_name = "optimized.csv"
+        optimized = True
+    else:
+        schedule = _sample_schedule(dataset, aac)
+        schedule_name = "full_sample.csv"
+        optimized = False
+    schedule_path_out = schedules / schedule_name
+    schedule.to_csv(schedule_path_out, index=False)
     harvest_dir = ws4_root / "runs" / "full_harvest"
     _run(
-        ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path), "--years", "100", "--out", str(harvest_dir)],
+        ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path_out), "--years", "100", "--out", str(harvest_dir)],
         cwd=root,
         log_path=root / "build.log",
     )
@@ -72,6 +85,10 @@ def import_built(slug: str, source_root: Path) -> dict[str, object]:
     (ws4_root / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
+    schedule_payload: dict[str, object] = {}
+    if schedule_summary is not None and schedule_summary.exists():
+        shutil.copy2(schedule_summary, ws4_root / "schedule_summary.json")
+        schedule_payload = json.loads(schedule_summary.read_text(encoding="utf-8"))
 
     link = ws4_root / "build" / "compiled-full"
     link.parent.mkdir(parents=True, exist_ok=True)
@@ -99,34 +116,68 @@ def import_built(slug: str, source_root: Path) -> dict[str, object]:
             "model_note": (
                 "Full-pipeline FEMIC/WS4 dataset built locally from public VRI, "
                 "VDYP, TIPSY, THLB and Patchworks inputs. Harvest series is a "
-                "diagnostic sample schedule; FHOPS is a first-period pilot."
+                "volume-paced even-flow schedule; FHOPS is a first-period pilot."
+                if optimized
+                else (
+                    "Full-pipeline FEMIC/WS4 dataset built locally from public VRI, "
+                    "VDYP, TIPSY, THLB and Patchworks inputs. Harvest series is a "
+                    "diagnostic sample schedule; FHOPS is a first-period pilot."
+                )
             ),
             "grid": {
                 "target_cells": None,
                 "blocks": len(blocks),
                 "cell_area_ha_mean": round(float(blocks["area_ha"].mean()), 3),
+                "managed_area_ha": schedule_payload.get("managed_area_ha"),
+                "managed_fraction": (
+                    round(
+                        float(schedule_payload["managed_area_ha"])
+                        / float(schedule_payload["area_ha"])
+                        if schedule_payload.get("area_ha")
+                        else 0.0,
+                        4,
+                    )
+                    if schedule_payload.get("managed_area_ha") is not None
+                    else None
+                ),
             },
             "ws4": {
                 "dataset": str(dataset),
                 "dataset_link": "ws4/build/compiled-full",
                 "run": "ws4/runs/full_harvest",
                 "summary": "ws4/summary.json",
-                "schedule": "ws4/schedules/full_sample.csv",
+                "schedule": f"ws4/schedules/{schedule_name}",
                 "fragments_geojson": "ws4/fragments.geojson",
                 "standing_volume_m3": summary.get("standing_volume_m3"),
                 "scheduled_volume_m3": summary.get("harvested_total_m3"),
                 "scheduled_blocks": int(schedule["block_id"].nunique()),
                 "map_blocks": map_count,
+                "optimized": optimized,
+                "harvest_target_m3_per_year": schedule_payload.get("target_m3_per_year"),
+                "max_sustainable_m3_per_year": schedule_payload.get(
+                    "max_sustainable_m3_per_year"
+                ),
+                "target_capped": schedule_payload.get("target_capped"),
             },
             "fhops": fhops_summary,
             "full_source": str(source_root),
             "promoted_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-            "limits": [
-                "Full-pipeline dataset built from public VRI/FEMIC/VDYP/TIPSY inputs.",
-                "Harvest series is a diagnostic sample schedule, not an optimized AAC plan.",
-                "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
-                "Do not use for AAC decisions without a full TSA analysis.",
-            ],
+            "limits": (
+                [
+                    "Full-pipeline dataset built from public VRI/FEMIC/VDYP/TIPSY inputs.",
+                    "THLB split uses the Provincial Proxy THLB; it is not an operational land base.",
+                    "Harvest series is a volume-paced even-flow schedule at the current AAC.",
+                    "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
+                    "Do not use for AAC decisions without a full TSA analysis.",
+                ]
+                if optimized
+                else [
+                    "Full-pipeline dataset built from public VRI/FEMIC/VDYP/TIPSY inputs.",
+                    "Harvest series is a diagnostic sample schedule, not an optimized AAC plan.",
+                    "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
+                    "Do not use for AAC decisions without a full TSA analysis.",
+                ]
+            ),
         }
     )
     instance_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
@@ -143,8 +194,26 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument(
+        "--dataset", default="compiled", help="Dataset directory under ws4/build"
+    )
+    parser.add_argument(
+        "--schedule", type=Path, default=None, help="Optimized schedule CSV"
+    )
+    parser.add_argument(
+        "--schedule-summary",
+        type=Path,
+        default=None,
+        help="Optional schedule summary JSON to copy into the instance",
+    )
     args = parser.parse_args(argv)
-    import_built(args.slug, args.source_root)
+    import_built(
+        args.slug,
+        args.source_root,
+        dataset_name=args.dataset,
+        schedule_path=args.schedule,
+        schedule_summary=args.schedule_summary,
+    )
     return 0
 
 

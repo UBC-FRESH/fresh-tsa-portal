@@ -97,19 +97,46 @@ Omit `--vri-rows` for full VRI. Use `--vri-rows N` only for a deliberate sample.
 By default the batch extracts VRI candidates with GDAL's C++ spatial filter on the
 TSA bounding box; FEMIC then applies the exact TSA boundary during data prep.
 This avoids materialising millions of provincial polygons in geopandas and makes
-large northern TSAs practical. `--thlb-split` additionally runs the slower Proxy
-THLB overlay.
+large northern TSAs practical.
+
+## Proxy THLB and even-flow schedules
+
+The 27 new builds use a fast Proxy THLB split instead of the original polygon
+overlay:
+
+```bash
+python scripts/prepare_thlb_fast.py --instance-root full-builds/tsa-22
+python scripts/apply_thlb_fast.py --instance-root full-builds/tsa-22
+ws4 build --xml full-builds/tsa-22/output/patchworks/forestmodel.xml \
+  --fragments full-builds/tsa-22/output/patchworks/fragments/fragments_thlb.parquet \
+  --out full-builds/tsa-22/ws4/build/compiled-thlb
+python scripts/build_greedy_schedule.py \
+  --dataset full-builds/tsa-22/ws4/build/compiled-thlb \
+  --aac 2462800 \
+  --out full-builds/tsa-22/ws4/schedules/optimized.csv
+```
+
+`prepare_thlb_fast.py` uses GDAL to extract only the TSA management unit from
+the 13.4-million-polygon Proxy THLB. `apply_thlb_fast.py` rasterises fragment
+ids and THLB factors on a common 20 m grid and uses `numpy.bincount` to compute
+each fragment's managed fraction, avoiding a costly polygon overlay. The greedy
+scheduler binary-searches the highest flat harvest that can be sustained over
+ten decades, then caps the current AAC if it exceeds that level.
+
+To run the full sequence for every local build:
+
+```bash
+python scripts/promote_thlb_optimized_batch.py --jobs 4
+```
 
 ## Status
 
-- Full archive instances: TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
-- New full-scale builds: TSA 02 (101,811 blocks), TSA 03 (45,587), TSA 05 (102,159),
-  TSA 07 (55,573), TSA 09 (58,055), TSA 10 (45,097), TSA 12 (38,961), TSA 13 (65,531),
-  TSA 14 (106,042), TSA 15 (78,778), TSA 17 (36,583), TSA 20 (68,812), TSA 25 (68,844), TSA 26 (110,079), TSA 30 (87,129), TSA 23 (79,947), TSA 43 (23,789),
-  TSA 44 (32,026), TSA 45 (16,557), TSA 38 (81,390), TSA 18 (76,910), TSA 39 (59,995), TSA 11 (132,917), TSA 31 (41,337), and TSA 22 (186,442),
-  all imported and verified. All 37 TSAs are now full.
-- TSA 01 — full build completed: 75,885 blocks, 518,118,678 m3 standing, 51 AUs.
-- Full-scale TSA 01 build: completed from the full 106,471-polygon VRI clip.
+- Full WS4 instances: **37/37**.
+- Proxy THLB split: **27/37** — all new builds; ten archive instances retain their
+  lab land-base assumptions.
+- Optimized even-flow schedules: **37/37** — volume-paced over 100 years, capped
+  where the current AAC exceeds modelled 100-year capacity.
+- Screening instances: none.
 - TSA 18 required a FEMIC AU-gap fix: when an AU table carries only some SI levels,
   the middle SI rows are now assigned to the nearest allowed level.
-- Screening instances: none.
+- Required FEMIC patches are recorded in `patches/`.

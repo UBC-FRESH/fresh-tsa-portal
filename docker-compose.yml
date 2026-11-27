@@ -1,0 +1,8 @@
+services:
+  portal:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./instances:/app/instances:ro
+    restart: unless-stopped

@@ -17,7 +17,8 @@
     <ul>
       <li><strong>Catalog:</strong> 37 current TSAs, real FADM_TSA boundaries, current Chief Forester AAC values, and effective dates.</li>
       <li><strong>Full WS4:</strong> FEMIC/VRI/VDYP/TIPSY datasets for all 37 TSAs. Ten come from the lab archive (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48); the other 27 were built from full VRI at TSA scale.</li>
-      <li><strong>Yield and harvest:</strong> VDYP natural curves, TIPSY managed curves, a Patchworks/Woodstock model, and a 100-year diagnostic harvest sample.</li>
+      <li><strong>Proxy THLB:</strong> the 27 new builds are split into managed and unmanaged portions using the Provincial Proxy Timber Harvesting Land Base.</li>
+      <li><strong>Yield and harvest:</strong> VDYP natural curves, TIPSY managed curves, a Patchworks/Woodstock model, and a volume-paced even-flow schedule over 100 years.</li>
       <li><strong>FHOPS:</strong> a first-period four-role ground-based pilot with a 120,000 m³ planning slice and a heuristic solution.</li>
       <li><strong>Portal:</strong> a province map, searchable catalog, per-TSA pages, model summaries, and downloadable instance files.</li>
     </ul>
@@ -45,7 +46,7 @@
       <li><strong>TSA boundaries:</strong> BC Geographic Warehouse <code>WHSE_ADMIN_BOUNDARIES.FADM_TSA</code>.</li>
       <li><strong>AAC:</strong> Province of BC, <em>Allowable Annual Cut – Timber Supply Areas</em>, current values accessed November 2026. Total represented: {{ "{:,.0f}".format(catalog.aac_total_m3) }} m³/yr.</li>
       <li><strong>Yield curves:</strong> FEMIC/VDYP natural curves and TIPSY managed curves from public inventory attributes. They are not calibrated to local permanent sample plots.</li>
-      <li><strong>Spatial units:</strong> VRI-derived forest fragments clipped to each TSA boundary, ranging from roughly 16,000 to 458,000 blocks per instance.</li>
+      <li><strong>Spatial units:</strong> VRI-derived forest fragments clipped to each TSA boundary, ranging from roughly 16,000 to 300,000 blocks per instance after the THLB split.</li>
     </ul>
   </div>
 </section>
@@ -74,8 +75,8 @@
     summary.json</pre>
     <p>
       Every instance writes the same <code>instance.json</code> contract, WS4 dataset,
-      schedule, and FHOPS paths. The harvest series is a diagnostic sample, not an
-      optimized AAC plan.
+      schedule, and FHOPS paths. The harvest series is a volume-paced even-flow
+      schedule, not a spatial optimization or an AAC decision.
     </p>
   </div>
 </section>

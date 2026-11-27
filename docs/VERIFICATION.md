@@ -8,78 +8,84 @@ All **37/37** catalog TSAs are full public-data instances.
 
 ```text
 37 full, 0 full_sample, 0 screening
-4,445,313 blocks
-22,057,811,248 m3 standing volume
+5,490,318 WS4 blocks
+49,747,127 ha modelled fragment area
+22,807,600 ha managed (Proxy THLB or archive land base)
+11,839,690,939 m3 standing volume
+3,872,627,736 m3 scheduled over 100 years
 44,372,144 m3/yr catalog AAC
 ```
 
+- **27/37** new instances use the Provincial Proxy THLB split.
+- **37/37** have a volume-paced even-flow schedule; five are capped because the
+  current AAC exceeds the modelled 100-year capacity.
+- **37/37** datasets pass `ws4 validate`.
+
 ## Build pipeline
 
-Every new instance was built through the full public-data path:
-
 ```text
-VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4 → portal import
+VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4 → Proxy THLB → even-flow schedule → portal
 ```
 
 Ten instances (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48) come from the lab
-archive. The other 27 were rebuilt from full VRI at TSA scale. TSA 01, 02, 11,
-and 22 are the largest new builds, at 75,885–186,442 blocks each.
+archive. The other 27 were rebuilt from full VRI and split with the fast
+raster-based Proxy THLB pipeline.
 
 Required FEMIC patches:
 
 - `patches/femic-export-filter.patch` — drops degenerate point fragments before
   the Patchworks shapefile export.
-- `patches/femic-au-mapping.patch` — fills AU site-index gaps when an AU table
-  carries only a subset of SI levels, and tolerates a few orphan VDYP curves
-  that have no selected AU.
+- `patches/femic-au-mapping.patch` — fills AU site-index gaps and tolerates a few
+  orphan VDYP curves without a selected AU.
 
 ## Instance verification
 
 ```text
 code  TSA                          tier    blocks     scheduled m3  FHOPS rows  page  frag
-  01  Arrow                        full     75885        9,215,751         259   200   200
-  02  Boundary                     full    101811        3,852,880         259   200   200
-  03  Bulkley                      full     45587        7,267,222         259   200   200
-  04  Cassiar                      full    204973       15,201,181         259   200   200
-  05  Cranbrook                    full    102159        6,506,236         259   200   200
-  07  Golden                       full     55573        8,859,027         259   200   200
-  08  Fort Nelson                  full    371565        2,311,861         259   200   200
-  09  Invermere                    full     58055        6,816,058         259   200   200
-  10  Kalum                        full     45097       12,719,178         259   200   200
-  11  Kamloops                     full    132917        8,508,491         259   200   200
-  12  Kispiox                      full     38961       16,194,832         259   200   200
-  13  Kootenay Lake                full     65531        9,330,261         259   200   200
-  14  Lakes                        full    106042        5,059,598         259   200   200
-  15  Lillooet                     full     78778        5,135,862         259   200   200
-  16  Mackenzie                    full    234794        2,133,753         259   200   200
-  17  Robson Valley                full     36583       11,865,783         259   200   200
-  18  Merritt                      full     76910        6,619,741         259   200   200
-  20  Morice                       full     68812        7,456,539         259   200   200
-  22  Okanagan                     full    186442        7,665,290         259   200   200
-  23  100 Mile House               full     79947        6,484,976         259   200   200
-  24  Prince George                full    458708    1,074,513,901         259   200   200
-  25  Haida Gwaii                  full     68844       27,811,621         259   200   200
-  26  Quesnel                      full    110079        6,198,447         259   200   200
-  27  Revelstoke                   full     37461       13,660,939         259   200   200
-  29  Williams Lake                full    421945      250,920,310         259   200   200
-  30  Fraser                       full     87129       11,770,495         259   200   200
-  31  Soo                          full     41337       11,280,777         259   200   200
-  38  Arrowsmith                   full     81390       16,381,126         259   200   200
-  39  Sunshine Coast               full     59995       13,927,125         259   200   200
-  40  Fort St. John                full    336862        1,505,186         259   200   200
-  41  Dawson Creek                 full    148828        2,621,830         259   200   200
-  43  Nass                         full     23789       23,532,760         259   200   200
-  44  Pacific                      full     32026       19,158,145         259   200   200
-  45  Cascadia                     full     16557        9,753,196         259   200   200
-  46  GBR North                    full    169554        6,150,011         259   200   200
-  47  GBR South                    full     73659        5,040,841         259   200   200
-  48  North Island                 full    110728        8,767,518         259   200   200
+  01  Arrow                        full     99060       50,125,554         259   200   200
+  02  Boundary                     full    155579       62,049,031         259   200   200
+  03  Bulkley                      full     73355       83,437,752         259   200   200
+  04  Cassiar                      full    283798       12,134,690         259   200   200
+  05  Cranbrook                    full    155103       80,850,060         259   200   200
+  07  Golden                       full     77069       48,599,217         259   200   200
+  08  Fort Nelson                  full    371565      258,295,411         259   200   200
+  09  Invermere                    full     80212       42,582,507         259   200   200
+  10  Kalum                        full     52613       33,034,591         259   200   200
+  11  Kamloops                     full    226352      210,064,230         259   200   200
+  12  Kispiox                      full     62359       49,977,786         259   200   200
+  13  Kootenay Lake                full     91419       55,073,506         259   200   200
+  14  Lakes                        full    149166       91,940,167         259   200   200
+  15  Lillooet                     full    126699       37,571,526         259   200   200
+  16  Mackenzie                    full    234794      232,174,877         259   200   200
+  17  Robson Valley                full     53375       33,919,232         259   200   200
+  18  Merritt                      full    137928      120,065,622         259   200   200
+  20  Morice                       full    110519      139,546,855         259   200   200
+  22  Okanagan                     full    299215      246,300,370         259   200   200
+  23  100 Mile House               full    137579       96,831,057         259   200   200
+  24  Prince George                full    458708      403,378,470         259   200   200
+  25  Haida Gwaii                  full     87213       27,423,361         259   200   200
+  26  Quesnel                      full    174006      171,185,455         259   200   200
+  27  Revelstoke                   full     37461       22,555,675         259   200   200
+  29  Williams Lake                full    421945      111,787,461         259   200   200
+  30  Fraser                       full    130741      122,213,452         259   200   200
+  31  Soo                          full     55715       36,988,819         259   200   200
+  38  Arrowsmith                   full     92953       27,639,095         259   200   200
+  39  Sunshine Coast               full     91119      105,059,049         259   200   200
+  40  Fort St. John                full    336862      211,540,314         259   200   200
+  41  Dawson Creek                 full    148828      179,215,197         259   200   200
+  43  Nass                         full     37596       86,865,499         259   200   200
+  44  Pacific                      full     57479       84,622,251         259   200   200
+  45  Cascadia                     full     27992       34,892,975         259   200   200
+  46  GBR North                    full    169554       80,437,519         259   200   200
+  47  GBR South                    full     73659       83,184,020         259   200   200
+  48  North Island                 full    110728       99,065,084         259   200   200
 ```
 
 ## End-to-end check
 
 ```bash
 python scripts/verify.py
+python scripts/qa_report.py
 ```
 
 ```text
@@ -89,6 +95,10 @@ health: 200 {'status': 'ok', 'tsa_count': 37, 'ready_count': 37, 'full_count': 3
 OK: all 37 instances and portal routes verified
 ```
 
+QA summary: **37 valid**, **37 optimized**, **9 flagged** for review. See
+`docs/QA.md` for the instance-level table and `data/qa_report.json` for the
+machine-readable report.
+
 ## Tests and lint
 
 ```bash
@@ -96,14 +106,25 @@ python -m pytest -q
 ruff check scripts portal tests
 ```
 
-- `pytest`: 13 passed
+- `pytest`: 14 passed
 - `ruff`: all checks passed
+
+## Runtime data
+
+`full-builds/` was removed after localizing each dataset into its instance.
+Each instance now carries `ws4/build/compiled-full` and a compact
+`provenance/` directory (model XML, bundle tables, THLB summary, run profile).
+
+- Portal instances: about 1.3 GB.
+- Release package: `dist/instances-20261127.tar.gz` (327 MB) with SHA-256
+  manifest.
 
 ## Screenshots
 
-- `docs/screenshots/index.png` — full-coverage catalog.
+- `docs/screenshots/index.png` — full-coverage catalog with THLB/optimized model counts.
 - `docs/screenshots/tsa-01.png` — TSA 01 full-scale page.
 - `docs/screenshots/tsa-02.png` — TSA 02 full-scale page.
 - `docs/screenshots/tsa-22.png` — TSA 22 full-scale page.
 - `docs/screenshots/tsa-24.png` — TSA 24 archive full-model page.
+- `docs/screenshots/qa.png` — QA and calibration report.
 - `docs/screenshots/about.png` — methods and limits.

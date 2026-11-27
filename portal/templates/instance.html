@@ -17,15 +17,31 @@
   <div class="metric"><span>WS4 blocks</span><strong>{{ "{:,}".format(instance.grid.blocks) }}</strong></div>
   <div class="metric"><span>Scheduled volume</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
 </div>
+{% if instance.ws4.optimized %}
+<div class="grid-4">
+  <div class="metric"><span>Managed THLB area</span><strong>{{ "{:,.0f}".format(instance.grid.managed_area_ha or 0) }} ha</strong></div>
+  <div class="metric"><span>Managed fraction</span><strong>{{ "{:.1%}".format(instance.grid.managed_fraction or 0) }}</strong></div>
+  <div class="metric"><span>Harvest target</span><strong>{{ "{:,.0f}".format(instance.ws4.harvest_target_m3_per_year or 0) }} m³/yr</strong></div>
+  <div class="metric"><span>Max sustainable</span><strong>{{ "{:,.0f}".format(instance.ws4.max_sustainable_m3_per_year or 0) }} m³/yr</strong></div>
+</div>
+{% endif %}
 
 <div class="two-col">
   <div class="card">
     <h2>WS4 {{ instance.model_status|replace("_", " ") }} model</h2>
     {% if instance.model_status == "full" %}
+    {% if instance.ws4.optimized %}
+    <p>
+      A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs and split by
+      the Provincial Proxy THLB. The harvest series is a volume-paced even-flow schedule
+      set at the current AAC over 100 years. It is not an optimized spatial plan.
+    </p>
+    {% else %}
     <p>
       A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs. The harvest
       series shown is a diagnostic sample schedule, not an optimized AAC plan.
     </p>
+    {% endif %}
     {% elif instance.model_status == "full_sample" %}
     <p>
       A full-pipeline FEMIC/VDYP/TIPSY pilot built from public VRI, but from a sampled

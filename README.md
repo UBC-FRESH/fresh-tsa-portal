@@ -6,8 +6,8 @@ Each TSA gets:
 
 - a real TSA boundary from the provincial `FADM_TSA` layer;
 - a catalog row with the current Chief Forester AAC and effective date;
-- a WS4 model instance — **full FEMIC/VRI/VDYP/TIPSY** where the lab archive has one, otherwise a labelled screening instance;
-- a FHOPS operational scenario and heuristic solution for the first period;
+- a **full FEMIC/VRI/VDYP/TIPSY WS4** instance, with the Proxy THLB split for the 27 new builds;
+- a 100-year even-flow harvest schedule and a FHOPS first-period pilot;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
 This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. All 37 TSAs use full WS4 datasets: ten from the lab archive (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48) and 27 built at full VRI scale through FEMIC, VDYP, TIPSY, Patchworks, and WS4 (TSA 01–05, 07, 09–15, 17, 18, 20, 22, 23, 25, 26, 30, 31, 38, 39, 43, 44, 45).
@@ -17,13 +17,15 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 ## Status
 
 - Catalog: **37/37** current TSAs.
-- Provinces AAC represented: **44,372,144 m³/yr**.
+- Province AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
 - Full WS4: **37/37** — every TSA in the catalog.
+- Proxy THLB split: **27/37** — all new builds; the 10 archive instances retain their lab land base.
+- Even-flow optimized schedules: **37/37** at the current AAC, capped where the AAC exceeds modelled 100-year capacity.
 - Screening WS4: **0/37**.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
-- Routes: `/`, `/tsa/<slug>`, `/about`, `/api/catalog`, `/api/health`, `/docs`.
-- Maturity: full public-data builds with diagnostic harvest samples. Do not use for AAC decisions, operational planning, or carbon claims.
+- Routes: `/`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/qa`, `/docs`.
+- Maturity: full public-data builds, Proxy THLB on the new instances, and even-flow schedules. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
 
 ## Requirements
 
@@ -101,12 +103,14 @@ fhops/
   summary.json
 ```
 
-Full instances are either promoted from existing FEMIC/WS4 archive datasets with `scripts/promote_full_instances.py` or built at full VRI scale with `scripts/build_full_batch.py`. The full-model harvest series is a diagnostic sample schedule. The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
+Full instances are either promoted from existing FEMIC/WS4 archive datasets with `scripts/promote_full_instances.py` or built at full VRI scale with `scripts/build_full_batch.py`. The 27 new builds then receive a Proxy THLB split (`scripts/promote_thlb_optimized_batch.py`) and an even-flow schedule (`scripts/build_greedy_schedule.py`). The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
 
 ## Limitations
 
-- Full instances are imported archive datasets; their harvest series is a diagnostic sample schedule, not an optimized AAC plan.
-- Screening instances use a generic yield curve and a deterministic age mosaic; they are not VRI.
+- The ten archive instances keep their lab land-base assumptions and do not have a Proxy THLB split.
+- The Proxy THLB is a strategic land base, not an operational operability model.
+- Harvest schedules are volume-paced even-flow, not spatially optimized openings or a full TSA timber supply analysis.
+- Species without a TIPSY table use documented proxies (for example `BL -> AT`); they can distort species-level volumes.
 - The FHOPS scenario is a first-period integration pilot, not a production operating plan.
 - TFLs are out of scope; this portal covers the 37 TSAs.
 
@@ -128,7 +132,12 @@ python scripts/build_full_batch.py --only tsa-02,tsa-03 --jobs 1
 python scripts/build_full_batch.py --only tsa-02 --vri-rows 500
 ```
 
-The batch script builds VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4,
-then imports the compiled dataset into the portal full-instance contract.
+The batch script builds VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.
+For the Proxy THLB split and even-flow schedule, run:
 
-The portal is intentionally model-agnostic: a full instance can replace a screening instance by writing the same `instance.json` contract and WS4/FHOPS paths.
+```bash
+python scripts/promote_thlb_optimized_batch.py --jobs 4
+```
+
+The portal reads the same `instance.json` contract and WS4/FHOPS paths for every
+instance. Production deployment is documented in `docs/DEPLOYMENT.md`.

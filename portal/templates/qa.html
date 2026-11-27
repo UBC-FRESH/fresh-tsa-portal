@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}QA report · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Data quality</p>
+  <h1>Every instance.<br><em>Every flag, in the open.</em></h1>
+  <p class="lede">
+    Automated checks for WS4 schema validity, inventory area, standing volume,
+    managed land base, harvest level versus AAC, and even-flow consistency.
+  </p>
+</section>
+
+<section class="stats" aria-label="QA summary">
+  <div><strong>{{ report.summary.instances or 0 }}</strong><span>instances checked</span></div>
+  <div><strong>{{ report.summary.valid or 0 }}</strong><span>valid WS4 datasets</span></div>
+  <div><strong>{{ report.summary.optimized or 0 }}</strong><span>optimized schedules</span></div>
+  <div><strong>{{ report.summary.flagged or 0 }}</strong><span>instances with flags</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Checks</p>
+      <h2>Instance metrics</h2>
+    </div>
+    <span class="muted">Regenerate with <code>python scripts/qa_report.py</code></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>TSA</th><th>Blocks</th><th>Area (ha)</th><th>Managed (ha)</th>
+          <th>Standing (m³)</th><th>m³/ha</th><th>Harvest (m³)</th>
+          <th>Harvest / AAC</th><th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.instances %}
+        <tr>
+          <td><a href="/tsa/{{ row.slug }}">{{ row.code }} {{ row.name }}</a></td>
+          <td>{{ "{:,}".format(row.blocks or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.area_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.managed_area_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.standing_m3 or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.volume_per_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.harvest_m3 or 0) }}</td>
+          <td>{{ "{:.2f}".format(row.harvest_aac_ratio or 0) }}</td>
+          <td>
+            {% if row.flags %}
+            <span class="flag">{{ row.flags|join("; ") }}</span>
+            {% else %}
+            <span class="ok">OK</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="limits">
+  <strong>Interpretation</strong>
+  <ul>
+    <li><code>m³/ha</code> uses modelled fragment area, not gross administrative TSA area.</li>
+    <li><code>Harvest / AAC</code> compares 100-year modelled harvest with 100 × current AAC.</li>
+    <li><code>AAC capped</code> means the current AAC exceeds the modelled 100-year even-flow capacity; the schedule uses the sustainable level.</li>
+    <li>Archive instances retain their lab land base and are flagged where no Proxy THLB split is present.</li>
+    <li>The Proxy THLB is a strategic land base, not an operational operability model.</li>
+  </ul>
+</section>
+{% endblock %}

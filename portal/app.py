@@ -77,6 +77,11 @@ def index(request: Request) -> HTMLResponse:
     )
     full_count = sum(1 for row in ready if row["model_status"] == "full")
     full_sample_count = sum(1 for row in ready if row["model_status"] == "full_sample")
+    thlb_count = sum(
+        1
+        for row in ready
+        if str((row.get("instance") or {}).get("ws4", {}).get("dataset", "")).startswith("ws4/")
+    )
     context = {
         "request": request,
         "catalog": catalog,
@@ -84,6 +89,7 @@ def index(request: Request) -> HTMLResponse:
         "ready_count": len(ready),
         "full_count": full_count,
         "full_sample_count": full_sample_count,
+        "thlb_count": thlb_count,
         "screening_count": len(ready) - full_count - full_sample_count,
         "total_blocks": total_blocks,
         "total_scheduled_m3": total_scheduled,
@@ -126,6 +132,25 @@ def about(request: Request) -> HTMLResponse:
     return TEMPLATES.TemplateResponse(
         request, "about.html", {"request": request, "catalog": catalog}
     )
+
+
+def _load_qa() -> dict[str, Any]:
+    path = ROOT / "data" / "qa_report.json"
+    if not path.exists():
+        return {"summary": {}, "instances": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/qa", response_class=HTMLResponse)
+def qa(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request, "qa.html", {"request": request, "report": _load_qa()}
+    )
+
+
+@app.get("/api/qa")
+def api_qa() -> JSONResponse:
+    return JSONResponse(_load_qa())
 
 
 @app.get("/api/catalog")

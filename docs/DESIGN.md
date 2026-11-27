@@ -46,7 +46,7 @@ The catalog build fails if it does not find exactly 37 TSAs or if the AAC sum is
 
 ## Instance contract
 
-`instances/tsa-XX/instance.json` is the model-agnostic contract. A full FEMIC/WS4 instance can replace a screening instance by writing the same fields and paths.
+`instances/tsa-XX/instance.json` is the model-agnostic contract. All 37 instances now use the full tier; every instance writes the same WS4/FHOPS fields and paths.
 
 Required artifacts:
 
@@ -85,33 +85,33 @@ The hard part of a BC-scale portal is not one model. It is the **repeatable cont
 
 ## Full-instance promotion
 
-`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances; TSA 02, 03, 05, 07, 09, 10, 11, 12, 13, 14, 15, 17, 18, 20, 23, 25, 26, 30, 31, 38, 39, 43, 44, and 45 are the first completed full-scale builds.
+`scripts/promote_full_instances.py` imports the lab-archive full WS4 datasets that already exist for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, and 48. `scripts/build_full_batch.py` builds new full-scale VRI instances. `scripts/promote_thlb_optimized_batch.py` then applies the fast Proxy THLB split and builds an even-flow schedule for all 27 new instances.
 
 For each full instance it:
 
-- points `ws4/build/compiled-full` at the archive dataset;
-- uses an existing full run where available (TSA 24, 27, 29), or runs a diagnostic sample schedule on the full dataset;
+- points `ws4/build/compiled-full` at the local or archive dataset;
+- runs a volume-paced even-flow schedule over 100 years, capped when the current AAC exceeds modelled capacity;
 - extracts standing volume, harvested volume, and harvest events;
 - writes a 5,000-feature sampled block map;
 - builds a FHOPS first-period pilot from the full block table;
-- writes the same `instance.json` contract as a screening instance, with `model_status: "full"`.
+- writes the same `instance.json` contract, with `model_status: "full"`.
 
-The full-tier harvest series is a **diagnostic sample**, not an optimized AAC plan. The full compiled dataset is the important artifact; the schedule is a portal summary. The full-pipeline pilot in `docs/FULL_PIPELINE.md` shows how a new TSA can be built from public VRI when an archive dataset does not exist.
+The full-tier harvest series is an **even-flow schedule**, not a spatial optimization or AAC decision. The 27 new builds use the Proxy THLB; the 10 archive datasets retain their lab land base. See `docs/FULL_PIPELINE.md` for the build path and `docs/QA.md` for flags.
 
 ## Maturity ladder
 
 | Tier | Inventory | Yield | Schedule | FHOPS | Status |
 |---|---|---|---|---|---|
 | 0 | none | generic | volume-paced | pilot | 0 screening instances |
-| 1 | full VRI | VDYP + TIPSY | diagnostic sample | pilot | TSA 01 completed full build |
-| 2 | FEMIC | VDYP + TIPSY | diagnostic sample | pilot | 37 full instances (10 archive + 27 new) |
-| 3 | FEMIC + TSR | local + scenarios | optimized AAC | multi-year | remaining 27 TSAs |
+| 1 | full VRI | VDYP + TIPSY | even-flow at AAC | pilot | 27 new builds with Proxy THLB |
+| 2 | FEMIC | VDYP + TIPSY | even-flow at AAC | pilot | all 37 full; 37 optimized schedules |
+| 3 | FEMIC + TSR | local + scenarios | optimized spatial AAC | multi-year | future work |
 
 ## Failure modes
 
 - Grid cells can be large in huge TSAs; the model is a screening mosaic, not a stand map.
 - Generic curves can misstate local volume; do not use for AAC.
-- The schedule is volume-paced, not optimized; annual flow is lumpy.
+- The schedule is volume-paced even-flow, not a spatially optimized opening plan.
 - FHOPS is a 120,000 m³ planning slice, not full TSA capacity.
 - AAC values are current as of the catalog build and must be rechecked before use.
 

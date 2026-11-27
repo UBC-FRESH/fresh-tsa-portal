@@ -1,0 +1,9 @@
+.git
+.github
+full-builds
+instances
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+dist

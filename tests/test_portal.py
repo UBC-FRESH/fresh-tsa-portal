@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+import pytest
+
+INSTANCES_DIR = Path(__file__).resolve().parents[1] / "instances"
+pytestmark = pytest.mark.skipif(
+    not (INSTANCES_DIR / "tsa-01" / "instance.json").exists(),
+    reason="portal instances are not packaged in this checkout",
+)
+
 from fastapi.testclient import TestClient
 
 from portal.app import app
@@ -57,11 +67,17 @@ def test_instance_page_and_geojson() -> None:
 
 
 def test_full_pipeline_instance_page() -> None:
+    import json
+
+    instance = json.loads(
+        (INSTANCES_DIR / "tsa-01" / "instance.json").read_text(encoding="utf-8")
+    )
+    blocks = int(instance["grid"]["blocks"])
     client = TestClient(app)
     page = client.get("/tsa/tsa-01")
     assert page.status_code == 200
     assert "WS4 full model" in page.text
-    assert "75,885" in page.text or "75885" in page.text
+    assert f"{blocks:,}" in page.text or str(blocks) in page.text
 
 
 def test_full_instance_page() -> None:
@@ -97,3 +113,14 @@ def test_every_catalog_tsa_has_a_page() -> None:
         response = client.get(f"/tsa/{row['slug']}")
         assert response.status_code == 200, row["slug"]
         assert row["tsa_name"] in response.text
+
+
+def test_qa_page_and_api() -> None:
+    client = TestClient(app)
+    page = client.get("/qa")
+    assert page.status_code == 200
+    assert "Instance metrics" in page.text
+    api = client.get("/api/qa")
+    assert api.status_code == 200
+    payload = api.json()
+    assert payload["summary"]["instances"] == 37
