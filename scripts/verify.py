@@ -24,7 +24,7 @@ def main() -> int:
     client = TestClient(app)
     failures: list[str] = []
     print(
-        f"{'code':>4}  {'TSA':22}  {'blocks':>6}  {'scheduled m3':>15}  "
+        f"{'code':>4}  {'TSA':22}  {'tier':>9}  {'blocks':>8}  {'scheduled m3':>15}  "
         f"{'FHOPS rows':>10}  {'page':>4}  {'frag':>4}"
     )
     for row in rows:
@@ -54,14 +54,24 @@ def main() -> int:
             failures.append(f"{slug}: fragments {frag.status_code}")
         print(
             f"{row['tsa_code']:>4}  {row['tsa_name'][:22]:22}  "
-            f"{instance['grid']['blocks']:>6}  "
+            f"{instance.get('model_status','screening'):>9}  "
+            f"{instance['grid']['blocks']:>8}  "
             f"{instance['ws4']['scheduled_volume_m3']:>15,.0f}  "
             f"{instance['fhops']['solution_rows']:>10}  "
             f"{page.status_code:>4}  {frag.status_code:>4}"
         )
     health = client.get("/api/health")
+    full = sum(
+        1
+        for row in rows
+        if json.loads((INSTANCES / row["slug"] / "instance.json").read_text(encoding="utf-8")).get(
+            "model_status"
+        )
+        == "full"
+    )
     print()
     print(f"catalog: {payload['tsa_count']} TSAs, {payload['aac_total_m3']:,} m3/yr")
+    print(f"tiers: {full} full, {len(rows) - full} screening")
     print(f"health: {health.status_code} {health.json()}")
     if failures:
         print(f"FAIL ({len(failures)} issues)")
