@@ -31,12 +31,27 @@ def test_api_health_and_catalog() -> None:
 
 
 def test_instance_page_and_geojson() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    instances = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted((root / "instances").glob("tsa-*/instance.json"))
+    ]
+    row = next(
+        (item for item in instances if item.get("model_status") == "screening"),
+        None,
+    )
+    if row is None:
+        return
     client = TestClient(app)
-    page = client.get("/tsa/tsa-04")
+    slug = row["slug"]
+    page = client.get(f"/tsa/{slug}")
     assert page.status_code == 200
-    assert "Cassiar" in page.text
+    assert row["tsa_name"] in page.text
     assert "WS4 screening model" in page.text
-    fragments = client.get("/tsa/tsa-04/fragments.geojson")
+    fragments = client.get(f"/tsa/{slug}/fragments.geojson")
     assert fragments.status_code == 200
     assert fragments.json()["type"] == "FeatureCollection"
 

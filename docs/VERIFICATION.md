@@ -18,6 +18,12 @@ TSA 15 Lillooet:       78,778 blocks, 356,433,604 m3 standing
 TSA 17 Robson Valley:  36,583 blocks, 412,152,135 m3 standing
 TSA 20 Morice:         68,812 blocks, 456,777,750 m3 standing
 TSA 25 Haida Gwaii:    68,844 blocks, 1,880,236,648 m3 standing
+TSA 26 Quesnel:       110,079 blocks, 565,333,609 m3 standing
+TSA 30 Fraser:         87,129 blocks, 851,021,570 m3 standing
+TSA 23 100 Mile House: 79,947 blocks, 395,480,372 m3 standing
+TSA 43 Nass:           23,789 blocks, 519,417,287 m3 standing
+TSA 44 Pacific:        32,026 blocks, 497,795,499 m3 standing
+TSA 45 Cascadia:       16,557 blocks, 146,260,338 m3 standing
 ```
 
 Pipeline: full VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.
@@ -92,7 +98,7 @@ ruff check scripts portal tests
 
 - TSA 01 full-scale build is running; it is currently `full_sample`.
 - Batch TSA 07/10/13 is running.
-- 13 TSAs remain screening after the current batch.
+- 6 TSAs remain screening after the current batch.
 
 ## Screenshots
 
