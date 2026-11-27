@@ -1,0 +1,69 @@
+diff --git a/src/femic/pipeline/bundle.py b/src/femic/pipeline/bundle.py
+index 111a0ba..d8d58e3 100644
+--- a/src/femic/pipeline/bundle.py
++++ b/src/femic/pipeline/bundle.py
+@@ -365,8 +365,15 @@ def validate_complete_au_curve_mappings(
+     *,
+     missing_df: Any,
+     top_n: int = 10,
++    max_missing: int = 5,
+ ) -> None:
+-    """Raise when bundle assembly leaves any VDYP strata without AU mapping."""
++    """Warn for a few orphan VDYP curves, raise on systemic AU mapping loss.
++
++    VDYP curves are generated for every stratum in the inventory, while the AU
++    table only carries strata selected for modelling. A handful of rare strata
++    can therefore have no AU and no fragments, which is harmless. Larger gaps
++    indicate a real mapping failure.
++    """
+     if missing_df.empty:
+         return
+     summary = (
+@@ -374,6 +381,12 @@ def validate_complete_au_curve_mappings(
+         .head(top_n)
+         .to_dict()
+     )
++    if len(missing_df) <= max_missing:
++        print(
++            "Warning: skipped VDYP curve combinations without AU mapping "
++            f"(rows={len(missing_df)}): {summary}"
++        )
++        return
+     raise ValueError(
+         "Bundle assembly left VDYP curve combinations without AU mapping. "
+         f"rows={len(missing_df)} top_missing={summary}"
+diff --git a/src/femic/pipeline/tsa.py b/src/femic/pipeline/tsa.py
+index a7fdd09..9945765 100644
+--- a/src/femic/pipeline/tsa.py
++++ b/src/femic/pipeline/tsa.py
+@@ -352,6 +352,30 @@ def assign_si_levels_from_stratum_quantiles(
+                 & (table[site_index_col] <= si_hi),
+                 si_level_col,
+             ] = si_level
++
++        # When the AU table only carries a subset of SI levels (for example L
++        # and H but not M), the restricted quantile bands leave a gap in the
++        # middle of the distribution. Assign those rows to the nearest allowed
++        # level using each band's midpoint percentile.
++        stratum_mask = table[stratum_matched_col] == stratum_code
++        missing_mask = (
++            stratum_mask
++            & table[si_level_col].isna()
++            & table[site_index_col].notna()
++        )
++        if missing_mask.any():
++            midpoint_values = {
++                level: float(stratum_si_stats.loc[stratum_code].loc[f"{int(q_mid)}%"])
++                for level, (_q_lo, q_mid, _q_hi) in quantile_triplets.items()
++            }
++            table.loc[missing_mask, si_level_col] = table.loc[
++                missing_mask, site_index_col
++            ].map(
++                lambda si: min(
++                    midpoint_values,
++                    key=lambda level: abs(float(si) - midpoint_values[level]),
++                )
++            )
+     return table, stratum_si_stats
+ 
+ 

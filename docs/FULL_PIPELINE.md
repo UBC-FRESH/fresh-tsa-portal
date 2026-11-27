@@ -16,6 +16,7 @@ FEMIC's Patchworks fragment export can encounter a degenerate point geometry and
 
 ```bash
 git -C ../femic apply ../fresh-tsa-portal/patches/femic-export-filter.patch
+git -C ../femic apply ../fresh-tsa-portal/patches/femic-au-mapping.patch
 ```
 
 The patch drops non-polygon/empty fragments before writing the shapefile. It does not change valid fragments.
