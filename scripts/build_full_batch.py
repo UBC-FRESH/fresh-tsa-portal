@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -110,25 +111,89 @@ def _normalize_species_codes(frame: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return frame
 
 
-def _clip_vri(root: Path, aoi: gpd.GeoDataFrame, max_rows: int | None) -> Path:
+def _normalize_species_codes_in_gpkg(path: Path, layer: str) -> None:
+    """Apply species proxy mappings in place with SQL, avoiding a geometry rewrite."""
+    connection = sqlite3.connect(path)
+    try:
+        table = layer.replace('"', '""')
+        columns = [
+            row[1]
+            for row in connection.execute(f'PRAGMA table_info("{table}")')
+            if str(row[1]).startswith("SPECIES_CD_")
+        ]
+        for column in columns:
+            quoted = column.replace('"', '""')
+            for source, target in SPECIES_CODE_FIXES.items():
+                connection.execute(
+                    f'UPDATE "{table}" SET "{quoted}" = ? '
+                    f'WHERE upper(trim("{quoted}")) = ?',
+                    (target, source),
+                )
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def _clip_vri_gdal(
+    *,
+    vri_gdb: Path,
+    bounds: tuple[float, float, float, float],
+    out: Path,
+) -> None:
+    """Extract VRI candidates with GDAL's C++ spatial filter.
+
+    FEMIC applies the exact TSA boundary selection during data prep, so this
+    prefilter only needs the bounding box. Materialising millions of provincial
+    polygons in geopandas and clipping them is prohibitively slow for large
+    northern TSAs; GDAL streams the bbox subset in seconds to minutes.
+    """
+    from osgeo import gdal
+
+    info = gdal.VectorTranslate(
+        str(out),
+        str(vri_gdb),
+        options=gdal.VectorTranslateOptions(
+            format="GPKG",
+            layers=[VRI_LAYER],
+            layerName=VRI_LAYER,
+            spatFilter=tuple(bounds),
+            layerCreationOptions=["SPATIAL_INDEX=YES"],
+            transactionSize="unlimited",
+        ),
+    )
+    if info is None or not out.exists():
+        raise RuntimeError("GDAL VRI extraction failed")
+
+
+def _clip_vri(
+    root: Path,
+    aoi: gpd.GeoDataFrame,
+    max_rows: int | None,
+) -> Path:
     vri_gdb = SHARED_DATA / VRI_REL
     if not vri_gdb.exists():
         raise FileNotFoundError(vri_gdb)
-    vri = gpd.read_file(vri_gdb, layer=VRI_LAYER, bbox=tuple(aoi.total_bounds))
-    if vri.empty:
-        raise RuntimeError("VRI bbox returned no polygons")
-    if max_rows and len(vri) > max_rows:
-        vri = vri.sample(n=max_rows, random_state=42)
-    clipped = gpd.clip(vri.to_crs("EPSG:3005"), aoi)
-    clipped = clipped[clipped.geometry.area > 0].copy()
-    if clipped.empty:
-        raise RuntimeError("VRI clip is empty")
-    clipped = _normalize_species_codes(clipped)
     out = root / "data" / "external" / "bc" / "vri" / "2025" / "VEG_COMP_LYR_R1_POLY_2025.gpkg"
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
         out.unlink()
-    clipped.to_file(out, layer=VRI_LAYER, driver="GPKG")
+
+    if max_rows is None:
+        _clip_vri_gdal(vri_gdb=vri_gdb, bounds=tuple(aoi.total_bounds), out=out)
+        _normalize_species_codes_in_gpkg(out, VRI_LAYER)
+    else:
+        vri = gpd.read_file(vri_gdb, layer=VRI_LAYER, bbox=tuple(aoi.total_bounds))
+        if vri.empty:
+            raise RuntimeError("VRI bbox returned no polygons")
+        if len(vri) > max_rows:
+            vri = vri.sample(n=max_rows, random_state=42)
+        clipped = gpd.clip(vri.to_crs("EPSG:3005"), aoi)
+        clipped = clipped[clipped.geometry.area > 0].copy()
+        if clipped.empty:
+            raise RuntimeError("VRI clip is empty")
+        clipped = _normalize_species_codes(clipped)
+        clipped.to_file(out, layer=VRI_LAYER, driver="GPKG")
+
     for relative in SYMLINKS:
         _symlink(SHARED_DATA / relative, root / "data" / "external" / relative)
     return out
