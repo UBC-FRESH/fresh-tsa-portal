@@ -107,4 +107,6 @@ THLB overlay.
   all imported and verified.
 - Full-pipeline sample: TSA 01 — 434 blocks, 6,096 ha sampled.
 - Full-scale TSA 01 build: in progress from the full 106,471-polygon VRI clip.
+- TSA 18 required a FEMIC AU-gap fix: when an AU table carries only some SI levels,
+  the middle SI rows are now assigned to the nearest allowed level.
 - Screening instances: the remaining TSAs, pending full VRI builds.
