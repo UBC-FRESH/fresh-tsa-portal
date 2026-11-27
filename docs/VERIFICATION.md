@@ -2,32 +2,33 @@
 
 Run from `fresh-tsa-portal/`.
 
-## Build and promotion
+## Full-scale build: TSA 02
+
+The first new full-VRI build completed through:
 
 ```text
-Screening: python scripts/build_all.py --target-cells 160
-Full:      python scripts/promote_full_instances.py
+VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4
+Patchworks export: 101,819 fragments, 3,093 curves, 48 AUs
+WS4 compiled: 101,811 blocks
+Standing volume: 293,928,232 m3
+Portal instance: full, 101,811 blocks
 ```
 
-Screening build ended with:
+## Full archive instances
+
+Promoted from the lab archive: TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
 
 ```text
-Built 37 instances; 0 failed
-```
-
-Full-instance promotion output:
-
-```text
-promoted tsa-08: 371,565 blocks, standing 611,461,450 m3, harvest sample 2,311,861 m3, map 5000 features
-promoted tsa-16: 234,794 blocks, standing 401,343,887 m3, harvest sample 2,133,753 m3, map 5000 features
-promoted tsa-24: 458,708 blocks, standing 824,922,560 m3, harvest sample 1,074,513,901 m3, map 5000 features
-promoted tsa-27: 37,461 blocks, standing 86,011,969 m3, harvest sample 13,660,939 m3, map 5000 features
-promoted tsa-29: 421,945 blocks, standing 353,533,306 m3, harvest sample 250,920,310 m3, map 5000 features
-promoted tsa-40: 336,862 blocks, standing 367,562,964 m3, harvest sample 1,505,186 m3, map 5000 features
-promoted tsa-41: 148,828 blocks, standing 334,112,374 m3, harvest sample 2,621,830 m3, map 5000 features
-promoted tsa-46: 169,554 blocks, standing 691,399,733 m3, harvest sample 6,150,011 m3, map 5000 features
-promoted tsa-47: 73,659 blocks, standing 280,452,856 m3, harvest sample 5,040,841 m3, map 5000 features
-promoted tsa-48: 110,728 blocks, standing 459,838,011 m3, harvest sample 8,767,518 m3, map 5000 features
+TSA 08: 371,565 blocks, 611,461,450 m3 standing
+TSA 16: 234,794 blocks, 401,343,887 m3 standing
+TSA 24: 458,708 blocks, 824,922,560 m3 standing
+TSA 27: 37,461 blocks, 86,011,969 m3 standing
+TSA 29: 421,945 blocks, 353,533,306 m3 standing
+TSA 40: 336,862 blocks, 367,562,964 m3 standing
+TSA 41: 148,828 blocks, 334,112,374 m3 standing
+TSA 46: 169,554 blocks, 691,399,733 m3 standing
+TSA 47: 73,659 blocks, 280,452,856 m3 standing
+TSA 48: 110,728 blocks, 459,838,011 m3 standing
 ```
 
 ## End-to-end verification
@@ -38,8 +39,8 @@ python scripts/verify.py
 
 ```text
 code  TSA                          tier    blocks     scheduled m3  FHOPS rows  page  frag
-  01  Arrow                   screening       187       49,547,097         259   200   200
-  02  Boundary                screening       178       62,444,988         259   200   200
+  01  Arrow                   full_sample       434        2,459,623         259   200   200
+  02  Boundary                     full    101811        3,852,880         259   200   200
   03  Bulkley                 screening       189       83,005,862         259   200   200
   04  Cassiar                 screening       186        5,587,902         259   200   200
   05  Cranbrook               screening       184       81,175,407         259   200   200
@@ -77,8 +78,8 @@ code  TSA                          tier    blocks     scheduled m3  FHOPS rows  
   48  North Island                 full    110728        8,767,518         259   200   200
 
 catalog: 37 TSAs, 44,372,144 m3/yr
-tiers: 10 full, 27 screening
-health: 200 {'status': 'ok', 'tsa_count': 37, 'ready_count': 37, 'full_count': 10, 'screening_count': 27}
+tiers: 11 full, 1 full_sample, 25 screening
+health: 200 {'status': 'ok', 'tsa_count': 37, 'ready_count': 37, 'full_count': 11, 'full_sample_count': 1, 'screening_count': 25}
 OK: all 37 instances and portal routes verified
 ```
 
@@ -89,11 +90,12 @@ python -m pytest -q
 ruff check scripts portal tests
 ```
 
-- `pytest`: 12 passed
+- `pytest`: 13 passed
 - `ruff`: all checks passed
 
 ## Screenshots
 
-- `docs/screenshots/index.png` — province catalog with full and screening tiers.
+- `docs/screenshots/index.png` — province catalog with full, full-sample, and screening tiers.
+- `docs/screenshots/tsa-02.png` — TSA 02 full-scale build page.
 - `docs/screenshots/tsa-24.png` — TSA 24 full-model page.
 - `docs/screenshots/about.png` — methods and limits.

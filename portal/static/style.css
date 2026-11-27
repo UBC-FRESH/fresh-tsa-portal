@@ -102,8 +102,10 @@ tbody tr:hover { background: rgba(47, 111, 94, .045); }
 .status.ready { background: #e6f1ed; color: var(--forest); }
 .status.screening { background: #e6f1ed; color: var(--forest); }
 .status.full { background: #1f4d3a; color: #fff; }
+.status.full_sample { background: #7a5a2a; color: #fff; }
 .status.pending { background: #f1f1ee; color: var(--muted); }
 .badge.full { background: var(--forest); color: #fff; }
+.badge.full_sample { background: #7a5a2a; color: #fff; }
 .badge.screening { background: var(--accent-soft); color: #7a4e0a; }
 .arrow { font-size: 12px; font-weight: 700; white-space: nowrap; }
 

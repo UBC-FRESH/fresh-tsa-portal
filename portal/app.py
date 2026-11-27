@@ -76,13 +76,15 @@ def index(request: Request) -> HTMLResponse:
         for row in ready
     )
     full_count = sum(1 for row in ready if row["model_status"] == "full")
+    full_sample_count = sum(1 for row in ready if row["model_status"] == "full_sample")
     context = {
         "request": request,
         "catalog": catalog,
         "rows": rows,
         "ready_count": len(ready),
         "full_count": full_count,
-        "screening_count": len(ready) - full_count,
+        "full_sample_count": full_sample_count,
+        "screening_count": len(ready) - full_count - full_sample_count,
         "total_blocks": total_blocks,
         "total_scheduled_m3": total_scheduled,
         "total_fhops_rows": total_fhops,
@@ -135,13 +137,16 @@ def api_catalog() -> JSONResponse:
 def api_health() -> JSONResponse:
     rows = _catalog_rows()
     ready = [row for row in rows if row["ready"]]
+    full_count = sum(1 for row in ready if row["model_status"] == "full")
+    full_sample_count = sum(1 for row in ready if row["model_status"] == "full_sample")
     return JSONResponse(
         {
             "status": "ok",
             "tsa_count": len(rows),
             "ready_count": len(ready),
-            "full_count": sum(1 for row in ready if row["model_status"] == "full"),
-            "screening_count": sum(1 for row in ready if row["model_status"] == "screening"),
+            "full_count": full_count,
+            "full_sample_count": full_sample_count,
+            "screening_count": len(ready) - full_count - full_sample_count,
         }
     )
 

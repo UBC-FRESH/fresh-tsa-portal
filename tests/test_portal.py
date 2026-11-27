@@ -18,8 +18,13 @@ def test_api_health_and_catalog() -> None:
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["tsa_count"] == 37
-    assert health.json()["full_count"] == 10
-    assert health.json()["screening_count"] == 27
+    assert health.json()["full_count"] >= 10
+    assert (
+        health.json()["full_count"]
+        + health.json()["full_sample_count"]
+        + health.json()["screening_count"]
+        == 37
+    )
     catalog = client.get("/api/catalog")
     assert catalog.status_code == 200
     assert len(catalog.json()["catalog"]["tsas"]) == 37
@@ -27,13 +32,20 @@ def test_api_health_and_catalog() -> None:
 
 def test_instance_page_and_geojson() -> None:
     client = TestClient(app)
-    page = client.get("/tsa/tsa-01")
+    page = client.get("/tsa/tsa-03")
     assert page.status_code == 200
-    assert "Arrow" in page.text
+    assert "Bulkley" in page.text
     assert "WS4 screening model" in page.text
-    fragments = client.get("/tsa/tsa-01/fragments.geojson")
+    fragments = client.get("/tsa/tsa-03/fragments.geojson")
     assert fragments.status_code == 200
     assert fragments.json()["type"] == "FeatureCollection"
+
+
+def test_full_sample_instance_page() -> None:
+    client = TestClient(app)
+    page = client.get("/tsa/tsa-01")
+    assert page.status_code == 200
+    assert "WS4 full sample model" in page.text
 
 
 def test_full_instance_page() -> None:

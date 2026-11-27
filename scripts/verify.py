@@ -61,17 +61,18 @@ def main() -> int:
             f"{page.status_code:>4}  {frag.status_code:>4}"
         )
     health = client.get("/api/health")
-    full = sum(
-        1
-        for row in rows
-        if json.loads((INSTANCES / row["slug"] / "instance.json").read_text(encoding="utf-8")).get(
-            "model_status"
-        )
-        == "full"
-    )
+    tiers: dict[str, int] = {}
+    for row in rows:
+        status = json.loads(
+            (INSTANCES / row["slug"] / "instance.json").read_text(encoding="utf-8")
+        ).get("model_status", "screening")
+        tiers[status] = tiers.get(status, 0) + 1
     print()
     print(f"catalog: {payload['tsa_count']} TSAs, {payload['aac_total_m3']:,} m3/yr")
-    print(f"tiers: {full} full, {len(rows) - full} screening")
+    print(
+        "tiers: "
+        + ", ".join(f"{count} {status}" for status, count in sorted(tiers.items()))
+    )
     print(f"health: {health.status_code} {health.json()}")
     if failures:
         print(f"FAIL ({len(failures)} issues)")

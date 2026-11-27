@@ -39,12 +39,13 @@ def test_instance_contract_is_consistent() -> None:
         )
         assert payload["tsa_code"] == row["tsa_code"]
         assert payload["aac_m3"] == int(row["aac_m3"])
-        assert payload["model_status"] in {"screening", "full"}
+        assert payload["model_status"] in {"screening", "full", "full_sample"}
         assert payload["grid"]["blocks"] > 0
         assert payload["ws4"]["scheduled_blocks"] > 0
         assert payload["ws4"]["scheduled_volume_m3"] > 0
         assert payload["fhops"]["solution_rows"] > 0
         assert payload["fhops"]["blocks_assigned"] > 0
-        if payload["model_status"] == "full":
+        if payload["model_status"] in {"full", "full_sample"}:
             assert payload["full_source"]
+        if payload["model_status"] == "full":
             assert payload["grid"]["blocks"] > 1000

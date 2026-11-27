@@ -24,7 +24,7 @@
 </section>
 
 <div class="build-totals">
-  <span><strong>{{ full_count }}</strong> full · <strong>{{ screening_count }}</strong> screening</span>
+  <span><strong>{{ full_count }}</strong> full · <strong>{{ full_sample_count }}</strong> full-sample · <strong>{{ screening_count }}</strong> screening</span>
   <span><strong>{{ "{:,}".format(total_blocks) }}</strong> WS4 blocks</span>
   <span><strong>{{ "{:,.0f}".format(total_scheduled_m3) }}</strong> m³ scheduled over 100 years</span>
   <span><strong>{{ "{:,}".format(total_fhops_rows) }}</strong> FHOPS assignments</span>
@@ -81,7 +81,9 @@
           <td class="num">{{ "{:,}".format(row.blocks) if row.blocks is not none else "—" }}</td>
           <td>
             {% if row.ready %}
-            <span class="status {{ row.model_status }}">{{ row.model_status|capitalize }}</span>
+            <span class="status {{ row.model_status }}">
+              {% if row.model_status == "full" %}Full{% elif row.model_status == "full_sample" %}Full sample{% else %}Screening{% endif %}
+            </span>
             {% else %}
             <span class="status pending">Pending</span>
             {% endif %}
@@ -95,9 +97,9 @@
 </section>
 
 <section class="note">
-  <strong>What this is not.</strong> Full instances use existing lab-archive FEMIC/WS4 datasets with a
-  diagnostic harvest sample. Screening instances use a generic yield curve and a deterministic grid.
-  Neither is a basis for AAC decisions or operational plans.
+  <strong>What this is not.</strong> Full instances use FEMIC/WS4 datasets with a diagnostic harvest
+  sample. Screening instances use a generic yield curve and a deterministic grid. Neither is a basis
+  for AAC decisions or operational plans.
 </section>
 {% endblock %}
 

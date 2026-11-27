@@ -195,7 +195,30 @@ def _write_profiles(root: Path, code: str, slug: str, vri_rows: int | None) -> N
     )
 
 
-def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool) -> dict[str, object]:
+def _prepare_clipped_fragments(root: Path, thlb_split: bool, log: Path) -> None:
+    frag_dir = root / "output" / "patchworks" / "fragments"
+    if thlb_split:
+        _run(
+            [
+                sys.executable,
+                str(WORKSPACE / "fresh-community-forests" / "scripts" / "clip_fragments.py"),
+                "--instance-root", ".",
+            ],
+            cwd=root,
+            log=log,
+        )
+        return
+    source = frag_dir / "fragments.shp"
+    if not source.exists():
+        raise FileNotFoundError(source)
+    for suffix in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
+        src = frag_dir / f"fragments{suffix}"
+        dst = frag_dir / f"fragments_clipped{suffix}"
+        if src.exists():
+            shutil.copy2(src, dst)
+
+
+def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb_split: bool) -> dict[str, object]:
     slug = str(row["slug"])
     code = str(row["tsa_code"]).zfill(2)
     root = BUILD_ROOT / slug
@@ -260,24 +283,17 @@ def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool) -> d
         log=log,
         env=env,
     )
-    _run(
-        [
-            sys.executable,
-            str(WORKSPACE / "fresh-community-forests" / "scripts" / "prepare_thlb.py"),
-            "--instance-root", ".", "--gdb", str(PROXY_THLB),
-        ],
-        cwd=root,
-        log=log,
-    )
-    _run(
-        [
-            sys.executable,
-            str(WORKSPACE / "fresh-community-forests" / "scripts" / "clip_fragments.py"),
-            "--instance-root", ".",
-        ],
-        cwd=root,
-        log=log,
-    )
+    if thlb_split:
+        _run(
+            [
+                sys.executable,
+                str(WORKSPACE / "fresh-community-forests" / "scripts" / "prepare_thlb.py"),
+                "--instance-root", ".", "--gdb", str(PROXY_THLB),
+            ],
+            cwd=root,
+            log=log,
+        )
+    _prepare_clipped_fragments(root, thlb_split, log)
     _run(
         ["ws4", "build", "--xml", "output/patchworks/forestmodel.xml", "--fragments", "output/patchworks/fragments/fragments_clipped.shp", "--out", "ws4/build/compiled"],
         cwd=root,
@@ -297,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--vri-rows", type=int, default=None, help="Optional VRI sample size")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--thlb-split", action="store_true", help="Run the slower Proxy THLB overlay split")
     args = parser.parse_args(argv)
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     rows = catalog["tsas"]
@@ -309,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     failures = []
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force): row for row in rows}
+        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split): row for row in rows}
         for future in as_completed(futures):
             row = futures[future]
             try:

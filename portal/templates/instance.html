@@ -4,11 +4,11 @@
 <div class="breadcrumb"><a href="/">All TSAs</a> / {{ row.tsa_code }} {{ row.tsa_name }}</div>
 <section class="instance-head">
   <div>
-    <p class="eyebrow">{{ row.region }} region · {{ instance.model_status }} instance</p>
+    <p class="eyebrow">{{ row.region }} region · {{ instance.model_status|replace("_", " ") }} instance</p>
     <h1>{{ row.tsa_code }} · {{ row.tsa_name }}</h1>
     <p>Current AAC {{ "{:,.0f}".format(row.aac_m3) }} m³/yr · effective {{ row.effective_date }}</p>
   </div>
-  <span class="badge {{ instance.model_status }}">{{ instance.model_status|upper }}</span>
+  <span class="badge {{ instance.model_status }}">{{ instance.model_status|replace("_", " ")|title }}</span>
 </section>
 
 <div class="grid-4">
@@ -20,12 +20,16 @@
 
 <div class="two-col">
   <div class="card">
-    <h2>WS4 {{ instance.model_status }} model</h2>
+    <h2>WS4 {{ instance.model_status|replace("_", " ") }} model</h2>
     {% if instance.model_status == "full" %}
     <p>
-      A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs in the lab
-      archive. The harvest series shown is a diagnostic sample schedule, not an optimized
-      AAC plan.
+      A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs. The harvest
+      series shown is a diagnostic sample schedule, not an optimized AAC plan.
+    </p>
+    {% elif instance.model_status == "full_sample" %}
+    <p>
+      A full-pipeline FEMIC/VDYP/TIPSY pilot built from public VRI, but from a sampled
+      VRI clip rather than the full TSA. The harvest series is a diagnostic sample.
     </p>
     {% if instance.full_source %}
     <p class="mono" style="font-size:11px; word-break:break-all;">Source: {{ instance.full_source }}</p>
