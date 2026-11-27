@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Import a locally built full FEMIC/WS4 instance into the portal contract.
+
+Use this after the full pipeline (VRI → FEMIC → VDYP → TIPSY → Patchworks →
+WS4) has produced ``<source>/ws4/build/compiled`` for a TSA. The portal
+instance keeps the same layout as the archive-promoted full instances, with a
+diagnostic sample schedule and a FHOPS first-period pilot.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+INSTANCES = ROOT / "instances"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from build_screening_instance import _write_fhops
+from promote_full_instances import _full_map, _parse_run, _run, _sample_schedule
+
+
+def import_built(slug: str, source_root: Path) -> dict[str, object]:
+    source_root = source_root.resolve()
+    dataset = source_root / "ws4" / "build" / "compiled"
+    if not (dataset / "manifest.json").exists():
+        raise SystemExit(f"missing compiled WS4 dataset: {dataset}")
+    root = INSTANCES / slug
+    if not root.exists():
+        raise SystemExit(f"missing portal instance: {root}")
+    instance_path = root / "instance.json"
+    instance = json.loads(instance_path.read_text(encoding="utf-8"))
+    backup = root / "instance.screening.json"
+    if not backup.exists():
+        shutil.copy2(instance_path, backup)
+
+    blocks = pd.read_parquet(dataset / "blocks.parquet").drop_duplicates("block_id")
+    fragments = pd.read_parquet(dataset / "fragments.parquet")
+    aac = float(instance["aac_m3"])
+    ws4_root = root / "ws4"
+    schedules = ws4_root / "schedules"
+    schedules.mkdir(parents=True, exist_ok=True)
+
+    empty = schedules / "empty.csv"
+    pd.DataFrame(columns=["block_id", "treatment", "offset"]).to_csv(empty, index=False)
+    standing_dir = ws4_root / "runs" / "full_standing"
+    _run(
+        ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(empty), "--years", "1", "--out", str(standing_dir)],
+        cwd=root,
+        log_path=root / "build.log",
+    )
+    schedule = _sample_schedule(dataset, aac)
+    schedule_path = schedules / "full_sample.csv"
+    schedule.to_csv(schedule_path, index=False)
+    harvest_dir = ws4_root / "runs" / "full_harvest"
+    _run(
+        ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path), "--years", "100", "--out", str(harvest_dir)],
+        cwd=root,
+        log_path=root / "build.log",
+    )
+
+    summary = _parse_run(harvest_dir)
+    standing = _parse_run(standing_dir).get("standing_volume_m3")
+    summary["standing_volume_m3"] = standing
+    summary["scheduled_blocks"] = int(schedule["block_id"].nunique())
+    (ws4_root / "summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+
+    link = ws4_root / "build" / "compiled-full"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink() or link.exists():
+        link.unlink()
+    link.symlink_to(dataset)
+
+    fhops_fragments = fragments.groupby("block_id", as_index=False)["area_ha"].sum().rename(
+        columns={"block_id": "BLOCK", "area_ha": "AREA_HA"}
+    )
+    fhops_summary = _write_fhops(root, schedule, fhops_fragments)
+    map_count = _full_map(
+        instance,
+        {
+            "geometry": None,
+            "fragments": source_root / "output" / "patchworks" / "fragments" / "fragments_clipped.shp",
+        },
+        ws4_root / "fragments.geojson",
+    )
+
+    instance.update(
+        {
+            "model_status": "full",
+            "model_tier": "full",
+            "model_note": (
+                "Full-pipeline FEMIC/WS4 dataset built locally from public VRI, "
+                "VDYP, TIPSY, THLB and Patchworks inputs. Harvest series is a "
+                "diagnostic sample schedule; FHOPS is a first-period pilot."
+            ),
+            "grid": {
+                "target_cells": None,
+                "blocks": len(blocks),
+                "cell_area_ha_mean": round(float(blocks["area_ha"].mean()), 3),
+            },
+            "ws4": {
+                "dataset": str(dataset),
+                "dataset_link": "ws4/build/compiled-full",
+                "run": "ws4/runs/full_harvest",
+                "summary": "ws4/summary.json",
+                "schedule": "ws4/schedules/full_sample.csv",
+                "fragments_geojson": "ws4/fragments.geojson",
+                "standing_volume_m3": summary.get("standing_volume_m3"),
+                "scheduled_volume_m3": summary.get("harvested_total_m3"),
+                "scheduled_blocks": int(schedule["block_id"].nunique()),
+                "map_blocks": map_count,
+            },
+            "fhops": fhops_summary,
+            "full_source": str(source_root),
+            "promoted_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+            "limits": [
+                "Full-pipeline dataset built from public VRI/FEMIC/VDYP/TIPSY inputs.",
+                "Harvest series is a diagnostic sample schedule, not an optimized AAC plan.",
+                "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
+                "Do not use for AAC decisions without a full TSA analysis.",
+            ],
+        }
+    )
+    instance_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"imported {slug}: {len(blocks):,} blocks, "
+        f"standing {float(standing or 0):,.0f} m3, "
+        f"harvest sample {float(summary.get('harvested_total_m3', 0)):,.0f} m3, "
+        f"map {map_count} features"
+    )
+    return instance
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slug", required=True)
+    parser.add_argument("--source-root", type=Path, required=True)
+    args = parser.parse_args(argv)
+    import_built(args.slug, args.source_root)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

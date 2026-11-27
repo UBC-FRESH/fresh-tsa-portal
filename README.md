@@ -118,4 +118,17 @@ Screening instances are built with `ws4 build`, validated with `ws4 validate`, a
 4. Add optimized AAC schedules and multi-year FHOPS plans.
 5. Add carbon, old-growth, and wildfire scenario layers.
 
+Batch full builds:
+
+```bash
+# Full VRI for one or more TSAs
+python scripts/build_full_batch.py --only tsa-02,tsa-03 --jobs 1
+
+# Deliberate sample for a fast pipeline check
+python scripts/build_full_batch.py --only tsa-02 --vri-rows 500
+```
+
+The batch script builds VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4,
+then imports the compiled dataset into the portal full-instance contract.
+
 The portal is intentionally model-agnostic: a full instance can replace a screening instance by writing the same `instance.json` contract and WS4/FHOPS paths.

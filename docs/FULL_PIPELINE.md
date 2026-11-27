@@ -63,8 +63,30 @@ WS4 build: compiled dataset written
 
 The sample is deliberately small: 500 VRI stands and 12 strata keep the pilot fast enough to reproduce. A full TSA run would use the full clipped VRI and a larger stratification target. The portal's 10 full archive instances are the production-scale examples; this pilot is the reproducibility proof for the build path.
 
+## Portal import
+
+After the full pipeline produces `ws4/build/compiled`, import it with:
+
+```bash
+python scripts/import_built_full_instance.py \
+  --slug tsa-01 \
+  --source-root /tmp/femic-tsa01-custom
+```
+
+The import writes the portal contract, a diagnostic full-model schedule, a
+sampled block map, and a FHOPS first-period pilot.
+
+For a batch of TSAs:
+
+```bash
+python scripts/build_full_batch.py --only tsa-02,tsa-03 --jobs 1
+```
+
+Omit `--vri-rows` for full VRI. Use `--vri-rows N` only for a deliberate sample.
+
 ## Status
 
 - Full archive instances: TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
 - Full-pipeline pilot: TSA 01 (sampled).
+- Full-scale TSA 01 build: running from the full 106,471-polygon VRI clip.
 - Screening instances: the remaining TSAs, pending full VRI builds.

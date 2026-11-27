@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Batch-build full TSA instances through the public FEMIC/WS4 pipeline.
+
+For each selected TSA this script:
+
+1. creates a FEMIC instance and AOI;
+2. clips full public VRI (or a sample when ``--vri-rows`` is set);
+3. runs FEMIC inventory/VDYP, the TIPSY bridge, and post-TIPSY;
+4. exports Patchworks, clips to the TSA and Proxy THLB, and builds WS4;
+5. imports the compiled dataset into the portal full instance.
+
+The default is full VRI. Use ``--vri-rows N`` only for a deliberate sample.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+from pathlib import Path
+
+import geopandas as gpd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = ROOT.parent
+CATALOG = ROOT / "data" / "catalog" / "tsa_catalog.json"
+BOUNDARIES = ROOT / "data" / "catalog" / "tsa_boundaries.gpkg"
+BUILD_ROOT = ROOT / "full-builds"
+SHARED_DATA = WORKSPACE / "femic" / "external" / "femic-public-data" / "data"
+PROXY_THLB = WORKSPACE / "fresh-community-forests" / "data" / "downloads" / "proxy_thlb" / "provincial_pthlb.gdb"
+TIPSY_SOURCE = Path("/srv/shared-data/gep/iversen-jamie-msc-thesis/btc_install_wine/Database")
+TIPSY_CATALOG = WORKSPACE / "fresh-community-forests" / "data" / "tipsy" / "manifest.json"
+
+VRI_REL = Path("bc/vri/2025/VEG_COMP_LYR_R1_POLY_2025.gdb")
+VRI_LAYER = "VEG_COMP_LYR_R1_POLY"
+SYMLINKS = (
+    Path("bc/tsa/FADM_TSA.gdb"),
+    Path("bc/siteprod/Site_Prod_BC.gdb"),
+    Path("bc/siteprod/siteprod.tif"),
+    Path("bc/siteprod/siteprod.bandmap.json"),
+    Path("bc/vri/2025/VEG_COMP_VDYP7_INPUT_POLY_AND_LAYER_2025.gdb"),
+    Path("misc.thlb.tif"),
+)
+SPECIES_OVERRIDES = {
+    "LW": "SW", "SE": "SW", "BL": "AT", "SX": "SW", "PL": "PLI",
+    "FD": "FDI", "FDC": "FDC", "HW": "HWI", "HWC": "HWC", "CW": "CW",
+    "YC": "CW", "DR": "DR", "AT": "AT", "SS": "SS", "SW": "SW",
+    "PLI": "PLI", "FDI": "FDI", "HWI": "HWI", "NC": "NC", "HM": "HWI",
+    "BA": "FDI", "BG": "FDI", "BP": "FDI", "EB": "AT", "WA": "AT",
+    "WD": "AT", "WP": "AT", "WS": "AT", "AC": "AT", "ACT": "AT",
+}
+
+
+def _run(cmd: list[str], *, cwd: Path, log: Path, env: dict[str, str] | None = None) -> None:
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as handle:
+        handle.write(f"\n$ {' '.join(cmd)}\n")
+        handle.flush()
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            env={**os.environ, **(env or {})},
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            check=False,
+        )
+        handle.write(result.stdout)
+        if result.returncode != 0:
+            raise RuntimeError(
+                f"command failed ({result.returncode}): {' '.join(cmd)}\n{result.stdout[-5000:]}"
+            )
+
+
+def _symlink(source: Path, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.is_symlink() or target.exists():
+        return
+    target.symlink_to(source)
+
+
+def _clip_vri(root: Path, aoi: gpd.GeoDataFrame, max_rows: int | None) -> Path:
+    vri_gdb = SHARED_DATA / VRI_REL
+    if not vri_gdb.exists():
+        raise FileNotFoundError(vri_gdb)
+    vri = gpd.read_file(vri_gdb, layer=VRI_LAYER, bbox=tuple(aoi.total_bounds))
+    if vri.empty:
+        raise RuntimeError("VRI bbox returned no polygons")
+    if max_rows and len(vri) > max_rows:
+        vri = vri.sample(n=max_rows, random_state=42)
+    clipped = gpd.clip(vri.to_crs("EPSG:3005"), aoi)
+    clipped = clipped[clipped.geometry.area > 0].copy()
+    if clipped.empty:
+        raise RuntimeError("VRI clip is empty")
+    out = root / "data" / "external" / "bc" / "vri" / "2025" / "VEG_COMP_LYR_R1_POLY_2025.gpkg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        out.unlink()
+    clipped.to_file(out, layer=VRI_LAYER, driver="GPKG")
+    for relative in SYMLINKS:
+        _symlink(SHARED_DATA / relative, root / "data" / "external" / relative)
+    return out
+
+
+def _write_profiles(root: Path, code: str, slug: str, vri_rows: int | None) -> None:
+    config = {
+        "selection": {
+            "tsa": [code],
+            "boundary_path": f"data/source/aoi/{slug}.gpkg",
+            "boundary_layer": "aoi",
+            "boundary_code": code,
+            "strata": [],
+            "stratification": {
+                "bec_grouping": "zone",
+                "species_combo_count": 1,
+                "include_tm_species2_for_single": True,
+                "top_area_coverage": 0.85,
+                "target_nstrata": 16,
+            },
+        },
+        "modes": {
+            "resume": False,
+            "dry_run": False,
+            "verbose": True,
+            "skip_checks": False,
+        },
+        "source_paths": {
+            "vri_rel_candidates": ["bc/vri/2025/VEG_COMP_LYR_R1_POLY_2025.gpkg"],
+            "vdyp_input_rel_candidates": [
+                "bc/vri/2025/VEG_COMP_VDYP7_INPUT_POLY_AND_LAYER_2025.gdb"
+            ],
+        },
+        "run": {"run_id": f"{slug}_full", "log_dir": "runtime/logs"},
+    }
+    if vri_rows:
+        config["modes"]["debug_rows"] = int(vri_rows)
+    (root / "config").mkdir(parents=True, exist_ok=True)
+    (root / "config" / f"run_profile.{slug}.yaml").write_text(
+        yaml.safe_dump(config, sort_keys=False), encoding="utf-8"
+    )
+
+    tipsy = {
+        "schema_version": 1,
+        "tsa_code": code,
+        "species_code_overrides": {},
+        "metadata": {
+            "source_tsr": [],
+            "author": "fresh-tsa-portal",
+            "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+            "notes": "Generic public-data fallback; replace with local TSR/TIPSY evidence for operational use.",
+        },
+        "defaults": {
+            "e": {"OAF2": 0.95, "FIZ": "I", "Regen_Method": "P", "Proportion": 1, "Density": 1200, "Util_DBH_cm": 12.5},
+            "f": {"OAF2": 0.95, "FIZ": "I", "Regen_Method": "P", "Proportion": 1, "Density": 1200, "SI_c1": 1.0, "SI_c2": 0.0, "Util_DBH_cm": 12.5},
+        },
+        "rules": [
+            {
+                "id": "generic_fallback",
+                "when": {},
+                "assign": {
+                    "e": {"Regen_Delay": 2, "Density": 1200, "Util_DBH_cm": 12.5},
+                    "f": {"Regen_Delay": 1, "Density": 1200, "Util_DBH_cm": 12.5},
+                },
+                "notes": "Generic fallback for a public-data full-pipeline instance.",
+            }
+        ],
+    }
+    tipsy_dir = root / "config" / "tipsy"
+    tipsy_dir.mkdir(parents=True, exist_ok=True)
+    (tipsy_dir / f"tsa{code}.yaml").write_text(
+        yaml.safe_dump(tipsy, sort_keys=False), encoding="utf-8"
+    )
+    (root / "config" / "species_overrides.yaml").write_text(
+        yaml.safe_dump({"species_code_overrides": SPECIES_OVERRIDES}, sort_keys=False),
+        encoding="utf-8",
+    )
+
+
+def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool) -> dict[str, object]:
+    slug = str(row["slug"])
+    code = str(row["tsa_code"]).zfill(2)
+    root = BUILD_ROOT / slug
+    if root.exists() and force:
+        shutil.rmtree(root)
+    root.mkdir(parents=True, exist_ok=True)
+    log = root / "build.log"
+
+    if not (root / "config" / "run_profile.case_template.yaml").exists():
+        _run(
+            ["femic", "instance", "init", "--instance-root", str(root), "--yes", "--no-download-bc-vri"],
+            cwd=root,
+            log=log,
+        )
+
+    aoi_dir = root / "data" / "source" / "aoi"
+    aoi_dir.mkdir(parents=True, exist_ok=True)
+    boundary = gpd.read_file(BOUNDARIES, layer="tsa")
+    boundary = boundary[boundary["tsa_code"].astype(str).str.zfill(2) == code]
+    if boundary.empty:
+        raise RuntimeError(f"no boundary for TSA {code}")
+    aoi_path = aoi_dir / f"{slug}.gpkg"
+    if not aoi_path.exists():
+        boundary.to_file(aoi_path, layer="aoi", driver="GPKG")
+
+    _clip_vri(root, boundary.to_crs("EPSG:3005"), vri_rows)
+    _write_profiles(root, code, slug, vri_rows)
+
+    env = {"FEMIC_EXTERNAL_DATA_ROOT": str((root / "data" / "external").resolve())}
+    _run(
+        ["femic", "run", "--instance-root", ".", "--run-config", f"config/run_profile.{slug}.yaml", "--tsa", code],
+        cwd=root,
+        log=log,
+        env=env,
+    )
+    _run(
+        [
+            sys.executable,
+            str(WORKSPACE / "fresh-community-forests" / "scripts" / "tipsy_bridge.py"),
+            "--instance-root", ".",
+            "--tsa", code,
+            "--source", str(TIPSY_SOURCE),
+            "--catalog", str(TIPSY_CATALOG),
+            "--overrides", "config/species_overrides.yaml",
+        ],
+        cwd=root,
+        log=log,
+    )
+    _run(
+        ["femic", "tsa", "post-tipsy", "--instance-root", ".", "--run-config", f"config/run_profile.{slug}.yaml", "--tsa", code],
+        cwd=root,
+        log=log,
+        env={**env, "FEMIC_ALLOW_STALE_TIPSY_OUTPUT": "1"},
+    )
+    _run(
+        [
+            "femic", "export", "patchworks", "--instance-root", ".", "--tsa", code,
+            "--bundle-dir", "data/model_input_bundle", "--output-dir", "output/patchworks",
+            "--ifm-mode", "legacy_binary", "--ifm-threshold", "-1",
+        ],
+        cwd=root,
+        log=log,
+        env=env,
+    )
+    _run(
+        [
+            sys.executable,
+            str(WORKSPACE / "fresh-community-forests" / "scripts" / "prepare_thlb.py"),
+            "--instance-root", ".", "--gdb", str(PROXY_THLB),
+        ],
+        cwd=root,
+        log=log,
+    )
+    _run(
+        [
+            sys.executable,
+            str(WORKSPACE / "fresh-community-forests" / "scripts" / "clip_fragments.py"),
+            "--instance-root", ".",
+        ],
+        cwd=root,
+        log=log,
+    )
+    _run(
+        ["ws4", "build", "--xml", "output/patchworks/forestmodel.xml", "--fragments", "output/patchworks/fragments/fragments_clipped.shp", "--out", "ws4/build/compiled"],
+        cwd=root,
+        log=log,
+    )
+    _run(
+        ["python", str(ROOT / "scripts" / "import_built_full_instance.py"), "--slug", slug, "--source-root", str(root)],
+        cwd=ROOT,
+        log=log,
+    )
+    return {"slug": slug, "status": "built", "root": str(root)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", default=None, help="Comma-separated slugs")
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--vri-rows", type=int, default=None, help="Optional VRI sample size")
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args(argv)
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    rows = catalog["tsas"]
+    if args.only:
+        wanted = {item.strip() for item in args.only.split(",") if item.strip()}
+        rows = [row for row in rows if row["slug"] in wanted]
+    if not rows:
+        raise SystemExit("no rows selected")
+    BUILD_ROOT.mkdir(parents=True, exist_ok=True)
+    results = []
+    failures = []
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force): row for row in rows}
+        for future in as_completed(futures):
+            row = futures[future]
+            try:
+                result = future.result()
+                results.append(result)
+                print(f"BUILT {result['slug']} -> {result['root']}", flush=True)
+            except Exception as error:  # noqa: BLE001 - batch report
+                failures.append({"slug": row["slug"], "error": str(error)})
+                print(f"FAILED {row['slug']}: {error}", flush=True)
+    manifest = {
+        "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "built": results,
+        "failed": failures,
+    }
+    (BUILD_ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Built {len(results)}; failed {len(failures)}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
