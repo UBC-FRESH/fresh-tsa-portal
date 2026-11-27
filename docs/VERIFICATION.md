@@ -13,6 +13,9 @@ TSA 09 Invermere:      58,055 blocks, 331,989,218 m3 standing
 TSA 10 Kalum:          45,097 blocks, 511,493,037 m3 standing
 TSA 12 Kispiox:        38,961 blocks, 609,751,995 m3 standing
 TSA 13 Kootenay Lake:  65,531 blocks, 486,902,149 m3 standing
+TSA 14 Lakes:         106,042 blocks, 449,581,472 m3 standing
+TSA 15 Lillooet:       78,778 blocks, 356,433,604 m3 standing
+TSA 17 Robson Valley:  36,583 blocks, 412,152,135 m3 standing
 ```
 
 Pipeline: full VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4.
@@ -87,7 +90,7 @@ ruff check scripts portal tests
 
 - TSA 01 full-scale build is running; it is currently `full_sample`.
 - Batch TSA 07/10/13 is running.
-- 18 TSAs remain screening after the current batch.
+- 13 TSAs remain screening after the current batch.
 
 ## Screenshots
 
