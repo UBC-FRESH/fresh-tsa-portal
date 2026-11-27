@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}All 37 TSAs · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">BC-scale screening prototype</p>
+  <h1>One open portal.<br><em>Every timber supply area.</em></h1>
+  <p class="lede">
+    A public, reproducible view of wood supply across all 37 BC TSAs. Each area has a
+    real TSA boundary, its current AAC, a WS4 screening model, and a FHOPS operational
+    pilot. The models are deliberately labelled screening: they are a platform for the
+    full FEMIC/VRI/VDYP/TIPSY build, not a substitute for it.
+  </p>
+  <div class="hero-actions">
+    <a class="button primary" href="#catalog">Browse the 37 TSAs</a>
+    <a class="button" href="/about">Read the methods &amp; limits</a>
+  </div>
+</section>
+
+<section class="stats" aria-label="Portal summary">
+  <div><strong>{{ catalog.tsa_count }}</strong><span>timber supply areas</span></div>
+  <div><strong>{{ "{:,.0f}".format(catalog.aac_total_m3) }}</strong><span>m³/yr current AAC</span></div>
+  <div><strong>{{ "{:,.0f}".format(catalog.area_total_ha) }}</strong><span>ha gross TSA area</span></div>
+  <div><strong>{{ ready_count }}/{{ catalog.tsa_count }}</strong><span>model instances built</span></div>
+</section>
+
+<div class="build-totals">
+  <span><strong>{{ "{:,}".format(total_blocks) }}</strong> WS4 blocks</span>
+  <span><strong>{{ "{:,.0f}".format(total_scheduled_m3) }}</strong> m³ scheduled over 100 years</span>
+  <span><strong>{{ "{:,}".format(total_fhops_rows) }}</strong> FHOPS assignments</span>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Province view</p>
+      <h2>TSAs at a glance</h2>
+    </div>
+    <div class="legend">
+      <span><i class="dot coast"></i>Coast</span>
+      <span><i class="dot north"></i>North</span>
+      <span><i class="dot south"></i>South</span>
+    </div>
+  </div>
+  <div id="map" class="map" aria-label="Map of BC timber supply areas"></div>
+</section>
+
+<section id="catalog" class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Catalog</p>
+      <h2>All 37 TSAs</h2>
+    </div>
+    <label class="search">
+      <span>Search</span>
+      <input id="search" type="search" placeholder="Name, code, region…" autocomplete="off">
+    </label>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>TSA</th>
+          <th>Region</th>
+          <th class="num">Gross area (ha)</th>
+          <th class="num">AAC (m³/yr)</th>
+          <th class="num">Blocks</th>
+          <th>Model</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr data-search="{{ row.tsa_code }} {{ row.tsa_name|lower }} {{ row.region|lower }}">
+          <td class="mono">{{ row.tsa_code }}</td>
+          <td><a href="/tsa/{{ row.slug }}">{{ row.tsa_name }}</a></td>
+          <td><span class="pill {{ row.region|lower }}">{{ row.region }}</span></td>
+          <td class="num">{{ "{:,.0f}".format(row.area_ha) }}</td>
+          <td class="num">{{ "{:,.0f}".format(row.aac_m3) }}</td>
+          <td class="num">{{ row.blocks if row.blocks is not none else "—" }}</td>
+          <td>
+            {% if row.ready %}
+            <span class="status ready">Screening</span>
+            {% else %}
+            <span class="status pending">Pending</span>
+            {% endif %}
+          </td>
+          <td class="right"><a class="arrow" href="/tsa/{{ row.slug }}">Open →</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="note">
+  <strong>What this is not.</strong> The screening instances use a generic yield curve and a
+  deterministic grid. They are not calibrated TSA timber supply analyses, not operational plans,
+  and not a basis for AAC decisions. The portal is the contract and the workflow; the full
+  instance is the next maturity tier.
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const REGION_COLORS = {Coast: "#2f6f5e", North: "#b7791f", South: "#6b7f3a"};
+const map = L.map("map", {scrollWheelZoom: false}).setView([54.5, -124.5], 5);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 8,
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
+
+Promise.all([
+  fetch("/api/boundaries").then(r => r.json()),
+  fetch("/api/catalog").then(r => r.json())
+]).then(([geo, payload]) => {
+  const byCode = Object.fromEntries(payload.catalog.tsas.map(row => [row.tsa_code, row]));
+  const layer = L.geoJSON(geo, {
+    style: feature => {
+      const row = byCode[feature.properties.tsa_code] || {};
+      const color = REGION_COLORS[row.region] || "#2f6f5e";
+      return {color, weight: 1.2, fillColor: color, fillOpacity: 0.18};
+    },
+    onEachFeature: (feature, lyr) => {
+      const row = byCode[feature.properties.tsa_code] || {};
+      if (!row.slug) return;
+      lyr.bindPopup(
+        `<strong>${row.tsa_code} · ${row.tsa_name}</strong><br>` +
+        `${row.region} · ${row.aac_m3.toLocaleString()} m³/yr<br>` +
+        `<a href="/tsa/${row.slug}">Open model →</a>`
+      );
+    }
+  }).addTo(map);
+  map.fitBounds(layer.getBounds(), {padding: [20, 20]});
+});
+
+const search = document.getElementById("search");
+search.addEventListener("input", () => {
+  const query = search.value.trim().toLowerCase();
+  document.querySelectorAll("tbody tr").forEach(row => {
+    row.style.display = row.dataset.search.includes(query) ? "" : "none";
+  });
+});
+</script>
+{% endblock %}

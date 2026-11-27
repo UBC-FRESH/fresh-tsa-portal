@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}{{ row.tsa_code }} · {{ row.tsa_name }} · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/">All TSAs</a> / {{ row.tsa_code }} {{ row.tsa_name }}</div>
+<section class="instance-head">
+  <div>
+    <p class="eyebrow">{{ row.region }} region · screening instance</p>
+    <h1>{{ row.tsa_code }} · {{ row.tsa_name }}</h1>
+    <p>Current AAC {{ "{:,.0f}".format(row.aac_m3) }} m³/yr · effective {{ row.effective_date }}</p>
+  </div>
+  <span class="badge">{{ instance.model_status|upper }}</span>
+</section>
+
+<div class="grid-4">
+  <div class="metric"><span>Gross TSA area</span><strong>{{ "{:,.0f}".format(row.area_ha) }} ha</strong></div>
+  <div class="metric"><span>Current AAC</span><strong>{{ "{:,.0f}".format(row.aac_m3) }} m³/yr</strong></div>
+  <div class="metric"><span>WS4 blocks</span><strong>{{ "{:,}".format(instance.grid.blocks) }}</strong></div>
+  <div class="metric"><span>Scheduled volume</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h2>WS4 screening model</h2>
+    <p>
+      A spatially explicit grid clipped to the real TSA boundary, with a deterministic
+      age mosaic and a generic public yield curve. The baseline schedule paces harvest
+      at the current AAC over 100 years.
+    </p>
+    <div class="kv">
+      <span>Standing volume</span><span>{{ "{:,.0f}".format(instance.ws4.standing_volume_m3) }} m³</span>
+      <span>Scheduled blocks</span><span>{{ instance.ws4.scheduled_blocks }}</span>
+      <span>Scheduled volume</span><span>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</span>
+      <span>WS4 harvested total</span><span>{{ "{:,.0f}".format(ws4_summary.get("harvested_total_m3", 0)) }} m³</span>
+    </div>
+    {% if harvest %}
+    {% set maxv = harvest|map(attribute='volume_m3')|max %}
+    <div class="chart" aria-label="WS4 harvest by event">
+      {% for item in harvest %}
+      <div class="bar" title="offset {{ item.offset }}: {{ '{:,.0f}'.format(item.volume_m3) }} m³"
+           style="height: {{ (100 * item.volume_m3 / maxv)|round(1) }}%"></div>
+      {% endfor %}
+    </div>
+    <div class="chart-label"><span>first harvest event</span><span>{{ harvest|length }} events over 100 years</span><span>last event</span></div>
+    {% endif %}
+    <h3>Harvest events</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Offset (yr)</th><th class="num">Volume (m³)</th></tr></thead>
+        <tbody>
+          {% for item in harvest[:24] %}
+          <tr><td class="mono">{{ item.offset }}</td><td class="num">{{ "{:,.0f}".format(item.volume_m3) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if harvest|length > 24 %}
+    <p style="font-size:12px;">Showing the first 24 of {{ harvest|length }} harvest events. The full series is in the WS4 account values.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>FHOPS operational pilot</h2>
+    <p>
+      A first-period integration scenario using a four-role ground-based system. The
+      pilot is a 120,000 m³ planning slice, not a full TSA operating plan.
+    </p>
+    <div class="kv">
+      <span>Pilot blocks</span><span>{{ instance.fhops.blocks }}</span>
+      <span>Target volume</span><span>{{ "{:,.0f}".format(instance.fhops.target_volume_m3) }} m³</span>
+      <span>Horizon</span><span>{{ instance.fhops.num_days }} days</span>
+      <span>Assignments</span><span>{{ instance.fhops.solution_rows }}</span>
+      <span>Blocks assigned</span><span>{{ instance.fhops.blocks_assigned }}</span>
+      <span>Makespan</span><span>{{ instance.fhops.makespan_day }} days</span>
+    </div>
+    <h3>Model files</h3>
+    <div class="links">
+      <a href="/tsa/{{ row.slug }}/files/instance.json">instance.json</a>
+      <a href="/tsa/{{ row.slug }}/files/ws4/summary.json">WS4 summary</a>
+      <a href="/tsa/{{ row.slug }}/files/ws4/schedules/screening.csv">WS4 schedule</a>
+      <a href="/tsa/{{ row.slug }}/files/fhops/scenario.yaml">FHOPS scenario</a>
+      <a href="/tsa/{{ row.slug }}/files/fhops/heur_solution.csv">FHOPS solution</a>
+    </div>
+    <h3>FHOPS summary</h3>
+    <pre class="mono" style="white-space:pre-wrap; background:#f4f7f5; padding:10px; border-radius:10px;">{{ instance.fhops.note }}</pre>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Spatial view</p>
+      <h2>Model blocks</h2>
+    </div>
+    <div class="legend">
+      <span><i class="dot south"></i>younger</span>
+      <span><i class="dot north"></i>mid</span>
+      <span><i class="dot coast"></i>older</span>
+    </div>
+  </div>
+  <div id="blockmap" class="map" aria-label="Map of screening model blocks"></div>
+</section>
+
+<section class="limits">
+  <strong>Model limits</strong>
+  <ul>
+    {% for limit in instance.limits %}
+    <li>{{ limit }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ages = [];
+const map = L.map("blockmap", {scrollWheelZoom: false}).setView([{{ row.centroid_lat }}, {{ row.centroid_lon }}], 6);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 10,
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
+
+fetch("/tsa/{{ row.slug }}/fragments.geojson")
+  .then(r => r.json())
+  .then(geo => {
+    const layer = L.geoJSON(geo, {
+      style: f => {
+        const age = f.properties.age;
+        const color = age < 70 ? "#6b7f3a" : age < 110 ? "#b7791f" : "#2f6f5e";
+        return {color, weight: 0.5, fillColor: color, fillOpacity: 0.45};
+      },
+      onEachFeature: (f, lyr) => {
+        const p = f.properties;
+        lyr.bindPopup(
+          `<strong>Block ${p.block_id}</strong><br>` +
+          `${p.area_ha.toLocaleString(undefined, {maximumFractionDigits: 0})} ha · age ${p.age}<br>` +
+          `${p.volume_m3.toLocaleString(undefined, {maximumFractionDigits: 0})} m³ standing`
+        );
+      }
+    }).addTo(map);
+    map.fitBounds(layer.getBounds(), {padding: [20, 20]});
+  });
+</script>
+{% endblock %}

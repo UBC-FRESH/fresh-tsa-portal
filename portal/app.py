@@ -1,0 +1,166 @@
+"""FastAPI application for the BC Open Wood Supply Portal."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.requests import Request
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_PATH = ROOT / "data" / "catalog" / "tsa_catalog.json"
+BOUNDARIES_PATH = ROOT / "data" / "catalog" / "tsa_boundaries.geojson"
+INSTANCES_ROOT = ROOT / "instances"
+TEMPLATES = Jinja2Templates(directory=str(ROOT / "portal" / "templates"))
+
+app = FastAPI(
+    title="BC Open Wood Supply Portal",
+    description="Screening WS4 + FHOPS model instances for all 37 BC timber supply areas.",
+    version="0.1.0",
+)
+app.mount("/static", StaticFiles(directory=str(ROOT / "portal" / "static")), name="static")
+
+
+def _load_catalog() -> dict[str, Any]:
+    if not CATALOG_PATH.exists():
+        return {"tsa_count": 0, "aac_total_m3": 0, "area_total_ha": 0, "tsas": []}
+    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+
+def _load_instance(slug: str) -> dict[str, Any] | None:
+    path = INSTANCES_ROOT / slug / "instance.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _catalog_rows() -> list[dict[str, Any]]:
+    catalog = _load_catalog()
+    rows = []
+    for row in catalog.get("tsas", []):
+        item = dict(row)
+        instance = _load_instance(str(row["slug"]))
+        item["instance"] = instance
+        item["ready"] = instance is not None
+        if instance:
+            item["blocks"] = instance.get("grid", {}).get("blocks")
+            item["scheduled_volume_m3"] = instance.get("ws4", {}).get(
+                "scheduled_volume_m3"
+            )
+            item["model_status"] = instance.get("model_status", "screening")
+        else:
+            item["blocks"] = None
+            item["scheduled_volume_m3"] = None
+            item["model_status"] = "pending"
+        rows.append(item)
+    return rows
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request) -> HTMLResponse:
+    catalog = _load_catalog()
+    rows = _catalog_rows()
+    ready = [row for row in rows if row["ready"]]
+    total_blocks = sum(int(row["blocks"] or 0) for row in ready)
+    total_scheduled = sum(float(row["scheduled_volume_m3"] or 0) for row in ready)
+    total_fhops = sum(
+        int((row["instance"] or {}).get("fhops", {}).get("solution_rows", 0))
+        for row in ready
+    )
+    context = {
+        "request": request,
+        "catalog": catalog,
+        "rows": rows,
+        "ready_count": len(ready),
+        "total_blocks": total_blocks,
+        "total_scheduled_m3": total_scheduled,
+        "total_fhops_rows": total_fhops,
+        "regions": sorted({row["region"] for row in rows}),
+    }
+    return TEMPLATES.TemplateResponse(request, "index.html", context)
+
+
+@app.get("/tsa/{slug}", response_class=HTMLResponse)
+def tsa_page(request: Request, slug: str) -> HTMLResponse:
+    catalog = _load_catalog()
+    row = next((item for item in catalog.get("tsas", []) if item["slug"] == slug), None)
+    if row is None:
+        raise HTTPException(status_code=404, detail="TSA not in catalog")
+    instance = _load_instance(slug)
+    if instance is None:
+        raise HTTPException(status_code=404, detail="TSA instance not built yet")
+    ws4_summary = {}
+    summary_path = INSTANCES_ROOT / slug / "ws4" / "summary.json"
+    if summary_path.exists():
+        try:
+            ws4_summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            ws4_summary = {}
+    context = {
+        "request": request,
+        "catalog": catalog,
+        "row": row,
+        "instance": instance,
+        "ws4_summary": ws4_summary,
+        "harvest": ws4_summary.get("harvested_by_offset", []),
+    }
+    return TEMPLATES.TemplateResponse(request, "instance.html", context)
+
+
+@app.get("/about", response_class=HTMLResponse)
+def about(request: Request) -> HTMLResponse:
+    catalog = _load_catalog()
+    return TEMPLATES.TemplateResponse(
+        request, "about.html", {"request": request, "catalog": catalog}
+    )
+
+
+@app.get("/api/catalog")
+def api_catalog() -> JSONResponse:
+    return JSONResponse({"catalog": _load_catalog(), "rows": _catalog_rows()})
+
+
+@app.get("/api/health")
+def api_health() -> JSONResponse:
+    rows = _catalog_rows()
+    return JSONResponse(
+        {
+            "status": "ok",
+            "tsa_count": len(rows),
+            "ready_count": sum(1 for row in rows if row["ready"]),
+        }
+    )
+
+
+@app.get("/api/boundaries")
+def api_boundaries() -> FileResponse:
+    if not BOUNDARIES_PATH.exists():
+        raise HTTPException(status_code=404, detail="Boundary layer not built")
+    return FileResponse(BOUNDARIES_PATH, media_type="application/geo+json")
+
+
+@app.get("/tsa/{slug}/fragments.geojson")
+def tsa_fragments(slug: str) -> FileResponse:
+    path = INSTANCES_ROOT / slug / "ws4" / "fragments.geojson"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Fragments not built")
+    return FileResponse(path, media_type="application/geo+json")
+
+
+@app.get("/tsa/{slug}/files/{path:path}")
+def tsa_file(slug: str, path: str) -> FileResponse:
+    root = (INSTANCES_ROOT / slug).resolve()
+    target = (root / path).resolve()
+    if not str(target).startswith(str(root) + str(Path("/"))) and target != root:
+        raise HTTPException(status_code=404, detail="Invalid path")
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(target)

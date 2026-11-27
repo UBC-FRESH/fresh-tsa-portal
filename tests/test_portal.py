@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from portal.app import app
+
+
+def test_index_renders() -> None:
+    client = TestClient(app)
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "BC Open Wood Supply Portal" in response.text
+    assert "All 37 TSAs" in response.text
+
+
+def test_api_health_and_catalog() -> None:
+    client = TestClient(app)
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.json()["tsa_count"] == 37
+    catalog = client.get("/api/catalog")
+    assert catalog.status_code == 200
+    assert len(catalog.json()["catalog"]["tsas"]) == 37
+
+
+def test_instance_page_and_geojson() -> None:
+    client = TestClient(app)
+    page = client.get("/tsa/tsa-01")
+    assert page.status_code == 200
+    assert "Arrow" in page.text
+    assert "WS4 screening model" in page.text
+    fragments = client.get("/tsa/tsa-01/fragments.geojson")
+    assert fragments.status_code == 200
+    assert fragments.json()["type"] == "FeatureCollection"
+
+
+def test_instance_file_download() -> None:
+    client = TestClient(app)
+    response = client.get("/tsa/tsa-01/files/fhops/scenario.yaml")
+    assert response.status_code == 200
+    assert "num_days" in response.text
+
+
+def test_unknown_tsa_is_404() -> None:
+    client = TestClient(app)
+    assert client.get("/tsa/tsa-99").status_code == 404
+
+
+def test_every_catalog_tsa_has_a_page() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    catalog = json.loads(
+        (root / "data" / "catalog" / "tsa_catalog.json").read_text(encoding="utf-8")
+    )
+    client = TestClient(app)
+    for row in catalog["tsas"]:
+        response = client.get(f"/tsa/{row['slug']}")
+        assert response.status_code == 200, row["slug"]
+        assert row["tsa_name"] in response.text

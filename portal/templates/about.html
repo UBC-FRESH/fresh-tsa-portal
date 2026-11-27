@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Methods &amp; limits · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Methods &amp; limits</p>
+  <h1>Open by default.<br><em>Honest about maturity.</em></h1>
+  <p class="lede">
+    This portal is a BC-scale screening prototype. It proves the catalog, the WS4 build,
+    the FHOPS hand-off, and the portal contract across all 37 TSAs. It does not claim to
+    be a calibrated timber supply analysis.
+  </p>
+</section>
+
+<div class="two-col">
+  <div class="card">
+    <h2>What is built</h2>
+    <ul>
+      <li><strong>Catalog:</strong> 37 current TSAs, real FADM_TSA boundaries, current Chief Forester AAC values, and effective dates.</li>
+      <li><strong>WS4:</strong> a grid clipped to each TSA boundary, a generic natural/managed yield curve, a CC treatment, a compiled dataset, and a 100-year volume-paced baseline schedule.</li>
+      <li><strong>FHOPS:</strong> a first-period four-role ground-based pilot with a 120,000 m³ planning slice and a heuristic solution.</li>
+      <li><strong>Portal:</strong> a province map, searchable catalog, per-TSA pages, model summaries, and downloadable instance files.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>What is not built</h2>
+    <ul>
+      <li>No VRI-based inventory or FEMIC stand stratification.</li>
+      <li>No VDYP/TIPSY local yield curves.</li>
+      <li>No optimized AAC plan or full TSA operating plan.</li>
+      <li>No carbon, old-growth, wildfire, or climate-sensitive growth-and-yield model.</li>
+    </ul>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Data</p>
+      <h2>Sources</h2>
+    </div>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>TSA boundaries:</strong> BC Geographic Warehouse <code>WHSE_ADMIN_BOUNDARIES.FADM_TSA</code>.</li>
+      <li><strong>AAC:</strong> Province of BC, <em>Allowable Annual Cut – Timber Supply Areas</em>, current values accessed November 2026. Total represented: {{ "{:,.0f}".format(catalog.aac_total_m3) }} m³/yr.</li>
+      <li><strong>Yield curve:</strong> generic screening curve written into the WS4 recipe. It is not a local growth-and-yield estimate.</li>
+      <li><strong>Grid:</strong> square cells clipped to the real TSA boundary, sized to roughly 160 target cells per TSA (typically ~180 blocks after clipping).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Contract</p>
+      <h2>Instance layout</h2>
+    </div>
+  </div>
+  <div class="card">
+    <pre class="mono" style="white-space:pre-wrap; background:#f4f7f5; padding:14px; border-radius:12px;">instances/tsa-XX/
+  instance.json
+  ws4/
+    recipe.xml
+    fragments.csv
+    fragments.geojson
+    build/compiled/
+    schedules/screening.csv
+    runs/screening/
+  fhops/
+    scenario.yaml
+    data/*.csv
+    heur_solution.csv
+    summary.json</pre>
+    <p>
+      A full FEMIC/VRI/VDYP/TIPSY instance can replace a screening instance by writing
+      the same <code>instance.json</code> contract and WS4/FHOPS paths. The portal does
+      not care which maturity tier produced the model.
+    </p>
+  </div>
+</section>
+
+<section class="limits">
+  <strong>Use limits</strong>
+  <ul>
+    <li>Do not use these screening models for AAC determinations, operational planning, or carbon claims.</li>
+    <li>The current AAC is a policy limit, not a harvest forecast; actual harvest is constrained by mills, roads, workforce, and markets.</li>
+    <li>The screening grid is not VRI and the generic curve is not a local yield model.</li>
+  </ul>
+</section>
+{% endblock %}
