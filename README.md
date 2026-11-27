@@ -31,6 +31,7 @@ This is a **mixed-tier research portal**, not a calibrated TSA timber supply ana
 - `pandoc` is not needed here; this is a FastAPI portal.
 - `ws4` and `fhops` CLIs on `PATH` for the build.
 - `geopandas`, `shapely`, `pandas`, `fastapi`, `uvicorn`, `jinja2`, `pyyaml` (installed by `pip install -e ".[dev]"`).
+- For the full pipeline, apply `patches/femic-export-filter.patch` to FEMIC. It drops degenerate point fragments before the Patchworks shapefile export.
 
 ## Quick start
 

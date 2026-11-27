@@ -1,0 +1,16 @@
+diff --git a/src/femic/fmg/patchworks.py b/src/femic/fmg/patchworks.py
+index a03b4f8..c7de553 100644
+--- a/src/femic/fmg/patchworks.py
++++ b/src/femic/fmg/patchworks.py
+@@ -5474,6 +5474,11 @@ def write_fragments_shapefile(*, fragments_gdf: Any, path: Path) -> None:
+     """Write fragments shapefile (directory + sidecar files)."""
+     path.parent.mkdir(parents=True, exist_ok=True)
+     export_gdf = fragments_gdf.copy()
++    if "geometry" in export_gdf.columns:
++        export_gdf = export_gdf[
++            export_gdf.geometry.geom_type.isin(["Polygon", "MultiPolygon"])
++            & ~export_gdf.geometry.is_empty
++        ].copy()
+     if FRAGMENT_ID_COLUMN in export_gdf.columns:
+         export_gdf = export_gdf.rename(
+             columns={FRAGMENT_ID_COLUMN: FRAGMENT_ID_SHAPEFILE_COLUMN}

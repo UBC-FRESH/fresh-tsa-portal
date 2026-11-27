@@ -10,6 +10,16 @@ This note records the reproducible FEMIC → VDYP → TIPSY → Patchworks → W
 - TIPSY 4.5 source database and the lab's TIPSY manifest.
 - 500 VRI stands, 12 target strata, BEC grouping by zone.
 
+## Patch
+
+FEMIC's Patchworks fragment export can encounter a degenerate point geometry and abort the shapefile write. Apply the local patch before building:
+
+```bash
+git -C ../femic apply ../fresh-tsa-portal/patches/femic-export-filter.patch
+```
+
+The patch drops non-polygon/empty fragments before writing the shapefile. It does not change valid fragments.
+
 ## Commands
 
 ```bash
