@@ -121,7 +121,7 @@ def _clip_vri(root: Path, aoi: gpd.GeoDataFrame, max_rows: int | None) -> Path:
     return out
 
 
-def _write_profiles(root: Path, code: str, slug: str, vri_rows: int | None) -> None:
+def _write_profiles(root: Path, code: str, slug: str, vri_rows: int | None, target_strata: int) -> None:
     config = {
         "selection": {
             "tsa": [code],
@@ -134,7 +134,7 @@ def _write_profiles(root: Path, code: str, slug: str, vri_rows: int | None) -> N
                 "species_combo_count": 1,
                 "include_tm_species2_for_single": True,
                 "top_area_coverage": 0.85,
-                "target_nstrata": 16,
+                "target_nstrata": int(target_strata),
             },
         },
         "modes": {
@@ -218,7 +218,7 @@ def _prepare_clipped_fragments(root: Path, thlb_split: bool, log: Path) -> None:
             shutil.copy2(src, dst)
 
 
-def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb_split: bool) -> dict[str, object]:
+def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb_split: bool, target_strata: int) -> dict[str, object]:
     slug = str(row["slug"])
     code = str(row["tsa_code"]).zfill(2)
     root = BUILD_ROOT / slug
@@ -245,7 +245,7 @@ def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb
         boundary.to_file(aoi_path, layer="aoi", driver="GPKG")
 
     _clip_vri(root, boundary.to_crs("EPSG:3005"), vri_rows)
-    _write_profiles(root, code, slug, vri_rows)
+    _write_profiles(root, code, slug, vri_rows, target_strata)
 
     env = {"FEMIC_EXTERNAL_DATA_ROOT": str((root / "data" / "external").resolve())}
     _run(
@@ -314,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vri-rows", type=int, default=None, help="Optional VRI sample size")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--thlb-split", action="store_true", help="Run the slower Proxy THLB overlay split")
+    parser.add_argument("--strata", type=int, default=8, help="Target FEMIC strata (default: 8)")
     args = parser.parse_args(argv)
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     rows = catalog["tsas"]
@@ -326,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     failures = []
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split): row for row in rows}
+        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split, target_strata=args.strata): row for row in rows}
         for future in as_completed(futures):
             row = futures[future]
             try:
