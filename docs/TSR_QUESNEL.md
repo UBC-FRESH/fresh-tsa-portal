@@ -59,6 +59,17 @@ stands are not immediately merchantable but they grow into the 100-year
 forecast. Dropping them at checkpoint 2 makes the operable area too small from
 the start and is the main reason the instance cannot approach the official AAC.
 
+The TSR data package explicitly excludes tree farm licences, woodlots,
+community forests, and First Nations woodland from the TSA THLB. Our
+`man_unit == "Quesnel TSA"` filter matches that definition; summing every
+management unit in the bounding box is not the TSA THLB.
+
+**Next build change:** start the AFLB from
+`initialize_aflb_land_base_records` (or set the checkpoint-2 thresholds to
+zero) and let the yield bridge assign curves to young stands, instead of
+dropping them permanently. Then re-run the Proxy THLB split and compare the
+managed area with the official 1,020,699 ha.
+
 ## Sources
 
 - AAC rationale: `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf`
