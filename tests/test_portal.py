@@ -151,3 +151,14 @@ def test_harvest_periods_are_labelled() -> None:
     assert "Volume per period" in page.text
     assert "Annualized" in page.text
     assert "per 10-year period" in page.text
+
+
+def test_tsr_cross_check_is_exposed() -> None:
+    client = TestClient(app)
+    page = client.get("/tsa/tsa-26")
+    assert page.status_code == 200
+    assert "Official TSR cross-check" in page.text
+    assert "1,020,699" in page.text
+    api = client.get("/api/tsr/tsa-26")
+    assert api.status_code == 200
+    assert api.json()["land_base"]["thlb_ha"]["ha"] == 1020699

@@ -112,6 +112,27 @@
     {% if harvest|length > 24 %}
     <p style="font-size:12px;">Showing the first 24 of {{ harvest|length }} periods.</p>
     {% endif %}
+    {% if tsr %}
+    <h3>Official TSR cross-check</h3>
+    <div class="kv">
+      <span>Official TSR THLB</span>
+      <span>{{ "{:,.0f}".format(tsr.land_base.thlb_ha.ha) }} ha</span>
+      <span>Instance managed area</span>
+      <span>{{ "{:,.0f}".format(tsr.instance.instance_managed_area_ha) }} ha</span>
+      <span>Instance / official THLB</span>
+      <span>{{ "{:.1%}".format(tsr.instance.instance_over_official_thlb) }}</span>
+      <span>Official 2017 AAC</span>
+      <span>{{ "{:,.0f}".format(tsr.aac.value) }} m³/yr</span>
+    </div>
+    <p class="muted">
+      Base-case harvest is a three-step forecast, not even flow:
+      {% for period in tsr.base_case_harvest.periods %}
+      <strong>{{ "{:,.0f}".format(period.harvest_m3_per_year) }}</strong> m³/yr
+      ({{ period.label }}){% if not loop.last %}; {% endif %}
+      {% endfor %}.
+      See <code>docs/TSR_QUESNEL.md</code> for the full cross-check.
+    </p>
+    {% endif %}
   </div>
 
   <div class="card">

@@ -150,6 +150,7 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
             / max(1, period_years * len(harvest_periods)),
             3,
         ),
+        "tsr": _load_tsr(slug),
     }
     return TEMPLATES.TemplateResponse(request, "instance.html", context)
 
@@ -160,6 +161,13 @@ def about(request: Request) -> HTMLResponse:
     return TEMPLATES.TemplateResponse(
         request, "about.html", {"request": request, "catalog": catalog}
     )
+
+
+def _load_tsr(slug: str) -> dict[str, Any] | None:
+    path = ROOT / "data" / "tsr" / f"{slug}.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _load_qa() -> dict[str, Any]:
@@ -179,6 +187,14 @@ def qa(request: Request) -> HTMLResponse:
 @app.get("/api/qa")
 def api_qa() -> JSONResponse:
     return JSONResponse(_load_qa())
+
+
+@app.get("/api/tsr/{slug}")
+def api_tsr(slug: str) -> JSONResponse:
+    payload = _load_tsr(slug)
+    if payload is None:
+        raise HTTPException(status_code=404, detail="TSR metadata not available")
+    return JSONResponse(payload)
 
 
 def _load_calibration() -> dict[str, Any]:

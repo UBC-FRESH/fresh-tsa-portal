@@ -1,0 +1,102 @@
+{
+  "tsa_code": "26",
+  "generated_utc": "2026-11-28T17:14:53+00:00",
+  "documents": {
+    "rationale": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
+    "rationale_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
+    "rationale_cycle": "TSR_2015",
+    "data_package": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/Data_Package/26ts15dp.pdf",
+    "data_package_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/Data_Package/26ts15dp.pdf",
+    "data_package_cycle": "TSR_2015"
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 2077293,
+      "page": 15,
+      "snippet": "total area of the Quesnel TSA is 2 077 293 hectares"
+    },
+    "cfmlb_ha": {
+      "ha": 1375613,
+      "page": 15,
+      "snippet": "1 375 613 hectares or 66 percent is classified as CFMLB"
+    },
+    "thlb_ha": {
+      "ha": 1020699,
+      "page": 15,
+      "snippet": "THLB assumed in the base case is 1 020 699 hectares"
+    },
+    "aac_m3": {
+      "value": 2607000,
+      "page": 5,
+      "snippet": "new AAC for the Quesnel TSA is 2 607 000 cubic metres"
+    },
+    "initial_harvest_m3_per_year": {
+      "value": 4000000,
+      "page": 13,
+      "snippet": "initial harvest level was set at 4 000 000 cubic metres per year"
+    },
+    "mid_term_harvest_m3_per_year": {
+      "value": 1617000,
+      "page": 13,
+      "snippet": "mid-term level of 1 617 000 cubic metres per year"
+    },
+    "long_term_harvest_m3_per_year": {
+      "value": 2139000,
+      "page": 42,
+      "snippet": "long-term level of 2 139 000 cubic metres per year"
+    },
+    "thlb_share_of_cfmlb": 0.742,
+    "thlb_share_of_tsa": 0.4914
+  },
+  "aac": {
+    "value": 2607000,
+    "page": 5,
+    "snippet": "new AAC for the Quesnel TSA is 2 607 000 cubic metres"
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": 5,
+        "harvest_m3_per_year": 4000000,
+        "share_of_initial": 1.0,
+        "source_page": 13,
+        "label": "initial salvage phase"
+      },
+      {
+        "start_year": 5,
+        "end_year": 70,
+        "harvest_m3_per_year": 1617000,
+        "share_of_initial": 0.4042,
+        "source_page": 13,
+        "label": "mid-term"
+      },
+      {
+        "start_year": 70,
+        "end_year": null,
+        "harvest_m3_per_year": 2139000,
+        "share_of_initial": 0.5347,
+        "source_page": 42,
+        "label": "long-term"
+      }
+    ],
+    "note": "Quesnel base case is a three-step forecast, not even flow.",
+    "source": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf"
+  },
+  "instance": {
+    "instance_managed_area_ha": 402275.76,
+    "official_thlb_ha": 1020699,
+    "instance_over_official_thlb": 0.3941,
+    "instance_aac_m3": 2537081,
+    "instance_max_sustainable_m3_per_year": 1699545.267,
+    "instance_harvest_target_m3_per_year": 1665554.361,
+    "instance_target_capped": true,
+    "current_aac_m3": 2537081,
+    "current_aac_effective_date": "2024-09-01",
+    "instance_thlb_shortfall_ha": 618423.2
+  },
+  "flags": [
+    "instance THLB is below 80% of the official TSR THLB",
+    "instance harvest target is capped"
+  ]
+}

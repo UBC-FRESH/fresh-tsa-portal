@@ -141,14 +141,19 @@ What is checked automatically:
   managed-inventory floors and compared with the AAC (`scripts/calibration_audit.py`).
 - **QA flags:** volume per managed hectare, harvest/AAC ratio, final standing
   change, managed fraction, and dataset validity (`scripts/qa_report.py`).
+- **Official TSR cross-check:** FEMIC TSR index/fetch/extract, candidate facts,
+  and a normalised metadata index. Quesnel is the pilot (`docs/TSR_QUESNEL.md`).
 - **DataLad:** `git annex fsck` and a clean `datalad status`.
 
 What is **not** independently validated:
 
 - Modelled volume against official TSA inventory, TSR yield tables, or ground
-  plots. TSA 26 Quesnel is the clearest example: the current AAC is 2.54M m3/yr
-  and the model caps at 1.67M m3/yr on a 402k ha Proxy THLB. That is a
-  calibration signal, not proof that the official AAC is wrong.
+  plots, except for the Quesnel TSR cross-check. That check found the official
+  2017 THLB is 1,020,699 ha while the instance carries only 402,276 ha (39.4%).
+  The main cause is FEMIC's legacy checkpoint-2 filter dropping young and
+  low-volume stands that remain in the THLB; the Proxy THLB layer itself is 71%
+  of the official area. TSA 26 is therefore a known calibration gap, not an AAC
+  conclusion.
 - The Proxy THLB and species proxies are strategic approximations.
 - Harvest schedules are volume-paced even-flow, not spatially optimized.
 
