@@ -6,7 +6,7 @@ Each TSA gets:
 
 - a real TSA boundary from the provincial `FADM_TSA` layer;
 - a catalog row with the current Chief Forester AAC and effective date;
-- a **full FEMIC/VRI/VDYP/TIPSY WS4** instance, with the Proxy THLB split for the 27 new builds;
+- a **full FEMIC/VRI/VDYP/TIPSY WS4** instance, with a Proxy THLB split;
 - a 100-year even-flow harvest schedule and a FHOPS first-period pilot;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
@@ -133,11 +133,11 @@ fhops/
   summary.json
 ```
 
-Full instances are either promoted from existing FEMIC/WS4 archive datasets with `scripts/promote_full_instances.py` or built at full VRI scale with `scripts/build_full_batch.py`. The 27 new builds then receive a Proxy THLB split (`scripts/promote_thlb_optimized_batch.py`) and an even-flow schedule (`scripts/build_greedy_schedule.py`). The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
+Full instances are either promoted from existing FEMIC/WS4 archive datasets with `scripts/promote_full_instances.py` or built at full VRI scale with `scripts/build_full_batch.py`. The consistent builds then receive a Proxy THLB split (`scripts/promote_thlb_optimized_batch.py`) and an even-flow schedule (`scripts/build_greedy_schedule.py`). The FHOPS scenario is validated and solved with `fhops validate` and `fhops solve-heur`.
 
 ## Limitations
 
-- The seven archive instances keep their lab land-base assumptions and do not have a Proxy THLB split.
+- The original archive instances preserved in `instances/` keep their lab land-base assumptions; the DataLad consistent bundle replaces them for analysis.
 - The Proxy THLB is a strategic land base, not an operational operability model.
 - Harvest schedules are volume-paced even-flow, not spatially optimized openings or a full TSA timber supply analysis.
 - Species without a TIPSY table use documented proxies (for example `BL -> AT`); they can distort species-level volumes.
