@@ -82,6 +82,11 @@ def index(request: Request) -> HTMLResponse:
         for row in ready
         if str((row.get("instance") or {}).get("ws4", {}).get("dataset", "")).startswith("ws4/")
     )
+    capped_count = sum(
+        1
+        for row in ready
+        if (row.get("instance") or {}).get("ws4", {}).get("target_capped")
+    )
     context = {
         "request": request,
         "catalog": catalog,
@@ -90,6 +95,7 @@ def index(request: Request) -> HTMLResponse:
         "full_count": full_count,
         "full_sample_count": full_sample_count,
         "thlb_count": thlb_count,
+        "capped_count": capped_count,
         "screening_count": len(ready) - full_count - full_sample_count,
         "total_blocks": total_blocks,
         "total_scheduled_m3": total_scheduled,
@@ -151,6 +157,27 @@ def qa(request: Request) -> HTMLResponse:
 @app.get("/api/qa")
 def api_qa() -> JSONResponse:
     return JSONResponse(_load_qa())
+
+
+def _load_calibration() -> dict[str, Any]:
+    path = ROOT / "data" / "calibration_report.json"
+    if not path.exists():
+        return {"summary": {}, "instances": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/calibration", response_class=HTMLResponse)
+def calibration(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request,
+        "calibration.html",
+        {"request": request, "report": _load_calibration()},
+    )
+
+
+@app.get("/api/calibration")
+def api_calibration() -> JSONResponse:
+    return JSONResponse(_load_calibration())
 
 
 @app.get("/api/catalog")

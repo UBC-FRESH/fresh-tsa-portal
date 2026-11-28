@@ -76,7 +76,7 @@ def _run(
     lookup: np.ndarray,
     target_m3: float,
     min_age: int,
-) -> tuple[list[dict[str, object]], list[float]]:
+) -> tuple[list[dict[str, object]], list[float], list[float]]:
     block_ids = blocks["block_id"].to_numpy(dtype=np.int64)
     track_ids = blocks["track_id"].to_numpy(dtype=int)
     areas = blocks["area_ha"].to_numpy(dtype=float)
@@ -84,12 +84,17 @@ def _run(
 
     schedule: list[dict[str, object]] = []
     achieved: list[float] = []
+    standing_after: list[float] = []
     for period in range(PERIODS):
         year = period * PERIOD_YEARS
         ages = (year - last_harvest).astype(int)
+        standing_before = float(
+            (areas * _volume(ages, track_ids, lookup)).sum()
+        )
         eligible = np.flatnonzero(ages >= min_age)
         if eligible.size == 0:
             achieved.append(0.0)
+            standing_after.append(standing_before)
             continue
         volume = areas[eligible] * _volume(ages[eligible], track_ids[eligible], lookup)
         # Oldest first; ties favour the larger block.
@@ -108,11 +113,24 @@ def _run(
                 {"block_id": int(block_ids[index]), "treatment": "CC", "offset": year}
             )
         achieved.append(total)
-    return schedule, achieved
+        ages_after = (year - last_harvest).astype(int)
+        standing_after.append(
+            float((areas * _volume(ages_after, track_ids, lookup)).sum())
+        )
+    return schedule, achieved, standing_after
 
 
-def _feasible(achieved: list[float], target_m3: float) -> bool:
-    return all(value >= target_m3 * 0.99 for value in achieved)
+def _feasible(
+    achieved: list[float],
+    standing_after: list[float],
+    target_m3: float,
+    initial_standing: float,
+    inventory_floor: float,
+) -> bool:
+    if not all(value >= target_m3 * 0.99 for value in achieved):
+        return False
+    floor = inventory_floor * initial_standing
+    return all(value >= floor for value in standing_after)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -122,6 +140,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--target", type=float, default=None, help="Flat annual target, m3/yr")
     parser.add_argument("--aac", type=float, default=None, help="Current AAC, m3/yr")
     parser.add_argument("--min-age", type=int, default=MIN_AGE)
+    parser.add_argument(
+        "--inventory-floor",
+        type=float,
+        default=0.7,
+        help="Minimum managed standing as a fraction of the initial inventory",
+    )
+    parser.add_argument(
+        "--search-multiplier",
+        type=float,
+        default=4.0,
+        help="Upper-bound multiplier on initial standing / 10 periods",
+    )
     parser.add_argument("--summary", type=Path, default=None)
     args = parser.parse_args(argv)
 
@@ -133,13 +163,19 @@ def main(argv: list[str] | None = None) -> int:
     standing = float(
         (areas * _volume(blocks["age0"].to_numpy(dtype=int), track_ids, lookup)).sum()
     )
-    max_flat = standing / PERIODS
+    max_flat = standing / PERIODS * args.search_multiplier
 
     low, high = 0.0, max_flat
     for _ in range(24):
         mid = (low + high) / 2.0
-        _, achieved = _run(blocks, lookup, mid, args.min_age)
-        if _feasible(achieved, mid):
+        _, achieved, standing_after = _run(blocks, lookup, mid, args.min_age)
+        if _feasible(
+            achieved,
+            standing_after,
+            mid,
+            standing,
+            args.inventory_floor,
+        ):
             low = mid
         else:
             high = mid
@@ -153,12 +189,16 @@ def main(argv: list[str] | None = None) -> int:
         requested = float(args.aac) * PERIOD_YEARS
     if requested is None:
         target = max_sustainable * 0.98
-    elif requested > max_sustainable:
+    elif requested > max_sustainable * 1.05:
         target = max_sustainable * 0.98
         capped = True
     else:
-        target = requested
-    schedule, achieved = _run(blocks, lookup, target, args.min_age)
+        # Within model tolerance of the current AAC: schedule at the highest
+        # feasible level rather than declaring the AAC infeasible.
+        target = min(requested, max_sustainable * 0.98)
+    schedule, achieved, standing_after = _run(
+        blocks, lookup, target, args.min_age
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(schedule).to_csv(args.out, index=False)
 
@@ -172,6 +212,14 @@ def main(argv: list[str] | None = None) -> int:
         "achieved_total_m3": round(float(sum(achieved)), 3),
         "scheduled_blocks": len({row["block_id"] for row in schedule}),
         "min_age": args.min_age,
+        "inventory_floor": args.inventory_floor,
+        "initial_managed_standing_m3": round(standing, 3),
+        "final_managed_standing_m3": round(standing_after[-1], 3)
+        if standing_after
+        else None,
+        "min_managed_standing_m3": round(min(standing_after), 3)
+        if standing_after
+        else None,
         "managed_blocks": len(blocks),
         "area_ha": round(total_area_ha, 2),
         "managed_area_ha": round(float(areas.sum()), 2),
@@ -179,7 +227,9 @@ def main(argv: list[str] | None = None) -> int:
         if total_area_ha
         else None,
         "standing_m3": round(standing, 3),
-        "feasible": _feasible(achieved, target),
+        "feasible": _feasible(
+            achieved, standing_after, target, standing, args.inventory_floor
+        ),
     }
     summary_path = args.summary or args.out.with_suffix(".summary.json")
     summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

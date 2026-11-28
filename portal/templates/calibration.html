@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Calibration audit · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Calibration</p>
+  <h1>How far can the AAC go?<br><em>Test two inventory floors.</em></h1>
+  <p class="lede">
+    The audit recomputes the maximum flat 100-year harvest at a 50% and a 70%
+    managed-inventory floor. A robust cap means the current AAC exceeds even the
+    less conservative 50% case.
+  </p>
+</section>
+
+<section class="stats" aria-label="Calibration summary">
+  <div><strong>{{ report.instances|length }}</strong><span>instances audited</span></div>
+  <div><strong>{{ report.summary.robust_caps|length if report.summary.robust_caps else 0 }}</strong><span>robust AAC caps</span></div>
+  <div><strong>{{ report.summary.policy_caps|length if report.summary.policy_caps else 0 }}</strong><span>policy caps at 70%</span></div>
+  <div><strong>70%</strong><span>default inventory floor</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Results</p>
+      <h2>AAC vs modelled capacity</h2>
+    </div>
+    <span class="muted">Regenerate with <code>python scripts/calibration_audit.py</code></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>TSA</th><th>AAC (m³/yr)</th><th>Managed (ha)</th><th>Managed m³/ha</th>
+          <th>max50 (m³/yr)</th><th>max70 (m³/yr)</th>
+          <th>AAC/max50</th><th>Robust cap</th><th>Policy cap</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.instances %}
+        <tr>
+          <td><a href="/tsa/{{ row.slug }}">{{ row.code }} {{ row.name }}</a></td>
+          <td>{{ "{:,.0f}".format(row.aac_m3) }}</td>
+          <td>{{ "{:,.0f}".format(row.managed_area_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.volume_per_managed_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.max_50_m3_per_year or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.max_70_m3_per_year or 0) }}</td>
+          <td>{{ "{:.2f}".format(row.aac_over_max_50 or 0) }}</td>
+          <td>{% if row.robust_cap %}<span class="flag">yes</span>{% else %}<span class="ok">no</span>{% endif %}</td>
+          <td>{% if row.policy_cap %}<span class="flag">yes</span>{% else %}<span class="ok">no</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="limits">
+  <strong>Interpretation</strong>
+  <ul>
+    <li>The audit is an internal-consistency test, not a provincial TSR calibration.</li>
+    <li>Species proxies remain a source of uncertainty, especially the former <code>BL -&gt; AT</code> mapping.</li>
+    <li>Archive instances retain their lab land base and may lack a Proxy THLB split.</li>
+    <li>A robust cap is a strong signal to revisit the AAC or the inventory assumptions.</li>
+  </ul>
+</section>
+{% endblock %}

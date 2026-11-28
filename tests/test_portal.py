@@ -81,11 +81,17 @@ def test_full_pipeline_instance_page() -> None:
 
 
 def test_full_instance_page() -> None:
+    import json
+
+    instance = json.loads(
+        (INSTANCES_DIR / "tsa-24" / "instance.json").read_text(encoding="utf-8")
+    )
+    blocks = int(instance["grid"]["blocks"])
     client = TestClient(app)
     page = client.get("/tsa/tsa-24")
     assert page.status_code == 200
     assert "WS4 full model" in page.text
-    assert "458,708" in page.text or "458708" in page.text
+    assert f"{blocks:,}" in page.text or str(blocks) in page.text
 
 
 def test_instance_file_download() -> None:
@@ -121,6 +127,17 @@ def test_qa_page_and_api() -> None:
     assert page.status_code == 200
     assert "Instance metrics" in page.text
     api = client.get("/api/qa")
+    assert api.status_code == 200
+    payload = api.json()
+    assert payload["summary"]["instances"] == 37
+
+
+def test_calibration_page_and_api() -> None:
+    client = TestClient(app)
+    page = client.get("/calibration")
+    assert page.status_code == 200
+    assert "AAC vs modelled capacity" in page.text
+    api = client.get("/api/calibration")
     assert api.status_code == 200
     payload = api.json()
     assert payload["summary"]["instances"] == 37

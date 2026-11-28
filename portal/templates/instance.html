@@ -22,7 +22,7 @@
   <div class="metric"><span>Managed THLB area</span><strong>{{ "{:,.0f}".format(instance.grid.managed_area_ha or 0) }} ha</strong></div>
   <div class="metric"><span>Managed fraction</span><strong>{{ "{:.1%}".format(instance.grid.managed_fraction or 0) }}</strong></div>
   <div class="metric"><span>Harvest target</span><strong>{{ "{:,.0f}".format(instance.ws4.harvest_target_m3_per_year or 0) }} m³/yr</strong></div>
-  <div class="metric"><span>Max sustainable</span><strong>{{ "{:,.0f}".format(instance.ws4.max_sustainable_m3_per_year or 0) }} m³/yr</strong></div>
+  <div class="metric"><span>Max at {{ "{:.0%}".format(instance.ws4.inventory_floor or 0.7) }} floor</span><strong>{{ "{:,.0f}".format(instance.ws4.max_sustainable_m3_per_year or 0) }} m³/yr</strong></div>
 </div>
 {% endif %}
 
@@ -55,6 +55,14 @@
       A spatially explicit grid clipped to the real TSA boundary, with a deterministic
       age mosaic and a generic public yield curve. The baseline schedule paces harvest
       at the current AAC over 100 years.
+    </p>
+    {% endif %}
+    {% if instance.ws4.target_capped %}
+    <p class="flag">
+      The current AAC exceeds the modelled 100-year capacity at the 70% inventory
+      floor. The schedule is capped at
+      {{ "{:,.0f}".format(instance.ws4.harvest_target_m3_per_year or 0) }} m³/yr;
+      see the calibration audit for the inventory-floor sensitivity.
     </p>
     {% endif %}
     <div class="kv">

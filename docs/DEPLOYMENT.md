@@ -82,7 +82,7 @@ front for TLS (`deploy/nginx.conf` is a starting point). The unit passes
 
 ## Data packaging
 
-Instances are file-backed and can be large (about 600 MB for all 37 TSAs).
+Instances are file-backed and can be large (about 1.3 GB for all 37 TSAs).
 Build a release artifact with checksums:
 
 ```bash

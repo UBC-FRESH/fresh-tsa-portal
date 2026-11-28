@@ -150,6 +150,16 @@ def _row(slug: str) -> dict[str, object]:
         if float(standing) / area < 100:
             flags.append("standing volume < 100 m3/ha")
     row.update(_schedule_metrics(instance, root))
+    summary_path = root / "ws4" / "schedule_summary.json"
+    if summary_path.exists():
+        schedule_payload = json.loads(summary_path.read_text(encoding="utf-8"))
+        managed_area = schedule_payload.get("managed_area_ha")
+        managed_standing = schedule_payload.get("initial_managed_standing_m3")
+        if managed_area and managed_standing:
+            managed_vpha = float(managed_standing) / float(managed_area)
+            row["managed_volume_per_ha"] = round(managed_vpha, 1)
+            if managed_vpha > 1500:
+                flags.append("managed volume > 1500 m3/ha")
     aac = float(instance.get("aac_m3") or 0)
     harvest = float(row.get("harvest_m3") or 0)
     if aac and harvest:
@@ -165,7 +175,7 @@ def _row(slug: str) -> dict[str, object]:
     if not row["optimized"]:
         flags.append("diagnostic/archive schedule, not optimized")
     if instance.get("ws4", {}).get("target_capped"):
-        flags.append("AAC capped by modelled 100-year capacity")
+        flags.append("AAC capped at the 70% inventory floor")
     change = row.get("standing_change_pct")
     if change is not None and float(change) < -0.75:
         flags.append("final standing inventory < 25% of initial")

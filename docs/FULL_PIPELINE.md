@@ -101,7 +101,7 @@ large northern TSAs practical.
 
 ## Proxy THLB and even-flow schedules
 
-The 27 new builds use a fast Proxy THLB split instead of the original polygon
+The 30 new builds use a fast Proxy THLB split instead of the original polygon
 overlay:
 
 ```bash
@@ -132,10 +132,13 @@ python scripts/promote_thlb_optimized_batch.py --jobs 4
 ## Status
 
 - Full WS4 instances: **37/37**.
-- Proxy THLB split: **27/37** — all new builds; ten archive instances retain their
+- Proxy THLB split: **30/37** — all new builds; seven archive instances retain their
   lab land-base assumptions.
-- Optimized even-flow schedules: **37/37** — volume-paced over 100 years, capped
-  where the current AAC exceeds modelled 100-year capacity.
+- Optimized even-flow schedules: **37/37** — volume-paced over 100 years with a
+  70% managed-inventory floor. Seven are capped; TSA 26 is the only robust cap
+  at the less conservative 50% floor. See `docs/CALIBRATION.md`.
+- Subalpine fir is proxied to white spruce (`BL -> SW`) instead of aspen. TSA 14,
+  24, 26, 29, and 48 were rebuilt with the correction.
 - Screening instances: none.
 - TSA 18 required a FEMIC AU-gap fix: when an AU table carries only some SI levels,
   the middle SI rows are now assigned to the nearest allowed level.

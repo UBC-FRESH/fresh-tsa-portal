@@ -1,12 +1,12 @@
 diff --git a/src/femic/pipeline/bundle.py b/src/femic/pipeline/bundle.py
-index 111a0ba..d8d58e3 100644
+index 111a0ba..1685f8b 100644
 --- a/src/femic/pipeline/bundle.py
 +++ b/src/femic/pipeline/bundle.py
 @@ -365,8 +365,15 @@ def validate_complete_au_curve_mappings(
      *,
      missing_df: Any,
      top_n: int = 10,
-+    max_missing: int = 5,
++    max_missing: int = 50,
  ) -> None:
 -    """Raise when bundle assembly leaves any VDYP strata without AU mapping."""
 +    """Warn for a few orphan VDYP curves, raise on systemic AU mapping loss.

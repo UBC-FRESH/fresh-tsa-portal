@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -82,6 +83,7 @@ def optimize(slug: str) -> dict[str, object]:
     (ws4 / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
+    shutil.copy2(schedule_summary, ws4 / "schedule_summary.json")
     payload = json.loads(schedule_summary.read_text(encoding="utf-8"))
 
     fragments = pd.read_parquet(dataset / "fragments.parquet")
@@ -92,6 +94,7 @@ def optimize(slug: str) -> dict[str, object]:
     )
     fhops_summary = _write_fhops(root, schedule_frame, fhops_fragments)
 
+    local_dataset = not Path(str(instance["ws4"].get("dataset", ""))).is_absolute()
     instance["ws4"].update(
         {
             "run": "ws4/runs/full_harvest",
@@ -104,6 +107,7 @@ def optimize(slug: str) -> dict[str, object]:
             "harvest_target_m3_per_year": payload.get("target_m3_per_year"),
             "max_sustainable_m3_per_year": payload.get("max_sustainable_m3_per_year"),
             "target_capped": payload.get("target_capped"),
+            "inventory_floor": payload.get("inventory_floor"),
         }
     )
     instance["grid"]["managed_area_ha"] = payload.get("managed_area_ha")
@@ -114,17 +118,32 @@ def optimize(slug: str) -> dict[str, object]:
         else None
     )
     instance["fhops"] = fhops_summary
-    instance["model_note"] = (
-        "Archive full FEMIC/WS4 dataset with a volume-paced even-flow schedule "
-        "set at the current AAC over 100 years. The dataset retains its original "
-        "lab land-base assumptions; the 27 new builds use the Proxy THLB."
-    )
-    instance["limits"] = [
-        "Full archive FEMIC/WS4 dataset; no Proxy THLB split was applied.",
-        "Harvest series is a volume-paced even-flow schedule at the current AAC.",
-        "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
-        "Do not use for AAC decisions without a full TSA analysis.",
-    ]
+    if local_dataset:
+        instance["model_note"] = (
+            "Full-pipeline FEMIC/WS4 dataset split by the Provincial Proxy THLB, "
+            "with a 100-year volume-paced even-flow schedule at the current AAC. "
+            "The schedule retains a managed inventory floor and is not a spatial "
+            "optimization."
+        )
+        instance["limits"] = [
+            "Full-pipeline dataset built from public VRI/FEMIC/VDYP/TIPSY inputs.",
+            "THLB split uses the Provincial Proxy THLB; it is not an operational land base.",
+            "Harvest series is a volume-paced even-flow schedule at the current AAC.",
+            "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
+            "Do not use for AAC decisions without a full TSA analysis.",
+        ]
+    else:
+        instance["model_note"] = (
+            "Archive full FEMIC/WS4 dataset with a volume-paced even-flow schedule "
+            "set at the current AAC over 100 years. The dataset retains its original "
+            "lab land-base assumptions; the 27 new builds use the Proxy THLB."
+        )
+        instance["limits"] = [
+            "Full archive FEMIC/WS4 dataset; no Proxy THLB split was applied.",
+            "Harvest series is a volume-paced even-flow schedule at the current AAC.",
+            "FHOPS is a first-period 120,000 m3 pilot, not a production operating plan.",
+            "Do not use for AAC decisions without a full TSA analysis.",
+        ]
     instance_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
     return {
         "slug": slug,

@@ -55,7 +55,7 @@ SPECIES_OVERRIDES = {
     # Spruce / fir / hemlock / cedar
     "S": "SW", "SB": "SW", "SE": "SW", "SN": "SW", "SS": "SS", "SW": "SW",
     "SX": "SW", "SXE": "SW", "SXL": "SW", "SXW": "SW",
-    "B": "FDI", "BA": "FDI", "BB": "FDI", "BG": "FDI", "BL": "AT",
+    "B": "FDI", "BA": "FDI", "BB": "FDI", "BG": "FDI", "BL": "SW",
     "BM": "FDI", "BP": "FDI", "FD": "FDI", "FDC": "FDC", "FDI": "FDI",
     "H": "HWI", "HM": "HWI", "HWI": "HWI", "HWC": "HWC", "HW": "HWI",
     "C": "CW", "CW": "CW", "YC": "CW",

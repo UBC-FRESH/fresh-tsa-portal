@@ -92,8 +92,10 @@ def import_built(
 
     link = ws4_root / "build" / "compiled-full"
     link.parent.mkdir(parents=True, exist_ok=True)
-    if link.is_symlink() or link.exists():
+    if link.is_symlink() or link.is_file():
         link.unlink()
+    elif link.is_dir():
+        shutil.rmtree(link)
     link.symlink_to(dataset)
 
     fhops_fragments = fragments.groupby("block_id", as_index=False)["area_ha"].sum().rename(

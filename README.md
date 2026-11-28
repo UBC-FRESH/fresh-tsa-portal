@@ -10,7 +10,7 @@ Each TSA gets:
 - a 100-year even-flow harvest schedule and a FHOPS first-period pilot;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
-This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. All 37 TSAs use full WS4 datasets: ten from the lab archive (TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48) and 27 built at full VRI scale through FEMIC, VDYP, TIPSY, Patchworks, and WS4 (TSA 01–05, 07, 09–15, 17, 18, 20, 22, 23, 25, 26, 30, 31, 38, 39, 43, 44, 45).
+This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. All 37 TSAs use full WS4 datasets: seven from the lab archive (TSA 08, 16, 27, 40, 41, 46, 47) and 30 built at full VRI scale through FEMIC, VDYP, TIPSY, Patchworks, and WS4 (TSA 01–05, 07, 09–15, 17, 18, 20, 22–26, 29–31, 38, 39, 43–45, 48).
 
 ![Portal catalog](docs/screenshots/index.png)
 
@@ -20,12 +20,12 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 - Province AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
 - Full WS4: **37/37** — every TSA in the catalog.
-- Proxy THLB split: **27/37** — all new builds; the 10 archive instances retain their lab land base.
-- Even-flow optimized schedules: **37/37** at the current AAC, capped where the AAC exceeds modelled 100-year capacity.
+- Proxy THLB split: **30/37** — all new builds; the 7 archive instances retain their lab land base.
+- Even-flow optimized schedules: **37/37**; 7 are capped at the 70% inventory floor and TSA 26 is the only robust cap at the 50% floor.
 - Screening WS4: **0/37**.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
 - Routes: `/`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/qa`, `/docs`.
-- Maturity: full public-data builds, Proxy THLB on the new instances, and even-flow schedules. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
+- Maturity: full public-data builds, Proxy THLB on the new instances, and even-flow schedules with a published calibration audit. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
 
 ## Requirements
 
@@ -54,7 +54,8 @@ HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
 ./scripts/check_deployment.sh http://<host-ip>:8080
 ```
 
-See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging. Port 8000 is
+See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging, and
+`docs/CALIBRATION.md` for AAC-capacity findings. Port 8000 is
 occupied by JupyterHub in the shared development container; use 8080 or any free
 port there.
 
@@ -111,7 +112,7 @@ Full instances are either promoted from existing FEMIC/WS4 archive datasets with
 
 ## Limitations
 
-- The ten archive instances keep their lab land-base assumptions and do not have a Proxy THLB split.
+- The seven archive instances keep their lab land-base assumptions and do not have a Proxy THLB split.
 - The Proxy THLB is a strategic land base, not an operational operability model.
 - Harvest schedules are volume-paced even-flow, not spatially optimized openings or a full TSA timber supply analysis.
 - Species without a TIPSY table use documented proxies (for example `BL -> AT`); they can distort species-level volumes.
