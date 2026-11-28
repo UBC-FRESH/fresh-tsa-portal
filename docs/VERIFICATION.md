@@ -125,6 +125,36 @@ http://10.232.253.210:8080/calibration
 The portal is bound on `0.0.0.0:8080` and serves the DataLad consistent bundle.
 Port 8000 is occupied by JupyterHub in this environment.
 
+## Validation scope
+
+What is checked automatically:
+
+- **Dataset schema:** `ws4 validate` on all 37 compiled datasets.
+- **Simulation reconciliation:** every instance is re-simulated with its exact
+  schedule; harvest is read from `product.HarvestedVolume.managed.Total.CC` and
+  reconciled with the instance total and schedule summary.
+- **Schedule integrity:** block ids are unique, period counts and period lengths
+  are explicit, and harvest is checked against standing volume.
+- **Contract:** every portal page, GeoJSON endpoint, and FHOPS artifact is
+  exercised by `scripts/verify.py`.
+- **Calibration:** maximum 100-year even-flow is recomputed at 50% and 70%
+  managed-inventory floors and compared with the AAC (`scripts/calibration_audit.py`).
+- **QA flags:** volume per managed hectare, harvest/AAC ratio, final standing
+  change, managed fraction, and dataset validity (`scripts/qa_report.py`).
+- **DataLad:** `git annex fsck` and a clean `datalad status`.
+
+What is **not** independently validated:
+
+- Modelled volume against official TSA inventory, TSR yield tables, or ground
+  plots. TSA 26 Quesnel is the clearest example: the current AAC is 2.54M m3/yr
+  and the model caps at 1.67M m3/yr on a 402k ha Proxy THLB. That is a
+  calibration signal, not proof that the official AAC is wrong.
+- The Proxy THLB and species proxies are strategic approximations.
+- Harvest schedules are volume-paced even-flow, not spatially optimized.
+
+Portal harvest tables now report **volume per period** and **annualized volume**.
+A 10-year event of 16.7M m3 is 1.67M m3/yr, not a single-year harvest.
+
 ## Tests and lint
 
 ```bash
