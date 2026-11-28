@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 
-INSTANCES_DIR = Path(__file__).resolve().parents[1] / "instances"
+INSTANCES_DIR = Path(os.environ.get("TSA_INSTANCES_ROOT", Path(__file__).resolve().parents[1] / "instances"))
 pytestmark = pytest.mark.skipif(
     not (INSTANCES_DIR / "tsa-01" / "instance.json").exists(),
     reason="portal instances are not packaged in this checkout",
