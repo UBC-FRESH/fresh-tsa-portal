@@ -1,0 +1,118 @@
+{
+  "tsa_code": "11",
+  "generated_utc": "2026-11-28T22:43:44.346193+00:00",
+  "documents": {
+    "source": "TSR_2014/PDP_2015/11tspdp15_final.pdf",
+    "cycle": "TSR_2014",
+    "note": "2015 discussion paper Table 1 land base classification; 2016 AAC rationale confirms base-case THLB about 931,000 ha."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 2769436,
+      "snippet": "Total area 2,769,436 ha"
+    },
+    "aflb_ha": {
+      "ha": 1686363,
+      "snippet": "Total Crown managed forest land base 1,686,363 ha"
+    },
+    "thlb_ha": {
+      "ha": 931373,
+      "snippet": "Current timber harvesting land base 931,373 ha"
+    },
+    "thlb_share_of_aflb": 0.5525,
+    "thlb_share_of_tsa": 0.3363
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 931373.0,
+    "tsr_thlb_ha": 931373.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 1686363.0,
+    "tsr_aflb_ha": 1686363.0,
+    "input_area_ha": 2769436.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2014 discussion-paper Table 1 land base classification; two explicit aspatial aggregate deductions (overlapping category rows are not summed).",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2016 AAC rationale quotes the base-case THLB as about 931,000 ha; the exact discussion-paper table value 931,373 ha is used. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 1422150.159,
+    "thlb_ha": 931373.0,
+    "nthlb_ha": 490777.159,
+    "thlb_share": 0.654905,
+    "rows": 226352,
+    "au_count": 60,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 60 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 226352,
+    "fragments": 452704,
+    "aflb_ha": 1422150.16,
+    "managed_area_ha": 931373.0,
+    "managed_fraction": 0.6549,
+    "nthlb_ha": 490777.159,
+    "standing_volume_m3": 734900715.558,
+    "harvested_total_m3": 212268920.073,
+    "harvest_target_m3_per_year": 2100000.0,
+    "max_sustainable_m3_per_year": 5115103.132,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=931,373.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 931373.0,
+    "official_thlb_ha": 931373,
+    "proxy_thlb_ha": 779250.71,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 500395.02
+  },
+  "aac": {
+    "value": 2100000,
+    "label": "Current AAC",
+    "snippet": "TSA 11 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 2100000,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2014 discussion paper Table 1 land base classification",
+    "TSR 2016 AAC rationale land base contributing to timber harvesting",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_KAMLOOPS.md"
+}
