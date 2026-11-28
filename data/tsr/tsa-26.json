@@ -84,19 +84,19 @@
     "source": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf"
   },
   "instance": {
-    "instance_modelled_area_ha": 402275.76,
+    "instance_modelled_area_ha": 1020086.286,
     "official_thlb_ha": 1020699,
     "proxy_thlb_ha": 728395.01,
-    "modelled_over_official_thlb": 0.3941,
+    "modelled_over_official_thlb": 0.9994,
     "proxy_over_official_thlb": 0.7136,
-    "modelled_over_proxy_thlb": 0.5523,
+    "modelled_over_proxy_thlb": 1.4005,
     "instance_aac_m3": 2537081,
-    "instance_max_sustainable_m3_per_year": 1699545.267,
-    "instance_harvest_target_m3_per_year": 1665554.361,
-    "instance_target_capped": true,
+    "instance_max_sustainable_m3_per_year": 4604591.811,
+    "instance_harvest_target_m3_per_year": 2537081.0,
+    "instance_target_capped": false,
     "current_aac_m3": 2537081,
     "current_aac_effective_date": "2024-09-01",
-    "instance_thlb_shortfall_ha": 618423.2,
+    "instance_thlb_shortfall_ha": 612.714,
     "reconstructed_thlb_ha": 1020086.286,
     "reconstructed_over_official_thlb": 0.9994,
     "reconstructed_shortfall_ha": 612.714
@@ -109,9 +109,9 @@
     "thlb_inside_all_productive_forest_ha": 690900,
     "thlb_inside_age30_plus_ha": 440333,
     "thlb_inside_age30_ba5_vol1_ha": 415566,
-    "instance_managed_ha": 402276,
-    "instance_over_official_thlb": 0.3941,
-    "conclusion": "The reconstructed TSR THLB is 1,020,086 ha, within 613 ha (-0.06%) of the official 1,020,699 ha. The remaining delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary. Every TSR Table 2 row is applied explicitly; the earlier 402k modelled area was an integration loss, not the THLB definition.",
+    "instance_managed_ha": 1020086.286,
+    "instance_over_official_thlb": 0.9994,
+    "conclusion": "The reconstructed TSR THLB is 1,020,086 ha, within 613 ha (-0.06%) of the official 1,020,699 ha. The remaining delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary. The WS4 instance has been rebuilt on this universe: managed area 1,020,086 ha, NTHLB 354,913 ha, and a feasible 100-year volume-paced schedule at the current AAC.",
     "sources": [
       "TSR 2015 AAC Rationale, page 15: THLB 1 020 699 ha",
       "Proxy THLB man_unit=Quesnel TSA, sum(area x pthlb_fact)",
@@ -122,9 +122,7 @@
     ]
   },
   "flags": [
-    "modelled fragment area is below 80% of the official TSR THLB",
-    "proxy THLB is below 80% of the official TSR THLB",
-    "instance harvest target is capped"
+    "greedy schedule is feasible but not an optimized WS4 schedule"
   ],
   "reconstructed_thlb": {
     "generated_utc": "2026-11-28T19:02:36.236118+00:00",
@@ -175,5 +173,23 @@
     "output_feather": "tsa26-tsr-instance/output/tsa26_model_universe.feather",
     "summary_path": "tsa26-tsr-instance/output/tsa26_model_universe_summary.json",
     "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe. This is the proportional THLB interpretation, not a binary fragment split."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 204114,
+    "fragments": 408228,
+    "aflb_ha": 1374999.29,
+    "managed_area_ha": 1020086.29,
+    "managed_fraction": 0.7419,
+    "nthlb_ha": 354913.0,
+    "standing_volume_m3": 384673464.628,
+    "harvested_total_m3": 253736099.38,
+    "harvest_target_m3_per_year": 2537081.0,
+    "max_sustainable_m3_per_year": 4604591.811,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=1,020,086.29."
   }
 }

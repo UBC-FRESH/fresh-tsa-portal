@@ -78,15 +78,24 @@ Artifacts:
 
 ## Instance comparison
 
-- Instance modelled managed area: **402,275.76 ha**
+Reconstructed WS4 instance:
+
+- Modelled managed area: **1,020,086.29 ha**
 - Official TSR THLB: **1,020,699 ha**
+- Modelled area / official THLB: **99.94%**
+- NTHLB: **354,913 ha**
+- Instance max 100-year harvest: **4,604,591.811 m3/yr**
+- Instance target: **2,537,081 m3/yr**
+- Target capped: **False**
+- Schedule: 81,678 blocks, feasible 100-year volume-paced even flow (greedy, not metaheuristic-optimized)
+
+Legacy Proxy THLB comparison, before the rebuild:
+
+- Legacy instance managed area: **402,275.76 ha**
 - Proxy THLB: **728,395.01 ha**
-- Modelled area / official THLB: **39.4%**
+- Legacy modelled area / official THLB: **39.4%**
 - Proxy THLB / official THLB: **71.4%**
-- Official THLB shortfall against modelled area: **618,423.2 ha**
-- Instance max 100-year harvest: **1,699,545.267 m3/yr**
-- Instance target: **1,665,554.361 m3/yr**
-- Target capped: **True**
+- Legacy THLB shortfall: **618,423.2 ha**
 
 ## Modelled area vs THLB
 
@@ -95,7 +104,7 @@ Artifacts:
 - Proxy THLB inside all productive forest: **690,900 ha**
 - Proxy THLB inside age >= 30 forest: **440,333 ha**
 - Proxy THLB inside age >= 30 + BA >= 5 + live volume >= 1: **415,566 ha**
-- Instance modelled managed area: **402,276 ha**
+- Legacy instance modelled managed area (before rebuild): **402,276 ha**
 
 The checkpoint-2 age/BA/volume filters are **not THLB netdown steps**.
 FEMIC's `initialize_aflb_land_base_records` docstring calls them
@@ -106,8 +115,9 @@ not a THLB estimate.
 
 The reconstructed result confirms the diagnosis: the official THLB is
 reproducible to within 0.06% once the TSR Table 2 ladder is applied to a
-boundary-clipped GLB. The remaining 402k modelled area is therefore an
-integration loss in the instance model, not a different THLB definition.
+boundary-clipped GLB. The old 402k modelled area was an integration loss in
+the instance model, not a different THLB definition. The rebuilt WS4 instance
+now reports **1,020,086.29 ha managed** and **354,913 ha NTHLB**.
 
 ## Flags
 
