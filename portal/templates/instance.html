@@ -15,7 +15,7 @@
   <div class="metric"><span>Gross TSA area</span><strong>{{ "{:,.0f}".format(row.area_ha) }} ha</strong></div>
   <div class="metric"><span>Current AAC</span><strong>{{ "{:,.0f}".format(row.aac_m3) }} m³/yr</strong></div>
   <div class="metric"><span>WS4 blocks</span><strong>{{ "{:,}".format(instance.grid.blocks) }}</strong></div>
-  <div class="metric"><span>Scheduled volume</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
+  <div class="metric"><span>Scheduled volume (100 yr)</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
 </div>
 {% if instance.ws4.optimized %}
 <div class="grid-4">
@@ -68,7 +68,7 @@
     <div class="kv">
       <span>Standing volume</span><span>{{ "{:,.0f}".format(instance.ws4.standing_volume_m3) }} m³</span>
       <span>Scheduled blocks</span><span>{{ instance.ws4.scheduled_blocks }}</span>
-      <span>Scheduled volume</span><span>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</span>
+      <span>Scheduled volume (100 yr)</span><span>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</span>
       <span>WS4 harvested total</span><span>{{ "{:,.0f}".format(ws4_summary.get("harvested_total_m3", 0)) }} m³</span>
     </div>
     {% if harvest %}
@@ -79,21 +79,38 @@
            style="height: {{ (100 * item.volume_m3 / maxv)|round(1) }}%"></div>
       {% endfor %}
     </div>
-    <div class="chart-label"><span>first harvest event</span><span>{{ harvest|length }} events over 100 years</span><span>last event</span></div>
+    <div class="chart-label"><span>first harvest period</span><span>{{ harvest|length }} periods × {{ harvest_period_years }} years</span><span>last period</span></div>
     {% endif %}
-    <h3>Harvest events</h3>
+    <h3>Harvest by period</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Offset (yr)</th><th class="num">Volume (m³)</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Period start (yr)</th>
+            <th class="num">Period length (yr)</th>
+            <th class="num">Volume per period (m³)</th>
+            <th class="num">Annualized (m³/yr)</th>
+          </tr>
+        </thead>
         <tbody>
           {% for item in harvest[:24] %}
-          <tr><td class="mono">{{ item.offset }}</td><td class="num">{{ "{:,.0f}".format(item.volume_m3) }}</td></tr>
+          <tr>
+            <td class="mono">{{ item.offset }}</td>
+            <td class="num">{{ item.period_years }}</td>
+            <td class="num">{{ "{:,.0f}".format(item.volume_m3) }}</td>
+            <td class="num">{{ "{:,.0f}".format(item.annual_m3) }}</td>
+          </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+    <p class="muted">
+      Volumes are per {{ harvest_period_years }}-year period. The annualized average
+      is {{ "{:,.0f}".format(harvest_annual_total_m3) }} m³/yr, to compare with the
+      current AAC. The full series is in the WS4 account values.
+    </p>
     {% if harvest|length > 24 %}
-    <p style="font-size:12px;">Showing the first 24 of {{ harvest|length }} harvest events. The full series is in the WS4 account values.</p>
+    <p style="font-size:12px;">Showing the first 24 of {{ harvest|length }} periods.</p>
     {% endif %}
   </div>
 

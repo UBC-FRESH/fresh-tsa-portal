@@ -142,3 +142,12 @@ def test_calibration_page_and_api() -> None:
     assert api.status_code == 200
     payload = api.json()
     assert payload["summary"]["instances"] == 37
+
+
+def test_harvest_periods_are_labelled() -> None:
+    client = TestClient(app)
+    page = client.get("/tsa/tsa-26")
+    assert page.status_code == 200
+    assert "Volume per period" in page.text
+    assert "Annualized" in page.text
+    assert "per 10-year period" in page.text

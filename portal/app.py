@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 from pathlib import Path
@@ -122,13 +123,33 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
             ws4_summary = json.loads(summary_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             ws4_summary = {}
+    harvest = ws4_summary.get("harvested_by_offset", [])
+    period_years = 1
+    if len(harvest) >= 2:
+        offsets = [int(item["offset"]) for item in harvest]
+        diffs = [b - a for a, b in itertools.pairwise(offsets) if b > a]
+        period_years = min(diffs) if diffs else 1
+    harvest_periods = [
+        {
+            **item,
+            "period_years": period_years,
+            "annual_m3": round(float(item["volume_m3"]) / period_years, 3),
+        }
+        for item in harvest
+    ]
     context = {
         "request": request,
         "catalog": catalog,
         "row": row,
         "instance": instance,
         "ws4_summary": ws4_summary,
-        "harvest": ws4_summary.get("harvested_by_offset", []),
+        "harvest": harvest_periods,
+        "harvest_period_years": period_years,
+        "harvest_annual_total_m3": round(
+            float(ws4_summary.get("harvested_total_m3", 0.0))
+            / max(1, period_years * len(harvest_periods)),
+            3,
+        ),
     }
     return TEMPLATES.TemplateResponse(request, "instance.html", context)
 
