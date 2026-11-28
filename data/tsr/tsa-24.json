@@ -1,0 +1,125 @@
+{
+  "tsa_code": "24",
+  "generated_utc": "2026-11-28T21:55:35.565794+00:00",
+  "documents": {
+    "source": "TSR_2015/Discussion_Paper/24tspdp16_final.pdf",
+    "cycle": "TSR_2015",
+    "note": "Table 3 land base netdown, PDF page 11."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 7965496,
+      "page": 11,
+      "snippet": "Gross Timber Supply Area 7,965,496"
+    },
+    "cfmlb_ha": {
+      "ha": 5096789,
+      "page": 11,
+      "snippet": "Crown Forest Management Land Base 5,096,789"
+    },
+    "aflb_ha": {
+      "ha": 4762224,
+      "page": 11,
+      "snippet": "Management Land Base 4,762,224"
+    },
+    "thlb_ha": {
+      "ha": 3070301,
+      "page": 11,
+      "snippet": "Current Timber Harvesting Land Base 3,070,301"
+    },
+    "thlb_share_of_aflb": 0.64464,
+    "thlb_share_of_tsa": 0.3854
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 3070301.0,
+    "tsr_thlb_ha": 3070301.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 4762224.0,
+    "tsr_aflb_ha": 4762224.0,
+    "input_area_ha": 7965496.0,
+    "step_count": 17,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 12,
+      "applied_noop": 5
+    },
+    "method": "TSR 2015 Discussion Paper Table 3; explicit aspatial deductions with the TSR net-area-removed targets.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 694k-polygon raw VRI geometry was not tractable for the aspatial lane; the audit uses a TSA-boundary GLB and the model universe is the existing compiled management land base with a proportional TSR retention (3,070,301 / 4,762,814.6)."
+  },
+  "model_universe": {
+    "aflb_ha": 4762814.608,
+    "thlb_ha": 3070301.0,
+    "nthlb_ha": 1692513.608,
+    "thlb_share": 0.64464,
+    "rows": 731354,
+    "au_count": 19,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 19 AU tracks."
+    },
+    "note": "Raw VRI geometry was not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 731354,
+    "fragments": 1462708,
+    "aflb_ha": 4762814.61,
+    "managed_area_ha": 3070301.0,
+    "managed_fraction": 0.6446,
+    "nthlb_ha": 1692513.608,
+    "standing_volume_m3": 1911500639.409,
+    "harvested_total_m3": 691781523.84,
+    "harvest_target_m3_per_year": 6917231.0,
+    "max_sustainable_m3_per_year": 12504717.646,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=3,070,301.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 3070301.0,
+    "official_thlb_ha": 3070301,
+    "proxy_thlb_ha": 2534312.78,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 1760415.66
+  },
+  "aac": {
+    "value": 6917231,
+    "label": "Current AAC",
+    "snippet": "TSA 24 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 6917231,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2015 Discussion Paper Table 3, PDF page 11",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_PRINCEGEORGE.md"
+}
