@@ -1,0 +1,123 @@
+{
+  "tsa_code": "27",
+  "generated_utc": "2026-11-28T20:38:03.713767+00:00",
+  "documents": {
+    "prepared_table": "metadata/tsr/tsa27_thlb_netdown_table14_2022.csv",
+    "cycle": "TSR_2022",
+    "note": "TSA 27 2022 Table 14 prepared land-base table."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 758502,
+      "snippet": "Gross land base 758,502 ha (2022 Table 14)"
+    },
+    "aflb_ha": {
+      "ha": 216217,
+      "snippet": "Analysis forest land base 216,217 ha"
+    },
+    "lhlb_ha": {
+      "ha": 137726,
+      "snippet": "Total legally harvestable land base 137,726 ha"
+    },
+    "thlb_ha": {
+      "ha": 51454,
+      "snippet": "Timber harvesting land base (preliminary) 51,454 ha"
+    },
+    "thlb_share_of_aflb": 0.238
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 51454.0,
+    "tsr_thlb_ha": 51454.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 216217.0,
+    "tsr_aflb_ha": 216217.0,
+    "input_area_ha": 758502.0,
+    "step_count": 13,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "checkpoint1_raw_glb_initialization",
+    "outcome_counts": {
+      "applied": 8,
+      "applied_noop": 5
+    },
+    "method": "TSR 2022 Table 14; explicit aspatial deductions with the TSR net-area-removed targets.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2022 THLB is preliminary; future reductions below it are TBD in the TSR. The 19,707.3 ha VRI coverage residual is scaled to the gross target."
+  },
+  "model_universe": {
+    "aflb_ha": 216217.0,
+    "thlb_ha": 51454.0,
+    "nthlb_ha": 164763.0,
+    "thlb_share": 0.237974,
+    "rows": 53380,
+    "au_count": 21,
+    "stratum_count": 116,
+    "matched_stratum_count": 7,
+    "missing_site_index_rows": 7680,
+    "missing_site_index_area_ha": 59706.616,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "untreated_curve_id": 53380,
+      "treated_curve_id": 53380,
+      "unmanaged_curve_id": 53380,
+      "managed_curve_id": 53380
+    },
+    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 53380,
+    "fragments": 106760,
+    "aflb_ha": 216217.0,
+    "managed_area_ha": 51454.0,
+    "managed_fraction": 0.238,
+    "nthlb_ha": 164763.0,
+    "standing_volume_m3": 50242627.093,
+    "harvested_total_m3": 22515450.204,
+    "harvest_target_m3_per_year": 225000.0,
+    "max_sustainable_m3_per_year": 291784.143,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=51,454.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 51454.0,
+    "official_thlb_ha": 51454,
+    "proxy_thlb_ha": 85653.44,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 70090.52
+  },
+  "aac": {
+    "value": 225000,
+    "label": "Current AAC",
+    "snippet": "TSA 27 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 225000,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2022 Table 14 prepared land-base table",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_REVELSTOKE.md"
+}
