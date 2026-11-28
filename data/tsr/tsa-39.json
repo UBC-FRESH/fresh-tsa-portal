@@ -1,0 +1,117 @@
+{
+  "tsa_code": "39",
+  "generated_utc": "2026-11-28T23:18:20.135363+00:00",
+  "documents": {
+    "source": "TSR_2012/AAC_Rationale/39tsra12.pdf",
+    "cycle": "TSR_2012",
+    "note": "2012 AAC rationale aggregate land-base statements; long-term THLB 222,894 ha."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1560926,
+      "snippet": "Total TSA area 1,560,926 ha"
+    },
+    "aflb_ha": {
+      "ha": 425863,
+      "snippet": "Productive Crown forest land base 425,863 ha"
+    },
+    "thlb_ha": {
+      "ha": 222894,
+      "snippet": "Long-term THLB 222,894 ha"
+    },
+    "thlb_share_of_aflb": 0.5234,
+    "thlb_share_of_tsa": 0.1428
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 222894.0,
+    "tsr_thlb_ha": 222894.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 425863.0,
+    "tsr_aflb_ha": 425863.0,
+    "input_area_ha": 1560926.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2012 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The rationale calls 222,894 ha the long-term THLB; it is the base-case land base used for the harvest forecast. The TSR analysis area is 1,560,926 ha; the administrative FADM boundary in this instance is larger because the layer includes multiple boundary versions. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 640429.86,
+    "thlb_ha": 222894.0,
+    "nthlb_ha": 417535.86,
+    "thlb_share": 0.348038,
+    "rows": 91119,
+    "au_count": 30,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 30 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 91119,
+    "fragments": 182238,
+    "aflb_ha": 640429.86,
+    "managed_area_ha": 222894.0,
+    "managed_fraction": 0.348,
+    "nthlb_ha": 417535.86,
+    "standing_volume_m3": 396925560.62,
+    "harvested_total_m3": 105040992.32,
+    "harvest_target_m3_per_year": 1050000.0,
+    "max_sustainable_m3_per_year": 1810318.405,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=222,894.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 222894.0,
+    "official_thlb_ha": 222894,
+    "proxy_thlb_ha": 203428.39,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 176138.02
+  },
+  "aac": {
+    "value": 1050000,
+    "label": "Current AAC",
+    "snippet": "TSA 39 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 1050000,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2012 AAC rationale: total TSA, productive Crown forest and long-term THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_SUNSHINECOAST.md"
+}
