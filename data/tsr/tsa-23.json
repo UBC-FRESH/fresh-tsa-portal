@@ -1,0 +1,120 @@
+{
+  "tsa_code": "23",
+  "generated_utc": "2026-11-28T20:49:45.470881+00:00",
+  "documents": {
+    "source": "TSR_2012/Rationale/23ts13ra.pdf",
+    "cycle": "TSR_2012",
+    "note": "2012 AAC rationale aggregate land-base statements."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1237626,
+      "snippet": "Total area of the 100 Mile House TSA 1,237,626 ha"
+    },
+    "aflb_ha": {
+      "ha": 839789,
+      "snippet": "Forested Crown land, parks and protected areas 839,789 ha"
+    },
+    "thlb_ha": {
+      "ha": 670372,
+      "snippet": "Available for timber harvesting 670,372 ha"
+    },
+    "thlb_share_of_aflb": 0.7983,
+    "thlb_share_of_tsa": 0.5416
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 670372.0,
+    "tsr_thlb_ha": 670372.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 839789.0,
+    "tsr_aflb_ha": 839789.0,
+    "input_area_ha": 1237626.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "checkpoint1_raw_glb_initialization",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2012 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2012 TSR publishes aggregate milestones, not a net-area table. The 14,077.3 ha VRI coverage residual is scaled to the total TSA target."
+  },
+  "model_universe": {
+    "aflb_ha": 839789.0,
+    "thlb_ha": 670372.0,
+    "nthlb_ha": 169417.0,
+    "thlb_share": 0.798262,
+    "rows": 136401,
+    "au_count": 45,
+    "stratum_count": 284,
+    "matched_stratum_count": 15,
+    "missing_site_index_rows": 10091,
+    "missing_site_index_area_ha": 76279.846,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "untreated_curve_id": 136401,
+      "treated_curve_id": 136401,
+      "unmanaged_curve_id": 136401,
+      "managed_curve_id": 136401
+    },
+    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 136401,
+    "fragments": 272802,
+    "aflb_ha": 839789.0,
+    "managed_area_ha": 670372.0,
+    "managed_fraction": 0.7983,
+    "nthlb_ha": 169417.0,
+    "standing_volume_m3": 269215456.663,
+    "harvested_total_m3": 96855117.863,
+    "harvest_target_m3_per_year": 967805.0,
+    "max_sustainable_m3_per_year": 3202277.037,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=670,372.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 670372.0,
+    "official_thlb_ha": 670372,
+    "proxy_thlb_ha": 494293.07,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 299886.56
+  },
+  "aac": {
+    "value": 967805,
+    "label": "Current AAC",
+    "snippet": "TSA 23 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 967805,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2012 AAC rationale: total TSA, forested Crown and THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_100MILEHOUSE.md"
+}
