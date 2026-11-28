@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -30,7 +31,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
-INSTANCES = ROOT / "instances"
+INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_screening_instance import _write_fhops
@@ -299,8 +300,10 @@ def promote(slug: str) -> dict[str, object]:
     # The full dataset is not copied; record its provenance and link a stable path.
     link = root / "ws4" / "build" / "compiled-full"
     link.parent.mkdir(parents=True, exist_ok=True)
-    if link.is_symlink() or link.exists():
+    if link.is_symlink() or link.is_file():
         link.unlink()
+    elif link.is_dir():
+        shutil.rmtree(link)
     link.symlink_to(dataset.resolve())
 
     fragments = pd.read_parquet(dataset / "fragments.parquet")

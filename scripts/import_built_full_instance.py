@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from datetime import UTC, datetime
@@ -19,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCES = ROOT / "instances"
+INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_screening_instance import _write_fhops

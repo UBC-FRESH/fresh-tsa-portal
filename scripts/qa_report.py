@@ -10,13 +10,14 @@ for reviewers.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCES = ROOT / "instances"
+INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 OUT_JSON = ROOT / "data" / "qa_report.json"
 OUT_MD = ROOT / "docs" / "QA.md"
 

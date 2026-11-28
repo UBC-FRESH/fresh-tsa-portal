@@ -3,6 +3,11 @@
 The portal is a FastAPI application with static templates and file-backed
 instance data. There is no database and no write path at runtime.
 
+The consistent 37-instance bundle is the DataLad dataset at
+`../tsa-instances-consistent`. Point the portal at it with
+`TSA_INSTANCES_ROOT`; the repository's `instances/` preserves the original
+archive instances.
+
 ## Local
 
 ```bash
@@ -58,6 +63,9 @@ docker compose up --build
 # http://127.0.0.1:8000/
 ```
 
+The compose file mounts `../tsa-instances-consistent` read-only and sets
+`TSA_INSTANCES_ROOT` inside the container.
+
 Production compose should put the service behind a reverse proxy with TLS and
 cache the static assets. The health endpoint is `/api/health`; the QA report is
 `/api/qa`.
@@ -86,9 +94,10 @@ Instances are file-backed and can be large (about 1.3 GB for all 37 TSAs).
 Build a release artifact with checksums:
 
 ```bash
-python scripts/package_instances.py
-# dist/instances-YYYYMMDD.tar.gz
-# dist/instances-YYYYMMDD.manifest.json
+TSA_INSTANCES_ROOT=/srv/shared-data/gep/ws4/tsa-instances-consistent \
+  python scripts/package_instances.py --out dist/instances-consistent-YYYYMMDD.tar.gz
+# dist/instances-consistent-YYYYMMDD.tar.gz
+# dist/instances-consistent-YYYYMMDD.tar.manifest.json
 ```
 
 Unpack it at the repository root before starting the service. The archive

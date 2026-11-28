@@ -11,6 +11,7 @@ Group=portal
 WorkingDirectory=/opt/fresh-tsa-portal
 Environment=HOST=0.0.0.0
 Environment=PORT=8080
+Environment=TSA_INSTANCES_ROOT=/opt/tsa-instances-consistent
 ExecStart=/opt/fresh-tsa-portal/.venv/bin/python -m uvicorn portal.app:app --host ${HOST} --port ${PORT} --proxy-headers
 Restart=on-failure
 RestartSec=3
@@ -19,6 +20,7 @@ PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 ReadOnlyPaths=/opt/fresh-tsa-portal/instances
+ReadOnlyPaths=/opt/tsa-instances-consistent
 ReadOnlyPaths=/opt/fresh-tsa-portal/data
 
 [Install]

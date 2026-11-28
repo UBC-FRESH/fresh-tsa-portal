@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +16,7 @@ from starlette.requests import Request
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog" / "tsa_catalog.json"
 BOUNDARIES_PATH = ROOT / "data" / "catalog" / "tsa_boundaries.geojson"
-INSTANCES_ROOT = ROOT / "instances"
+INSTANCES_ROOT = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 TEMPLATES = Jinja2Templates(directory=str(ROOT / "portal" / "templates"))
 
 app = FastAPI(

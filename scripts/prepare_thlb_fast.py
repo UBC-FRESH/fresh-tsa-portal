@@ -76,7 +76,9 @@ def main(argv: list[str] | None = None) -> int:
     frame = gpd.read_file(tmp, layer="thlb").to_crs("EPSG:3005")
     frame = frame[frame["pthlb_fact"].fillna(0) > 0].copy()
     if "man_unit" in frame.columns:
-        frame = frame[frame["man_unit"].astype(str) == man_unit].copy()
+        frame = frame[
+            frame["man_unit"].astype(str).str.casefold() == man_unit.casefold()
+        ].copy()
     frame = frame[["pthlb_fact", "man_unit", "geometry"]]
     if frame.empty:
         raise SystemExit(f"No THLB candidates for {man_unit} in {slug}")

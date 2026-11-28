@@ -10,6 +10,7 @@ policy floor used by the portal schedules.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCES = ROOT / "instances"
+INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 OUT_JSON = ROOT / "data" / "calibration_report.json"
 OUT_MD = ROOT / "docs" / "CALIBRATION.md"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -270,6 +271,8 @@ def main() -> int:
         "  TSA 29 and 48 capacities more than doubled.",
         "- TSA 26 is the only robust cap in the current audit. Its AAC is 2.54M m3/yr",
         "  against a 1.70M m3/yr max at the 70% inventory floor.",
+        "- All 37 consistent instances now use the Proxy THLB. The original archive",
+        "  instances remain preserved separately in the portal repository.",
         "- Remaining proxy pairs (`SX -> SW`, `FD -> FDI`, `HW -> HWI`) are",
         "  same-genus or close proxies; `BA -> FDI` and `YC -> CW` remain review items.",
         "",
@@ -279,7 +282,6 @@ def main() -> int:
         "- Rebuild the remaining archive instances (08, 16, 27, 40, 41, 46, 47) on",
         "  full VRI with the Proxy THLB for consistent land-base treatment.",
         "- Obtain local TIPSY tables for subalpine fir and amabilis fir.",
-        "- Apply the Proxy THLB to the seven remaining archive instances.",
         "- Compare modelled standing volume with published TSA inventory and TSR",
         "  volume summaries; the current audit is internal-consistency based.",
         "",

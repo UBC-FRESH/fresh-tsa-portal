@@ -6,12 +6,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCES = ROOT / "instances"
+INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 
 
 def _sha256(path: Path) -> str:
@@ -36,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
 
     with tarfile.open(out, "w:gz", compresslevel=6) as archive:
         for instance in paths:
-            archive.add(instance.parent, arcname=str(instance.parent.relative_to(ROOT)))
+            archive.add(instance.parent, arcname=str(instance.parent.relative_to(INSTANCES)))
 
     manifest = {
         "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),

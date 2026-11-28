@@ -85,7 +85,7 @@ The hard part of a BC-scale portal is not one model. It is the **repeatable cont
 
 ## Full-instance promotion
 
-`scripts/promote_full_instances.py` imports the remaining lab-archive WS4 datasets for TSA 08, 16, 27, 40, 41, 46, and 47. TSA 24, 29, and 48 were rebuilt from full VRI during the calibration pass. `scripts/build_full_batch.py` builds new full-scale VRI instances. `scripts/promote_thlb_optimized_batch.py` then applies the fast Proxy THLB split and builds an even-flow schedule for all 30 new instances.
+`scripts/promote_full_instances.py` imports the remaining lab-archive WS4 datasets for TSA 08, 16, 27, 40, 41, 46, and 47. TSA 24, 29, and 48 were rebuilt from full VRI during the calibration pass. `scripts/build_full_batch.py` builds new full-scale VRI instances. `scripts/promote_thlb_optimized_batch.py` then applies the fast Proxy THLB split and builds an even-flow schedule for all consistent instances.
 
 For each full instance it:
 
@@ -96,14 +96,14 @@ For each full instance it:
 - builds a FHOPS first-period pilot from the full block table;
 - writes the same `instance.json` contract, with `model_status: "full"`.
 
-The full-tier harvest series is an **even-flow schedule**, not a spatial optimization or AAC decision. The 30 new builds use the Proxy THLB; the 7 archive datasets retain their lab land base. See `docs/FULL_PIPELINE.md` for the build path and `docs/QA.md` for flags.
+The full-tier harvest series is an **even-flow schedule**, not a spatial optimization or AAC decision. The 37-instance consistent bundle uses the Proxy THLB; the original archive instances are preserved separately. See `docs/FULL_PIPELINE.md` for the build path and `docs/QA.md` for flags.
 
 ## Maturity ladder
 
 | Tier | Inventory | Yield | Schedule | FHOPS | Status |
 |---|---|---|---|---|---|
 | 0 | none | generic | volume-paced | pilot | 0 screening instances |
-| 1 | full VRI | VDYP + TIPSY | even-flow at AAC | pilot | 30 new builds with Proxy THLB |
+| 1 | full VRI | VDYP + TIPSY | even-flow at AAC | pilot | 37 consistent builds with Proxy THLB |
 | 2 | FEMIC | VDYP + TIPSY | even-flow at AAC | pilot | 37 full; 7 capped at 70% floor |
 | 3 | FEMIC + TSR | local + scenarios | optimized spatial AAC | multi-year | future work |
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -24,6 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+INSTANCES_ROOT = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
 BUILD_ROOT = ROOT / "full-builds"
 CATALOG = ROOT / "data" / "catalog" / "tsa_catalog.json"
 
@@ -49,7 +51,7 @@ def _run(cmd: list[str], *, cwd: Path, log: Path) -> None:
 
 
 def _instance(slug: str) -> dict[str, object]:
-    return json.loads((ROOT / "instances" / slug / "instance.json").read_text())
+    return json.loads((INSTANCES_ROOT / slug / "instance.json").read_text())
 
 
 def _is_local_full(slug: str) -> bool:

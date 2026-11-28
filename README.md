@@ -10,7 +10,7 @@ Each TSA gets:
 - a 100-year even-flow harvest schedule and a FHOPS first-period pilot;
 - a portal page with maps, volume summaries, model files, and explicit limits.
 
-This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. All 37 TSAs use full WS4 datasets: seven from the lab archive (TSA 08, 16, 27, 40, 41, 46, 47) and 30 built at full VRI scale through FEMIC, VDYP, TIPSY, Patchworks, and WS4 (TSA 01–05, 07, 09–15, 17, 18, 20, 22–26, 29–31, 38, 39, 43–45, 48).
+This is a **full-coverage research portal**, not a calibrated TSA timber supply analysis. The consistent **DataLad bundle** contains all 37 TSAs built through FEMIC, VDYP, TIPSY, Patchworks, WS4, and the Proxy THLB. The original lab-archive instances remain preserved in this repository for provenance.
 
 ![Portal catalog](docs/screenshots/index.png)
 
@@ -20,12 +20,13 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 - Province AAC represented: **44,372,144 m³/yr**.
 - Model instances: **37/37** WS4 + FHOPS builds.
 - Full WS4: **37/37** — every TSA in the catalog.
-- Proxy THLB split: **30/37** — all new builds; the 7 archive instances retain their lab land base.
-- Even-flow optimized schedules: **37/37**; 7 are capped at the 70% inventory floor and TSA 26 is the only robust cap at the 50% floor.
+- Consistent DataLad bundle: **37/37** full instances, **37/37** with Proxy THLB.
+- Original archive instances: **preserved** in `instances/` for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
+- Even-flow optimized schedules: **37/37**; 6 are capped at the 70% inventory floor and TSA 26 is the only robust cap at the 50% floor.
 - Screening WS4: **0/37**.
 - Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
 - Routes: `/`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/qa`, `/docs`.
-- Maturity: full public-data builds, Proxy THLB on the new instances, and even-flow schedules with a published calibration audit. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
+- Maturity: full public-data builds, Proxy THLB on all consistent instances, and even-flow schedules with a published calibration audit. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
 
 ## Requirements
 
@@ -65,6 +66,30 @@ To rebuild the instances from public data:
 make full    # full VRI -> FEMIC -> VDYP -> TIPSY -> Patchworks -> WS4
 make thlb    # Proxy THLB split + even-flow schedules
 make qa      # validate datasets and refresh the QA report
+```
+
+## Consistent DataLad bundle
+
+The 37 consistently built instances live in a separate DataLad dataset:
+
+```text
+../tsa-instances-consistent
+```
+
+It contains only `tsa-*/` instance directories, with large files in git-annex.
+The original archive instances in `instances/` are not modified by this bundle.
+
+```bash
+datalad install /srv/shared-data/gep/ws4/tsa-instances-consistent
+cd tsa-instances-consistent
+datalad get .
+```
+
+Serve the portal against the consistent bundle:
+
+```bash
+TSA_INSTANCES_ROOT=/srv/shared-data/gep/ws4/tsa-instances-consistent \
+  HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
 ```
 
 ## Design

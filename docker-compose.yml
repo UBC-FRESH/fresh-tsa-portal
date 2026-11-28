@@ -3,6 +3,8 @@ services:
     build: .
     ports:
       - "8000:8000"
+    environment:
+      TSA_INSTANCES_ROOT: /data/tsa-instances-consistent
     volumes:
-      - ./instances:/app/instances:ro
+      - ../tsa-instances-consistent:/data/tsa-instances-consistent:ro
     restart: unless-stopped

@@ -101,7 +101,7 @@ large northern TSAs practical.
 
 ## Proxy THLB and even-flow schedules
 
-The 30 new builds use a fast Proxy THLB split instead of the original polygon
+The consistent builds use a fast Proxy THLB split instead of the original polygon
 overlay:
 
 ```bash
@@ -132,8 +132,8 @@ python scripts/promote_thlb_optimized_batch.py --jobs 4
 ## Status
 
 - Full WS4 instances: **37/37**.
-- Proxy THLB split: **30/37** — all new builds; seven archive instances retain their
-  lab land-base assumptions.
+- Proxy THLB split: **37/37** in the consistent DataLad bundle. The original archive
+  instances are preserved separately.
 - Optimized even-flow schedules: **37/37** — volume-paced over 100 years with a
   70% managed-inventory floor. Seven are capped; TSA 26 is the only robust cap
   at the less conservative 50% floor. See `docs/CALIBRATION.md`.
