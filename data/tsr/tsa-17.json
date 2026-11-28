@@ -1,0 +1,117 @@
+{
+  "tsa_code": "17",
+  "generated_utc": "2026-11-28T22:52:49.023335+00:00",
+  "documents": {
+    "source": "TSR_2012/Rationale_2014/17tsra14.pdf",
+    "cycle": "TSR_2012",
+    "note": "2014 AAC rationale aggregate land-base statements; final base-case THLB 132,497 ha."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1458588,
+      "snippet": "Total area within outer boundary 1,458,588 ha"
+    },
+    "aflb_ha": {
+      "ha": 462280,
+      "snippet": "Crown forest management land base 462,280 ha"
+    },
+    "thlb_ha": {
+      "ha": 132497,
+      "snippet": "Base case THLB 132,497 ha"
+    },
+    "thlb_share_of_aflb": 0.2866,
+    "thlb_share_of_tsa": 0.0908
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 132497.0,
+    "tsr_thlb_ha": 132497.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 462280.0,
+    "tsr_aflb_ha": 462280.0,
+    "input_area_ha": 1458588.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2012 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2013 discussion paper showed a pre-decision THLB of 139,154 ha; the final rationale base case of 132,497 ha is used. The rationale notes the base case may underestimate THLB by about four percent after considering stand-level retention and other factors. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 528378.436,
+    "thlb_ha": 132497.0,
+    "nthlb_ha": 395881.436,
+    "thlb_share": 0.250762,
+    "rows": 53375,
+    "au_count": 24,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 24 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 53375,
+    "fragments": 106750,
+    "aflb_ha": 528378.44,
+    "managed_area_ha": 132497.0,
+    "managed_fraction": 0.2508,
+    "nthlb_ha": 395881.436,
+    "standing_volume_m3": 185266329.337,
+    "harvested_total_m3": 33859526.829,
+    "harvest_target_m3_per_year": 337574.0,
+    "max_sustainable_m3_per_year": 509438.215,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=132,497.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 132497.0,
+    "official_thlb_ha": 132497,
+    "proxy_thlb_ha": 147182.0,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 115993.66
+  },
+  "aac": {
+    "value": 337574,
+    "label": "Current AAC",
+    "snippet": "TSA 17 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 337574,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2012 AAC rationale: total TSA, CMFLB and base-case THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_ROBSONVALLEY.md"
+}
