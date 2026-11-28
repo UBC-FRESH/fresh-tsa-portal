@@ -1,0 +1,108 @@
+{
+  "tsa_code": "29",
+  "generated_utc": "2026-11-28T20:27:14.926914+00:00",
+  "documents": {
+    "data_package": "/srv/shared-data/gep/ws4/femic/reference/29ts_dpkg_2024.pdf",
+    "data_package_cycle": "TSR_2024",
+    "data_package_note": "TSR 2024 Data Package, Table 3, PDF page 24."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 4933635,
+      "page": 24,
+      "snippet": "Total TSA area 4,933,635"
+    },
+    "aflb_ha": {
+      "ha": 3098168,
+      "page": 24,
+      "snippet": "Analysis forest land base 3,098,168"
+    },
+    "thlb_subtotal_ha": {
+      "ha": 1682843,
+      "page": 24,
+      "snippet": "Timber harvesting land base 1,682,843"
+    },
+    "thlb_ha": {
+      "ha": 1660053,
+      "page": 24,
+      "snippet": "Long-term THLB 1,660,053"
+    },
+    "thlb_share_of_aflb": 0.5358,
+    "thlb_share_of_tsa": 0.3365
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 1660126.745,
+    "tsr_thlb_ha": 1660053.0,
+    "delta_ha": 73.745,
+    "delta_pct": 0.0044,
+    "aflb_ha": 3098241.745,
+    "tsr_aflb_ha": 3098168.0,
+    "input_area_ha": 4933708.745,
+    "step_count": 24,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "checkpoint1_raw_glb_initialization",
+    "outcome_counts": {
+      "applied": 20,
+      "applied_noop": 4
+    },
+    "method": "TSR 2024 Data Package Table 3; explicit aspatial deductions with the TSR net-area-removed targets.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The VRI coverage residual carries 100,497.8 ha; its geometry area adds 73.7 ha to the effective ladder."
+  },
+  "model_universe": {
+    "aflb_ha": 3098241.745,
+    "thlb_ha": 1660126.745,
+    "nthlb_ha": 1438115.0,
+    "thlb_share": 0.535829,
+    "rows": 329403,
+    "au_count": 68,
+    "stratum_count": 502,
+    "matched_stratum_count": 23,
+    "missing_site_index_rows": 34505,
+    "missing_site_index_area_ha": 618317.619,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "untreated_curve_id": 329403,
+      "treated_curve_id": 329403,
+      "unmanaged_curve_id": 329403,
+      "managed_curve_id": 329403
+    },
+    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 329403,
+    "fragments": 658806,
+    "aflb_ha": 3098241.745,
+    "managed_area_ha": 1660126.745,
+    "managed_fraction": 0.5358,
+    "nthlb_ha": 1438115.0,
+    "standing_volume_m3": 698694717.671,
+    "harvested_total_m3": 293811530.123,
+    "harvest_target_m3_per_year": 2937509.0,
+    "max_sustainable_m3_per_year": 7301974.633,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=1,660,126.75."
+  },
+  "instance": {
+    "official_thlb_ha": 1660053,
+    "reconstructed_thlb_ha": 1660126.745,
+    "reconstructed_over_official_thlb": 0.99996,
+    "reconstructed_shortfall_ha": -73.745,
+    "proxy_thlb_ha": 1652558.99,
+    "legacy_instance_managed_ha": 1017035.05
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2024 Data Package, Table 3, PDF page 24",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ]
+}
