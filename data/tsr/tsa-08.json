@@ -1,0 +1,117 @@
+{
+  "tsa_code": "08",
+  "generated_utc": "2026-11-28T22:24:35.507499+00:00",
+  "documents": {
+    "source": "TSR_2006/AAC_Rationale/08ts06ra.pdf",
+    "cycle": "TSR_2006",
+    "note": "2006 AAC rationale aggregate land-base statements; the 2016 data package has no final THLB aggregate."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 9860869,
+      "snippet": "TSA boundary 9,860,869 ha"
+    },
+    "aflb_ha": {
+      "ha": 5741212,
+      "snippet": "Productive Crown forested land base 5,741,212 ha"
+    },
+    "thlb_ha": {
+      "ha": 1432269,
+      "snippet": "Current THLB 1,432,269 ha"
+    },
+    "thlb_share_of_aflb": 0.2495,
+    "thlb_share_of_tsa": 0.1453
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 1432269.0,
+    "tsr_thlb_ha": 1432269.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 5741212.0,
+    "tsr_aflb_ha": 5741212.0,
+    "input_area_ha": 9860869.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2006 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2016 data package does not publish a final THLB aggregate; the 2006 determination is the latest complete official cycle. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 4342601.077,
+    "thlb_ha": 1432269.0,
+    "nthlb_ha": 2910332.077,
+    "thlb_share": 0.329818,
+    "rows": 500510,
+    "au_count": 9,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 9 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 500510,
+    "fragments": 1001020,
+    "aflb_ha": 4342601.08,
+    "managed_area_ha": 1432269.0,
+    "managed_fraction": 0.3298,
+    "nthlb_ha": 2910332.077,
+    "standing_volume_m3": 1277704691.047,
+    "harvested_total_m3": 258377511.68,
+    "harvest_target_m3_per_year": 2582350.0,
+    "max_sustainable_m3_per_year": 5793809.637,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=1,432,269.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 1432269.0,
+    "official_thlb_ha": 1432269,
+    "proxy_thlb_ha": 1194135.52,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 1002567.55
+  },
+  "aac": {
+    "value": 2582350,
+    "label": "Current AAC",
+    "snippet": "TSA 08 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 2582350,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2006 AAC rationale: productive Crown forest and THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_FORTNELSON.md"
+}
