@@ -19,8 +19,8 @@
 </div>
 {% if instance.ws4.optimized %}
 <div class="grid-4">
-  <div class="metric"><span>Managed THLB area</span><strong>{{ "{:,.0f}".format(instance.grid.managed_area_ha or 0) }} ha</strong></div>
-  <div class="metric"><span>Managed fraction</span><strong>{{ "{:.1%}".format(instance.grid.managed_fraction or 0) }}</strong></div>
+  <div class="metric"><span>Modelled managed area</span><strong>{{ "{:,.0f}".format(instance.grid.managed_area_ha or 0) }} ha</strong></div>
+  <div class="metric"><span>Managed share (modelled)</span><strong>{{ "{:.1%}".format(instance.grid.managed_fraction or 0) }}</strong></div>
   <div class="metric"><span>Harvest target</span><strong>{{ "{:,.0f}".format(instance.ws4.harvest_target_m3_per_year or 0) }} m³/yr</strong></div>
   <div class="metric"><span>Max at {{ "{:.0%}".format(instance.ws4.inventory_floor or 0.7) }} floor</span><strong>{{ "{:,.0f}".format(instance.ws4.max_sustainable_m3_per_year or 0) }} m³/yr</strong></div>
 </div>
@@ -117,20 +117,22 @@
     <div class="kv">
       <span>Official TSR THLB</span>
       <span>{{ "{:,.0f}".format(tsr.land_base.thlb_ha.ha) }} ha</span>
-      <span>Instance managed area</span>
-      <span>{{ "{:,.0f}".format(tsr.instance.instance_managed_area_ha) }} ha</span>
-      <span>Instance / official THLB</span>
-      <span>{{ "{:.1%}".format(tsr.instance.instance_over_official_thlb) }}</span>
-      <span>Official 2017 AAC</span>
+      <span>Instance modelled area</span>
+      <span>{{ "{:,.0f}".format(tsr.instance.instance_modelled_area_ha) }} ha</span>
+      <span>Proxy THLB</span>
+      <span>{{ "{:,.0f}".format(tsr.instance.proxy_thlb_ha) }} ha</span>
+      <span>Modelled / official THLB</span>
+      <span>{{ "{:.1%}".format(tsr.instance.modelled_over_official_thlb) }}</span>
+      <span>{{ tsr.aac.label or "Official 2017 AAC" }}</span>
       <span>{{ "{:,.0f}".format(tsr.aac.value) }} m³/yr</span>
     </div>
     <p class="muted">
-      Base-case harvest is a three-step forecast, not even flow:
+      {{ tsr.base_case_harvest.note or "Base-case harvest is a three-step forecast, not even flow:" }}
       {% for period in tsr.base_case_harvest.periods %}
       <strong>{{ "{:,.0f}".format(period.harvest_m3_per_year) }}</strong> m³/yr
       ({{ period.label }}){% if not loop.last %}; {% endif %}
       {% endfor %}.
-      See <code>docs/TSR_QUESNEL.md</code> for the full cross-check.
+      See <code>{{ tsr.docs_path or "docs/TSR_QUESNEL.md" }}</code> for the full cross-check.
     </p>
     {% endif %}
   </div>

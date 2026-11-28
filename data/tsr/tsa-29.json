@@ -92,10 +92,12 @@
   "instance": {
     "official_thlb_ha": 1660053,
     "reconstructed_thlb_ha": 1660126.745,
-    "reconstructed_over_official_thlb": 0.99996,
+    "reconstructed_over_official_thlb": 1.000044,
     "reconstructed_shortfall_ha": -73.745,
     "proxy_thlb_ha": 1652558.99,
-    "legacy_instance_managed_ha": 1017035.05
+    "legacy_instance_managed_ha": 1017035.05,
+    "instance_modelled_area_ha": 1660126.745,
+    "modelled_over_official_thlb": 1.000044
   },
   "flags": [
     "greedy schedule is feasible but not an optimized WS4 schedule"
@@ -104,5 +106,25 @@
     "TSR 2024 Data Package, Table 3, PDF page 24",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
     "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
-  ]
+  ],
+  "aac": {
+    "value": 2937509,
+    "page": 24,
+    "snippet": "Instance current AAC used for the reconstructed WS4 schedule; see the TSA 29 TSR AAC rationale for the legal determination.",
+    "label": "Current AAC"
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 2937509,
+        "share_of_initial": 1.0,
+        "source_page": 24,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "docs_path": "docs/TSR_WILLIAMS_LAKE.md"
 }
