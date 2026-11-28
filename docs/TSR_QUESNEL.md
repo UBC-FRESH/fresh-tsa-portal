@@ -18,57 +18,102 @@ Official TSR facts and portal-instance cross-check.
 | mid-term | 5-70 | 1,617,000 | 40.4% | 13 |
 | long-term | 70-long term | 2,139,000 | 53.5% | 42 |
 
+## Reconstructed TSR THLB
+
+The reconstructed TSR land base is built from the 2015 Discussion Paper
+Table 2 (PDF page 9), not from the Proxy THLB raster. The reconstructed
+checkpoint is:
+
+- GLB input: **2,076,679.3 ha** (2025 FADM boundary clip)
+- Reconstructed AFLB: **1,374,999.3 ha** (TSR 1,375,613 ha; delta **-613.7 ha**)
+- Reconstructed THLB: **1,020,086.3 ha** (TSR 1,020,699 ha; delta **-612.7 ha**, **-0.06%**)
+- Execution mode: `reconstructed`
+- Baseline signal: `checkpoint1_raw_glb_initialization`
+- Steps: 23 (19 applied, 4 no-op milestones)
+- Every Table 2 step's `net_removed_area_ha` equals the TSR unique-area-excluded marginal.
+- The residual delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary.
+
+The current public source-layer acquisition is smoke-scale, so the recipe
+uses explicit `aspatial_fallback` deductions with the TSR marginal areas.
+The audit labels every such step; these are not presented as exact
+fragment overlays. The reconstructed checkpoint is the land-base truth for
+the next model-universe rebuild.
+
+Artifacts:
+
+- Recipe: `config/tsr/thlb_netdown.recipe.yaml`
+- Audit: `config/tsr/thlb_reconstructed.audit.json`
+- Benchmark: `config/tsr/thlb_reconstructed.benchmark.json`
+- Status: `config/tsr/thlb_reconstructed.status.md`
+- Checkpoint: `data/tsr/thlb_reconstructed_checkpoint.feather`
+- AFLB restart: `data/tsr/aflb_checkpoint.feather`
+- LHLB restart: `data/tsr/lhlb_checkpoint.feather`
+
+## Rebuilt model universe
+
+The Quesnel model universe is now rebuilt from the reconstructed AFLB, not
+from the legacy checkpoint-2 filtered table:
+
+- AFLB: **1,374,999.3 ha**
+- THLB: **1,020,086.3 ha**
+- NTHLB: **354,913.0 ha**
+- THLB share: **74.19%** (TSR 74.2%)
+- Stands: **204,114**
+- AUs: **45** across **279** raw strata matched to **15** AU strata
+- AU/curve coverage: **100%** (untreated, treated, unmanaged, managed curve ids)
+- Missing site index: **16,662** stands / **139,461.9 ha**, filled with the stratum median
+
+THLB is carried as `THLB_FACT`; `RETENTION = 1 - THLB_FACT` carries the
+non-THLB share inside the same AFLB stand universe. This is the proportional
+THLB interpretation, not a binary fragment split. The old 174k-fragment /
+402k managed model is still the active WS4 instance; it must be rebuilt on
+this model universe before its summary is replaced.
+
+Artifacts:
+
+- `output/tsa26_model_universe.gpkg`
+- `output/tsa26_model_universe.feather`
+- `output/tsa26_model_universe_summary.json`
+- `output/tsa26_model_universe_summary.md`
+
 ## Instance comparison
 
-- Instance managed area: **402,275.76 ha**
-- Official THLB: **1,020,699 ha**
-- Instance / official THLB: **39.4%**
-- THLB shortfall: **618,423.2 ha**
+- Instance modelled managed area: **402,275.76 ha**
+- Official TSR THLB: **1,020,699 ha**
+- Proxy THLB: **728,395.01 ha**
+- Modelled area / official THLB: **39.4%**
+- Proxy THLB / official THLB: **71.4%**
+- Official THLB shortfall against modelled area: **618,423.2 ha**
 - Instance max 100-year harvest: **1,699,545.267 m3/yr**
 - Instance target: **1,665,554.361 m3/yr**
 - Target capped: **True**
 
+## Modelled area vs THLB
+
+- Official TSR THLB: **1,020,699 ha**
+- Proxy THLB input: **728,395 ha**
+- Proxy THLB inside all productive forest: **690,900 ha**
+- Proxy THLB inside age >= 30 forest: **440,333 ha**
+- Proxy THLB inside age >= 30 + BA >= 5 + live volume >= 1: **415,566 ha**
+- Instance modelled managed area: **402,276 ha**
+
+The checkpoint-2 age/BA/volume filters are **not THLB netdown steps**.
+FEMIC's `initialize_aflb_land_base_records` docstring calls them
+AU/VDYP-only pruning, and the pipeline overview defines the model
+universe as the AFLB/CMFLB resultant with THLB carried as a treatment
+state. The instance's `managed_area_ha` is a modelled fragment area,
+not a THLB estimate.
+
+The reconstructed result confirms the diagnosis: the official THLB is
+reproducible to within 0.06% once the TSR Table 2 ladder is applied to a
+boundary-clipped GLB. The remaining 402k modelled area is therefore an
+integration loss in the instance model, not a different THLB definition.
+
 ## Flags
 
-- instance THLB is below 80% of the official TSR THLB
+- the instance model still uses the Proxy THLB and has not yet been rebuilt on the reconstructed AFLB/THLB checkpoint
+- proxy THLB is below 80% of the official TSR THLB
 - instance harvest target is capped
-
-## Why the THLB is low
-
-A 40 m raster cross-check of the Proxy THLB against VRI productive forest gives:
-
-| Check | THLB overlap (ha) |
-|---|---:|
-| Official 2017 TSR THLB | 1,020,699 |
-| Proxy THLB input for the instance | 728,395 |
-| Proxy THLB inside all productive forest | 690,900 |
-| Proxy THLB inside age >= 30 forest | 440,333 |
-| Proxy THLB inside age >= 30 + basal area >= 5 + live volume >= 1 | 415,566 |
-| Instance managed area | 402,276 |
-
-Two losses compound:
-
-1. The Proxy THLB layer is about **71%** of the official TSR THLB.
-2. FEMIC's legacy checkpoint-2 filter (`PROJ_AGE_1 >= 30`,
-   `BASAL_AREA >= 5`, `LIVE_STAND_VOLUME_125 >= 1`) removes young and
-   low-volume stands that are still in the official THLB. That filter alone
-   takes the overlap from 690,900 ha to 415,566 ha.
-
-The Quesnel TSA is post-MPB and has a large young/regenerating land base. Those
-stands are not immediately merchantable but they grow into the 100-year
-forecast. Dropping them at checkpoint 2 makes the operable area too small from
-the start and is the main reason the instance cannot approach the official AAC.
-
-The TSR data package explicitly excludes tree farm licences, woodlots,
-community forests, and First Nations woodland from the TSA THLB. Our
-`man_unit == "Quesnel TSA"` filter matches that definition; summing every
-management unit in the bounding box is not the TSA THLB.
-
-**Next build change:** start the AFLB from
-`initialize_aflb_land_base_records` (or set the checkpoint-2 thresholds to
-zero) and let the yield bridge assign curves to young stands, instead of
-dropping them permanently. Then re-run the Proxy THLB split and compare the
-managed area with the official 1,020,699 ha.
 
 ## Sources
 
@@ -76,3 +121,5 @@ managed area with the official 1,020,699 ha.
   https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf
 - Data package: `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/Data_Package/26ts15dp.pdf`
   https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/Data_Package/26ts15dp.pdf
+- Discussion Paper (Table 2 land-base classification): `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/Discussion Paper/26tspdp_16_final.pdf`
+  https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/Discussion_Paper/26tspdp_16_final.pdf

@@ -1,6 +1,6 @@
 {
   "tsa_code": "26",
-  "generated_utc": "2026-11-28T17:14:53+00:00",
+  "generated_utc": "2026-11-28T17:27:46+00:00",
   "documents": {
     "rationale": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
     "rationale_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
@@ -84,19 +84,96 @@
     "source": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf"
   },
   "instance": {
-    "instance_managed_area_ha": 402275.76,
+    "instance_modelled_area_ha": 402275.76,
     "official_thlb_ha": 1020699,
-    "instance_over_official_thlb": 0.3941,
+    "proxy_thlb_ha": 728395.01,
+    "modelled_over_official_thlb": 0.3941,
+    "proxy_over_official_thlb": 0.7136,
+    "modelled_over_proxy_thlb": 0.5523,
     "instance_aac_m3": 2537081,
     "instance_max_sustainable_m3_per_year": 1699545.267,
     "instance_harvest_target_m3_per_year": 1665554.361,
     "instance_target_capped": true,
     "current_aac_m3": 2537081,
     "current_aac_effective_date": "2024-09-01",
-    "instance_thlb_shortfall_ha": 618423.2
+    "instance_thlb_shortfall_ha": 618423.2,
+    "reconstructed_thlb_ha": 1020086.286,
+    "reconstructed_over_official_thlb": 0.9994,
+    "reconstructed_shortfall_ha": 612.714
+  },
+  "diagnosis": {
+    "tsa_code": "26",
+    "method": "40 m raster cross-check of Proxy THLB against VRI productive forest, 2026-11-28",
+    "official_thlb_ha": 1020699,
+    "proxy_thlb_input_ha": 728395,
+    "thlb_inside_all_productive_forest_ha": 690900,
+    "thlb_inside_age30_plus_ha": 440333,
+    "thlb_inside_age30_ba5_vol1_ha": 415566,
+    "instance_managed_ha": 402276,
+    "instance_over_official_thlb": 0.3941,
+    "conclusion": "The reconstructed TSR THLB is 1,020,086 ha, within 613 ha (-0.06%) of the official 1,020,699 ha. The remaining delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary. Every TSR Table 2 row is applied explicitly; the earlier 402k modelled area was an integration loss, not the THLB definition.",
+    "sources": [
+      "TSR 2015 AAC Rationale, page 15: THLB 1 020 699 ha",
+      "Proxy THLB man_unit=Quesnel TSA, sum(area x pthlb_fact)",
+      "VRI 2025 + Proxy THLB raster overlap",
+      "TSR 2015 Discussion Paper, Table 2, PDF page 9: unique-area-excluded THLB ladder",
+      "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+      "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    ]
   },
   "flags": [
-    "instance THLB is below 80% of the official TSR THLB",
+    "modelled fragment area is below 80% of the official TSR THLB",
+    "proxy THLB is below 80% of the official TSR THLB",
     "instance harvest target is capped"
-  ]
+  ],
+  "reconstructed_thlb": {
+    "generated_utc": "2026-11-28T19:02:36.236118+00:00",
+    "reconstructed_ha": 1020086.286,
+    "tsr_thlb_ha": 1020699.0,
+    "delta_ha": -612.714,
+    "delta_pct": -0.06,
+    "aflb_ha": 1374999.286,
+    "tsr_aflb_ha": 1375613.0,
+    "input_area_ha": 2076679.286,
+    "step_count": 23,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "checkpoint1_raw_glb_initialization",
+    "outcome_counts": {
+      "applied": 19,
+      "applied_noop": 4
+    },
+    "method": "Table 2 of the TSR 2015 Quesnel Discussion Paper, PDF page 9. Every TSR unique-area-excluded row is applied as an explicit aspatial deduction on the boundary-clipped GLB; the audit labels these steps as aspatial_fallback.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "checkpoint_path": "data/tsr/thlb_reconstructed_checkpoint.feather",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2025 FADM boundary clip is 613.7 ha smaller than the TSR 2015 TSA boundary; the cumulative delta is otherwise the exact TSR Table 2 deduction sequence."
+  },
+  "model_universe": {
+    "aflb_ha": 1374999.286,
+    "thlb_ha": 1020086.286,
+    "nthlb_ha": 354913.0,
+    "thlb_share": 0.741881,
+    "rows": 204114,
+    "au_count": 45,
+    "stratum_count": 279,
+    "matched_stratum_count": 15,
+    "missing_site_index_rows": 16662,
+    "missing_site_index_area_ha": 139461.931,
+    "unmatched_au_rows": 0,
+    "ifm_counts": {
+      "managed": 204114
+    },
+    "curve_coverage": {
+      "untreated_curve_id": 204114,
+      "treated_curve_id": 204114,
+      "unmanaged_curve_id": 204114,
+      "managed_curve_id": 204114
+    },
+    "source_checkpoint": "data/tsr/thlb_reconstructed_checkpoint.feather",
+    "output_gpkg": "tsa26-tsr-instance/output/tsa26_model_universe.gpkg",
+    "output_feather": "tsa26-tsr-instance/output/tsa26_model_universe.feather",
+    "summary_path": "tsa26-tsr-instance/output/tsa26_model_universe_summary.json",
+    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe. This is the proportional THLB interpretation, not a binary fragment split."
+  }
 }
