@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 17,
+    "remaining_published_tsr": 16,
     "spatial_official": 15,
-    "spatial_calibrated": 3,
+    "spatial_calibrated": 4,
     "alignment_status_remaining": {
-      "mismatch": 17
+      "mismatch": 16
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 17
+      "calibrated_vri_overlay": 16
     },
     "exact_candidates": []
   },
@@ -64,8 +64,8 @@
       "tsa_code": "03",
       "tsa_name": "Bulkley",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 283510.0,
       "official_thlb_ha": 304571.623,
       "delta_ha": 21061.623,
@@ -74,7 +74,7 @@
       "official_aflb_ha": 528309.368,
       "aflb_delta_ha": 28275.368,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_3_2013",
       "tsr_report_year": 2013,
       "thlb_version_id": 48,

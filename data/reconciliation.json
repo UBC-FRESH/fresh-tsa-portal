@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 19,
+      "none": 18,
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 3
+      "stand_level_calibrated_official_thlb": 4
     },
     "statuses": {
-      "exact": 31,
-      "calibrated_spatial": 3,
+      "exact": 30,
+      "calibrated_spatial": 4,
       "derived": 2,
       "documented_delta": 1
     },
@@ -76,24 +76,24 @@
       "tsa_code": "03",
       "tsa_name": "Bulkley",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 283510.0,
       "model_thlb_ha": 283510.0,
-      "aflb_ha": 493930.441,
-      "nthlb_ha": 210420.441,
-      "thlb_share": 0.573988,
+      "aflb_ha": 500034.0,
+      "nthlb_ha": 216524.0,
+      "thlb_share": 0.566981,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa03_thlb.gdb (tsa_3_2013, version 48)",
+      "source_vintage": "2013",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 29777,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2011 AAC rationale aggregate land base). THLB is 283,510 ha, matching the current official THLB exactly; the long-term 274,970 ha is retained as a future-reduction reference. NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 03 layer (tsa_3_2013, version 48) is stand-level with 45,627 polygons and carries 528,309.368 ha AFLB and 304,571.623 ha THLB, both above the published 500,034/283,510 ha. Polygon areas are scaled by 0.946480 and THLB by 0.930848, so the per-polygon THLB factors scale by 0.9835 and none saturate (max 0.9835). The TSA 03 AU table has no ESSF_BL L combination, so 5,249 polygons (134,506.78 ha) are mapped to ESSF_BL M; 400 polygons use the stratum-median site index. VRI attributes come from 114,372 Crown vegetated stands by nearest centroid. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "04",
