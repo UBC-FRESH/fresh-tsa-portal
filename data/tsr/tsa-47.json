@@ -1,25 +1,134 @@
 {
-  "status": "no_completed_tsr",
-  "generated_utc": "2026-11-29T01:03:51.429596+00:00",
+  "tsa_code": "47",
+  "generated_utc": "2026-11-29T01:43:53.878377+00:00",
+  "status": "aac_mai_derived",
   "documents": {
-    "source": null,
-    "cycle": null,
-    "note": "No TSR data package or AAC rationale has been completed for this TSA."
+    "source": "GBR Order 2016 + GBR Regulation s.10",
+    "cycle": "GBR_2017",
+    "note": "No completed TSR exists; THLB is derived from the published AAC and the GBR Order managed-forest MAI."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1991790.14,
+      "snippet": "TSA 47 administrative area 1,991,790.14 ha"
+    },
+    "aflb_ha": {
+      "ha": 692823.735,
+      "snippet": "Existing compiled management land base 692,823.735 ha"
+    },
+    "thlb_ha": {
+      "ha": 182720.6304,
+      "snippet": "AAC/MAI-derived THLB 182,720.6304 ha"
+    },
+    "thlb_share_of_aflb": 0.2637,
+    "thlb_share_of_tsa": 0.09177
+  },
+  "derivation": {
+    "method": "AAC / MAI",
+    "aac_m3_per_year": 830500,
+    "managed_forest_ha": 550032,
+    "gb_ac_m3_per_year": 2500000,
+    "mai_m3_per_ha_yr": 4.545190098,
+    "formula": "830,500 / (2,500,000 / 550,032) = 182,720.6304 ha",
+    "note": "The GBR Order maintains 550,032 ha of managed forest and a 2,500,000 m3/yr AAC cap, implying the MAI used here. This is a derived land base, not a published TSR THLB."
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 182720.6304,
+    "tsr_thlb_ha": 182720.6304,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 692823.735,
+    "tsr_aflb_ha": 692823.735,
+    "input_area_ha": 1991790.14,
+    "derived": true,
+    "derivation_method": "AAC/MAI",
+    "mai_m3_per_ha_yr": 4.545190098,
+    "aac_m3_per_year": 830500,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "AAC/MAI-derived THLB: published GBR South AAC divided by the GBR Order managed-forest MAI.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "No completed TSR data package or AAC rationale exists for TSA 47. The THLB is reverse-engineered from the published AAC and the GBR Order managed-forest MAI; it is the area that just sustains 830,500 m3/yr at 4.54519 m3/ha/yr. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 692823.735,
+    "thlb_ha": 182720.6304,
+    "nthlb_ha": 510103.1046,
+    "thlb_share": 0.2637,
+    "rows": 106308,
+    "au_count": 26,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 26 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional AAC/MAI THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 106308,
+    "fragments": 212616,
+    "aflb_ha": 692823.73,
+    "managed_area_ha": 182720.63,
+    "managed_fraction": 0.2637,
+    "nthlb_ha": 510103.1046,
+    "standing_volume_m3": 492864661.681,
+    "harvested_total_m3": 83151432.689,
+    "harvest_target_m3_per_year": 830500.0,
+    "max_sustainable_m3_per_year": 1716540.304,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the AAC/MAI-derived THLB model universe; QA reports managed_area_ha=182,720.63."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 182720.6304,
+    "official_thlb_ha": 182720.6304,
+    "proxy_thlb_ha": 161354.48,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 161354.48
+  },
+  "aac": {
+    "value": 830500,
+    "label": "Published GBR South AAC",
+    "snippet": "GBR Regulation s.10: 830,500 m3/yr effective 2017-01-01."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 830500,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "published AAC (model even-flow target)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a volume-paced even-flow schedule at the published AAC."
   },
   "flags": [
-    "documented no-TSR exception: no completed TSR land-base documentation"
+    "AAC/MAI-derived THLB, not a published TSR value",
+    "managed volume > 1500 m3/ha (coastal old-growth volumes)",
+    "greedy schedule is feasible but not optimized"
   ],
-  "tsa_code": "47",
-  "exception": {
-    "reason": "TSA 47 was created on January 1, 2017 by the Great Bear Rainforest (Forest Management) Act and regulations from the mainland portions of the former Kingcome (TSA 33) and Strathcona (TSA 37) TSAs. Its AAC was set by regulation, not by a completed timber supply review. No TSR data package or AAC rationale has been completed, and the predecessor TSR land bases are not directly transferable because the GBR reconfiguration split the predecessor TSAs between GBR South and North Island and applied new GBR land-use orders.",
-    "predecessor_tsas": [
-      "Kingcome (TSA 33)",
-      "Strathcona (TSA 37)"
-    ],
-    "aac": 830500,
-    "aac_authority": "Great Bear Rainforest (Forest Management) Act regulation, effective 2017-01-01",
-    "next_tsr_target": "2027/28",
-    "land_base_note": "The instance continues to use the Provincial Proxy THLB. This is explicitly a documented no-TSR exception, not a reconstructed TSR land base."
-  },
+  "sources": [
+    "GBR Order 2016: managed forest 550,032 ha and AAC cap 2,500,000 m3/yr",
+    "GBR Regulation s.10: GBR South AAC 830,500 m3/yr",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
   "docs_path": "docs/TSR_GBR_SOUTH.md"
 }
