@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 23,
-      "stand_level_official_thlb": 13,
+      "none": 22,
+      "stand_level_official_thlb": 14,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -421,24 +421,24 @@
       "tsa_code": "20",
       "tsa_name": "Morice",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 648956.0,
       "model_thlb_ha": 648956.0,
-      "aflb_ha": 826286.304,
-      "nthlb_ha": 177330.304,
-      "thlb_share": 0.785389,
+      "aflb_ha": 932612.0,
+      "nthlb_ha": 283656.0,
+      "thlb_share": 0.695848,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa20_thlb.gdb (TSR2014, version 27)",
+      "source_vintage": "2014",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 31398,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2015 Morice AAC rationale base case). THLB is 648,956 ha, matching the current official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 20 polygons are used as the stand universe: 73,025 blocks cover 945,565.083 ha official AFLB and 649,043.653 ha THLB. The official AFLB is 12,953 ha above the published 932,612 ha, so polygon areas are scaled by 0.986301225 while THLB is held exact at 648,956 ha; residual THLB is allocated to polygons with room. VRI attributes are matched by nearest centroid from 261,727 Crown vegetated stands; 589 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "22",

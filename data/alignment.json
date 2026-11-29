@@ -2,19 +2,18 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 21,
-    "spatial_official": 13,
+    "remaining_published_tsr": 20,
+    "spatial_official": 14,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
-      "near": 2
+      "near": 1
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
-      "official_polygon_universe_with_aflb_scaling": 2
+      "official_polygon_universe_with_aflb_scaling": 1
     },
     "exact_candidates": [
-      "20",
       "44"
     ]
   },
@@ -414,8 +413,8 @@
       "tsa_code": "20",
       "tsa_name": "Morice",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 648956.0,
       "official_thlb_ha": 649043.653,
       "delta_ha": 87.653,
@@ -424,7 +423,7 @@
       "official_aflb_ha": 945565.083,
       "aflb_delta_ha": 12953.083,
       "alignment_status": "near",
-      "recommended_method": "official_polygon_universe_with_aflb_scaling",
+      "recommended_method": null,
       "project_name": null,
       "tsr_report_year": null,
       "thlb_version_id": 27,
