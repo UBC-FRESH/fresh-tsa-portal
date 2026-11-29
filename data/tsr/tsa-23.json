@@ -1,6 +1,6 @@
 {
   "tsa_code": "23",
-  "generated_utc": "2026-11-28T20:49:45.470881+00:00",
+  "generated_utc": "2026-11-29T04:19:35.368986+00:00",
   "documents": {
     "source": "TSR_2012/Rationale/23ts13ra.pdf",
     "cycle": "TSR_2012",
@@ -37,11 +37,16 @@
       "applied": 2,
       "applied_noop": 3
     },
-    "method": "TSR 2012 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "method": "Stand-level official FAIB spatial THLB overlay: tsa23_thlb.gdb intersected with raw-VRI reconstructed stands.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The 2012 TSR publishes aggregate milestones, not a net-area table. The 14,077.3 ha VRI coverage residual is scaled to the total TSA target."
+    "caveat": "Official per-cell THLB was intersected with the raw-VRI stands. The raw overlay total is 667,796.73 ha; the 2,575.27 ha residual is distributed to stands with room so the published 670,372 ha total is met exactly. 75,700 stands saturate at THLB_FACT=1.0; 19,196 distinct per-stand THLB factors remain.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa23_thlb.gdb (tsa_23_2014)",
+    "overlay_raw_thlb_ha": 667796.732,
+    "overlay_residual_ha": -2575.268,
+    "thlb_fact_nunique": 19196,
+    "saturated_stands": 75700
   },
   "model_universe": {
     "aflb_ha": 839789.0,
@@ -61,25 +66,25 @@
       "unmanaged_curve_id": 136401,
       "managed_curve_id": 136401
     },
-    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe."
+    "note": "Per-stand THLB_FACT from the official spatial THLB overlay; RETENTION carries the non-THLB share in the same AFLB stand universe."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
     "blocks": 136401,
-    "fragments": 272802,
+    "fragments": 186383,
     "aflb_ha": 839789.0,
     "managed_area_ha": 670372.0,
     "managed_fraction": 0.7983,
     "nthlb_ha": 169417.0,
-    "standing_volume_m3": 269215456.663,
-    "harvested_total_m3": 96855117.863,
+    "standing_volume_m3": 264500653.267,
+    "harvested_total_m3": 96868325.908,
     "harvest_target_m3_per_year": 967805.0,
-    "max_sustainable_m3_per_year": 3202277.037,
+    "max_sustainable_m3_per_year": 3225785.153,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=670,372.0."
+    "note": "WS4 dataset rebuilt from the stand-level official spatial THLB overlay; QA reports managed_area_ha=670,372.0."
   },
   "instance": {
     "instance_modelled_area_ha": 670372.0,
@@ -113,6 +118,8 @@
   ],
   "sources": [
     "TSR 2012 AAC rationale: total TSA, forested Crown and THLB aggregates",
+    "FAIB provincial THLB compilation: tsa23_thlb.gdb (tsa_23_2014)",
+    "Stand-level spatial overlay: data/tsr/thlb_reconstructed_checkpoint_official_overlay.feather",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
     "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
   ],
