@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 20,
+      "none": 19,
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 2
+      "stand_level_calibrated_official_thlb": 3
     },
     "statuses": {
-      "exact": 32,
-      "calibrated_spatial": 2,
+      "exact": 31,
+      "calibrated_spatial": 3,
       "derived": 2,
       "documented_delta": 1
     },
@@ -53,24 +53,24 @@
       "tsa_code": "02",
       "tsa_name": "Boundary",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 272286.0,
       "model_thlb_ha": 272286.0,
-      "aflb_ha": 513573.425,
-      "nthlb_ha": 241287.425,
-      "thlb_share": 0.530179,
+      "aflb_ha": 406433.0,
+      "nthlb_ha": 134147.0,
+      "thlb_share": 0.669941,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa02_thlb.gdb (THLB version 54)",
+      "source_vintage": "unknown (THLB version 54)",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 5,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2014 Boundary AAC rationale). THLB is 272,286 ha, matching the final official base case exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The 2025 Crown vegetated VRI polygons are the stand universe (70,073 stands). The official THLB layer is partly dissolved: two multipart features carry 249,648 ha as binary THLB/non-THLB and 13,737 polygons carry the rest. Each VRI stand receives the official THLB factor of the polygon containing its centroid. Official AFLB is 405,916.258 ha vs the published 406,433 ha; official THLB is 268,317.399 ha vs the published 272,286 ha (+1.48%). Area is scaled by 0.982524 and THLB by 1.013815; the uplift saturates 44,898 stands (272,283.4 ha) and converts 689.242 ha of official NTHLB (159 VRI stands) to THLB. 536 stands use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "03",

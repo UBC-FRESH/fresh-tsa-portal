@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 18,
+    "remaining_published_tsr": 17,
     "spatial_official": 15,
-    "spatial_calibrated": 2,
+    "spatial_calibrated": 3,
     "alignment_status_remaining": {
-      "mismatch": 18
+      "mismatch": 17
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 18
+      "calibrated_vri_overlay": 17
     },
     "exact_candidates": []
   },
@@ -41,8 +41,8 @@
       "tsa_code": "02",
       "tsa_name": "Boundary",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 272286.0,
       "official_thlb_ha": 268317.399,
       "delta_ha": -3968.601,
@@ -51,7 +51,7 @@
       "official_aflb_ha": 405916.258,
       "aflb_delta_ha": -516.742,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": null,
       "tsr_report_year": null,
       "thlb_version_id": 54,
