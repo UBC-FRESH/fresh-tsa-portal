@@ -194,7 +194,7 @@ def _markdown(payload: dict) -> str:
         "- TSA 24's model THLB matches the 2015/2017 base-case 3,070,301 ha, but the official 2017 spatial layer sums to 2,724,750.629 ha. The calibrated layer is derived and vintage-mismatched.",
         "- TSA 26 and TSA 29 carry documented small deltas from boundary/coverage residuals; the portal TSR metadata records the reason.",
         "- TSA 46 and 47 are AAC/MAI-derived and have no completed TSR land-base documentation.",
-        "- The remaining published-TSR instances still use proportional-retention/aspatial bridges and are the batch-conversion backlog.",
+        "- No published-TSR instance remains on a proportional-retention/aspatial bridge; all 35 have stand-level spatial overlays (15 direct, 20 calibrated).",
         "",
     ]
     return "\n".join(lines)
