@@ -69,7 +69,38 @@ def build(instances_root: Path, spatial_root: Path) -> dict:
         tsr = _load(ROOT / "data" / "tsr" / f"tsa-{code}.json", {})
         metadata = _load(spatial_root / f"tsa{code}" / "metadata.json", {})
         projects = metadata.get("projects", [])
-        best = max(projects, key=lambda row: row.get("thlb_ha") or 0) if projects else {}
+        active_projects = [
+            row for row in projects if row.get("is_active", 1) in (1, True)
+        ]
+        project_rows = sum(int(row.get("rows") or 0) for row in active_projects)
+        if (
+            len(active_projects) > 1
+            and metadata.get("features")
+            and project_rows == int(metadata["features"])
+        ):
+            # Multi-project layers whose parts sum to the layer row count are
+            # spatial components (e.g. TSA 12 2007 + 2009), not alternative
+            # vintages. Combine them instead of picking one project.
+            def _sum(key: str) -> float:
+                return sum(float(row.get(key) or 0.0) for row in active_projects)
+
+            best = {
+                "project_name": " + ".join(
+                    str(row.get("project_name")) for row in active_projects
+                ),
+                "tsr_report_year": max(
+                    (row.get("tsr_report_year") or 0) for row in active_projects
+                ),
+                "thlb_version_id": "/".join(
+                    str(row.get("thlb_version_id")) for row in active_projects
+                ),
+                "rows": project_rows,
+                "gross_ha": _sum("gross_ha"),
+                "thlb_ha": _sum("thlb_ha"),
+                "aflb_ha": _sum("aflb_ha"),
+            }
+        else:
+            best = max(projects, key=lambda row: row.get("thlb_ha") or 0) if projects else {}
         target_thlb = ledger_row.get("official_ha")
         target_aflb = _target_aflb(tsr)
         official_thlb = best.get("thlb_ha")

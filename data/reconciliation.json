@@ -8,12 +8,12 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "none": 15,
-      "stand_level_calibrated_official_thlb": 7
+      "none": 14,
+      "stand_level_calibrated_official_thlb": 8
     },
     "statuses": {
-      "exact": 27,
-      "calibrated_spatial": 7,
+      "exact": 26,
+      "calibrated_spatial": 8,
       "derived": 2,
       "documented_delta": 1
     },
@@ -260,24 +260,24 @@
       "tsa_code": "12",
       "tsa_name": "Kispiox",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 265619.0,
       "model_thlb_ha": 265619.0,
-      "aflb_ha": 769623.434,
-      "nthlb_ha": 504004.434,
-      "thlb_share": 0.345129,
+      "aflb_ha": 762961.0,
+      "nthlb_ha": 497342.0,
+      "thlb_share": 0.348142,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa12_thlb.gdb (tsa_12_2007 / tsa_12_2009, versions 10/41)",
+      "source_vintage": "2007/2009",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 869,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2026 Kispiox AAC rationale). THLB is 265,619 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 12 layer is a 2007/2009 THLB-factor surface: 142,092 tiny polygons, 374,116.7 ha gross and 360,841.8 ha THLB, with no aflb field. It covers only 49% of the published 762,961 ha AFLB, and its THLB is 35.9% above the 2026 target of 265,619 ha. The 2025 Crown vegetated VRI stands inside the TSA boundary are the universe (44,559 raw stands, 817,435.9 ha). 20,540 stands inside the official footprint keep the official factor (390,758.2 ha / 378,065.3 ha THLB), scaled by 0.702574 to 265,619 ha. The 20,241 outside stands are NTHLB. 54,501.4 ha of lowest-productivity outside stands are trimmed to the 762,961 ha AFLB. This is a partial/vintage-mismatched official overlay with calibrated scaling, not a complete current official spatial THLB. 447 stands use the stratum-median site index. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "13",
