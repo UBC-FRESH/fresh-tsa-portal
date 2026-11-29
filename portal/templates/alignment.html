@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}THLB alignment · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Source alignment</p>
+  <h1>Every instance.<br><em>Checked against FAIB.</em></h1>
+  <p class="lede">
+    Published/derived THLB targets compared with the official FAIB per-TSA THLB
+    layers, with the recommended conversion method for the remaining bridges.
+  </p>
+</section>
+
+<section class="stats" aria-label="Alignment summary">
+  <div><strong>{{ report.summary.instances or 0 }}</strong><span>instances screened</span></div>
+  <div><strong>{{ report.summary.remaining_published_tsr or 0 }}</strong><span>remaining published-TSR bridges</span></div>
+  <div><strong>{{ report.summary.spatial_official or 0 }}</strong><span>direct official overlays</span></div>
+  <div><strong>{{ report.summary.spatial_calibrated or 0 }}</strong><span>calibrated overlays</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Remaining bridges</p>
+      <h2>Alignment status</h2>
+    </div>
+    <span class="muted">Regenerate with <code>python scripts/build_alignment_table.py</code></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Alignment status</th><th>Instances</th></tr>
+      </thead>
+      <tbody>
+        {% for key, value in report.summary.alignment_status_remaining.items() %}
+        <tr><td><code>{{ key }}</code></td><td>{{ value }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Recommended method</th><th>Instances</th></tr>
+      </thead>
+      <tbody>
+        {% for key, value in report.summary.recommended_method_remaining.items() %}
+        <tr><td><code>{{ key }}</code></td><td>{{ value }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">All instances</p>
+      <h2>Official layer alignment</h2>
+    </div>
+    <span class="muted">Target vs official THLB and AFLB</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>TSA</th><th>Target THLB</th><th>Official THLB</th><th>Δ ha</th><th>Δ %</th>
+          <th>Target AFLB</th><th>Official AFLB</th><th>Alignment</th><th>Spatial</th><th>Remaining</th><th>Recommended</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.instances %}
+        <tr>
+          <td><a href="/tsa/tsa-{{ row.tsa_code }}">{{ row.tsa_code }} {{ row.tsa_name }}</a></td>
+          <td>{{ "{:,.0f}".format(row.target_thlb_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.official_thlb_ha or 0) }}</td>
+          <td>{{ "{:+,.1f}".format(row.delta_ha or 0) }}</td>
+          <td>{{ "{:+.4f}%".format(row.delta_pct or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.target_aflb_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.official_aflb_ha or 0) }}</td>
+          <td>
+            {% if row.alignment_status == "exact" %}<span class="ok">exact</span>
+            {% elif row.alignment_status == "near" %}<span class="flag">near</span>
+            {% elif row.alignment_status == "derived" %}<span class="flag">derived</span>
+            {% else %}<span class="flag">{{ row.alignment_status }}</span>{% endif %}
+          </td>
+          <td><code>{{ row.spatial_method }}</code></td>
+          <td>{% if row.remaining %}yes{% endif %}</td>
+          <td><code>{{ row.recommended_method or "" }}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="limits">
+  <strong>Interpretation</strong>
+  <ul>
+    <li><code>exact</code> means the official THLB total is within 1 ha of the instance target.</li>
+    <li><code>near</code> means within 0.1% but more than 1 ha.</li>
+    <li><code>official_polygon_universe</code> uses the official THLB polygons as the stand universe and VRI for attributes; preferred when the AFLB also matches.</li>
+    <li><code>calibrated_vri_overlay</code> is required when the official layer is a different vintage or land-base definition.</li>
+    <li>The FAIB dataset is Access Only and may be up to 15 years old.</li>
+  </ul>
+</section>
+{% endblock %}

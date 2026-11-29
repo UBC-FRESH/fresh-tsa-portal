@@ -225,6 +225,27 @@ def api_reconciliation() -> JSONResponse:
     return JSONResponse(_load_reconciliation())
 
 
+def _load_alignment() -> dict[str, Any]:
+    path = ROOT / "data" / "alignment.json"
+    if not path.exists():
+        return {"summary": {}, "instances": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/alignment", response_class=HTMLResponse)
+def alignment(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request,
+        "alignment.html",
+        {"request": request, "report": _load_alignment()},
+    )
+
+
+@app.get("/api/alignment")
+def api_alignment() -> JSONResponse:
+    return JSONResponse(_load_alignment())
+
+
 @app.get("/calibration", response_class=HTMLResponse)
 def calibration(request: Request) -> HTMLResponse:
     return TEMPLATES.TemplateResponse(
