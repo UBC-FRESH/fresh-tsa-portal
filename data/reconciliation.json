@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 31,
-      "stand_level_official_thlb": 5,
+      "none": 30,
+      "stand_level_official_thlb": 6,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -863,24 +863,24 @@
       "tsa_code": "48",
       "tsa_name": "North Island",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 172388.0,
       "model_thlb_ha": 172388.0,
-      "aflb_ha": 1092831.619,
-      "nthlb_ha": 920443.619,
-      "thlb_share": 0.157744,
+      "aflb_ha": 522557.0,
+      "nthlb_ha": 350169.0,
+      "thlb_share": 0.329893,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa48_thlb.gdb (tsa_48_2024)",
+      "source_vintage": "2024",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 66584,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2024 North Island AAC rationale). THLB is 172,388 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 48 polygons are used as the stand universe: 175,262 blocks cover 522,557.454 ha AFLB and 172,388.299 ha THLB, scaled by 0.999999 and 0.999998 to the published 522,557 / 172,388 ha. VRI attributes are matched by centroid (nearest-centroid fallback); 5,874 polygons use the stratum-median site index. The official layer covers the TSR analysis area, not the larger administrative FADM boundary. The FAIB dataset is Access Only and may be up to 15 years old."
     }
   ]
 }
