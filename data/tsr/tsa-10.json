@@ -1,0 +1,117 @@
+{
+  "tsa_code": "10",
+  "generated_utc": "2026-11-29T00:04:48.398441+00:00",
+  "documents": {
+    "source": "TSR_2011/AAC_Rationale/10ts11ra.pdf",
+    "cycle": "TSR_2011",
+    "note": "2011 AAC rationale aggregate land-base statements; current/long-term THLB 80,820 ha. The 2018 AAC is a Part 13 reduction."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 522700,
+      "snippet": "Kalum core area approximately 522,700 ha"
+    },
+    "aflb_ha": {
+      "ha": 158318,
+      "snippet": "Productive Crown forest land 158,318 ha"
+    },
+    "thlb_ha": {
+      "ha": 80820,
+      "snippet": "Current/long-term THLB 80,820 ha"
+    },
+    "thlb_share_of_aflb": 0.5105,
+    "thlb_share_of_tsa": 0.1546
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 80820.0,
+    "tsr_thlb_ha": 80820.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 158318.0,
+    "tsr_aflb_ha": 158318.0,
+    "input_area_ha": 522700.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2011 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The TSR core area is approximately 522,700 ha excluding TFLs, Nisgaa private land, and outer protected areas; the administrative FADM boundary is 1,760,035 ha. The 2018 AAC of 329,024 m3/yr is a Part 13 reduction for the Kitsumkalum-Kitselas Designated Area, not a new TSR land base. The current THLB is 14 percent smaller than the 1999 analysis. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 580815.549,
+    "thlb_ha": 80820.0,
+    "nthlb_ha": 499995.549,
+    "thlb_share": 0.139149,
+    "rows": 52613,
+    "au_count": 24,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 24 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 52613,
+    "fragments": 105226,
+    "aflb_ha": 580815.55,
+    "managed_area_ha": 80820.0,
+    "managed_fraction": 0.1391,
+    "nthlb_ha": 499995.549,
+    "standing_volume_m3": 243013259.974,
+    "harvested_total_m3": 32926119.512,
+    "harvest_target_m3_per_year": 329024.0,
+    "max_sustainable_m3_per_year": 440905.022,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=80,820.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 80820.0,
+    "official_thlb_ha": 80820,
+    "proxy_thlb_ha": 59680.59,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 50361.63
+  },
+  "aac": {
+    "value": 329024,
+    "label": "Current AAC",
+    "snippet": "TSA 10 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 329024,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2011 AAC rationale: core area, productive Crown forest and THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_KALUM.md"
+}
