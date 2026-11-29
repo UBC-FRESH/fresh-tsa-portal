@@ -8,12 +8,12 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "none": 12,
-      "stand_level_calibrated_official_thlb": 10
+      "stand_level_calibrated_official_thlb": 11,
+      "none": 11
     },
     "statuses": {
-      "exact": 24,
-      "calibrated_spatial": 10,
+      "exact": 23,
+      "calibrated_spatial": 11,
       "derived": 2,
       "documented_delta": 1
     },
@@ -398,24 +398,24 @@
       "tsa_code": "18",
       "tsa_name": "Merritt",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 592687.0,
       "model_thlb_ha": 592687.0,
-      "aflb_ha": 681453.367,
-      "nthlb_ha": 88766.367,
-      "thlb_share": 0.86974,
+      "aflb_ha": 805857.0,
+      "nthlb_ha": 213170.0,
+      "thlb_share": 0.735474,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa18_thlb.gdb (tsa_18_2015, version 34)",
+      "source_vintage": "2015",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 2,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2016 Merritt AAC rationale). THLB is 592,687 ha, matching the official current THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 18 layer (tsa_18_2015, version 34) is a binary THLB mask: 55,492 polygons, 5,476 THLB polygons carrying 557,813 ha at factor 1, and 50,016 NTHLB polygons (248,245 ha). The THLB polygons are large dissolved blocks (135,740, 101,520, 43,581, ... ha), so the raw 2025 VRI stands supply the stand structure. The official AFLB is 806,058 ha vs the published 805,857 ha (0.025% above), but the official THLB is 5.88% below the 592,687-ha target. 90,680 VRI stands inside the official AFLB (807,093.5 ha) are kept; THLB stands carry factor 1 (560,223 ha), the 1,238.4 ha lowest-productivity NTHLB edge is trimmed, and the remaining official NTHLB stands receive a 0.132164 residual to reach 592,687 ha. This is a calibrated official-plus-VRI pattern with a binary official THLB mask, not a pure official overlay. 60,479 THLB stands saturate at 1.0; 1,179 stands use the stratum-median site index. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "20",

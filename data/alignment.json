@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 10,
+    "remaining_published_tsr": 9,
     "spatial_official": 15,
-    "spatial_calibrated": 10,
+    "spatial_calibrated": 11,
     "alignment_status_remaining": {
-      "mismatch": 10
+      "mismatch": 9
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 10
+      "calibrated_vri_overlay": 9
     },
     "exact_candidates": []
   },
@@ -386,8 +386,8 @@
       "tsa_code": "18",
       "tsa_name": "Merritt",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 592687.0,
       "official_thlb_ha": 557813.0,
       "delta_ha": -34874.0,
@@ -396,7 +396,7 @@
       "official_aflb_ha": 806058.0,
       "aflb_delta_ha": 201.0,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_18_2015",
       "tsr_report_year": 2015,
       "thlb_version_id": 34,
