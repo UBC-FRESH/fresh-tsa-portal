@@ -56,8 +56,8 @@ by default. If the bundle is absent it falls back to the archive instances in
 For a network deployment:
 
 ```bash
-HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
-./scripts/check_deployment.sh http://<host-ip>:8080
+HOST=0.0.0.0 PORT=8794 ./scripts/run_portal.sh
+./scripts/check_deployment.sh http://<host-ip>:8794
 ```
 
 See `docs/DEPLOYMENT.md` for systemd, Docker, TLS, and packaging, and

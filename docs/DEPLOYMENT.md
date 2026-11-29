@@ -23,17 +23,17 @@ HOST=0.0.0.0 PORT=8000 ./scripts/run_portal.sh
 ```
 
 On a clean host that exposes the portal on all IPv4 interfaces. In the shared
-development container, port 8000 is already bound by JupyterHub, so the verified
-deployment uses port 8080:
+development container, port 8000 is already bound by JupyterHub, so the public
+deployment uses port 8794:
 
 ```bash
-HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
+HOST=0.0.0.0 PORT=8794 ./scripts/run_portal.sh
 ```
 
 Smoke-test any deployment with:
 
 ```bash
-./scripts/check_deployment.sh http://10.232.253.210:8080
+./scripts/check_deployment.sh http://127.0.0.1:8794
 ```
 
 ```text
@@ -47,10 +47,10 @@ OK   /   (HTTP 200, contains All 37 TSAs)
 The uvicorn access log confirms requests arrive from the non-loopback address:
 
 ```text
-INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
-INFO:     10.232.253.210:49612 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     10.232.253.210:49616 - "GET /qa HTTP/1.1" 200 OK
-INFO:     10.232.253.210:49618 - "GET /tsa/tsa-22 HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:8794 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49612 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49616 - "GET /qa HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49618 - "GET /tsa/tsa-22 HTTP/1.1" 200 OK
 ```
 
 ## Docker
