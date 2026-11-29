@@ -2,19 +2,18 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 22,
-    "spatial_official": 12,
+    "remaining_published_tsr": 21,
+    "spatial_official": 13,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
-      "near": 3
+      "near": 2
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
-      "official_polygon_universe_with_aflb_scaling": 3
+      "official_polygon_universe_with_aflb_scaling": 2
     },
     "exact_candidates": [
-      "14",
       "20",
       "44"
     ]
@@ -300,8 +299,8 @@
       "tsa_code": "14",
       "tsa_name": "Lakes",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 363194.0,
       "official_thlb_ha": 363190.7,
       "delta_ha": -3.3,
@@ -310,7 +309,7 @@
       "official_aflb_ha": 563681.0,
       "aflb_delta_ha": 10698.0,
       "alignment_status": "near",
-      "recommended_method": "official_polygon_universe_with_aflb_scaling",
+      "recommended_method": null,
       "project_name": "tsa_14_2019",
       "tsr_report_year": 2019,
       "thlb_version_id": 52,

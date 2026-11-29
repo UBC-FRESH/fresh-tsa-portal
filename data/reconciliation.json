@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 24,
-      "stand_level_official_thlb": 12,
+      "none": 23,
+      "stand_level_official_thlb": 13,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -306,24 +306,24 @@
       "tsa_code": "14",
       "tsa_name": "Lakes",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 363194.0,
       "model_thlb_ha": 363194.0,
-      "aflb_ha": 828630.845,
-      "nthlb_ha": 465436.845,
-      "thlb_share": 0.438306,
+      "aflb_ha": 552983.0,
+      "nthlb_ha": 189789.0,
+      "thlb_share": 0.656791,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa14_thlb.gdb (tsa_14_2019)",
+      "source_vintage": "2019",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 734,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2019 Lakes AAC rationale aggregate land base). THLB is 363,194 ha, matching the current official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 14 polygons are used as the stand universe: 193,919 blocks cover 563,681 ha official AFLB and 363,190.7 ha THLB. The official AFLB is 10,698 ha above the published 552,983 ha, so polygon areas are scaled by 0.98102118 while THLB is held exact at 363,194 ha; residual THLB is allocated to polygons with room. VRI attributes are matched by nearest centroid from 291,924 Crown vegetated stands; 2,348 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "15",
