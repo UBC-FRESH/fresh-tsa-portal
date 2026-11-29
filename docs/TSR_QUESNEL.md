@@ -1,6 +1,7 @@
 # TSA 26 TSR metadata index
 
-Official TSR facts and portal-instance cross-check.
+Official TSR facts, stand-level spatial THLB overlay, and portal-instance
+cross-check for the Quesnel TSA.
 
 ## Land base
 
@@ -18,118 +19,79 @@ Official TSR facts and portal-instance cross-check.
 | mid-term | 5-70 | 1,617,000 | 40.4% | 13 |
 | long-term | 70-long term | 2,139,000 | 53.5% | 42 |
 
-## Reconstructed TSR THLB
+## Stand-level official spatial THLB overlay
 
-The reconstructed TSR land base is built from the 2015 Discussion Paper
-Table 2 (PDF page 9), not from the Proxy THLB raster. The reconstructed
-checkpoint is:
+The official FAIB provincial THLB layer for TSA 26 (`tsa26_thlb.gdb`, project
+`tsa_26_2016`, version 36) sums to **1,020,699.411 ha**, a 0.411 ha match to the
+published 1,020,699 ha. Its polygons were intersected with the 204,114 raw-VRI
+reconstructed stands:
 
-- GLB input: **2,076,679.3 ha** (2025 FADM boundary clip)
-- Reconstructed AFLB: **1,374,999.3 ha** (TSR 1,375,613 ha; delta **-613.7 ha**)
-- Reconstructed THLB: **1,020,086.3 ha** (TSR 1,020,699 ha; delta **-612.7 ha**, **-0.06%**)
-- Execution mode: `reconstructed`
-- Baseline signal: `checkpoint1_raw_glb_initialization`
-- Steps: 23 (19 applied, 4 no-op milestones)
-- Every Table 2 step's `net_removed_area_ha` equals the TSR unique-area-excluded marginal.
-- The residual delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary.
+- Official layer THLB: **1,020,699.411 ha**
+- Official layer AFLB: **1,375,613.0 ha**
+- Stand overlay raw THLB: **1,019,228.757 ha**
+- Capped THLB (saturated stands): **756,542.441 ha**
+- Cap reduction: **262,686.316 ha**
+- Residual redistributed to stands with room: **264,156.559 ha**
+- Final THLB: **1,020,699.00 ha**
+- Distinct per-stand THLB factors: **27,861**
+- Saturated stands at `THLB_FACT=1.0`: **89,512**
 
-The current public source-layer acquisition is smoke-scale, so the recipe
-uses explicit `aspatial_fallback` deductions with the TSR marginal areas.
-The audit labels every such step; these are not presented as exact
-fragment overlays. The reconstructed checkpoint is the land-base truth for
-the next model-universe rebuild.
+The official layer matches the published total, but the fine spatial pattern
+does not fit the FEMIC effective-area footprint stand-for-stand: 89,512 stands
+receive more official THLB than their effective area, so those factors are
+capped and 264,156.559 ha is redistributed to stands with room. The result is
+an **official-plus-calibrated** pattern, not a pure official overlay. The
+reconstructed AFLB is 1,374,999.286 ha, 613.7 ha below the TSR 2015
+boundary/CFMLB reference.
 
-Artifacts:
-
-- Recipe: `config/tsr/thlb_netdown.recipe.yaml`
-- Audit: `config/tsr/thlb_reconstructed.audit.json`
-- Benchmark: `config/tsr/thlb_reconstructed.benchmark.json`
-- Status: `config/tsr/thlb_reconstructed.status.md`
-- Checkpoint: `data/tsr/thlb_reconstructed_checkpoint.feather`
-- AFLB restart: `data/tsr/aflb_checkpoint.feather`
-- LHLB restart: `data/tsr/lhlb_checkpoint.feather`
+The FAIB THLB dataset is **Access Only** and may be up to 15 years old; review
+the licence before redistribution.
 
 ## Rebuilt model universe
 
-The Quesnel model universe is now rebuilt from the reconstructed AFLB, not
-from the legacy checkpoint-2 filtered table:
-
-- AFLB: **1,374,999.3 ha**
-- THLB: **1,020,086.3 ha**
-- NTHLB: **354,913.0 ha**
-- THLB share: **74.19%** (TSR 74.2%)
+- AFLB: **1,374,999.286 ha**
+- THLB: **1,020,699.0 ha**
+- NTHLB: **354,300.286 ha**
+- THLB share: **74.23%**
 - Stands: **204,114**
 - AUs: **45** across **279** raw strata matched to **15** AU strata
-- AU/curve coverage: **100%** (untreated, treated, unmanaged, managed curve ids)
-- Missing site index: **16,662** stands / **139,461.9 ha**, filled with the stratum median
+- AU/curve coverage: **100%**
+- Missing site index: **16,662** stands / **139,461.9 ha**, filled with the
+  stratum median
 
 THLB is carried as `THLB_FACT`; `RETENTION = 1 - THLB_FACT` carries the
-non-THLB share inside the same AFLB stand universe. This is the proportional
-THLB interpretation, not a binary fragment split. The old 174k-fragment /
-402k managed model is still the active WS4 instance; it must be rebuilt on
-this model universe before its summary is replaced.
+non-THLB share inside the same AFLB stand universe.
 
 Artifacts:
 
-- `output/tsa26_model_universe.gpkg`
-- `output/tsa26_model_universe.feather`
-- `output/tsa26_model_universe_summary.json`
-- `output/tsa26_model_universe_summary.md`
+- `tsa-26/provenance/tsa26_thlb_official_overlay_checkpoint.feather`
+- `tsa-26/provenance/tsa26_thlb_official_overlay_summary.json`
+- `tsa-26/provenance/model_universe/tsa26_model_universe.feather`
+- `tsa-26/provenance/model_universe_summary.json`
+- `tsa-26/provenance/tsa26_ws4_fragments.parquet`
 
-## Instance comparison
+## Rebuilt WS4 instance
 
-Reconstructed WS4 instance:
-
-- Modelled managed area: **1,020,086.29 ha**
-- Official TSR THLB: **1,020,699 ha**
-- Modelled area / official THLB: **99.94%**
-- NTHLB: **354,913 ha**
-- Instance max 100-year harvest: **4,604,591.811 m3/yr**
-- Instance target: **2,537,081 m3/yr**
-- Target capped: **False**
-- Schedule: 81,678 blocks, feasible 100-year volume-paced even flow (greedy, not metaheuristic-optimized)
-
-Legacy Proxy THLB comparison, before the rebuild:
-
-- Legacy instance managed area: **402,275.76 ha**
-- Proxy THLB: **728,395.01 ha**
-- Legacy modelled area / official THLB: **39.4%**
-- Proxy THLB / official THLB: **71.4%**
-- Legacy THLB shortfall: **618,423.2 ha**
-
-## Modelled area vs THLB
-
-- Official TSR THLB: **1,020,699 ha**
-- Proxy THLB input: **728,395 ha**
-- Proxy THLB inside all productive forest: **690,900 ha**
-- Proxy THLB inside age >= 30 forest: **440,333 ha**
-- Proxy THLB inside age >= 30 + BA >= 5 + live volume >= 1: **415,566 ha**
-- Legacy instance modelled managed area (before rebuild): **402,276 ha**
-
-The checkpoint-2 age/BA/volume filters are **not THLB netdown steps**.
-FEMIC's `initialize_aflb_land_base_records` docstring calls them
-AU/VDYP-only pruning, and the pipeline overview defines the model
-universe as the AFLB/CMFLB resultant with THLB carried as a treatment
-state. The instance's `managed_area_ha` is a modelled fragment area,
-not a THLB estimate.
-
-The reconstructed result confirms the diagnosis: the official THLB is
-reproducible to within 0.06% once the TSR Table 2 ladder is applied to a
-boundary-clipped GLB. The old 402k modelled area was an integration loss in
-the instance model, not a different THLB definition. The rebuilt WS4 instance
-now reports **1,020,086.29 ha managed** and **354,913 ha NTHLB**.
-
-## Flags
-
-- the instance model still uses the Proxy THLB and has not yet been rebuilt on the reconstructed AFLB/THLB checkpoint
-- proxy THLB is below 80% of the official TSR THLB
-- instance harvest target is capped
+- Dataset: `ws4/build/compiled-reconstructed`
+- Run: `ws4/runs/reconstructed_harvest`
+- Schedule: `ws4/schedules/reconstructed_greedy.csv`
+- Blocks: **204,114**
+- Fragments: **306,979**
+- Managed area: **1,020,699 ha**
+- NTHLB: **354,300.286 ha**
+- Standing volume: **376,888,907.861 m3**
+- 100-year harvest: **253,850,818.39 m3**
+- Harvest target: **2,537,081 m3/yr**
+- Max sustainable at 70% floor: **4,722,999.818 m3/yr**
+- Schedule: feasible greedy even flow, not metaheuristic-optimized
 
 ## Sources
 
-- AAC rationale: `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf`
-  https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf
-- Data package: `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/Data_Package/26ts15dp.pdf`
-  https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/Data_Package/26ts15dp.pdf
-- Discussion Paper (Table 2 land-base classification): `/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/Discussion Paper/26tspdp_16_final.pdf`
-  https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/Discussion_Paper/26tspdp_16_final.pdf
+- TSR 2015 Discussion Paper Table 2, PDF page 9.
+- TSR 2017 AAC Rationale, page 15 (THLB 1,020,699 ha).
+- FAIB Provincial THLB TSR Compilation, BC Data Catalogue dataset
+  `8a87abbd-7623-426a-94c4-12e9dfea7cb0`; `tsa26_thlb.gdb` (`tsa_26_2016`).
+- `tsr/tsa-26/metadata/tsa26_thlb_reconstructed.audit.json`
+- `tsr/tsa-26/metadata/tsa26_thlb_reconstructed.benchmark.json`
+- `tsa-26/provenance/tsa26_thlb_official_overlay_summary.json`
+- `tsa-26/provenance/model_universe_summary.json`

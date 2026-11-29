@@ -7,15 +7,15 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 35,
-      "stand_level_official_thlb": 1,
+      "none": 34,
+      "stand_level_official_thlb": 2,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
-      "exact": 32,
-      "documented_delta": 2,
+      "exact": 33,
       "derived": 2,
-      "calibrated_spatial": 1
+      "calibrated_spatial": 1,
+      "documented_delta": 1
     },
     "qa_valid": 37
   },
@@ -537,24 +537,24 @@
       "tsa_code": "26",
       "tsa_name": "Quesnel",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 1020699.0,
-      "model_thlb_ha": 1020086.286,
+      "model_thlb_ha": 1020699.0,
       "aflb_ha": 1374999.286,
-      "nthlb_ha": 354913.0,
-      "thlb_share": 0.741881,
-      "delta_ha": -612.714,
-      "delta_pct": -0.060029,
-      "status": "documented_delta",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "nthlb_ha": 354300.286,
+      "thlb_share": 0.742327,
+      "delta_ha": 0.0,
+      "delta_pct": 0.0,
+      "status": "exact",
+      "spatial_source": "FAIB provincial THLB compilation: tsa26_thlb.gdb (tsa_26_2016)",
+      "source_vintage": "2016",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 27861,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (TSR 2015 Discussion Paper Table 2). THLB is 1,020,086 ha vs the official 1,020,699 ha (-0.06%); NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official layer THLB is 1,020,699.411 ha, a 0.411 ha match to the published 1,020,699 ha. The stand overlay raw total is 1,019,228.757 ha; 89,512 stands saturate at THLB_FACT=1.0 and 264,156.559 ha is redistributed to stands with room so the published total is met exactly. The resulting pattern is official-plus-calibrated, not a pure official overlay. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "27",

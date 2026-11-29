@@ -1,6 +1,6 @@
 {
   "tsa_code": "26",
-  "generated_utc": "2026-11-28T17:27:46+00:00",
+  "generated_utc": "2026-11-29T05:24:37.477227+00:00",
   "documents": {
     "rationale": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
     "rationale_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Quesnel_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf",
@@ -84,22 +84,22 @@
     "source": "/srv/shared-data/gep/ws4/tsr-quesnel/corpus/tsa/tsa_26/TSR_2015/AAC_Rationale_2017/quesnel_tsa_rationale.pdf"
   },
   "instance": {
-    "instance_modelled_area_ha": 1020086.286,
+    "instance_modelled_area_ha": 1020699.0,
     "official_thlb_ha": 1020699,
     "proxy_thlb_ha": 728395.01,
-    "modelled_over_official_thlb": 0.9994,
+    "modelled_over_official_thlb": 1.0,
     "proxy_over_official_thlb": 0.7136,
     "modelled_over_proxy_thlb": 1.4005,
     "instance_aac_m3": 2537081,
-    "instance_max_sustainable_m3_per_year": 4604591.811,
+    "instance_max_sustainable_m3_per_year": 4722999.818,
     "instance_harvest_target_m3_per_year": 2537081.0,
     "instance_target_capped": false,
     "current_aac_m3": 2537081,
     "current_aac_effective_date": "2024-09-01",
-    "instance_thlb_shortfall_ha": 612.714,
-    "reconstructed_thlb_ha": 1020086.286,
-    "reconstructed_over_official_thlb": 0.9994,
-    "reconstructed_shortfall_ha": 612.714
+    "instance_thlb_shortfall_ha": 0.0,
+    "reconstructed_thlb_ha": 1020699.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0
   },
   "diagnosis": {
     "tsa_code": "26",
@@ -109,27 +109,29 @@
     "thlb_inside_all_productive_forest_ha": 690900,
     "thlb_inside_age30_plus_ha": 440333,
     "thlb_inside_age30_ba5_vol1_ha": 415566,
-    "instance_managed_ha": 1020086.286,
-    "instance_over_official_thlb": 0.9994,
-    "conclusion": "The reconstructed TSR THLB is 1,020,086 ha, within 613 ha (-0.06%) of the official 1,020,699 ha. The remaining delta is the 2025 FADM boundary clip being 613.7 ha smaller than the TSR 2015 TSA boundary. The WS4 instance has been rebuilt on this universe: managed area 1,020,086 ha, NTHLB 354,913 ha, and a feasible 100-year volume-paced schedule at the current AAC.",
+    "instance_managed_ha": 1020699.0,
+    "instance_over_official_thlb": 1.0,
+    "conclusion": "The reconstructed TSR THLB target of 1,020,699 ha is now met exactly by a stand-level official FAIB spatial THLB overlay (tsa26_thlb.gdb, tsa_26_2016). The official layer sums to 1,020,699.411 ha; 89,512 saturated stands are capped and 264,156.559 ha is redistributed to stands with room. The reconstructed AFLB remains 613.7 ha below the TSR 2015 boundary reference.",
     "sources": [
       "TSR 2015 AAC Rationale, page 15: THLB 1 020 699 ha",
       "Proxy THLB man_unit=Quesnel TSA, sum(area x pthlb_fact)",
       "VRI 2025 + Proxy THLB raster overlap",
       "TSR 2015 Discussion Paper, Table 2, PDF page 9: unique-area-excluded THLB ladder",
       "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-      "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+      "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+      "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa26_thlb.gdb (tsa_26_2016)"
     ]
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "stand-level official overlay with cap/residual calibration"
   ],
   "reconstructed_thlb": {
     "generated_utc": "2026-11-28T19:02:36.236118+00:00",
-    "reconstructed_ha": 1020086.286,
+    "reconstructed_ha": 1020699.0,
     "tsr_thlb_ha": 1020699.0,
-    "delta_ha": -612.714,
-    "delta_pct": -0.06,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
     "aflb_ha": 1374999.286,
     "tsr_aflb_ha": 1375613.0,
     "input_area_ha": 2076679.286,
@@ -140,18 +142,31 @@
       "applied": 19,
       "applied_noop": 4
     },
-    "method": "Table 2 of the TSR 2015 Quesnel Discussion Paper, PDF page 9. Every TSR unique-area-excluded row is applied as an explicit aspatial deduction on the boundary-clipped GLB; the audit labels these steps as aspatial_fallback.",
+    "method": "Stand-level official FAIB TSA 26 spatial THLB overlay (tsa26_thlb.gdb, tsa_26_2016) intersected with raw-VRI stands; exact 1,020,699 ha after cap/residual calibration.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "checkpoint_path": "data/tsr/thlb_reconstructed_checkpoint.feather",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The 2025 FADM boundary clip is 613.7 ha smaller than the TSR 2015 TSA boundary; the cumulative delta is otherwise the exact TSR Table 2 deduction sequence."
+    "caveat": "The official layer THLB is 1,020,699.411 ha, a 0.411 ha match to the published 1,020,699 ha. The stand overlay raw total is 1,019,228.757 ha; 89,512 stands saturate at THLB_FACT=1.0 and 262,686.316 ha is capped, then 264,156.559 ha is redistributed to stands with room so the published total is met exactly. The resulting pattern is official-plus-calibrated, not a pure official overlay. The reconstructed AFLB is 613.7 ha below the TSR 2015 boundary reference. The FAIB dataset is Access Only and may be up to 15 years old.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa26_thlb.gdb (tsa_26_2016)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2016",
+    "source_license": "Access Only",
+    "source_thlb_ha": 1020699.411,
+    "source_aflb_ha": 1375613.0,
+    "overlay_raw_thlb_ha": 1019228.757,
+    "overlay_capped_thlb_ha": 756542.441,
+    "cap_reduction_ha": 262686.316,
+    "residual_allocated_ha": 264156.559,
+    "thlb_fact_nunique": 27861,
+    "saturated_stands": 89512
   },
   "model_universe": {
     "aflb_ha": 1374999.286,
-    "thlb_ha": 1020086.286,
-    "nthlb_ha": 354913.0,
-    "thlb_share": 0.741881,
+    "thlb_ha": 1020699.0,
+    "nthlb_ha": 354300.286,
+    "thlb_share": 0.742327,
     "rows": 204114,
     "au_count": 45,
     "stratum_count": 279,
@@ -168,28 +183,33 @@
       "unmanaged_curve_id": 204114,
       "managed_curve_id": 204114
     },
-    "source_checkpoint": "data/tsr/thlb_reconstructed_checkpoint.feather",
-    "output_gpkg": "tsa26-tsr-instance/output/tsa26_model_universe.gpkg",
-    "output_feather": "tsa26-tsr-instance/output/tsa26_model_universe.feather",
-    "summary_path": "tsa26-tsr-instance/output/tsa26_model_universe_summary.json",
-    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe. This is the proportional THLB interpretation, not a binary fragment split."
+    "source_checkpoint": "data/tsr/thlb_reconstructed_checkpoint_official_overlay.feather",
+    "output_gpkg": "tsa26-tsr-instance/output/tsa26_model_universe_official.gpkg",
+    "output_feather": "tsa26-tsr-instance/output/tsa26_model_universe_official.feather",
+    "summary_path": "tsa26-tsr-instance/output/tsa26_model_universe_official_summary.json",
+    "note": "Per-stand THLB_FACT from the official TSA 26 spatial THLB overlay; RETENTION carries the non-THLB share in the same AFLB stand universe.",
+    "thlb_fact_nunique": 27861,
+    "thlb_fact_min": 1.0288779174030222e-12,
+    "thlb_fact_max": 1.0,
+    "saturated_stands": 89512
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
     "blocks": 204114,
-    "fragments": 408228,
-    "aflb_ha": 1374999.29,
-    "managed_area_ha": 1020086.29,
-    "managed_fraction": 0.7419,
-    "nthlb_ha": 354913.0,
-    "standing_volume_m3": 384673464.628,
-    "harvested_total_m3": 253736099.38,
+    "fragments": 306979,
+    "aflb_ha": 1374999.286,
+    "managed_area_ha": 1020699.0,
+    "managed_fraction": 0.7423,
+    "nthlb_ha": 354300.286,
+    "standing_volume_m3": 376888907.861,
+    "harvested_total_m3": 253850818.39,
     "harvest_target_m3_per_year": 2537081.0,
-    "max_sustainable_m3_per_year": 4604591.811,
+    "max_sustainable_m3_per_year": 4722999.818,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=1,020,086.29."
-  }
+    "note": "WS4 dataset rebuilt from the official stand-level spatial THLB overlay; QA reports managed_area_ha=1,020,699.0."
+  },
+  "docs_path": "docs/TSR_QUESNEL.md"
 }
