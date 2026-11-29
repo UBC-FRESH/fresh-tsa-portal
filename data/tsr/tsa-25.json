@@ -1,0 +1,119 @@
+{
+  "tsa_code": "25",
+  "generated_utc": "2026-11-29T00:43:26.750522+00:00",
+  "documents": {
+    "source": "TSR_2019/2020_Rationale_Final/HG_MU_ra_2020.pdf",
+    "cycle": "TSR_2019",
+    "note": "2020 AAC rationale (TFL 58, TFL 60 and TSA 25); TSA 25 current THLB 91,091 ha."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 339063,
+      "snippet": "TSA 25 total area 339,063 ha"
+    },
+    "aflb_ha": {
+      "ha": 286964,
+      "snippet": "TSA 25 Crown forest land base derived 286,964 ha"
+    },
+    "thlb_ha": {
+      "ha": 91091,
+      "snippet": "TSA 25 current THLB 91,091 ha"
+    },
+    "thlb_share_of_aflb": 0.3174,
+    "thlb_share_of_tsa": 0.2687
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 91091.0,
+    "tsr_thlb_ha": 91091.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 286964.0,
+    "tsr_aflb_ha": 286964.0,
+    "input_area_ha": 339063.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2019/2020 AAC rationale TSA 25 THLB; CFLB milestone derived from the 2019 data-package sequential netdown.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The final rationale publishes TSA 25 THLB (91,091 ha) and an HGMA-wide CFLB; the TSA 25 CFLB milestone (286,964 ha) is derived from the 2019 data-package sequential netdown. The 2019 data package shows a pre-revision TSA 25 THLB of 77,893 ha; the final revised value of 91,091 ha is used. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 834256.65,
+    "thlb_ha": 91091.0,
+    "nthlb_ha": 743165.65,
+    "thlb_share": 0.109188,
+    "rows": 87213,
+    "au_count": 9,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 9 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 87213,
+    "fragments": 174426,
+    "aflb_ha": 834256.65,
+    "managed_area_ha": 91091.0,
+    "managed_fraction": 0.1092,
+    "nthlb_ha": 743165.65,
+    "standing_volume_m3": 426343863.554,
+    "harvested_total_m3": 27340151.739,
+    "harvest_target_m3_per_year": 272061.0,
+    "max_sustainable_m3_per_year": 1019262.606,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=91,091.0 and flags high managed volume per hectare (coastal old-growth volumes)."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 91091.0,
+    "official_thlb_ha": 91091,
+    "proxy_thlb_ha": 113197.68,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 102244.98
+  },
+  "aac": {
+    "value": 272061,
+    "label": "Current AAC",
+    "snippet": "TSA 25 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 272061,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "managed volume > 1500 m3/ha (coastal old-growth volumes)",
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2020 AAC rationale: TSA 25 THLB by management unit",
+    "TSR 2019 data package: TSA 25 sequential netdown (CFLB derivation)",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_HAIDAGWAII.md"
+}
