@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 27,
-      "stand_level_official_thlb": 9,
+      "none": 26,
+      "stand_level_official_thlb": 10,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -237,24 +237,24 @@
       "tsa_code": "11",
       "tsa_name": "Kamloops",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 931373.0,
       "model_thlb_ha": 931373.0,
-      "aflb_ha": 1422150.159,
-      "nthlb_ha": 490777.159,
-      "thlb_share": 0.654905,
+      "aflb_ha": 1686363.0,
+      "nthlb_ha": 754990.0,
+      "thlb_share": 0.552297,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa11_thlb.gdb (tsa_11_2016)",
+      "source_vintage": "2016",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 90231,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2015 discussion-paper Table 1 land base classification). THLB is 931,373 ha, matching the current official table value exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 11 polygons are used as the stand universe: 183,081 blocks cover 1,602,328.042 ha official AFLB and 931,373.805 ha THLB. The official AFLB is 84,035 ha below the published 1,686,363 ha, so polygon areas are scaled by 1.052445539 while THLB is held exact at 931,373 ha. VRI attributes are matched by nearest centroid from 444,799 Crown vegetated stands; 1,981 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "12",
