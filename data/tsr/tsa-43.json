@@ -1,0 +1,120 @@
+{
+  "tsa_code": "43",
+  "generated_utc": "2026-11-29T00:49:17.811441+00:00",
+  "documents": {
+    "source": "TSR_2002/RAT_FIN/43ts02ra_final.pdf",
+    "cycle": "TSR_2002",
+    "note": "2002 AAC rationale land-base statements; the 2013 Chief Forester order postponed the next determination, so the 2002 AAC and land base remain in effect."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1633029,
+      "snippet": "Total TSA area 1,633,029 ha"
+    },
+    "aflb_ha": {
+      "ha": 639368,
+      "snippet": "Crown productive forest land base 639,368 ha"
+    },
+    "thlb_ha": {
+      "ha": 189174,
+      "snippet": "Current THLB 189,174 ha"
+    },
+    "thlb_share_of_aflb": 0.2959,
+    "thlb_share_of_tsa": 0.1158
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 189174.0,
+    "tsr_thlb_ha": 189174.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 639368.0,
+    "tsr_aflb_ha": 639368.0,
+    "input_area_ha": 1633029.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2002 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2013 Chief Forester order postponed the next determination; the 2002 AAC of 865,000 m3/yr remains in effect. The 2019 data package proposes a THLB of 217,571 ha, but no completed AAC rationale adopted it; the 2002/2013 official land base is used. The Upper Nass (156,773 ha of productive forest) was excluded from the 2002 THLB. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 545327.054,
+    "thlb_ha": 189174.0,
+    "nthlb_ha": 356153.054,
+    "thlb_share": 0.3469,
+    "rows": 37596,
+    "au_count": 18,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 18 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 37596,
+    "fragments": 75192,
+    "aflb_ha": 545327.05,
+    "managed_area_ha": 189174.0,
+    "managed_fraction": 0.3469,
+    "nthlb_ha": 356153.054,
+    "standing_volume_m3": 270770955.716,
+    "harvested_total_m3": 75727149.679,
+    "harvest_target_m3_per_year": 754992.825,
+    "max_sustainable_m3_per_year": 770400.841,
+    "target_capped": true,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=189,174.0. The diagnostic schedule is capped below the current AAC by the 70% inventory floor."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 189174.0,
+    "official_thlb_ha": 189174,
+    "proxy_thlb_ha": 187339.42,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 157747.7
+  },
+  "aac": {
+    "value": 865000,
+    "label": "Current AAC",
+    "snippet": "TSA 43 instance current AAC; the diagnostic schedule is capped at the model sustainable yield."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 754992.825,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "model even-flow yield (capped below current AAC)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a volume-paced even-flow schedule; the model sustainable yield is below the current AAC."
+  },
+  "flags": [
+    "AAC capped at the 70% inventory floor",
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2002 AAC rationale: total TSA, Crown productive forest and THLB aggregates",
+    "2013 Chief Forester postponement order",
+    "2019 data package (proposed THLB 217,571 ha, not adopted)",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_NASS.md"
+}
