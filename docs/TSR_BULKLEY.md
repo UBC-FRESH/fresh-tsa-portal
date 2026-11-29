@@ -43,8 +43,8 @@ geometry area matches its attributes.
 | Saturated polygons | 0 |
 | Maximum THLB factor | 0.9835 |
 
-The official layer carries **6.9% more THLB** and **5.4% more AFLB** than the
-published TSR totals. Both are scaled down, so the per-polygon factors scale by
+The official layer is **7.43% above the published THLB** and **5.65% above the
+published AFLB**. Both are scaled down, so the per-polygon factors scale by
 0.9835 and none saturate. This is a calibrated official-plus-VRI pattern, not a
 pure official overlay.
 
