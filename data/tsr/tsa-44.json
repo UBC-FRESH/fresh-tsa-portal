@@ -1,0 +1,129 @@
+{
+  "tsa_code": "44",
+  "generated_utc": "2026-11-29T00:55:07.172907+00:00",
+  "documents": {
+    "source": "Data_Package_2016/Pacific_TSA_Info_Package_Final.pdf",
+    "cycle": "TSR_2016",
+    "note": "2016 Pacific TSA data package Table 9 (full TSA); 2017 AAC rationale covers the non-GBR part only."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 698041,
+      "snippet": "Total Pacific TSA area 698,041 ha"
+    },
+    "aflb_ha": {
+      "ha": 393559,
+      "snippet": "Crown forested land base 393,559 ha"
+    },
+    "thlb_ha": {
+      "ha": 102187,
+      "snippet": "Full-TSA analysis THLB 102,187 ha"
+    },
+    "future_thlb_ha": {
+      "ha": 101218,
+      "snippet": "Future THLB 101,218 ha (reference only)"
+    },
+    "non_gbr_thlb_ha": {
+      "ha": 90622,
+      "snippet": "2017 final non-GBR THLB 90,622 ha"
+    },
+    "thlb_share_of_aflb": 0.2596,
+    "thlb_share_of_tsa": 0.1464
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 102187.0,
+    "tsr_thlb_ha": 102187.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 393559.0,
+    "tsr_aflb_ha": 393559.0,
+    "future_thlb_ha": 101218.0,
+    "non_gbr_thlb_ha": 90622.0,
+    "input_area_ha": 698041.0,
+    "step_count": 7,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 5
+    },
+    "method": "TSR 2016 Pacific data package Table 9 full-TSA netdown; current and future THLB references.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The 2017 final rationale determined only the non-GBR part: total 641,436 ha, THLB 90,622 ha. The GBR part has its AAC set by regulation and no published TSR THLB. The full-TSA 2016 analysis value of 102,187 ha is used so the reconstruction matches the full instance scope; the 90,622 ha non-GBR final subset is flagged. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 382500.266,
+    "thlb_ha": 102187.0,
+    "nthlb_ha": 280313.266,
+    "thlb_share": 0.267155,
+    "rows": 57479,
+    "au_count": 24,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 24 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 57479,
+    "fragments": 114958,
+    "aflb_ha": 382500.27,
+    "managed_area_ha": 102187.0,
+    "managed_fraction": 0.2672,
+    "nthlb_ha": 280313.266,
+    "standing_volume_m3": 236243809.011,
+    "harvested_total_m3": 75854339.922,
+    "harvest_target_m3_per_year": 757997.551,
+    "max_sustainable_m3_per_year": 773466.889,
+    "target_capped": true,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=102,187.0. The diagnostic schedule is capped below the current AAC by the 70% inventory floor."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 102187.0,
+    "official_thlb_ha": 102187,
+    "proxy_thlb_ha": 171890.97,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 146794.35
+  },
+  "aac": {
+    "value": 845286,
+    "label": "Current AAC",
+    "snippet": "TSA 44 instance current AAC; the diagnostic schedule is capped at the model sustainable yield."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 757997.551,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "model even-flow yield (capped below current AAC)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a volume-paced even-flow schedule; the model sustainable yield is below the current AAC."
+  },
+  "flags": [
+    "AAC capped at the 70% inventory floor",
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2016 Pacific data package Table 9: full-TSA total, CFLB, THLB and future THLB",
+    "TSR 2017 AAC rationale: non-GBR final THLB 90,622 ha",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_PACIFIC.md"
+}
