@@ -1,6 +1,6 @@
 {
   "tsa_code": "22",
-  "generated_utc": "2026-11-29T00:36:35.239700+00:00",
+  "generated_utc": "2026-11-29T05:49:57.107414+00:00",
   "documents": {
     "source": "TSR_2022/Rationale_2022/22tsra_2022.pdf",
     "cycle": "TSR_2022",
@@ -37,46 +37,72 @@
       "applied": 2,
       "applied_noop": 3
     },
-    "method": "TSR 2022 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "method": "Stand-level official FAIB TSA 22 spatial THLB overlay (tsa22_thlb.gdb, tsa_22_2023) intersected with 2025 raw-VRI Crown vegetated stands; VRI footprint scaled to the TSR AFLB 1,505,437 ha; exact 760,781 ha after cap/residual calibration.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The THLB represents about 31 percent of the total area and about 51 percent of the CMFLB. The rationale notes small base-case THLB biases (roads, ESAs, retention) but retains the published base case of 760,781 ha. The model universe uses the existing compiled management-land-base model with proportional retention."
+    "caveat": "The official layer THLB is 760,781.500 ha, a 0.500 ha match to the published 760,781 ha. The stand overlay raw total is 752,783.853 ha; 75,763 saturated stands are capped by 61,388.845 ha and 69,385.992 ha is redistributed to stands with room so the published total is met exactly. The resulting pattern is official-plus-calibrated, not a pure official overlay. The 2025 VRI Crown vegetated footprint is scaled from 2,032,958.691 ha to the TSR AFLB of 1,505,437 ha (factor 0.740515). The FAIB dataset is Access Only and may be up to 15 years old.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa22_thlb.gdb (tsa_22_2023)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2023",
+    "source_license": "Access Only",
+    "source_thlb_ha": 760781.5,
+    "source_aflb_ha": 1505437.2,
+    "overlay_raw_thlb_ha": 752783.853,
+    "overlay_capped_thlb_ha": 691395.008,
+    "cap_reduction_ha": 61388.845,
+    "residual_allocated_ha": 69385.992,
+    "thlb_fact_nunique": 56600,
+    "saturated_stands": 75763,
+    "vri_source": "2025 provincial VRI (VEG_COMP_LYR_R1_POLY_2025.gdb)",
+    "vri_crown_vegetated_ha": 2032958.691,
+    "aflb_scale": 0.740515293
   },
   "model_universe": {
-    "aflb_ha": 1491060.768,
+    "aflb_ha": 1505437.0,
     "thlb_ha": 760781.0,
-    "nthlb_ha": 730279.768,
-    "thlb_share": 0.510228,
-    "rows": 299215,
+    "nthlb_ha": 744656.0,
+    "thlb_share": 0.505356,
+    "rows": 260830,
     "au_count": 69,
-    "stratum_count": null,
-    "matched_stratum_count": null,
-    "missing_site_index_rows": 0,
-    "missing_site_index_area_ha": 0.0,
+    "stratum_count": 136,
+    "matched_stratum_count": 23,
+    "missing_site_index_rows": 4001,
+    "missing_site_index_area_ha": 23872.586,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "note": "Existing compiled-full model universe; 69 AU tracks."
+      "untreated_curve_id": 260830,
+      "treated_curve_id": 260830,
+      "unmanaged_curve_id": 260830,
+      "managed_curve_id": 260830
     },
-    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+    "source_checkpoint": "data/tsr/thlb_reconstructed_checkpoint_official_overlay.feather",
+    "vri_checkpoint": "data/tsr/vri_tsa22_crown_veg.feather",
+    "output_gpkg": "tsa22-tsr-instance/output/tsa22_model_universe_official.gpkg",
+    "output_feather": "tsa22-tsr-instance/output/tsa22_model_universe_official.feather",
+    "summary_path": "tsa22-tsr-instance/output/tsa22_model_universe_official_summary.json",
+    "thlb_fact_nunique": 56600,
+    "saturated_stands": 75763,
+    "note": "Per-stand THLB_FACT from the official TSA 22 spatial THLB overlay; 2025 VRI stand areas scaled to the TSR AFLB 1,505,437 ha; RETENTION carries the non-THLB share in the same stand universe."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 299215,
-    "fragments": 598430,
-    "aflb_ha": 1491060.77,
+    "blocks": 260830,
+    "fragments": 433856,
+    "aflb_ha": 1505437.0,
     "managed_area_ha": 760781.0,
-    "managed_fraction": 0.5102,
-    "nthlb_ha": 730279.768,
-    "standing_volume_m3": 651742565.214,
-    "harvested_total_m3": 246345545.079,
+    "managed_fraction": 0.5054,
+    "nthlb_ha": 744656.0,
+    "standing_volume_m3": 475737946.964,
+    "harvested_total_m3": 246365912.212,
     "harvest_target_m3_per_year": 2462800.0,
-    "max_sustainable_m3_per_year": 4227601.267,
+    "max_sustainable_m3_per_year": 4710007.299,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=760,781.0."
+    "note": "WS4 dataset rebuilt from the official stand-level spatial THLB overlay; QA reports managed_area_ha=760,781.0."
   },
   "instance": {
     "instance_modelled_area_ha": 760781.0,
@@ -85,7 +111,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 569384.68
+    "legacy_instance_managed_ha": 569384.68,
+    "instance_max_sustainable_m3_per_year": 4710007.299,
+    "reconstructed_thlb_ha": 760781.0
   },
   "aac": {
     "value": 2462800,
@@ -106,12 +134,15 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "stand-level official overlay with VRI AFLB calibration and cap/residual calibration"
   ],
   "sources": [
     "TSR 2022 AAC rationale: total TSA, CMFLB and THLB aggregates",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa22_thlb.gdb (tsa_22_2023)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_OKANAGAN.md"
 }

@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 33,
-      "stand_level_official_thlb": 3,
+      "none": 32,
+      "stand_level_official_thlb": 4,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -444,24 +444,24 @@
       "tsa_code": "22",
       "tsa_name": "Okanagan",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 760781.0,
       "model_thlb_ha": 760781.0,
-      "aflb_ha": 1491060.768,
-      "nthlb_ha": 730279.768,
-      "thlb_share": 0.510228,
+      "aflb_ha": 1505437.0,
+      "nthlb_ha": 744656.0,
+      "thlb_share": 0.505356,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa22_thlb.gdb (tsa_22_2023)",
+      "source_vintage": "2023",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 56600,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2022 Okanagan AAC rationale). THLB is 760,781 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official layer THLB is 760,781.500 ha, a 0.500 ha match to the published 760,781 ha. The stand overlay raw total is 752,783.853 ha; 75,763 saturated stands are capped by 61,388.845 ha and 69,385.992 ha is redistributed to stands with room so the published total is met exactly. The resulting pattern is official-plus-calibrated, not a pure official overlay. The 2025 VRI Crown vegetated footprint is scaled from 2,032,958.691 ha to the TSR AFLB of 1,505,437 ha (factor 0.740515). The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "23",
