@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 4,
+    "remaining_published_tsr": 3,
     "spatial_official": 15,
-    "spatial_calibrated": 16,
+    "spatial_calibrated": 17,
     "alignment_status_remaining": {
-      "mismatch": 4
+      "mismatch": 3
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 4
+      "calibrated_vri_overlay": 3
     },
     "exact_candidates": []
   },
@@ -662,8 +662,8 @@
       "tsa_code": "39",
       "tsa_name": "Sunshine Coast",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 222894.0,
       "official_thlb_ha": 160033.143,
       "delta_ha": -62860.857,
@@ -672,7 +672,7 @@
       "official_aflb_ha": 440791.899,
       "aflb_delta_ha": 14928.899,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_39_2024",
       "tsr_report_year": 2024,
       "thlb_version_id": 63,

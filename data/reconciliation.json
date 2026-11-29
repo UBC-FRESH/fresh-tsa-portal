@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "stand_level_calibrated_official_thlb": 16,
+      "stand_level_calibrated_official_thlb": 17,
       "stand_level_official_thlb": 15,
-      "none": 6
+      "none": 5
     },
     "statuses": {
-      "exact": 19,
-      "calibrated_spatial": 16,
+      "exact": 18,
+      "calibrated_spatial": 17,
       "derived": 2
     },
     "qa_valid": 37
@@ -674,24 +674,24 @@
       "tsa_code": "39",
       "tsa_name": "Sunshine Coast",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 222894.0,
       "model_thlb_ha": 222894.0,
-      "aflb_ha": 640429.86,
-      "nthlb_ha": 417535.86,
-      "thlb_share": 0.348038,
+      "aflb_ha": 425863.0,
+      "nthlb_ha": 202969.0,
+      "thlb_share": 0.523394,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa39_thlb.gdb (tsa_39_2024, version 63)",
+      "source_vintage": "2024",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 30,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2012 Sunshine Coast AAC rationale long-term land base). THLB is 222,894 ha, matching the official long-term THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 39 layer (tsa_39_2024, version 63) carries 440,791.9 ha AFLB and 160,033.1 ha THLB, 3.5% above the published 425,863 ha AFLB and only 71.8% of the published 222,894 ha long-term THLB. The model uses 66,129 raw 2025 Crown vegetated VRI stands (672,953.8 ha). 36,179 stands inside the official footprint keep the official factor (377,778.9 ha / 145,183.5 ha THLB). The 48,084.1-ha outside remainder is selected from the highest-productivity outside stands; 247,096.6 ha of lowest-productivity outside stands are trimmed and the remainder scaled by 1.000121 to the 425,863-ha AFLB. The 77,710.5-ha THLB residual is assigned at full factor to 7,993 highest-productivity NTHLB stands (28.6% of the 271,946.4-ha NTHLB pool). 19,010 stands saturate at 1.0; 18,149 are NTHLB-only; 141 use the stratum-median site index. This is a heavily calibrated official-plus-VRI pattern, not a pure official overlay. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "40",
