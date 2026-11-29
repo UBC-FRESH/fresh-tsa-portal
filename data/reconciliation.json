@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "stand_level_calibrated_official_thlb": 18,
+      "stand_level_calibrated_official_thlb": 19,
       "stand_level_official_thlb": 15,
-      "none": 4
+      "none": 3
     },
     "statuses": {
-      "calibrated_spatial": 18,
-      "exact": 17,
+      "calibrated_spatial": 19,
+      "exact": 16,
       "derived": 2
     },
     "qa_valid": 37
@@ -743,25 +743,24 @@
       "tsa_code": "43",
       "tsa_name": "Nass",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 189174.0,
       "model_thlb_ha": 189174.0,
-      "aflb_ha": 545327.054,
-      "nthlb_ha": 356153.054,
-      "thlb_share": 0.3469,
+      "aflb_ha": 639368.0,
+      "nthlb_ha": 450194.0,
+      "thlb_share": 0.295877,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa43_thlb.gdb (tsa_43_2001, version 46)",
+      "source_vintage": "2001",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 43,
       "qa_valid": true,
       "qa_flags": [
-        "diagnostic/archive schedule, not optimized",
-        "AAC capped at the 70% inventory floor"
+        "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2002 Nass AAC rationale, still in effect after the 2013 postponement). THLB is 189,174 ha, matching the official current THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule; the model sustainable yield is below the current AAC, so the diagnostic schedule is capped."
+      "caveat": "The official TSA 43 layer (tsa_43_2001, version 46) is fine (6,867 polygons) and carries 191,300.7 ha area and 178,402.2 ha THLB; it has no populated AFLB field. The published targets are 639,368 ha AFLB and 189,174 ha THLB, so the official layer covers only 29.9% of the AFLB but 94.3% of the THLB. The 2025 VRI footprint inside the TSA is 623,401.8 ha, 2.56% short of the AFLB target, so all VRI areas are scaled by 1.025611. 8,776 VRI stands inside the 180,625.5-ha official overlap keep the official factor (168,418.6 ha THLB raw). The 16,441.9-ha THLB residual is assigned at full factor to the 882 highest-productivity outside stands; 18,380 stands are NTHLB-only; 1,294 saturate at 1.0; 780 use the stratum-median site index. This is a calibrated VRI/official pattern, not a pure official overlay. The 2001 layer is vintage-mismatched. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "44",

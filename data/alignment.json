@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 2,
+    "remaining_published_tsr": 1,
     "spatial_official": 15,
-    "spatial_calibrated": 18,
+    "spatial_calibrated": 19,
     "alignment_status_remaining": {
-      "mismatch": 2
+      "mismatch": 1
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 2
+      "calibrated_vri_overlay": 1
     },
     "exact_candidates": []
   },
@@ -731,8 +731,8 @@
       "tsa_code": "43",
       "tsa_name": "Nass",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 189174.0,
       "official_thlb_ha": 178402.158,
       "delta_ha": -10771.842,
@@ -741,7 +741,7 @@
       "official_aflb_ha": 191300.729,
       "aflb_delta_ha": -448067.271,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_43_2001",
       "tsr_report_year": 2001,
       "thlb_version_id": 46,
