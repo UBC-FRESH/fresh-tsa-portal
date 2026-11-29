@@ -199,6 +199,7 @@
     </div>
   </div>
   <div id="blockmap" class="map" aria-label="Map of model blocks"></div>
+  <p class="muted">Map shows a random 5,000-block sample; the dark outline is the TSA boundary.</p>
 </section>
 
 <section class="limits">
@@ -219,6 +220,18 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 10,
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
+
+fetch("/api/boundaries")
+  .then(r => r.json())
+  .then(boundaries => {
+    const feature = boundaries.features.find(
+      f => f.properties.tsa_code === "{{ row.tsa_code }}"
+    );
+    if (!feature) return;
+    L.geoJSON(feature, {
+      style: {color: "#17201b", weight: 2, fill: false}
+    }).addTo(map);
+  });
 
 fetch("/tsa/{{ row.slug }}/fragments.geojson")
   .then(r => r.json())
