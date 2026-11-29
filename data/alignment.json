@@ -2,23 +2,22 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 27,
-    "spatial_official": 7,
+    "remaining_published_tsr": 26,
+    "spatial_official": 8,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
       "near": 5,
-      "exact": 3
+      "exact": 2
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
       "official_polygon_universe_with_aflb_scaling": 4,
       "official_polygon_universe_with_small_scaling": 2,
-      "official_polygon_universe": 2
+      "official_polygon_universe": 1
     },
     "exact_candidates": [
       "05",
-      "07",
       "09",
       "11",
       "13",
@@ -147,8 +146,8 @@
       "tsa_code": "07",
       "tsa_name": "Golden",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 141530.0,
       "official_thlb_ha": 141529.186,
       "delta_ha": -0.814,
@@ -157,7 +156,7 @@
       "official_aflb_ha": 432676.649,
       "aflb_delta_ha": -0.351,
       "alignment_status": "exact",
-      "recommended_method": "official_polygon_universe",
+      "recommended_method": null,
       "project_name": "tsa_7_2009",
       "tsr_report_year": 2009,
       "thlb_version_id": 29,

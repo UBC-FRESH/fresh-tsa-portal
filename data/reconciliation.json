@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 29,
-      "stand_level_official_thlb": 7,
+      "none": 28,
+      "stand_level_official_thlb": 8,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -145,24 +145,24 @@
       "tsa_code": "07",
       "tsa_name": "Golden",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 141530.0,
       "model_thlb_ha": 141530.0,
-      "aflb_ha": 548800.032,
-      "nthlb_ha": 407270.032,
-      "thlb_share": 0.25789,
+      "aflb_ha": 432677.0,
+      "nthlb_ha": 291147.0,
+      "thlb_share": 0.327103,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa07_thlb.gdb (tsa_7_2009)",
+      "source_vintage": "2009",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 2,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2010 Golden AAC rationale). THLB is 141,530 ha, matching the official current THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 07 polygons are used as the stand universe: 14,425 blocks cover 432,676.649 ha AFLB and 141,529.186 ha THLB. The layer is binary THLB, so full-THLB polygons are scaled by 1.000005752 and zero-THLB polygons by 0.999998411 to meet the published 432,677 / 141,530 ha exactly. VRI attributes are matched by centroid (nearest-centroid fallback); 5,708 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "08",
