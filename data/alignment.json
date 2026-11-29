@@ -2,20 +2,18 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 23,
-    "spatial_official": 11,
+    "remaining_published_tsr": 22,
+    "spatial_official": 12,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
-      "near": 4
+      "near": 3
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
-      "official_polygon_universe_with_aflb_scaling": 3,
-      "official_polygon_universe_with_small_scaling": 1
+      "official_polygon_universe_with_aflb_scaling": 3
     },
     "exact_candidates": [
-      "09",
       "14",
       "20",
       "44"
@@ -187,8 +185,8 @@
       "tsa_code": "09",
       "tsa_name": "Invermere",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 195616.0,
       "official_thlb_ha": 195613.866,
       "delta_ha": -2.134,
@@ -197,7 +195,7 @@
       "official_aflb_ha": 577004.273,
       "aflb_delta_ha": -90.727,
       "alignment_status": "near",
-      "recommended_method": "official_polygon_universe_with_small_scaling",
+      "recommended_method": null,
       "project_name": "tsa_9_2016",
       "tsr_report_year": 2016,
       "thlb_version_id": 40,

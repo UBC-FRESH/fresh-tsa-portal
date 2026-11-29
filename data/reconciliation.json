@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 25,
-      "stand_level_official_thlb": 11,
+      "none": 24,
+      "stand_level_official_thlb": 12,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -191,24 +191,24 @@
       "tsa_code": "09",
       "tsa_name": "Invermere",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 195616.0,
       "model_thlb_ha": 195616.0,
-      "aflb_ha": 579740.014,
-      "nthlb_ha": 384124.014,
-      "thlb_share": 0.33742,
+      "aflb_ha": 577095.0,
+      "nthlb_ha": 381479.0,
+      "thlb_share": 0.338967,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa09_thlb.gdb (tsa_9_2016)",
+      "source_vintage": "2016",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 59332,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2017 Invermere AAC rationale). THLB is 195,616 ha, matching the official current THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 09 polygons are used as the stand universe: 204,401 blocks cover 577,004.273 ha official AFLB and 195,613.866 ha THLB, scaled by 1.000157 and 1.000011 to the published 577,095 / 195,616 ha. VRI attributes are matched by nearest centroid from 123,129 Crown vegetated stands; 2,193 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "10",

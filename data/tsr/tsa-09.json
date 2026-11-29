@@ -1,6 +1,6 @@
 {
   "tsa_code": "09",
-  "generated_utc": "2026-11-28T23:59:10.823305+00:00",
+  "generated_utc": "2026-11-29T08:21:29.085371+00:00",
   "documents": {
     "source": "TSR_2017/AAC_Rationale_2017/09ts2017ra.pdf",
     "cycle": "TSR_2017",
@@ -37,46 +37,68 @@
       "applied": 2,
       "applied_noop": 3
     },
-    "method": "TSR 2017 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "method": "Official FAIB TSA 09 THLB polygons used as the stand universe (tsa09_thlb.gdb, tsa_9_2016), with 2025 VRI attributes by nearest centroid; official AFLB 577,004.273 ha scaled by 1.000157238 to 577,095 ha and THLB 195,613.866 ha scaled by 1.000010909 to 195,616 ha.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The current THLB is about 16 percent smaller than the 2005 review, mainly due to inoperability, terrain, wildlife habitat areas, and problem forest types. The rationale notes 3,046 ha of private managed forest land was incorrectly included in the THLB; the published base case is retained with that caveat. The 2022 AAC of 424,800 m3/yr is the second tier of the same 2017 determination. The model universe uses the existing compiled management-land-base model with proportional retention."
+    "caveat": "The official TSA 09 polygons are used as the stand universe: 204,401 blocks cover 577,004.273 ha official AFLB and 195,613.866 ha THLB, scaled by 1.000157 and 1.000011 to the published 577,095 / 195,616 ha. VRI attributes are matched by nearest centroid from 123,129 Crown vegetated stands; 2,193 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa09_thlb.gdb (tsa_9_2016)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2016",
+    "source_license": "Access Only",
+    "source_thlb_ha": 195613.866,
+    "source_aflb_ha": 577004.273,
+    "area_scale": 1.000157238,
+    "thlb_scale": 1.000010909,
+    "thlb_fact_nunique": 59332,
+    "saturated_stands": 0,
+    "vri_source": "2025 provincial VRI (VEG_COMP_LYR_R1_POLY_2025.gdb)"
   },
   "model_universe": {
-    "aflb_ha": 579740.014,
+    "aflb_ha": 577095.0,
     "thlb_ha": 195616.0,
-    "nthlb_ha": 384124.014,
-    "thlb_share": 0.33742,
-    "rows": 80212,
+    "nthlb_ha": 381479.0,
+    "thlb_share": 0.338967,
+    "rows": 204401,
     "au_count": 39,
-    "stratum_count": null,
-    "matched_stratum_count": null,
-    "missing_site_index_rows": 0,
-    "missing_site_index_area_ha": 0.0,
+    "stratum_count": 73,
+    "matched_stratum_count": 13,
+    "missing_site_index_rows": 2193,
+    "missing_site_index_area_ha": null,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "note": "Existing compiled-full model universe; 39 AU tracks."
+      "untreated_curve_id": 204401,
+      "treated_curve_id": 204401,
+      "unmanaged_curve_id": 204401,
+      "managed_curve_id": 204401
     },
-    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+    "source_checkpoint": "official tsa09_thlb.gdb polygons",
+    "vri_checkpoint": "data/tsr/vri_tsa09_crown_veg_attrs.feather",
+    "output_gpkg": "tsa09-tsr-instance/output/tsa09_model_universe_official.gpkg",
+    "output_feather": "tsa09-tsr-instance/output/tsa09_model_universe_official.feather",
+    "summary_path": "tsa09-tsr-instance/output/tsa09_model_universe_official_summary.json",
+    "thlb_fact_nunique": 59332,
+    "saturated_stands": 0,
+    "note": "Official THLB polygons are the stand universe; polygon areas scaled to the published TSR AFLB/THLB; VRI attributes by nearest centroid."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 80212,
-    "fragments": 160424,
-    "aflb_ha": 579740.01,
+    "blocks": 204401,
+    "fragments": 306911,
+    "aflb_ha": 577095.0,
     "managed_area_ha": 195616.0,
-    "managed_fraction": 0.3374,
-    "nthlb_ha": 384124.014,
-    "standing_volume_m3": 177692933.868,
-    "harvested_total_m3": 42655914.141,
+    "managed_fraction": 0.339,
+    "nthlb_ha": 381479.0,
+    "standing_volume_m3": 126908027.915,
+    "harvested_total_m3": 42516968.74,
     "harvest_target_m3_per_year": 424800.0,
-    "max_sustainable_m3_per_year": 887051.632,
+    "max_sustainable_m3_per_year": 967724.481,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=195,616.0."
+    "note": "WS4 dataset rebuilt from the official THLB polygon universe with small scaling; QA reports managed_area_ha=195,616.0."
   },
   "instance": {
     "instance_modelled_area_ha": 195616.0,
@@ -85,7 +107,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 128597.25
+    "legacy_instance_managed_ha": 128597.25,
+    "instance_max_sustainable_m3_per_year": 967724.481,
+    "reconstructed_thlb_ha": 195616.0
   },
   "aac": {
     "value": 424800,
@@ -106,12 +130,15 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "official THLB polygon universe with small scaling and VRI nearest-centroid attributes"
   ],
   "sources": [
     "TSR 2017 AAC rationale: total TSA, CFMLB and THLB aggregates",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa09_thlb.gdb (tsa_9_2016)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_INVERMERE.md"
 }
