@@ -306,6 +306,14 @@ def tsa_fragments(slug: str) -> FileResponse:
     return FileResponse(path, media_type="application/geo+json")
 
 
+@app.get("/tsa/{slug}/surface.geojson")
+def tsa_surface(slug: str) -> FileResponse:
+    path = INSTANCES_ROOT / slug / "ws4" / "surface.geojson"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Surface not built")
+    return FileResponse(path, media_type="application/geo+json")
+
+
 @app.get("/tsa/{slug}/files/{path:path}")
 def tsa_file(slug: str, path: str) -> FileResponse:
     root = (INSTANCES_ROOT / slug).resolve()

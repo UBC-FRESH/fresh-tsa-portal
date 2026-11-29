@@ -190,16 +190,16 @@
   <div class="panel-head">
     <div>
       <p class="eyebrow">Spatial view</p>
-      <h2>Model blocks</h2>
+      <h2>Land-base surface</h2>
     </div>
     <div class="legend">
-      <span><i class="dot south"></i>younger</span>
+      <span><i class="dot south"></i>low THLB share</span>
       <span><i class="dot north"></i>mid</span>
-      <span><i class="dot coast"></i>older</span>
+      <span><i class="dot coast"></i>high</span>
     </div>
   </div>
-  <div id="blockmap" class="map" aria-label="Map of model blocks"></div>
-  <p class="muted">Map shows a random 5,000-block sample; the dark outline is the TSA boundary.</p>
+  <div id="blockmap" class="map" aria-label="Map of aggregated land-base surface"></div>
+  <p class="muted" id="surface-note">All model blocks aggregated into 0.05° cells; the dark outline is the TSA boundary. No block sample.</p>
 </section>
 
 <section class="limits">
@@ -214,13 +214,13 @@
 
 {% block scripts %}
 <script>
-const ages = [];
 const map = L.map("blockmap", {scrollWheelZoom: false}).setView([{{ row.centroid_lat }}, {{ row.centroid_lon }}], 6);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 10,
   attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
 
+let boundaryLayer = null;
 fetch("/api/boundaries")
   .then(r => r.json())
   .then(boundaries => {
@@ -228,30 +228,50 @@ fetch("/api/boundaries")
       f => f.properties.tsa_code === "{{ row.tsa_code }}"
     );
     if (!feature) return;
-    L.geoJSON(feature, {
+    boundaryLayer = L.geoJSON(feature, {
       style: {color: "#17201b", weight: 2, fill: false}
     }).addTo(map);
   });
 
-fetch("/tsa/{{ row.slug }}/fragments.geojson")
-  .then(r => r.json())
+fetch("/tsa/{{ row.slug }}/surface.geojson")
+  .then(r => {
+    if (!r.ok) throw new Error("surface not available");
+    return r.json();
+  })
   .then(geo => {
+    const colorFor = share => {
+      if (share < 0.25) return "#cfe0cf";
+      if (share < 0.50) return "#9bc59d";
+      if (share < 0.75) return "#5a9d68";
+      return "#1f6b43";
+    };
     const layer = L.geoJSON(geo, {
       style: f => {
-        const age = f.properties.age;
-        const color = age < 70 ? "#6b7f3a" : age < 110 ? "#b7791f" : "#2f6f5e";
-        return {color, weight: 0.5, fillColor: color, fillOpacity: 0.45};
+        const share = Number(f.properties.thlb_share) || 0;
+        return {
+          color: "#ffffff",
+          weight: 0.4,
+          fillColor: colorFor(share),
+          fillOpacity: 0.78
+        };
       },
       onEachFeature: (f, lyr) => {
         const p = f.properties;
+        const share = Number(p.thlb_share) || 0;
         lyr.bindPopup(
-          `<strong>Block ${p.block_id}</strong><br>` +
-          `${p.area_ha.toLocaleString(undefined, {maximumFractionDigits: 0})} ha · age ${p.age}<br>` +
-          `${p.volume_m3.toLocaleString(undefined, {maximumFractionDigits: 0})} m³ standing`
+          `<strong>${share.toLocaleString(undefined, {style: "percent", maximumFractionDigits: 1})} THLB</strong><br>` +
+          `${Number(p.thlb_ha).toLocaleString(undefined, {maximumFractionDigits: 0})} ha THLB<br>` +
+          `${Number(p.aflb_ha).toLocaleString(undefined, {maximumFractionDigits: 0})} ha model land base<br>` +
+          `${Number(p.blocks).toLocaleString()} blocks`
         );
       }
     }).addTo(map);
     map.fitBounds(layer.getBounds(), {padding: [20, 20]});
+  })
+  .catch(() => {
+    document.getElementById("surface-note").textContent =
+      "No spatial block surface for this derived AAC/MAI instance; showing the TSA boundary only.";
+    if (boundaryLayer) map.fitBounds(boundaryLayer.getBounds(), {padding: [20, 20]});
   });
 </script>
 {% endblock %}
