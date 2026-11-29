@@ -8,12 +8,12 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 12,
-      "none": 10
+      "stand_level_calibrated_official_thlb": 13,
+      "none": 9
     },
     "statuses": {
-      "exact": 22,
-      "calibrated_spatial": 12,
+      "exact": 21,
+      "calibrated_spatial": 13,
       "derived": 2,
       "documented_delta": 1
     },
@@ -559,7 +559,7 @@
       "tsa_code": "27",
       "tsa_name": "Revelstoke",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 51454.0,
       "model_thlb_ha": 51454.0,
       "aflb_ha": 216217.0,
@@ -567,16 +567,17 @@
       "thlb_share": 0.237974,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa27_thlb.gdb (tsa_27_2009, version 35)",
+      "source_vintage": "2009 (tsa_27_2009; 2022 Table 14 target)",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 5,
       "qa_valid": true,
       "qa_flags": [
-        "diagnostic/archive schedule, not optimized"
+        "diagnostic/archive schedule, not optimized",
+        "harvest variability > 25%"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2022 Table 14). THLB is 51,454 ha, matching the preliminary TSR THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 27 layer (tsa_27_2009, version 35) is a 2009 binary THLB surface: 8,144 single polygons, 236,125.5 ha AFLB and 57,907.5 ha THLB. It is 9.2% above the published 2022 Table 14 AFLB (216,217 ha) and 12.5% above the THLB target (51,454 ha), so areas are scaled by 0.915687 and THLB by 0.888554. The surface is binary, so there are only 5 distinct THLB factors (0 and 0.97037); 4,408 polygons are NTHLB-only and no polygons saturate. VRI attributes come from the existing 53,380-stand TSA 27 checkpoint by nearest centroid; 238 polygons use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The 2022 Table 14 THLB is preliminary and future reductions below it are TBD. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "29",

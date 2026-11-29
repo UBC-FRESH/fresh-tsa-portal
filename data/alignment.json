@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 8,
+    "remaining_published_tsr": 7,
     "spatial_official": 15,
-    "spatial_calibrated": 12,
+    "spatial_calibrated": 13,
     "alignment_status_remaining": {
-      "mismatch": 8
+      "mismatch": 7
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 8
+      "calibrated_vri_overlay": 7
     },
     "exact_candidates": []
   },
@@ -547,8 +547,8 @@
       "tsa_code": "27",
       "tsa_name": "Revelstoke",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 51454.0,
       "official_thlb_ha": 57907.547,
       "delta_ha": 6453.547,
@@ -557,7 +557,7 @@
       "official_aflb_ha": 236125.498,
       "aflb_delta_ha": 19908.498,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_27_2009",
       "tsr_report_year": 2009,
       "thlb_version_id": 35,

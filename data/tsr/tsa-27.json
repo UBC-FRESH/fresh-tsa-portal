@@ -1,6 +1,6 @@
 {
   "tsa_code": "27",
-  "generated_utc": "2026-11-28T20:38:03.713767+00:00",
+  "generated_utc": "2026-11-29T11:02:33.601760+00:00",
   "documents": {
     "prepared_table": "metadata/tsr/tsa27_thlb_netdown_table14_2022.csv",
     "cycle": "TSR_2022",
@@ -40,49 +40,78 @@
       "applied": 8,
       "applied_noop": 5
     },
-    "method": "TSR 2022 Table 14; explicit aspatial deductions with the TSR net-area-removed targets.",
+    "method": "Stand-level official FAIB TSA 27 2009 binary THLB polygons (tsa27_thlb.gdb, version 35) with VRI attributes from the existing 53,380-stand checkpoint by nearest centroid. Areas are scaled by 0.915687 to 216,217 ha AFLB and THLB by 0.888554 to 51,454 ha.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The 2022 THLB is preliminary; future reductions below it are TBD in the TSR. The 19,707.3 ha VRI coverage residual is scaled to the gross target."
+    "caveat": "The official TSA 27 layer (tsa_27_2009, version 35) is a 2009 binary THLB surface: 8,144 single polygons, 236,125.5 ha AFLB and 57,907.5 ha THLB. It is 9.2% above the published 2022 Table 14 AFLB (216,217 ha) and 12.5% above the THLB target (51,454 ha), so areas are scaled by 0.915687 and THLB by 0.888554. The surface is binary, so there are only 5 distinct THLB factors (0 and 0.97037); 4,408 polygons are NTHLB-only and no polygons saturate. VRI attributes come from the existing 53,380-stand checkpoint by nearest centroid; 238 polygons use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The 2022 Table 14 THLB is preliminary and future reductions below it are TBD. The FAIB dataset is Access Only.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa27_thlb.gdb (tsa_27_2009, version 35)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2009 (tsa_27_2009; 2022 Table 14 target)",
+    "source_license": "Access Only",
+    "source_area_ha": 236125.498,
+    "source_aflb_ha": 236125.498,
+    "source_thlb_ha": 57907.547,
+    "source_nthlb_ha": 178217.951,
+    "source_geometry_note": "2009 binary THLB surface: 8,144 single polygons, 236,125.5 ha AFLB and 57,907.5 ha THLB. It is 9.2% above the 2022 Table 14 AFLB and 12.5% above the THLB target.",
+    "area_scale": 0.915686792,
+    "thlb_scale": 0.888554306,
+    "vri_rows": 53380,
+    "vri_area_ha": 216217.0,
+    "thlb_fact_nunique": 5,
+    "thlb_fact_min": 0.0,
+    "thlb_fact_max": 0.9703692497654628,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 4408,
+    "missing_site_index_rows": 238,
+    "vri_source": "Existing TSA 27 raw-VRI checkpoint (53,380 stands)"
   },
   "model_universe": {
     "aflb_ha": 216217.0,
     "thlb_ha": 51454.0,
     "nthlb_ha": 164763.0,
     "thlb_share": 0.237974,
-    "rows": 53380,
+    "rows": 8144,
     "au_count": 21,
-    "stratum_count": 116,
+    "stratum_count": 25,
     "matched_stratum_count": 7,
-    "missing_site_index_rows": 7680,
-    "missing_site_index_area_ha": 59706.616,
+    "missing_site_index_rows": 238,
+    "missing_site_index_area_ha": null,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "untreated_curve_id": 53380,
-      "treated_curve_id": 53380,
-      "unmanaged_curve_id": 53380,
-      "managed_curve_id": 53380
+      "untreated_curve_id": 8144,
+      "treated_curve_id": 8144,
+      "unmanaged_curve_id": 8144,
+      "managed_curve_id": 8144
     },
-    "note": "THLB is carried as THLB_FACT; RETENTION carries the non-THLB share in the same AFLB stand universe."
+    "source_checkpoint": "official tsa27_thlb.gdb polygons",
+    "vri_checkpoint": "data/tsr/thlb_reconstructed_checkpoint.feather",
+    "output_gpkg": "tsa27-tsr-instance/output/tsa27_model_universe_official.gpkg",
+    "output_feather": "tsa27-tsr-instance/output/tsa27_model_universe_official.feather",
+    "summary_path": "tsa27-tsr-instance/output/tsa27_model_universe_official_summary.json",
+    "thlb_fact_nunique": 5,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 4408,
+    "note": "Official 2009 binary THLB polygons with nearest-centroid VRI attributes; areas scaled 0.915687 and THLB 0.888554 to the 2022 Table 14 totals; 5 distinct factors, no saturation."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 53380,
-    "fragments": 106760,
+    "blocks": 8144,
+    "fragments": 11880,
     "aflb_ha": 216217.0,
     "managed_area_ha": 51454.0,
     "managed_fraction": 0.238,
     "nthlb_ha": 164763.0,
-    "standing_volume_m3": 50242627.093,
-    "harvested_total_m3": 22515450.204,
+    "standing_volume_m3": 67650990.392,
+    "harvested_total_m3": 26300773.17,
     "harvest_target_m3_per_year": 225000.0,
-    "max_sustainable_m3_per_year": 291784.143,
+    "max_sustainable_m3_per_year": 455483.887,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=51,454.0."
+    "note": "WS4 dataset rebuilt from the official 2009 THLB polygons with nearest-centroid VRI attributes and scaling; QA reports managed_area_ha=51,454.0."
   },
   "instance": {
     "instance_modelled_area_ha": 51454.0,
@@ -91,7 +120,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 70090.52
+    "legacy_instance_managed_ha": 70090.52,
+    "instance_max_sustainable_m3_per_year": 455483.887,
+    "reconstructed_thlb_ha": 51454.0
   },
   "aac": {
     "value": 225000,
@@ -112,12 +143,15 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "official 2009 layer is 9.2% above the 2022 AFLB and 12.5% above THLB; binary factors (0 / 0.97037), 4,408 NTHLB-only polygons"
   ],
   "sources": [
     "TSR 2022 Table 14 prepared land-base table",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa27_thlb.gdb (tsa_27_2009, version 35)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_REVELSTOKE.md"
 }
