@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build a target-paced seed schedule from a base-case harvest profile."""
+"""Build a target-paced seed schedule from a base-case harvest profile.
+
+Default accounting period is ten years; the horizon comes from the profile.
+"""
 
 from __future__ import annotations
 
@@ -12,7 +15,7 @@ import pandas as pd
 
 MIN_AGE = 60
 MAX_AGE = 1000
-PERIOD_YEARS = 5
+PERIOD_YEARS = 10
 
 
 def _managed_blocks(dataset: Path):
