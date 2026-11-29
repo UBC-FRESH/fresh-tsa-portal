@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -25,6 +26,15 @@ def mount_ws4_instances(app: FastAPI, instances_root: Path) -> list[str]:
         geometry = ws4 / "geometry" / "blocks.geojson"
         if not (dataset.is_dir() and targets.is_file() and geometry.is_file()):
             continue
+        seed_summary = ws4 / "schedules" / "base_case_seed.summary.json"
+        if not (ws4 / "runs" / "base_case_seed" / "account_values.csv").is_file():
+            continue
+        if seed_summary.is_file():
+            try:
+                if not json.loads(seed_summary.read_text()).get("feasible"):
+                    continue
+            except (OSError, json.JSONDecodeError):
+                continue
         slug = instance_dir.name
         runs = ws4 / "runs"
         runs.mkdir(parents=True, exist_ok=True)
