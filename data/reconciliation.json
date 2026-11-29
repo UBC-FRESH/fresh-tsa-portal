@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 32,
-      "stand_level_official_thlb": 4,
+      "none": 31,
+      "stand_level_official_thlb": 5,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -629,24 +629,24 @@
       "tsa_code": "31",
       "tsa_name": "Soo",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 93152.0,
       "model_thlb_ha": 93152.0,
-      "aflb_ha": 420818.334,
-      "nthlb_ha": 327666.334,
-      "thlb_share": 0.221359,
+      "aflb_ha": 266646.0,
+      "nthlb_ha": 173494.0,
+      "thlb_share": 0.349347,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa31_thlb.gdb (tsa_31_2011)",
+      "source_vintage": "2011",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 7765,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2011 Soo AAC rationale base case). THLB is 93,152 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 31 polygons are used as the stand universe: 15,130 blocks cover 266,517.055 ha gross/AFLB and 93,144.017 ha THLB, scaled by 1.000484 and 1.000086 to the published 266,646 / 93,152 ha. VRI attributes are matched by centroid (nearest-centroid fallback); 2,879 polygons use the stratum-median site index. The official layer covers the TSR analysis area, not the larger administrative FADM boundary. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "38",
