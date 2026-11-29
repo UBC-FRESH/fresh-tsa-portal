@@ -1,0 +1,117 @@
+{
+  "tsa_code": "09",
+  "generated_utc": "2026-11-28T23:59:10.823305+00:00",
+  "documents": {
+    "source": "TSR_2017/AAC_Rationale_2017/09ts2017ra.pdf",
+    "cycle": "TSR_2017",
+    "note": "2017 AAC rationale aggregate land-base statements; current THLB 195,616 ha. The 2022 AAC is the second tier of the same determination."
+  },
+  "land_base": {
+    "total_tsa_ha": {
+      "ha": 1315602,
+      "snippet": "Total TSA area 1,315,602 ha"
+    },
+    "aflb_ha": {
+      "ha": 577095,
+      "snippet": "Crown forest management land base 577,095 ha"
+    },
+    "thlb_ha": {
+      "ha": 195616,
+      "snippet": "Current THLB 195,616 ha"
+    },
+    "thlb_share_of_aflb": 0.339,
+    "thlb_share_of_tsa": 0.1487
+  },
+  "reconstructed_thlb": {
+    "reconstructed_ha": 195616.0,
+    "tsr_thlb_ha": 195616.0,
+    "delta_ha": 0.0,
+    "delta_pct": 0.0,
+    "aflb_ha": 577095.0,
+    "tsr_aflb_ha": 577095.0,
+    "input_area_ha": 1315602.0,
+    "step_count": 5,
+    "execution_mode": "reconstructed",
+    "baseline_signal": "default_one",
+    "outcome_counts": {
+      "applied": 2,
+      "applied_noop": 3
+    },
+    "method": "TSR 2017 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
+    "audit_path": "config/tsr/thlb_reconstructed.audit.json",
+    "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
+    "caveat": "The current THLB is about 16 percent smaller than the 2005 review, mainly due to inoperability, terrain, wildlife habitat areas, and problem forest types. The rationale notes 3,046 ha of private managed forest land was incorrectly included in the THLB; the published base case is retained with that caveat. The 2022 AAC of 424,800 m3/yr is the second tier of the same 2017 determination. The model universe uses the existing compiled management-land-base model with proportional retention."
+  },
+  "model_universe": {
+    "aflb_ha": 579740.014,
+    "thlb_ha": 195616.0,
+    "nthlb_ha": 384124.014,
+    "thlb_share": 0.33742,
+    "rows": 80212,
+    "au_count": 39,
+    "stratum_count": null,
+    "matched_stratum_count": null,
+    "missing_site_index_rows": 0,
+    "missing_site_index_area_ha": 0.0,
+    "unmatched_au_rows": 0,
+    "curve_coverage": {
+      "note": "Existing compiled-full model universe; 39 AU tracks."
+    },
+    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+  },
+  "ws4_rebuild": {
+    "dataset": "ws4/build/compiled-reconstructed",
+    "run": "ws4/runs/reconstructed_harvest",
+    "schedule": "ws4/schedules/reconstructed_greedy.csv",
+    "blocks": 80212,
+    "fragments": 160424,
+    "aflb_ha": 579740.01,
+    "managed_area_ha": 195616.0,
+    "managed_fraction": 0.3374,
+    "nthlb_ha": 384124.014,
+    "standing_volume_m3": 177692933.868,
+    "harvested_total_m3": 42655914.141,
+    "harvest_target_m3_per_year": 424800.0,
+    "max_sustainable_m3_per_year": 887051.632,
+    "target_capped": false,
+    "optimized": false,
+    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=195,616.0."
+  },
+  "instance": {
+    "instance_modelled_area_ha": 195616.0,
+    "official_thlb_ha": 195616,
+    "proxy_thlb_ha": 186217.74,
+    "modelled_over_official_thlb": 1.0,
+    "reconstructed_over_official_thlb": 1.0,
+    "reconstructed_shortfall_ha": 0.0,
+    "legacy_instance_managed_ha": 128597.25
+  },
+  "aac": {
+    "value": 424800,
+    "label": "Current AAC",
+    "snippet": "TSA 09 instance current AAC used for the reconstructed WS4 schedule."
+  },
+  "base_case_harvest": {
+    "periods": [
+      {
+        "start_year": 0,
+        "end_year": null,
+        "harvest_m3_per_year": 424800,
+        "share_of_initial": 1.0,
+        "source_page": null,
+        "label": "current AAC (not a TSR base-case forecast)"
+      }
+    ],
+    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+  },
+  "flags": [
+    "greedy schedule is feasible but not an optimized WS4 schedule"
+  ],
+  "sources": [
+    "TSR 2017 AAC rationale: total TSA, CFMLB and THLB aggregates",
+    "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+  ],
+  "docs_path": "docs/TSR_INVERMERE.md"
+}
