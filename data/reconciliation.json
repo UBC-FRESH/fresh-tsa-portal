@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "stand_level_calibrated_official_thlb": 17,
+      "stand_level_calibrated_official_thlb": 18,
       "stand_level_official_thlb": 15,
-      "none": 5
+      "none": 4
     },
     "statuses": {
-      "exact": 18,
-      "calibrated_spatial": 17,
+      "calibrated_spatial": 18,
+      "exact": 17,
       "derived": 2
     },
     "qa_valid": 37
@@ -697,24 +697,24 @@
       "tsa_code": "40",
       "tsa_name": "Fort St. John",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 1020817.0,
       "model_thlb_ha": 1020817.0,
-      "aflb_ha": 2498186.952,
-      "nthlb_ha": 1477369.952,
-      "thlb_share": 0.408623,
+      "aflb_ha": 2757161.0,
+      "nthlb_ha": 1736344.0,
+      "thlb_share": 0.370242,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa40_thlb.gdb (tsa_40_2017, version 20)",
+      "source_vintage": "2017",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 30,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2015 Discussion Paper Table 2). THLB is 1,020,817 ha, matching the official current THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 40 layer (tsa_40_2017, version 20) is fine (146,290 polygons, mean 1.17 parts) and carries 2,791,544.4 ha AFLB and 1,086,286.8 ha THLB, 1.25% and 6.41% above the published 2,757,161 ha AFLB and 1,020,817 ha THLB. The model uses 495,991 raw 2025 Crown vegetated VRI stands (3,736,406.3 ha). 396,034 stands inside the official footprint carry the official factor; the centroid assignment covers 2,768,839.5 ha and 1,091,909.5 ha THLB, 0.5% above the layer THLB because VRI polygons straddle official boundaries. The lowest-productivity 11,678.5 ha are trimmed to the 2,757,161-ha AFLB and the THLB pattern is scaled by 0.941550 to the exact 1,020,817-ha target. No stands saturate (maximum 0.94155); 233,838 are NTHLB-only; 724 use the stratum-median site index. This is a calibrated VRI/official overlay, not a pure official overlay. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "41",

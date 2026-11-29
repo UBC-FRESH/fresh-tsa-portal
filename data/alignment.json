@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 3,
+    "remaining_published_tsr": 2,
     "spatial_official": 15,
-    "spatial_calibrated": 17,
+    "spatial_calibrated": 18,
     "alignment_status_remaining": {
-      "mismatch": 3
+      "mismatch": 2
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 3
+      "calibrated_vri_overlay": 2
     },
     "exact_candidates": []
   },
@@ -685,8 +685,8 @@
       "tsa_code": "40",
       "tsa_name": "Fort St. John",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 1020817.0,
       "official_thlb_ha": 1086286.785,
       "delta_ha": 65469.785,
@@ -695,7 +695,7 @@
       "official_aflb_ha": 2791544.353,
       "aflb_delta_ha": 34383.353,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_40_2017",
       "tsr_report_year": 2017,
       "thlb_version_id": 20,
