@@ -8,12 +8,12 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 11,
-      "none": 11
+      "stand_level_calibrated_official_thlb": 12,
+      "none": 10
     },
     "statuses": {
-      "exact": 23,
-      "calibrated_spatial": 11,
+      "exact": 22,
+      "calibrated_spatial": 12,
       "derived": 2,
       "documented_delta": 1
     },
@@ -513,25 +513,24 @@
       "tsa_code": "25",
       "tsa_name": "Haida Gwaii",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 91091.0,
       "model_thlb_ha": 91091.0,
-      "aflb_ha": 834256.65,
-      "nthlb_ha": 743165.65,
-      "thlb_share": 0.109188,
+      "aflb_ha": 286964.0,
+      "nthlb_ha": 195873.0,
+      "thlb_share": 0.31743,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa25_thlb.gdb (tsa_25_2020, version 57; model-derived 1-ha grid)",
+      "source_vintage": "2020",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 14080,
       "qa_valid": true,
       "qa_flags": [
-        "managed volume > 1500 m3/ha",
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2020 Haida Gwaii AAC rationale). THLB is 91,091 ha, matching the final official TSA 25 value exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 25 layer (tsa_25_2020, version 57) is a model-derived 1-ha THLB grid: 212,857 cells, 231,750.8 ha, 88,098.7 ha THLB, no aflb field. It covers only 80.8% of the published 286,964 ha AFLB; VRI coverage on Haida Gwaii is sparse (1,426 Crown vegetated stands / 13,936.9 ha), so the grid cells are the stand universe and VRI attributes are assigned by nearest centroid. The grid area is scaled by 1.238244 to 286,964 ha AFLB and THLB by 1.033965 to 91,091 ha; the maximum THLB factor is 0.7766, with no saturation and 14,080 distinct factors. 47 cells use the stratum-median site index. This is a calibrated official-grid model, not a raw-VRI stand overlay, and the grid is a model product, not a survey stand layer. The 2019 data package showed a pre-revision THLB of 77,893 ha; the final 91,091 ha is used. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "26",

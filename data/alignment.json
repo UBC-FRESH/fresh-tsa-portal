@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 9,
+    "remaining_published_tsr": 8,
     "spatial_official": 15,
-    "spatial_calibrated": 11,
+    "spatial_calibrated": 12,
     "alignment_status_remaining": {
-      "mismatch": 9
+      "mismatch": 8
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 9
+      "calibrated_vri_overlay": 8
     },
     "exact_candidates": []
   },
@@ -501,8 +501,8 @@
       "tsa_code": "25",
       "tsa_name": "Haida Gwaii",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 91091.0,
       "official_thlb_ha": 88098.7,
       "delta_ha": -2992.3,
@@ -511,7 +511,7 @@
       "official_aflb_ha": 231750.828,
       "aflb_delta_ha": -55213.172,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_25_2020",
       "tsr_report_year": 2020,
       "thlb_version_id": 57,

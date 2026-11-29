@@ -1,6 +1,6 @@
 {
   "tsa_code": "25",
-  "generated_utc": "2026-11-29T00:43:26.750522+00:00",
+  "generated_utc": "2026-11-29T10:56:09.181730+00:00",
   "documents": {
     "source": "TSR_2019/2020_Rationale_Final/HG_MU_ra_2020.pdf",
     "cycle": "TSR_2019",
@@ -37,46 +37,78 @@
       "applied": 2,
       "applied_noop": 3
     },
-    "method": "TSR 2019/2020 AAC rationale TSA 25 THLB; CFLB milestone derived from the 2019 data-package sequential netdown.",
+    "method": "Model-derived official 1-ha THLB grid (tsa25_thlb.gdb, tsa_25_2020, version 57) with nearest-centroid VRI attributes from 1,426 Crown vegetated stands. Grid area scaled by 1.238244 to 286,964 ha AFLB and THLB by 1.033965 to 91,091 ha.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The final rationale publishes TSA 25 THLB (91,091 ha) and an HGMA-wide CFLB; the TSA 25 CFLB milestone (286,964 ha) is derived from the 2019 data-package sequential netdown. The 2019 data package shows a pre-revision TSA 25 THLB of 77,893 ha; the final revised value of 91,091 ha is used. The model universe uses the existing compiled management-land-base model with proportional retention."
+    "caveat": "The official TSA 25 layer (tsa_25_2020, version 57) is a model-derived 1-ha THLB grid: 212,857 cells, 231,750.8 ha, 88,098.7 ha THLB, no aflb field. It covers only 80.8% of the published 286,964 ha AFLB; VRI coverage on Haida Gwaii is sparse (1,426 Crown vegetated stands / 13,936.9 ha), so the grid cells are the stand universe and VRI attributes are assigned by nearest centroid. The grid area is scaled by 1.238244 to 286,964 ha AFLB and THLB by 1.033965 to 91,091 ha; the maximum THLB factor is 0.7766, with no saturation and 14,080 distinct factors. 47 cells use the stratum-median site index. This is a calibrated official-grid model, not a raw-VRI stand overlay, and the grid is a model product, not a survey stand layer. The 2019 data package showed a pre-revision THLB of 77,893 ha; the final 91,091 ha is used. The FAIB dataset is Access Only.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa25_thlb.gdb (tsa_25_2020, version 57; model-derived 1-ha grid)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2020",
+    "source_license": "Access Only",
+    "source_area_ha": 231750.828,
+    "source_aflb_ha": null,
+    "source_thlb_ha": 88098.7,
+    "source_nthlb_ha": 143652.128,
+    "source_geometry_note": "Model-derived 1-ha THLB grid: 212,857 cells, 231,750.8 ha, 88,098.7 ha THLB, no aflb field. VRI coverage on Haida Gwaii is sparse (1,426 Crown vegetated stands / 13,936.9 ha).",
+    "area_scale": 1.238243687,
+    "thlb_scale": 1.033965312,
+    "vri_rows": 1426,
+    "vri_area_ha": 13936.9,
+    "thlb_fact_nunique": 14080,
+    "thlb_fact_min": 8.3502570851924e-05,
+    "thlb_fact_max": 0.7765739089228989,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 0,
+    "missing_site_index_rows": 47,
+    "vri_source": "2025 provincial VRI (VEG_COMP_LYR_R1_POLY_2025.gdb)"
   },
   "model_universe": {
-    "aflb_ha": 834256.65,
+    "aflb_ha": 286964.0,
     "thlb_ha": 91091.0,
-    "nthlb_ha": 743165.65,
-    "thlb_share": 0.109188,
-    "rows": 87213,
-    "au_count": 9,
-    "stratum_count": null,
-    "matched_stratum_count": null,
-    "missing_site_index_rows": 0,
-    "missing_site_index_area_ha": 0.0,
+    "nthlb_ha": 195873.0,
+    "thlb_share": 0.31743,
+    "rows": 212857,
+    "au_count": 8,
+    "stratum_count": 6,
+    "matched_stratum_count": 3,
+    "missing_site_index_rows": 47,
+    "missing_site_index_area_ha": null,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "note": "Existing compiled-full model universe; 9 AU tracks."
+      "untreated_curve_id": 212857,
+      "treated_curve_id": 212857,
+      "unmanaged_curve_id": 212857,
+      "managed_curve_id": 212857
     },
-    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+    "source_checkpoint": "model-derived official 1-ha THLB grid",
+    "vri_checkpoint": "data/tsr/vri_tsa25_crown_veg_attrs.feather",
+    "output_gpkg": "tsa25-tsr-instance/output/tsa25_model_universe_official.gpkg",
+    "output_feather": "tsa25-tsr-instance/output/tsa25_model_universe_official.feather",
+    "summary_path": "tsa25-tsr-instance/output/tsa25_model_universe_official_summary.json",
+    "thlb_fact_nunique": 14080,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 0,
+    "note": "Model-derived 1-ha official THLB grid as the stand universe; VRI attributes from 1,426 stands by nearest centroid; area scaled 1.238244 and THLB 1.033965 to the published totals."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 87213,
-    "fragments": 174426,
-    "aflb_ha": 834256.65,
+    "blocks": 212857,
+    "fragments": 425714,
+    "aflb_ha": 286964.0,
     "managed_area_ha": 91091.0,
-    "managed_fraction": 0.1092,
-    "nthlb_ha": 743165.65,
-    "standing_volume_m3": 426343863.554,
-    "harvested_total_m3": 27340151.739,
+    "managed_fraction": 0.3174,
+    "nthlb_ha": 195873.0,
+    "standing_volume_m3": 198278634.144,
+    "harvested_total_m3": 27420912.771,
     "harvest_target_m3_per_year": 272061.0,
-    "max_sustainable_m3_per_year": 1019262.606,
+    "max_sustainable_m3_per_year": 887997.464,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=91,091.0 and flags high managed volume per hectare (coastal old-growth volumes)."
+    "note": "WS4 dataset rebuilt from the model-derived official 1-ha THLB grid with nearest-centroid VRI attributes and scaling; QA reports managed_area_ha=91,091.0."
   },
   "instance": {
     "instance_modelled_area_ha": 91091.0,
@@ -85,7 +117,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 102244.98
+    "legacy_instance_managed_ha": 102244.98,
+    "instance_max_sustainable_m3_per_year": 887997.464,
+    "reconstructed_thlb_ha": 91091.0
   },
   "aac": {
     "value": 272061,
@@ -106,14 +140,16 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "managed volume > 1500 m3/ha (coastal old-growth volumes)",
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "official layer is a model-derived 1-ha THLB grid covering 80.8% of the AFLB; VRI coverage is sparse (1,426 stands), so grid cells use nearest-centroid attributes; area scaled 1.238244 and THLB 1.033965"
   ],
   "sources": [
     "TSR 2020 AAC rationale: TSA 25 THLB by management unit",
     "TSR 2019 data package: TSA 25 sequential netdown (CFLB derivation)",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa25_thlb.gdb (tsa_25_2020, version 57, model-derived 1-ha grid)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_HAIDAGWAII.md"
 }
