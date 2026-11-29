@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "stand_level_calibrated_official_thlb": 19,
+      "stand_level_calibrated_official_thlb": 20,
       "stand_level_official_thlb": 15,
-      "none": 3
+      "none": 2
     },
     "statuses": {
-      "calibrated_spatial": 19,
-      "exact": 16,
+      "calibrated_spatial": 20,
+      "exact": 15,
       "derived": 2
     },
     "qa_valid": 37
@@ -789,24 +789,24 @@
       "tsa_code": "45",
       "tsa_name": "Cascadia",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 86258.0,
       "model_thlb_ha": 86258.0,
-      "aflb_ha": 198171.617,
-      "nthlb_ha": 111913.617,
-      "thlb_share": 0.435269,
+      "aflb_ha": 215437.0,
+      "nthlb_ha": 129179.0,
+      "thlb_share": 0.400386,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa45_thlb.gdb (tsa_45_2020, version 39)",
+      "source_vintage": "2020",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 23009,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2020 Cascadia AAC rationale). THLB is 86,258 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 45 layer (tsa_45_2020, version 39) is fine (57,080 polygons) and carries 215,437.4 ha AFLB and 87,284.7 ha THLB, essentially exact on AFLB and 1.19% above the published 86,258-ha THLB. The 57,080 official polygons are the stand universe. AFLB is scaled by 0.999998 and THLB by 0.988237, giving exact 215,437/86,258-ha targets. No polygons saturate (maximum 0.98824); 3,389 are NTHLB-only; the result has 23,009 distinct THLB factors. VRI attributes come from 17,809 Crown vegetated stands by nearest centroid; 457 polygons use the stratum-median site index. This is a calibrated official-polygon overlay, not a pure official layer. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "46",

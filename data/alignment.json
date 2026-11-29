@@ -2,15 +2,11 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 1,
+    "remaining_published_tsr": 0,
     "spatial_official": 15,
-    "spatial_calibrated": 19,
-    "alignment_status_remaining": {
-      "mismatch": 1
-    },
-    "recommended_method_remaining": {
-      "calibrated_vri_overlay": 1
-    },
+    "spatial_calibrated": 20,
+    "alignment_status_remaining": {},
+    "recommended_method_remaining": {},
     "exact_candidates": []
   },
   "instances": [
@@ -777,8 +773,8 @@
       "tsa_code": "45",
       "tsa_name": "Cascadia",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 86258.0,
       "official_thlb_ha": 87284.709,
       "delta_ha": 1026.709,
@@ -787,7 +783,7 @@
       "official_aflb_ha": 215437.415,
       "aflb_delta_ha": 0.415,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_45_2020",
       "tsr_report_year": 2020,
       "thlb_version_id": 39,

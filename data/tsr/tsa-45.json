@@ -1,6 +1,6 @@
 {
   "tsa_code": "45",
-  "generated_utc": "2026-11-29T01:00:37.765179+00:00",
+  "generated_utc": "2026-11-29T12:27:14.063492+00:00",
   "documents": {
     "source": "AAC_Rationale/45tsra_2020.pdf",
     "cycle": "TSR_2020",
@@ -37,46 +37,80 @@
       "applied": 2,
       "applied_noop": 3
     },
-    "method": "TSR 2020 AAC rationale aggregate land-base milestones; two explicit aspatial aggregate deductions.",
+    "method": "Official 2020 TSA 45 THLB polygons (tsa45_thlb.gdb, version 39) used as the stand universe, with AFLB scaled by 0.999998 and THLB by 0.988237 to the published 215,437/86,258-ha targets, and nearest-centroid 2025 VRI attributes.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The CFLB is confirmed by the 2019 analysis report (215,437 ha total; sub-unit CFLBs sum to the same). The 2020 AAC was adjusted from 356,230 to 346,920 m3/yr by the Section 173 order for the Kitsumkalum-Kitselas Designated Area. The model universe uses the existing compiled management-land-base model with proportional retention."
+    "caveat": "The official TSA 45 layer (tsa_45_2020, version 39) is fine (57,080 polygons) and carries 215,437.4 ha AFLB and 87,284.7 ha THLB, essentially exact on AFLB and 1.19% above the published 86,258-ha THLB. The 57,080 official polygons are the stand universe. AFLB is scaled by 0.999998 and THLB by 0.988237, giving exact 215,437/86,258-ha targets. No polygons saturate (maximum 0.98824); 3,389 are NTHLB-only; the result has 23,009 distinct THLB factors. VRI attributes come from 17,809 Crown vegetated stands by nearest centroid; 457 polygons use the stratum-median site index. This is a calibrated official-polygon overlay, not a pure official layer. The FAIB dataset is Access Only.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa45_thlb.gdb (tsa_45_2020, version 39)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2020",
+    "source_license": "Access Only",
+    "source_area_ha": 215437.415,
+    "source_aflb_ha": 215437.415,
+    "source_thlb_ha": 87284.709,
+    "source_nthlb_ha": 128152.706,
+    "source_geometry_note": "57,080 fine polygons covering 215,437.4 ha AFLB and 87,284.7 ha THLB.",
+    "official_area_ha": 215437.415,
+    "official_thlb_ha": 87284.709,
+    "area_scale": 0.999998074,
+    "thlb_scale": 0.988237236,
+    "raw_vri_area_ha": 214918.3,
+    "vri_rows": 17809,
+    "thlb_fact_nunique": 23009,
+    "thlb_fact_min": 0.0,
+    "thlb_fact_max": 0.98823913963979,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 3389,
+    "missing_site_index_rows": 457,
+    "vri_source": "2025 provincial VRI (VEG_COMP_LYR_R1_POLY_2025.gdb)"
   },
   "model_universe": {
-    "aflb_ha": 198171.617,
+    "aflb_ha": 215437.0,
     "thlb_ha": 86258.0,
-    "nthlb_ha": 111913.617,
-    "thlb_share": 0.435269,
-    "rows": 27992,
+    "nthlb_ha": 129179.0,
+    "thlb_share": 0.400386,
+    "rows": 57080,
     "au_count": 21,
-    "stratum_count": null,
-    "matched_stratum_count": null,
-    "missing_site_index_rows": 0,
-    "missing_site_index_area_ha": 0.0,
+    "stratum_count": 60,
+    "matched_stratum_count": 7,
+    "missing_site_index_rows": 457,
+    "missing_site_index_area_ha": null,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "note": "Existing compiled-full model universe; 21 AU tracks."
+      "untreated_curve_id": 57080,
+      "treated_curve_id": 57080,
+      "unmanaged_curve_id": 57080,
+      "managed_curve_id": 57080
     },
-    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+    "source_checkpoint": "official 2020 THLB polygons with nearest-centroid VRI attributes",
+    "vri_checkpoint": "data/tsr/vri_tsa45_crown_veg_attrs.feather",
+    "output_gpkg": "tsa45-tsr-instance/output/tsa45_model_universe_official.gpkg",
+    "output_feather": "tsa45-tsr-instance/output/tsa45_model_universe_official.feather",
+    "summary_path": "tsa45-tsr-instance/output/tsa45_model_universe_official_summary.json",
+    "thlb_fact_nunique": 23009,
+    "saturated_stands": 0,
+    "zero_thlb_stands": 3389,
+    "note": "Official 2020 THLB polygons as stands; AFLB scaled by 0.999998 and THLB by 0.988237; no saturation."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 27992,
-    "fragments": 55984,
-    "aflb_ha": 198171.62,
+    "blocks": 57080,
+    "fragments": 110771,
+    "aflb_ha": 215437.0,
     "managed_area_ha": 86258.0,
-    "managed_fraction": 0.4353,
-    "nthlb_ha": 111913.617,
-    "standing_volume_m3": 91435302.738,
-    "harvested_total_m3": 34767833.507,
+    "managed_fraction": 0.4004,
+    "nthlb_ha": 129179.0,
+    "standing_volume_m3": 69330162.224,
+    "harvested_total_m3": 34904608.686,
     "harvest_target_m3_per_year": 346920.0,
-    "max_sustainable_m3_per_year": 413582.746,
+    "max_sustainable_m3_per_year": 490648.447,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/THLB model universe; QA reports managed_area_ha=86,258.0."
+    "note": "WS4 dataset rebuilt on the 57,080 official 2020 THLB polygons with nearest-centroid VRI attributes and 0.988237 THLB scaling; QA reports managed_area_ha=86,258.0."
   },
   "instance": {
     "instance_modelled_area_ha": 86258.0,
@@ -85,7 +119,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 78415.2
+    "legacy_instance_managed_ha": 78415.2,
+    "instance_max_sustainable_m3_per_year": 490648.447,
+    "reconstructed_thlb_ha": 86258.0
   },
   "aac": {
     "value": 346920,
@@ -106,13 +142,16 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "official 2020 layer is 1.19% above the published THLB; official polygons + 0.988237 THLB scaling"
   ],
   "sources": [
     "TSR 2020 AAC rationale: total TSA, CFLB and THLB aggregates",
     "TSR 2019 analysis report: CFLB 215,437 ha confirmation",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa45_thlb.gdb (tsa_45_2020, version 39)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_CASCADIA.md"
 }
