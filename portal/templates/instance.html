@@ -10,6 +10,9 @@
   </div>
   <span class="badge {{ instance.model_status }}">{{ instance.model_status|replace("_", " ")|title }}</span>
 </section>
+{% if ws4_ready %}
+<p><a class="button primary" href="/tsa/{{ row.slug }}/model/">Open WS4 model and base-case run →</a></p>
+{% endif %}
 
 <div class="grid-4">
   <div class="metric"><span>Gross TSA area</span><strong>{{ "{:,.0f}".format(row.area_ha) }} ha</strong></div>

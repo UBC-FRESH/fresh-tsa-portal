@@ -14,6 +14,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.requests import Request
 
+from .ws4_ui import mount_ws4_instances
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog" / "tsa_catalog.json"
 BOUNDARIES_PATH = ROOT / "data" / "catalog" / "tsa_boundaries.geojson"
@@ -31,6 +33,7 @@ app = FastAPI(
     version="0.1.0",
 )
 app.mount("/static", StaticFiles(directory=str(ROOT / "portal" / "static")), name="static")
+WS4_UI_SLUGS = set(mount_ws4_instances(app, INSTANCES_ROOT))
 
 
 def _load_catalog() -> dict[str, Any]:
@@ -159,6 +162,7 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
             3,
         ),
         "tsr": _load_tsr(slug),
+        "ws4_ready": slug in WS4_UI_SLUGS,
     }
     return TEMPLATES.TemplateResponse(request, "instance.html", context)
 

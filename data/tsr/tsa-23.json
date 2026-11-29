@@ -110,15 +110,40 @@
   "base_case_harvest": {
     "periods": [
       {
-        "start_year": 0,
-        "end_year": null,
-        "harvest_m3_per_year": 967805,
+        "start_year": 2012,
+        "end_year": 2019,
+        "harvest_m3_per_year": 2000000,
         "share_of_initial": 1.0,
-        "source_page": null,
-        "label": "current AAC (not a TSR base-case forecast)"
+        "source_page": 33,
+        "label": "initial salvage / current AAC"
+      },
+      {
+        "start_year": 2019,
+        "end_year": 2067,
+        "harvest_m3_per_year": 890000,
+        "share_of_initial": 0.445,
+        "source_page": 33,
+        "label": "mid-term"
+      },
+      {
+        "start_year": 2067,
+        "end_year": 2086,
+        "harvest_m3_per_year": 1600000,
+        "share_of_initial": 0.8,
+        "source_page": 33,
+        "label": "linear rise to long-term level"
+      },
+      {
+        "start_year": 2086,
+        "end_year": null,
+        "harvest_m3_per_year": 1600000,
+        "share_of_initial": 0.8,
+        "source_page": 33,
+        "label": "long-term sustainable level"
       }
     ],
-    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+    "note": "100 Mile House base case: 2.0M m3/yr for seven years (2012-2018), 890k m3/yr for 48 years (2019-2066), then a rise to 1.6M m3/yr by 2086. Digitized from the AAC rationale text, page 33.",
+    "source": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/100_Mile_House_23/TSR_2012/Rationale/23ts13ra.pdf"
   },
   "flags": [
     "greedy schedule is feasible but not an optimized WS4 schedule"
