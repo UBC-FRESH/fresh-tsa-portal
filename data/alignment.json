@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 19,
+    "remaining_published_tsr": 18,
     "spatial_official": 15,
-    "spatial_calibrated": 1,
+    "spatial_calibrated": 2,
     "alignment_status_remaining": {
-      "mismatch": 19
+      "mismatch": 18
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 19
+      "calibrated_vri_overlay": 18
     },
     "exact_candidates": []
   },
@@ -18,8 +18,8 @@
       "tsa_code": "01",
       "tsa_name": "Arrow",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 186466.0,
       "official_thlb_ha": 156509.52,
       "delta_ha": -29956.48,
@@ -28,7 +28,7 @@
       "official_aflb_ha": 499020.579,
       "aflb_delta_ha": -2225.421,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_1_2016",
       "tsr_report_year": 2016,
       "thlb_version_id": 51,
