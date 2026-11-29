@@ -2,20 +2,19 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 24,
-    "spatial_official": 10,
+    "remaining_published_tsr": 23,
+    "spatial_official": 11,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
-      "near": 5
+      "near": 4
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
       "official_polygon_universe_with_aflb_scaling": 3,
-      "official_polygon_universe_with_small_scaling": 2
+      "official_polygon_universe_with_small_scaling": 1
     },
     "exact_candidates": [
-      "05",
       "09",
       "14",
       "20",
@@ -119,8 +118,8 @@
       "tsa_code": "05",
       "tsa_name": "Cranbrook",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 351773.0,
       "official_thlb_ha": 351764.628,
       "delta_ha": -8.372,
@@ -129,7 +128,7 @@
       "official_aflb_ha": 782343.848,
       "aflb_delta_ha": -130.152,
       "alignment_status": "near",
-      "recommended_method": "official_polygon_universe_with_small_scaling",
+      "recommended_method": null,
       "project_name": "tsa_5_2016",
       "tsr_report_year": 2016,
       "thlb_version_id": 5,

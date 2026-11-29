@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 26,
-      "stand_level_official_thlb": 10,
+      "none": 25,
+      "stand_level_official_thlb": 11,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -122,24 +122,24 @@
       "tsa_code": "05",
       "tsa_name": "Cranbrook",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 351773.0,
       "model_thlb_ha": 351773.0,
-      "aflb_ha": 958787.49,
-      "nthlb_ha": 607014.49,
-      "thlb_share": 0.366894,
+      "aflb_ha": 782474.0,
+      "nthlb_ha": 430701.0,
+      "thlb_share": 0.449565,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa05_thlb.gdb (tsa_5_2016)",
+      "source_vintage": "2016",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 103347,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2017 Cranbrook AAC rationale). THLB is 351,773 ha, matching the official base case exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 05 polygons are used as the stand universe: 287,379 blocks cover 782,343.848 ha official AFLB and 351,764.628 ha THLB, scaled by 1.000166 and 1.000024 to the published 782,474 / 351,773 ha. VRI attributes are matched by nearest centroid from 215,111 Crown vegetated stands; 1,773 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "07",
