@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 12,
+    "remaining_published_tsr": 11,
     "spatial_official": 15,
-    "spatial_calibrated": 8,
+    "spatial_calibrated": 9,
     "alignment_status_remaining": {
-      "mismatch": 12
+      "mismatch": 11
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 12
+      "calibrated_vri_overlay": 11
     },
     "exact_candidates": []
   },
@@ -340,8 +340,8 @@
       "tsa_code": "16",
       "tsa_name": "Mackenzie",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 1500726.0,
       "official_thlb_ha": 1228611.559,
       "delta_ha": -272114.441,
@@ -350,7 +350,7 @@
       "official_aflb_ha": 2996247.721,
       "aflb_delta_ha": -316749.279,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_16_2023",
       "tsr_report_year": 2023,
       "thlb_version_id": 59,
