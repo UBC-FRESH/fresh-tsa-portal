@@ -1,6 +1,6 @@
 {
   "tsa_code": "30",
-  "generated_utc": "2026-11-28T23:03:43.174032+00:00",
+  "generated_utc": "2026-11-29T11:36:12.377486+00:00",
   "documents": {
     "source": "TSR_2013/PDP_final/30ts15pdp.pdf",
     "cycle": "TSR_2013",
@@ -42,46 +42,84 @@
       "applied": 3,
       "applied_noop": 4
     },
-    "method": "TSR 2013 discussion-paper Table 1 netdown: GLB to CFLB, parks to managed forest land base, then THLB deductions.",
+    "method": "Raw 2025 Crown vegetated VRI stands with the partly dissolved 2015 official FAIB TSA 30 THLB layer (tsa30_thlb.gdb, version 38) inside its footprint; the 131,765.6-ha outside remainder gets a 0.091159 residual; 125,576.8 ha of lowest-productivity outside stands are trimmed to the published 816,847 ha AFLB.",
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "The TSR gross area is 1,423,038 ha; the administrative FADM boundary in this instance is larger because it includes the post-TSR Chilliwack-Yale Supply Block. The published parks removal is 185,536 ha but the published cumulative managed forest land base is 631,310 ha; the 1 ha rounding difference is reconciled in the recipe."
+    "caveat": "The official TSA 30 layer (tsa_30_2015, version 38) is partly dissolved: 2,688 polygons, mean 55 parts, including a 160,375-ha THLB feature. It carries 845,652.6 ha AFLB and 252,921.7 ha THLB, 3.5% and 1.0% above the published 816,847 ha AFLB and 250,405 ha THLB. The 2025 Crown vegetated VRI stands inside the TSA boundary are the universe (95,702 raw stands, 942,419.7 ha). 71,607 stands inside the official footprint keep the official factor (685,081.4 ha / 238,393.4 ha THLB); the 131,765.6-ha outside remainder is selected from the highest-productivity stands and receives a 0.091159 residual. 125,576.8 ha of lowest-productivity outside stands are trimmed to the 816,847 ha AFLB. This is a calibrated official-plus-VRI pattern, not a pure official overlay. 22,947 official THLB stands saturate at 1.0; 44,217 stands are NTHLB-only; 262 stands use the stratum-median site index. The FAIB dataset is Access Only.",
+    "spatial_overlay_source": "FAIB provincial THLB compilation: tsa30_thlb.gdb (tsa_30_2015, version 38)",
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2015",
+    "source_license": "Access Only",
+    "source_area_ha": 845652.63,
+    "source_aflb_ha": 845652.63,
+    "source_thlb_ha": 252921.73,
+    "source_nthlb_ha": 592730.9,
+    "source_geometry_note": "Partly dissolved: 2,688 polygons, mean 55 parts, including a 160,375-ha THLB feature. It carries 845,652.6 ha AFLB and 252,921.7 ha THLB.",
+    "official_area_ha": 685081.4,
+    "official_thlb_ha": 238393.352,
+    "outside_area_ha": 257338.3,
+    "target_outside_area_ha": 131765.6,
+    "nthlb_dropped_area_ha": 125576.8,
+    "outside_scale": 1.000031117,
+    "residual_factor": 0.091159212,
+    "raw_vri_area_ha": 942419.7,
+    "vri_rows": 95702,
+    "thlb_fact_nunique": 1164,
+    "thlb_fact_min": 0.0,
+    "thlb_fact_max": 1.0,
+    "saturated_stands": 22947,
+    "zero_thlb_stands": 44217,
+    "missing_site_index_rows": 262,
+    "vri_source": "2025 provincial VRI (VEG_COMP_LYR_R1_POLY_2025.gdb)"
   },
   "model_universe": {
-    "aflb_ha": 868302.653,
+    "aflb_ha": 816847.0,
     "thlb_ha": 250405.0,
-    "nthlb_ha": 617897.653,
-    "thlb_share": 0.288384,
-    "rows": 130741,
+    "nthlb_ha": 566442.0,
+    "thlb_share": 0.306551,
+    "rows": 85512,
     "au_count": 48,
-    "stratum_count": null,
-    "matched_stratum_count": null,
-    "missing_site_index_rows": 0,
-    "missing_site_index_area_ha": 0.0,
+    "stratum_count": 102,
+    "matched_stratum_count": 16,
+    "missing_site_index_rows": 262,
+    "missing_site_index_area_ha": null,
     "unmatched_au_rows": 0,
     "curve_coverage": {
-      "note": "Existing compiled-full model universe; 48 AU tracks."
+      "untreated_curve_id": 85512,
+      "treated_curve_id": 85512,
+      "unmanaged_curve_id": 85512,
+      "managed_curve_id": 85512
     },
-    "note": "Raw VRI geometry is not tractable in the aspatial lane; the existing compiled management-land-base model universe is used with a proportional TSR THLB retention."
+    "source_checkpoint": "raw 2025 VRI stands with the partly dissolved 2015 official THLB layer",
+    "vri_checkpoint": "data/tsr/vri_tsa30_crown_veg_attrs.feather",
+    "output_gpkg": "tsa30-tsr-instance/output/tsa30_model_universe_official.gpkg",
+    "output_feather": "tsa30-tsr-instance/output/tsa30_model_universe_official.feather",
+    "summary_path": "tsa30-tsr-instance/output/tsa30_model_universe_official_summary.json",
+    "thlb_fact_nunique": 1164,
+    "saturated_stands": 22947,
+    "zero_thlb_stands": 44217,
+    "note": "Raw VRI stand universe with the partly dissolved 2015 official THLB layer; official factor inside, 0.091159 residual outside; 125,576.8 ha of lowest-productivity outside area trimmed."
   },
   "ws4_rebuild": {
     "dataset": "ws4/build/compiled-reconstructed",
     "run": "ws4/runs/reconstructed_harvest",
     "schedule": "ws4/schedules/reconstructed_greedy.csv",
-    "blocks": 130741,
-    "fragments": 261482,
-    "aflb_ha": 868302.65,
+    "blocks": 85512,
+    "fragments": 103860,
+    "aflb_ha": 816847.0,
     "managed_area_ha": 250405.0,
-    "managed_fraction": 0.2884,
-    "nthlb_ha": 617897.653,
-    "standing_volume_m3": 457020981.025,
-    "harvested_total_m3": 122113643.548,
+    "managed_fraction": 0.3066,
+    "nthlb_ha": 566442.0,
+    "standing_volume_m3": 337060804.882,
+    "harvested_total_m3": 122284261.367,
     "harvest_target_m3_per_year": 1220808.0,
-    "max_sustainable_m3_per_year": 1813781.395,
+    "max_sustainable_m3_per_year": 2213045.751,
     "target_capped": false,
     "optimized": false,
-    "note": "WS4 dataset rebuilt from the reconstructed AFLB/LHLB/THLB model universe; QA reports managed_area_ha=250,405.0."
+    "note": "WS4 dataset rebuilt from the raw VRI stand universe with the partly dissolved official THLB layer and a calibrated outside residual; QA reports managed_area_ha=250,405.0.",
+    "lhlb_ha": 631310.0
   },
   "instance": {
     "instance_modelled_area_ha": 250405.0,
@@ -90,7 +128,9 @@
     "modelled_over_official_thlb": 1.0,
     "reconstructed_over_official_thlb": 1.0,
     "reconstructed_shortfall_ha": 0.0,
-    "legacy_instance_managed_ha": 225785.95
+    "legacy_instance_managed_ha": 225785.95,
+    "instance_max_sustainable_m3_per_year": 2213045.751,
+    "reconstructed_thlb_ha": 250405.0
   },
   "aac": {
     "value": 1220808,
@@ -111,13 +151,16 @@
     "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
   },
   "flags": [
-    "greedy schedule is feasible but not an optimized WS4 schedule"
+    "greedy schedule is feasible but not an optimized WS4 schedule",
+    "official layer is partly dissolved (2,688 polygons, mean 55 parts, 160,375-ha THLB feature); VRI universe + 0.091159 outside residual; 125,576.8 ha of lowest-productivity outside area trimmed"
   ],
   "sources": [
     "TSR 2013 discussion paper, Table 1 Fraser TSA land base netdown table",
     "TSR 2013 AAC rationale: 250,405 ha base-case THLB",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa30_thlb.gdb (tsa_30_2015, version 38, partly dissolved)",
+    "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
   "docs_path": "docs/TSR_FRASER.md"
 }

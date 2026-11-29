@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
+      "stand_level_calibrated_official_thlb": 15,
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 14,
-      "none": 8
+      "none": 7
     },
     "statuses": {
-      "exact": 21,
-      "calibrated_spatial": 14,
+      "exact": 20,
+      "calibrated_spatial": 15,
       "derived": 2
     },
     "qa_valid": 37
@@ -605,24 +605,24 @@
       "tsa_code": "30",
       "tsa_name": "Fraser",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 250405.0,
       "model_thlb_ha": 250405.0,
-      "aflb_ha": 868302.653,
-      "nthlb_ha": 617897.653,
-      "thlb_share": 0.288384,
+      "aflb_ha": 816847.0,
+      "nthlb_ha": 566442.0,
+      "thlb_share": 0.306551,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa30_thlb.gdb (tsa_30_2015, version 38)",
+      "source_vintage": "2015",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 1164,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2015 Fraser discussion-paper Table 1 netdown). THLB is 250,405 ha, matching the official base case exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 30 layer (tsa_30_2015, version 38) is partly dissolved: 2,688 polygons, mean 55 parts, including a 160,375-ha THLB feature. It carries 845,652.6 ha AFLB and 252,921.7 ha THLB, 3.5% and 1.0% above the published 816,847 ha AFLB and 250,405 ha THLB. The 2025 Crown vegetated VRI stands inside the TSA boundary are the universe (95,702 raw stands, 942,419.7 ha). 71,607 stands inside the official footprint keep the official factor (685,081.4 ha / 238,393.4 ha THLB); the 131,765.6-ha outside remainder is selected from the highest-productivity stands and receives a 0.091159 residual. 125,576.8 ha of lowest-productivity outside stands are trimmed to the 816,847 ha AFLB. This is a calibrated official-plus-VRI pattern, not a pure official overlay. 22,947 official THLB stands saturate at 1.0; 44,217 stands are NTHLB-only; 262 stands use the stratum-median site index. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "31",
