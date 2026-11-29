@@ -15,8 +15,9 @@
   <div class="metric"><span>Gross TSA area</span><strong>{{ "{:,.0f}".format(row.area_ha) }} ha</strong></div>
   <div class="metric"><span>Current AAC</span><strong>{{ "{:,.0f}".format(row.aac_m3) }} m³/yr</strong></div>
   <div class="metric"><span>WS4 blocks</span><strong>{{ "{:,}".format(instance.grid.blocks) }}</strong></div>
-  <div class="metric"><span>Scheduled volume (100 yr)</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
+  <div class="metric"><span>Executed volume at target (100 yr)</span><strong>{{ "{:,.0f}".format(instance.ws4.scheduled_volume_m3) }} m³</strong></div>
 </div>
+<p class="muted">The 100-year volume is the result of executing a schedule built to the AAC target. Matching AAC is a schedule-consistency check, not independent evidence that the AAC is sustainable; see “Max at 70% floor” for the capacity estimate.</p>
 {% if instance.ws4.optimized %}
 <div class="grid-4">
   <div class="metric"><span>Modelled managed area</span><strong>{{ "{:,.0f}".format(instance.grid.managed_area_ha or 0) }} ha</strong></div>
