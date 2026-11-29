@@ -2,20 +2,16 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 20,
-    "spatial_official": 14,
+    "remaining_published_tsr": 19,
+    "spatial_official": 15,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
-      "mismatch": 19,
-      "near": 1
+      "mismatch": 19
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 19,
-      "official_polygon_universe_with_aflb_scaling": 1
+      "calibrated_vri_overlay": 19
     },
-    "exact_candidates": [
-      "44"
-    ]
+    "exact_candidates": []
   },
   "instances": [
     {
@@ -758,8 +754,8 @@
       "tsa_code": "44",
       "tsa_name": "Pacific",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 102187.0,
       "official_thlb_ha": 102177.545,
       "delta_ha": -9.455,
@@ -768,7 +764,7 @@
       "official_aflb_ha": 399120.329,
       "aflb_delta_ha": 5561.329,
       "alignment_status": "near",
-      "recommended_method": "official_polygon_universe_with_aflb_scaling",
+      "recommended_method": null,
       "project_name": "tsa_44_2017",
       "tsr_report_year": 2017,
       "thlb_version_id": 15,
