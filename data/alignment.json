@@ -2,25 +2,23 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 26,
-    "spatial_official": 8,
+    "remaining_published_tsr": 25,
+    "spatial_official": 9,
     "spatial_calibrated": 1,
     "alignment_status_remaining": {
       "mismatch": 19,
       "near": 5,
-      "exact": 2
+      "exact": 1
     },
     "recommended_method_remaining": {
       "calibrated_vri_overlay": 19,
       "official_polygon_universe_with_aflb_scaling": 4,
-      "official_polygon_universe_with_small_scaling": 2,
-      "official_polygon_universe": 1
+      "official_polygon_universe_with_small_scaling": 2
     },
     "exact_candidates": [
       "05",
       "09",
       "11",
-      "13",
       "14",
       "20",
       "44"
@@ -284,8 +282,8 @@
       "tsa_code": "13",
       "tsa_name": "Kootenay Lake",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 168501.0,
       "official_thlb_ha": 168500.701,
       "delta_ha": -0.299,
@@ -294,7 +292,7 @@
       "official_aflb_ha": 675023.978,
       "aflb_delta_ha": -0.022,
       "alignment_status": "exact",
-      "recommended_method": "official_polygon_universe",
+      "recommended_method": null,
       "project_name": "tsa_13_2024",
       "tsr_report_year": 2024,
       "thlb_version_id": 64,

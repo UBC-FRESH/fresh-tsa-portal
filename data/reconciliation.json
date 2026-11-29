@@ -7,8 +7,8 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 28,
-      "stand_level_official_thlb": 8,
+      "none": 27,
+      "stand_level_official_thlb": 9,
       "stand_level_calibrated_official_thlb": 1
     },
     "statuses": {
@@ -283,24 +283,24 @@
       "tsa_code": "13",
       "tsa_name": "Kootenay Lake",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_official_thlb",
       "published_thlb_ha": 168501.0,
       "model_thlb_ha": 168501.0,
-      "aflb_ha": 767851.777,
-      "nthlb_ha": 599350.777,
-      "thlb_share": 0.219445,
+      "aflb_ha": 675024.0,
+      "nthlb_ha": 506523.0,
+      "thlb_share": 0.249622,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
       "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "spatial_source": "FAIB provincial THLB compilation: tsa13_thlb.gdb (tsa_13_2024)",
+      "source_vintage": "2024",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 8395,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2024 Kootenay Lake AAC rationale). THLB is 168,501 ha, matching the final official THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 13 polygons are used as the stand universe: 126,976 blocks cover 675,023.978 ha AFLB and 168,500.701 ha THLB, scaled to the published 675,024 / 168,501 ha. A 0.062 ha residual is allocated to polygons with room to avoid clipping. VRI attributes are matched by centroid (nearest-centroid fallback); 5,249 polygons use the stratum-median site index. The FAIB dataset is Access Only and may be up to 15 years old."
     },
     {
       "tsa_code": "14",
