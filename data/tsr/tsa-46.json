@@ -1,0 +1,25 @@
+{
+  "status": "no_completed_tsr",
+  "generated_utc": "2026-11-29T01:03:51.429596+00:00",
+  "documents": {
+    "source": null,
+    "cycle": null,
+    "note": "No TSR data package or AAC rationale has been completed for this TSA."
+  },
+  "flags": [
+    "documented no-TSR exception: no completed TSR land-base documentation"
+  ],
+  "tsa_code": "46",
+  "exception": {
+    "reason": "TSA 46 was created on January 1, 2017 by the Great Bear Rainforest (Forest Management) Act and regulations from the former North Coast (TSA 21) and Mid Coast (TSA 19) TSAs. Its AAC was set by regulation, not by a completed timber supply review. No TSR data package or AAC rationale has been completed, and the predecessor TSR land bases are not directly transferable because the GBR reconfiguration split and reconfigured the predecessor TSAs and applied new GBR land-use orders.",
+    "predecessor_tsas": [
+      "North Coast (TSA 21)",
+      "Mid Coast (TSA 19)"
+    ],
+    "aac": 803000,
+    "aac_authority": "Great Bear Rainforest (Forest Management) Act regulation, effective 2017-01-01",
+    "next_tsr_target": "2027/28",
+    "land_base_note": "The instance continues to use the Provincial Proxy THLB. This is explicitly a documented no-TSR exception, not a reconstructed TSR land base."
+  },
+  "docs_path": "docs/TSR_GBR_NORTH.md"
+}

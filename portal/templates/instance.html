@@ -114,6 +114,26 @@
     {% endif %}
     {% if tsr %}
     <h3>Official TSR cross-check</h3>
+    {% if tsr.status == "no_completed_tsr" %}
+    <p class="muted">
+      <strong>Documented no-TSR exception.</strong>
+      {{ tsr.exception.reason }}
+    </p>
+    <div class="kv">
+      <span>AAC authority</span>
+      <span>{{ tsr.exception.aac_authority }}</span>
+      <span>Current AAC</span>
+      <span>{{ "{:,.0f}".format(tsr.exception.aac) }} m³/yr</span>
+      <span>Predecessor TSAs</span>
+      <span>{{ tsr.exception.predecessor_tsas|join(", ") }}</span>
+      <span>Next TSR target</span>
+      <span>{{ tsr.exception.next_tsr_target }}</span>
+    </div>
+    <p class="muted">
+      {{ tsr.exception.land_base_note }}
+      See <code>{{ tsr.docs_path }}</code> for the documented exception.
+    </p>
+    {% else %}
     <div class="kv">
       <span>Official TSR THLB</span>
       <span>{{ "{:,.0f}".format(tsr.land_base.thlb_ha.ha) }} ha</span>
@@ -134,6 +154,7 @@
       {% endfor %}.
       See <code>{{ tsr.docs_path or "docs/TSR_QUESNEL.md" }}</code> for the full cross-check.
     </p>
+    {% endif %}
     {% endif %}
   </div>
 
