@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 16,
+    "remaining_published_tsr": 15,
     "spatial_official": 15,
-    "spatial_calibrated": 4,
+    "spatial_calibrated": 5,
     "alignment_status_remaining": {
-      "mismatch": 16
+      "mismatch": 15
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 16
+      "calibrated_vri_overlay": 15
     },
     "exact_candidates": []
   },
@@ -87,8 +87,8 @@
       "tsa_code": "04",
       "tsa_name": "Cassiar",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 207581.0,
       "official_thlb_ha": 210680.963,
       "delta_ha": 3099.963,
@@ -97,7 +97,7 @@
       "official_aflb_ha": 3023269.485,
       "aflb_delta_ha": 519180.485,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_4_2015",
       "tsr_report_year": 2015,
       "thlb_version_id": 28,
