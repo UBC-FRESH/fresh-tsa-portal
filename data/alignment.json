@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 7,
+    "remaining_published_tsr": 6,
     "spatial_official": 15,
-    "spatial_calibrated": 13,
+    "spatial_calibrated": 14,
     "alignment_status_remaining": {
-      "mismatch": 7
+      "mismatch": 6
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 7
+      "calibrated_vri_overlay": 6
     },
     "exact_candidates": []
   },
@@ -570,8 +570,8 @@
       "tsa_code": "29",
       "tsa_name": "Williams Lake",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 1660053.0,
       "official_thlb_ha": 1829873.807,
       "delta_ha": 169820.807,
@@ -580,7 +580,7 @@
       "official_aflb_ha": 3237879.736,
       "aflb_delta_ha": 139711.736,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_29_2015",
       "tsr_report_year": 2015,
       "thlb_version_id": 6,

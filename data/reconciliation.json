@@ -8,14 +8,13 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 13,
-      "none": 9
+      "stand_level_calibrated_official_thlb": 14,
+      "none": 8
     },
     "statuses": {
       "exact": 21,
-      "calibrated_spatial": 13,
-      "derived": 2,
-      "documented_delta": 1
+      "calibrated_spatial": 14,
+      "derived": 2
     },
     "qa_valid": 37
   },
@@ -583,24 +582,24 @@
       "tsa_code": "29",
       "tsa_name": "Williams Lake",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 1660053.0,
-      "model_thlb_ha": 1660126.745,
-      "aflb_ha": 3098241.745,
+      "model_thlb_ha": 1660053.0,
+      "aflb_ha": 3098168.0,
       "nthlb_ha": 1438115.0,
-      "thlb_share": 0.535829,
-      "delta_ha": 73.745,
-      "delta_pct": 0.004442,
-      "status": "documented_delta",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "thlb_share": 0.535818,
+      "delta_ha": 0.0,
+      "delta_pct": 0.0,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa29_thlb.gdb (tsa_29_2015, version 6)",
+      "source_vintage": "2015 (tsa_29_2015; 2024 Data Package target)",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 149560,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2024 Data Package Table 3). THLB is 1,660,126.7 ha vs the official 1,660,053 ha (+73.7 ha, +0.004%); NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 29 layer (tsa_29_2015, version 6) is stand-level: 527,992 single polygons, 3,237,879.7 ha AFLB and 1,829,873.8 ha THLB. It is 4.5% above the 2024 Data Package AFLB (3,098,168 ha) and 10.2% above the long-term THLB target (1,660,053 ha), so areas are scaled by 0.956851 and THLB by 0.907195. No polygons saturate (max 0.9481); 259,452 polygons are NTHLB-only; the result has 149,560 distinct THLB factors. VRI attributes come from the existing 329,403-stand TSA 29 checkpoint by nearest centroid; 37,411 polygons use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The 2015 spatial layer is vintage-mismatched against the 2024 Data Package target. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "30",
