@@ -125,14 +125,170 @@
     "periods": [
       {
         "start_year": 0,
-        "end_year": null,
-        "harvest_m3_per_year": 619746,
-        "share_of_initial": 1.0,
-        "source_page": null,
-        "label": "current AAC (not a TSR base-case forecast)"
+        "end_year": 10,
+        "harvest_m3_per_year": 700000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 10,
+        "end_year": 20,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 20,
+        "end_year": 30,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 30,
+        "end_year": 40,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 40,
+        "end_year": 50,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 50,
+        "end_year": 60,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 60,
+        "end_year": 70,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 70,
+        "end_year": 80,
+        "harvest_m3_per_year": 596000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 80,
+        "end_year": 90,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 90,
+        "end_year": 100,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 100,
+        "end_year": 110,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 110,
+        "end_year": 120,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 120,
+        "end_year": 130,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 130,
+        "end_year": 140,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 140,
+        "end_year": 150,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 150,
+        "end_year": 160,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 160,
+        "end_year": 170,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 170,
+        "end_year": 180,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 180,
+        "end_year": 190,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
+      },
+      {
+        "start_year": 190,
+        "end_year": 200,
+        "harvest_m3_per_year": 806000.0,
+        "share_of_initial": null,
+        "source_page": 12,
+        "label": "10-year base-case target"
       }
     ],
-    "note": "The reconstructed WS4 instance uses a flat current-AAC schedule. This is not a TSR base-case harvest forecast."
+    "period_width": 10,
+    "horizon_years": 200,
+    "note": "Base-case profile digitized from the latest AAC rationale; 20 ten-year targets over 200 years. Source page 12.",
+    "source": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Boundary_02/TSR_2011/AAC_Rationale/02tsra14.pdf",
+    "extraction_method": "text_extraction"
   },
   "flags": [
     "greedy schedule is feasible but not an optimized WS4 schedule",
