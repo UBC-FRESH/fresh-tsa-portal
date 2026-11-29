@@ -17,7 +17,12 @@ from starlette.requests import Request
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog" / "tsa_catalog.json"
 BOUNDARIES_PATH = ROOT / "data" / "catalog" / "tsa_boundaries.geojson"
-INSTANCES_ROOT = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
+# The repo keeps the original archive instances in ./instances for provenance.
+# Prefer the live consistent bundle when it is checked out beside the portal so
+# the default `scripts/run_portal.sh` serves the current models and model files.
+_CONSISTENT_ROOT = ROOT.parent / "tsa-instances-consistent"
+_DEFAULT_ROOT = _CONSISTENT_ROOT if _CONSISTENT_ROOT.is_dir() else ROOT / "instances"
+INSTANCES_ROOT = Path(os.environ.get("TSA_INSTANCES_ROOT", _DEFAULT_ROOT))
 TEMPLATES = Jinja2Templates(directory=str(ROOT / "portal" / "templates"))
 
 app = FastAPI(
@@ -117,7 +122,10 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
     if instance is None:
         raise HTTPException(status_code=404, detail="TSA instance not built yet")
     ws4_summary = {}
-    summary_path = INSTANCES_ROOT / slug / "ws4" / "summary.json"
+    summary_rel = (instance.get("ws4") or {}).get("summary") or "ws4/summary.json"
+    summary_path = INSTANCES_ROOT / slug / summary_rel
+    if not summary_path.exists():
+        summary_path = INSTANCES_ROOT / slug / "ws4" / "summary.json"
     if summary_path.exists():
         try:
             ws4_summary = json.loads(summary_path.read_text(encoding="utf-8"))

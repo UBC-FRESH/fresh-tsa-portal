@@ -127,11 +127,20 @@ Promise.all([
     onEachFeature: (feature, lyr) => {
       const row = byCode[feature.properties.tsa_code] || {};
       if (!row.slug) return;
-      lyr.bindPopup(
-        `<strong>${row.tsa_code} · ${row.tsa_name}</strong><br>` +
-        `${row.region} · ${row.aac_m3.toLocaleString()} m³/yr<br>` +
-        `<a href="/tsa/${row.slug}">Open model →</a>`
+      const popup = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = `${row.tsa_code} · ${row.tsa_name}`;
+      popup.appendChild(title);
+      popup.appendChild(document.createElement("br"));
+      popup.appendChild(
+        document.createTextNode(`${row.region} · ${row.aac_m3.toLocaleString()} m³/yr`)
       );
+      popup.appendChild(document.createElement("br"));
+      const modelLink = document.createElement("a");
+      modelLink.href = "/tsa/" + row.slug;
+      modelLink.textContent = "Open model →";
+      popup.appendChild(modelLink);
+      lyr.bindPopup(popup);
     }
   }).addTo(map);
   map.fitBounds(layer.getBounds(), {padding: [20, 20]});

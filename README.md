@@ -48,6 +48,11 @@ pip install -e ".[dev]"
 # http://127.0.0.1:8794/
 ```
 
+The portal prefers `../tsa-instances-consistent` when that bundle is checked
+out beside the portal, so the rebuilt instances and their model files are served
+by default. If the bundle is absent it falls back to the archive instances in
+`./instances`. Set `TSA_INSTANCES_ROOT` to override either choice.
+
 For a network deployment:
 
 ```bash
