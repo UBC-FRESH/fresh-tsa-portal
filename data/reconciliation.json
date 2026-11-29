@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "none": 16,
       "stand_level_official_thlb": 15,
-      "stand_level_calibrated_official_thlb": 6
+      "none": 15,
+      "stand_level_calibrated_official_thlb": 7
     },
     "statuses": {
-      "exact": 28,
-      "calibrated_spatial": 6,
+      "exact": 27,
+      "calibrated_spatial": 7,
       "derived": 2,
       "documented_delta": 1
     },
@@ -214,24 +214,24 @@
       "tsa_code": "10",
       "tsa_name": "Kalum",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 80820.0,
       "model_thlb_ha": 80820.0,
-      "aflb_ha": 580815.549,
-      "nthlb_ha": 499995.549,
-      "thlb_share": 0.139149,
+      "aflb_ha": 158318.0,
+      "nthlb_ha": 77498.0,
+      "thlb_share": 0.510492,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa10_thlb.gdb (tsa_10_2010, version 31)",
+      "source_vintage": "2010",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 3873,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2011 Kalum AAC rationale). THLB is 80,820 ha, matching the official current/long-term THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 10 layer (tsa_10_2010, version 31) is stand-level: 9,389 single polygons. Its area_ha field is the total AFLB (158,317.816 ha), thlb_area_ha is the THLB (84,826.325 ha), and aflb_ha is the non-THLB area (73,491.492 ha); the field names are misleading. The published totals are 158,318 ha AFLB and 80,820 ha THLB, so areas are scaled by 1.000001 and THLB by 0.952770. No polygons saturate (max 0.9528); 1,829 polygons are NTHLB-only. VRI attributes are matched from 64,783 Crown vegetated stands by nearest centroid; 96 polygons use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The TSR core area is about 522,700 ha; the administrative FADM boundary is 1,760,035 ha. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "11",

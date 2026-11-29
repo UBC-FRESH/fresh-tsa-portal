@@ -74,6 +74,14 @@ def build(instances_root: Path, spatial_root: Path) -> dict:
         target_aflb = _target_aflb(tsr)
         official_thlb = best.get("thlb_ha")
         official_aflb = best.get("aflb_ha")
+        if (
+            official_aflb is not None
+            and official_thlb is not None
+            and float(official_aflb) < float(official_thlb)
+        ):
+            # Some per-TSA layers store non-THLB in `aflb_ha`; `gross_ha` is
+            # the total analysis forest land base in those layers.
+            official_aflb = best.get("gross_ha")
         delta = (
             float(official_thlb) - float(target_thlb)
             if official_thlb is not None and target_thlb is not None

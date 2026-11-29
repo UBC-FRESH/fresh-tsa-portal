@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 14,
+    "remaining_published_tsr": 13,
     "spatial_official": 15,
-    "spatial_calibrated": 6,
+    "spatial_calibrated": 7,
     "alignment_status_remaining": {
-      "mismatch": 14
+      "mismatch": 13
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 14
+      "calibrated_vri_overlay": 13
     },
     "exact_candidates": []
   },
@@ -163,8 +163,8 @@
       "delta_ha": -801706.164,
       "delta_pct": -55.974553,
       "target_aflb_ha": 5741212.0,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -5741212.0,
+      "official_aflb_ha": 719534.0,
+      "aflb_delta_ha": -5021678.0,
       "alignment_status": "mismatch",
       "recommended_method": null,
       "project_name": "tsa_8_2022",
@@ -172,7 +172,7 @@
       "thlb_version_id": 58,
       "layer_rows": 266147,
       "project_count": 1,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa08/metadata.json"
     },
     {
@@ -202,17 +202,17 @@
       "tsa_code": "10",
       "tsa_name": "Kalum",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 80820.0,
       "official_thlb_ha": 84826.325,
       "delta_ha": 4006.325,
       "delta_pct": 4.957096,
       "target_aflb_ha": 158318.0,
-      "official_aflb_ha": 73491.492,
-      "aflb_delta_ha": -84826.508,
+      "official_aflb_ha": 158317.816,
+      "aflb_delta_ha": -0.184,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": "tsa_10_2010",
       "tsr_report_year": 2010,
       "thlb_version_id": 31,
@@ -255,8 +255,8 @@
       "delta_ha": 62217.974,
       "delta_pct": 23.423766,
       "target_aflb_ha": 762961.0,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -762961.0,
+      "official_aflb_ha": 335565.071,
+      "aflb_delta_ha": -427395.929,
       "alignment_status": "mismatch",
       "recommended_method": "calibrated_vri_overlay",
       "project_name": "tsa_12_2007",
@@ -264,7 +264,7 @@
       "thlb_version_id": 10,
       "layer_rows": 141529,
       "project_count": 2,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa12/metadata.json"
     },
     {
@@ -324,8 +324,8 @@
       "delta_ha": -0.082,
       "delta_pct": -5e-05,
       "target_aflb_ha": 513859.0,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -513859.0,
+      "official_aflb_ha": 216993.0,
+      "aflb_delta_ha": -296866.0,
       "alignment_status": "exact",
       "recommended_method": null,
       "project_name": "tsa_15_2023",
@@ -333,7 +333,7 @@
       "thlb_version_id": 62,
       "layer_rows": 126871,
       "project_count": 1,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa15/metadata.json"
     },
     {
@@ -508,8 +508,8 @@
       "delta_ha": -2992.3,
       "delta_pct": -3.284957,
       "target_aflb_ha": 286964.0,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -286964.0,
+      "official_aflb_ha": 231750.828,
+      "aflb_delta_ha": -55213.172,
       "alignment_status": "mismatch",
       "recommended_method": "calibrated_vri_overlay",
       "project_name": "tsa_25_2020",
@@ -517,7 +517,7 @@
       "thlb_version_id": 57,
       "layer_rows": 212857,
       "project_count": 1,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa25/metadata.json"
     },
     {
@@ -738,8 +738,8 @@
       "delta_ha": -10771.842,
       "delta_pct": -5.694145,
       "target_aflb_ha": 639368.0,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -639368.0,
+      "official_aflb_ha": 191300.729,
+      "aflb_delta_ha": -448067.271,
       "alignment_status": "mismatch",
       "recommended_method": "calibrated_vri_overlay",
       "project_name": "tsa_43_2001",
@@ -747,7 +747,7 @@
       "thlb_version_id": 46,
       "layer_rows": 6867,
       "project_count": 1,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa43/metadata.json"
     },
     {
@@ -830,8 +830,8 @@
       "delta_ha": -32229.314,
       "delta_pct": -17.638574,
       "target_aflb_ha": 692823.735,
-      "official_aflb_ha": 0.0,
-      "aflb_delta_ha": -692823.735,
+      "official_aflb_ha": 178057.274,
+      "aflb_delta_ha": -514766.461,
       "alignment_status": "derived",
       "recommended_method": null,
       "project_name": "tsa_47_2020",
@@ -839,7 +839,7 @@
       "thlb_version_id": 45,
       "layer_rows": 313369,
       "project_count": 4,
-      "aflb_field_missing": true,
+      "aflb_field_missing": false,
       "source": "spatial-thlb/tsa47/metadata.json"
     },
     {
