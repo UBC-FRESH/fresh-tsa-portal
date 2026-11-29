@@ -1,6 +1,8 @@
 # TSA 38 TSR land base reconstruction
 
-Arrowsmith TSA reconstruction from the 2018 AAC rationale effective land base.
+Arrowsmith TSA reconstruction from the 2018 AAC rationale effective land base,
+using the model-derived official 1-ha THLB grid with nearest-centroid VRI
+attributes.
 
 ## Official benchmarks
 
@@ -25,39 +27,86 @@ THLB of 54,444 ha used here. The rationale notes a six percent overestimate in
 base-case timber supply from area-based tenure timing; that is a harvest-level
 consideration, not an area adjustment.
 
-The model universe is the existing compiled-full Arrowsmith
-management-land-base model (768,408.37 ha) with proportional TSR retention:
+## Model-derived official 1-ha THLB grid
 
-```text
-RETENTION = 1 - 54,444 / 768,408.37 = 0.92915
-```
+The official FAIB TSA 38 layer (`tsa38_thlb.gdb`, project `tsa_38_2016`,
+version 19) is a **model-derived 1-ha grid**:
 
-so WS4 reports exactly 54,444 ha managed.
+- **114,940 polygons**, exactly **1 ha** each
+- **114,940 ha AFLB**
+- **64,765.9 ha THLB**
+- 18.95% above the 54,444-ha effective target
+- A model product, not a survey stand layer
+- Vintage-mismatched: 2016 spatial layer against the 2015/2018 effective target
+
+The published effective THLB is 54,444 ha after the 5,277-ha FNWL N2L exclusion
+from the 59,721-ha base case, so the grid keeps AFLB at 114,940 ha and scales
+THLB by **0.840627**:
+
+| Metric | Value |
+|---|---:|
+| Grid cells | 114,940 |
+| Cell area | 1.0 ha |
+| AFLB | **114,940.0 ha** |
+| Source THLB | 64,765.9 ha |
+| Effective THLB target | **54,444.0 ha** |
+| THLB scale | **0.840627107** |
+| NTHLB | **60,496.0 ha** |
+| Distinct THLB factors | 106 |
+| Maximum THLB factor | 0.8406 |
+| Saturated cells | 0 |
+| NTHLB-only cells | 43,168 |
+| VRI stands available | 74,448 |
+| VRI footprint | 757,404.7 ha |
+| Cells using stratum-median site index | 8,137 |
+
+VRI attributes come from 74,448 Crown vegetated stands inside the TSA boundary,
+matched by nearest centroid. This is an attribute assignment, not a per-polygon
+VRI overlay.
+
+The result is a **calibrated official-grid model**, not a raw-VRI stand overlay.
+It corrects the previous bridge AFLB from **768,408.37 ha** to **114,940 ha**.
+
+The FAIB THLB dataset is **Access Only** and may be up to 15 years old; review
+the licence before redistribution.
 
 ## Rebuilt model universe
 
-- 92,953 stands
-- AFLB **768,408.37 ha**
-- THLB **54,444 ha**
-- NTHLB **713,964.37 ha**
-- THLB share **7.09%**
-- 21 AUs
-- Existing compiled-full AU/curve/age/origin tracks
+- 114,940 grid cells
+- AFLB **114,940.0 ha**
+- THLB **54,444.0 ha**
+- NTHLB **60,496.0 ha**
+- THLB share **47.37%**
+- 21 AUs; 29 raw strata matched to 7 AU strata
+- 100% AU/curve coverage
 
 ## Rebuilt WS4 instance
 
 - Dataset: `ws4/build/compiled-reconstructed`
 - Run: `ws4/runs/reconstructed_harvest`
 - Schedule: `ws4/schedules/reconstructed_greedy.csv`
+- Blocks: **114,940**
+- Fragments: **186,712**
 - Managed area: **54,444 ha**
-- NTHLB: **713,964.37 ha**
-- 100-year harvest: **27,307,125.049 m³**
+- NTHLB: **60,496 ha**
+- Standing volume: **84,950,945.475 m³**
+- 100-year harvest: **27,301,911.869 m³**
 - Harvest target: **272,911 m³/yr**
+- Max sustainable at 70% floor: **669,081.694 m³/yr**
 - Schedule: feasible greedy even flow, not metaheuristic-optimized
+
+The sampled block map uses area-proportional squares centred on the 1-ha grid
+cell centroids.
 
 ## Sources
 
-- TSR 2015 AAC rationale (`38tsra2018_signed.pdf`), land base contributing to timber harvesting.
+- TSR 2015 AAC rationale (`38tsra2018_signed.pdf`), land base contributing to
+  timber harvesting.
+- 2025 provincial VRI: `VEG_COMP_LYR_R1_POLY_2025.gdb`.
+- FAIB Provincial THLB TSR Compilation, BC Data Catalogue dataset
+  `8a87abbd-7623-426a-94c4-12e9dfea7cb0`; `tsa38_thlb.gdb`
+  (`tsa_38_2016`, version 19, model-derived 1-ha grid).
 - `tsr/tsa-38/metadata/tsa38_thlb_reconstructed.audit.json`
 - `tsr/tsa-38/metadata/tsa38_thlb_reconstructed.benchmark.json`
+- `tsa-38/provenance/vri_tsa38_crown_veg_attrs_summary.json`
 - `tsa-38/provenance/model_universe_summary.json`

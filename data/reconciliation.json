@@ -7,13 +7,13 @@
       "aac_mai_derived": 2
     },
     "spatial_methods": {
-      "stand_level_calibrated_official_thlb": 15,
+      "stand_level_calibrated_official_thlb": 16,
       "stand_level_official_thlb": 15,
-      "none": 7
+      "none": 6
     },
     "statuses": {
-      "exact": 20,
-      "calibrated_spatial": 15,
+      "exact": 19,
+      "calibrated_spatial": 16,
       "derived": 2
     },
     "qa_valid": 37
@@ -651,24 +651,24 @@
       "tsa_code": "38",
       "tsa_name": "Arrowsmith",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 54444.0,
       "model_thlb_ha": 54444.0,
-      "aflb_ha": 768408.37,
-      "nthlb_ha": 713964.37,
-      "thlb_share": 0.070853,
+      "aflb_ha": 114940.0,
+      "nthlb_ha": 60496.0,
+      "thlb_share": 0.473673,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa38_thlb.gdb (tsa_38_2016, version 19; model-derived 1-ha grid)",
+      "source_vintage": "2016",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 106,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2018 Arrowsmith AAC rationale effective land base). THLB is 54,444 ha after the FNWL N2L exclusion, matching the final effective THLB exactly; NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 38 layer (tsa_38_2016, version 19) is a model-derived 1-ha THLB grid: 114,940 cells, 114,940 ha AFLB and 64,765.9 ha THLB. The published effective THLB is 54,444 ha after the 5,277-ha FNWL N2L exclusion from the 59,721-ha base case, so THLB is scaled by 0.840627 while AFLB is held at 114,940 ha. No cells saturate (max 0.8406); 43,168 cells are NTHLB-only; the result has 106 distinct THLB factors. VRI attributes come from 74,448 Crown vegetated stands by nearest centroid; 8,137 cells use the stratum-median site index. This is a calibrated official-grid model, not a raw-VRI stand overlay; the grid is a model product, not a survey stand layer. The 2016 spatial layer is vintage-mismatched against the 2015/2018 effective target. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "39",
