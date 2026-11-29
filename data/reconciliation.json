@@ -8,12 +8,12 @@
     },
     "spatial_methods": {
       "stand_level_official_thlb": 15,
-      "none": 13,
-      "stand_level_calibrated_official_thlb": 9
+      "none": 12,
+      "stand_level_calibrated_official_thlb": 10
     },
     "statuses": {
-      "exact": 25,
-      "calibrated_spatial": 9,
+      "exact": 24,
+      "calibrated_spatial": 10,
       "derived": 2,
       "documented_delta": 1
     },
@@ -375,24 +375,24 @@
       "tsa_code": "17",
       "tsa_name": "Robson Valley",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
+      "spatial_method": "stand_level_calibrated_official_thlb",
       "published_thlb_ha": 132497.0,
       "model_thlb_ha": 132497.0,
-      "aflb_ha": 528378.436,
-      "nthlb_ha": 395881.436,
-      "thlb_share": 0.250762,
+      "aflb_ha": 462280.0,
+      "nthlb_ha": 329783.0,
+      "thlb_share": 0.286616,
       "delta_ha": 0.0,
       "delta_pct": 0.0,
-      "status": "exact",
-      "spatial_source": null,
-      "source_vintage": null,
-      "source_license": null,
-      "thlb_fact_nunique": null,
+      "status": "calibrated_spatial",
+      "spatial_source": "FAIB provincial THLB compilation: tsa17_thlb.gdb (TSR2014, version 47)",
+      "source_vintage": "2014 (TSR2014, version 47)",
+      "source_license": "Access Only",
+      "thlb_fact_nunique": 4794,
       "qa_valid": true,
       "qa_flags": [
         "diagnostic/archive schedule, not optimized"
       ],
-      "caveat": "Full-pipeline FEMIC/WS4 dataset rebuilt on the reconstructed TSR THLB (2014 Robson Valley AAC rationale base case). THLB is 132,497 ha, matching the final rationale exactly; the earlier 2013 discussion-paper table showed 139,154 ha. NTHLB is retained proportionally through RETENTION. Harvest series is a volume-paced even-flow schedule at the current AAC; FHOPS is a first-period pilot."
+      "caveat": "The official TSA 17 layer (TSR2014, version 47) is stand-level: 35,531 single polygons. Its area_ha is gross area (1,180,377.9 ha), aflb_ha is AFLB (470,496.4 ha) and thlb_area_ha is THLB (135,721.8 ha); the thlb_fact field is inconsistent with the area ratio for some polygons, so thlb_area_ha is used. The official AFLB is 1.78% above the published 462,280 ha and the THLB is 2.43% above 132,497 ha, so areas are scaled by 0.982537 and THLB by 0.976240. No polygons saturate (max 0.9936); 18,859 polygons are NTHLB-only. VRI attributes are matched from 110,685 Crown vegetated stands by nearest centroid; 125 polygons use the stratum-median site index. This is a calibrated official-plus-VRI pattern, not a pure official overlay. The 2013 discussion paper showed a pre-decision THLB of 139,154 ha; the final rationale base case of 132,497 ha is used. The FAIB dataset is Access Only."
     },
     {
       "tsa_code": "18",

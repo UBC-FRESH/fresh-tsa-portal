@@ -2,14 +2,14 @@
   "generated_from": "/srv/shared-data/gep/ws4/spatial-thlb",
   "summary": {
     "instances": 37,
-    "remaining_published_tsr": 11,
+    "remaining_published_tsr": 10,
     "spatial_official": 15,
-    "spatial_calibrated": 9,
+    "spatial_calibrated": 10,
     "alignment_status_remaining": {
-      "mismatch": 11
+      "mismatch": 10
     },
     "recommended_method_remaining": {
-      "calibrated_vri_overlay": 11
+      "calibrated_vri_overlay": 10
     },
     "exact_candidates": []
   },
@@ -363,8 +363,8 @@
       "tsa_code": "17",
       "tsa_name": "Robson Valley",
       "baseline_method": "published_tsr",
-      "spatial_method": "none",
-      "remaining": true,
+      "spatial_method": "stand_level_calibrated_official_thlb",
+      "remaining": false,
       "target_thlb_ha": 132497.0,
       "official_thlb_ha": 135721.8,
       "delta_ha": 3224.8,
@@ -373,7 +373,7 @@
       "official_aflb_ha": 470496.421,
       "aflb_delta_ha": 8216.421,
       "alignment_status": "mismatch",
-      "recommended_method": "calibrated_vri_overlay",
+      "recommended_method": null,
       "project_name": null,
       "tsr_report_year": null,
       "thlb_version_id": 47,
