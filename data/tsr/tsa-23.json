@@ -41,12 +41,19 @@
     "recipe_path": "config/tsr/thlb_netdown.recipe.yaml",
     "audit_path": "config/tsr/thlb_reconstructed.audit.json",
     "benchmark_path": "config/tsr/thlb_reconstructed.benchmark.json",
-    "caveat": "Official per-cell THLB was intersected with the raw-VRI stands. The raw overlay total is 667,796.73 ha; the 2,575.27 ha residual is distributed to stands with room so the published 670,372 ha total is met exactly. 75,700 stands saturate at THLB_FACT=1.0; 19,196 distinct per-stand THLB factors remain.",
+    "caveat": "Official per-cell THLB was intersected with the raw-VRI stands. The raw overlay total is 667,796.73 ha; the 2,575.27 ha residual is distributed to stands with room so the published 670,372 ha total is met exactly. 75,700 stands saturate at THLB_FACT=1.0; 19,196 distinct per-stand THLB factors remain. The FAIB dataset is Access Only and may be up to 15 years old.",
     "spatial_overlay_source": "FAIB provincial THLB compilation: tsa23_thlb.gdb (tsa_23_2014)",
     "overlay_raw_thlb_ha": 667796.732,
     "overlay_residual_ha": -2575.268,
     "thlb_fact_nunique": 19196,
-    "saturated_stands": 75700
+    "saturated_stands": 75700,
+    "source_dataset_id": "8a87abbd-7623-426a-94c4-12e9dfea7cb0",
+    "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/DataCatalogue_FAIB_Data/THLB",
+    "source_vintage": "2014",
+    "source_license": "Access Only",
+    "source_thlb_ha": 670372.031,
+    "source_aflb_ha": 839789.24,
+    "calibration_thlb_factor": 1.0
   },
   "model_universe": {
     "aflb_ha": 839789.0,
@@ -121,7 +128,8 @@
     "FAIB provincial THLB compilation: tsa23_thlb.gdb (tsa_23_2014)",
     "Stand-level spatial overlay: data/tsr/thlb_reconstructed_checkpoint_official_overlay.feather",
     "Reconstructed THLB audit: config/tsr/thlb_reconstructed.audit.json",
-    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json"
+    "Reconstructed THLB benchmark: config/tsr/thlb_reconstructed.benchmark.json",
+    "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa23_thlb.gdb (tsa_23_2014)"
   ],
   "docs_path": "docs/TSR_100MILEHOUSE.md"
 }

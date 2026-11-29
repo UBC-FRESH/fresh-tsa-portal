@@ -204,6 +204,27 @@ def _load_calibration() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _load_reconciliation() -> dict[str, Any]:
+    path = ROOT / "data" / "reconciliation.json"
+    if not path.exists():
+        return {"summary": {}, "instances": [], "method_definitions": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/reconciliation", response_class=HTMLResponse)
+def reconciliation(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request,
+        "reconciliation.html",
+        {"request": request, "report": _load_reconciliation()},
+    )
+
+
+@app.get("/api/reconciliation")
+def api_reconciliation() -> JSONResponse:
+    return JSONResponse(_load_reconciliation())
+
+
 @app.get("/calibration", response_class=HTMLResponse)
 def calibration(request: Request) -> HTMLResponse:
     return TEMPLATES.TemplateResponse(

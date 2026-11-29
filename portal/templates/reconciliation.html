@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}THLB reconciliation · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Land-base provenance</p>
+  <h1>Every instance.<br><em>One reconciliation baseline.</em></h1>
+  <p class="lede">
+    Which THLB method each instance uses, whether its modelled total matches the
+    published or derived benchmark, and which instances are still on an aspatial
+    bridge.
+  </p>
+</section>
+
+<section class="stats" aria-label="Reconciliation summary">
+  <div><strong>{{ report.summary.instances or 0 }}</strong><span>instances classified</span></div>
+  <div><strong>{{ report.summary.qa_valid or 0 }}</strong><span>QA-valid datasets</span></div>
+  <div><strong>{{ report.summary.spatial_methods.stand_level_official_thlb or 0 }}</strong><span>direct official overlays</span></div>
+  <div><strong>{{ report.summary.spatial_methods.stand_level_calibrated_official_thlb or 0 }}</strong><span>calibrated spatial layers</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Methods</p>
+      <h2>Baseline and spatial classification</h2>
+    </div>
+    <span class="muted">Regenerate with <code>python scripts/build_reconciliation.py</code></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th><th>Instances</th><th>Definition</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key, value in report.summary.baseline_methods.items() %}
+        <tr>
+          <td><code>{{ key }}</code></td>
+          <td>{{ value }}</td>
+          <td>{{ report.method_definitions.get(key, "") }}</td>
+        </tr>
+        {% endfor %}
+        {% for key, value in report.summary.spatial_methods.items() %}
+        {% if key != "none" %}
+        <tr>
+          <td><code>{{ key }}</code></td>
+          <td>{{ value }}</td>
+          <td>{{ report.method_definitions.get(key, "") }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Baseline</p>
+      <h2>Instance totals and deltas</h2>
+    </div>
+    <span class="muted">Published/derived target vs modelled THLB</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>TSA</th><th>Baseline</th><th>Spatial</th>
+          <th>Published THLB</th><th>Model THLB</th><th>Δ ha</th><th>Δ %</th>
+          <th>Status</th><th>QA</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.instances %}
+        <tr>
+          <td><a href="/tsa/tsa-{{ row.tsa_code }}">{{ row.tsa_code }} {{ row.tsa_name }}</a></td>
+          <td><code>{{ row.baseline_method }}</code></td>
+          <td><code>{{ row.spatial_method }}</code></td>
+          <td>{{ "{:,.1f}".format(row.published_thlb_ha or 0) }}</td>
+          <td>{{ "{:,.1f}".format(row.model_thlb_ha or 0) }}</td>
+          <td>{{ "{:+,.1f}".format(row.delta_ha or 0) }}</td>
+          <td>{{ "{:+.4f}%".format(row.delta_pct or 0) }}</td>
+          <td>
+            {% if row.status == "exact" %}<span class="ok">exact</span>
+            {% elif row.status == "calibrated_spatial" %}<span class="flag">calibrated</span>
+            {% elif row.status == "documented_delta" %}<span class="flag">documented delta</span>
+            {% elif row.status == "derived" %}<span class="flag">derived</span>
+            {% else %}<span class="flag">{{ row.status }}</span>{% endif %}
+          </td>
+          <td>{% if row.qa_valid %}<span class="ok">ok</span>{% else %}<span class="flag">invalid</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="limits">
+  <strong>Method notes</strong>
+  <ul>
+    <li><code>published_tsr</code> means the THLB total comes from a published TSR; the model may still be an aspatial proportionate bridge.</li>
+    <li><code>stand_level_official_thlb</code> means the official spatial layer total matches the instance target; TSA 23 is the proof case.</li>
+    <li><code>stand_level_calibrated_official_thlb</code> means the official pattern was scaled to a different vintage/target; TSA 24 is derived and vintage-mismatched.</li>
+    <li><code>aac_mai_derived</code> means no completed TSR land-base documentation; TSA 46 and 47 use the GBR Order MAI.</li>
+    <li>The remaining <code>published_tsr</code> instances with <code>none</code> are the batch-conversion backlog.</li>
+  </ul>
+</section>
+{% endblock %}
