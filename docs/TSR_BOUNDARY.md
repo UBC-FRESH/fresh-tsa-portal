@@ -9,6 +9,23 @@ Boundary TSA reconstruction from the TSR AAC rationale base case, using a raw
 - Crown forested land base: **406,433 ha**
 - Current timber harvesting land base: **272,286 ha**
 
+## 2026 data package correction
+
+The February 2026 Boundary TSA Timber Supply Review Data Package reports in
+Table 6:
+
+| Item | Area |
+|---|---:|
+| Total TSA | 658,991 ha |
+| Analysis forest land base (AFLB) | **355,034 ha** |
+| Legally harvestable land base (LHLB) | 270,811 ha |
+| Timber harvesting land base (THLB) | **204,560 ha** |
+
+These are draft raster-based values. They are **not** the values used by the
+current portal TSA 02 instance. The portal instance is still built from the
+2014 rationale (406,433 AFLB / 272,286 THLB) and remains quarantined. The
+432,677 ha AFLB figure belongs to TSA 07 Golden, not Boundary.
+
 ## Reconstructed result
 
 - GLB input: **659,000 ha** (reviewed TSA-boundary GLB)

@@ -301,5 +301,15 @@
     "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa02_thlb.gdb (THLB version 54, partly dissolved)",
     "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
-  "docs_path": "docs/TSR_BOUNDARY.md"
+  "docs_path": "docs/TSR_BOUNDARY.md",
+  "latest_data_package": {
+    "source": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/stewardship/forest-analysis-inventory/tsr-annual-allowable-cut/02ts_dp_2026_final.pdf",
+    "document": "Boundary TSA Timber Supply Review Data Package, February 2026",
+    "table": "Table 6. Draft land base classification summary",
+    "total_tsa_ha": 658991,
+    "aflb_ha": 355034,
+    "lhlb_ha": 270811,
+    "thlb_ha": 204560,
+    "note": "2026 draft raster-based data package. The portal instance still uses the 2014 rationale land base (406,433 AFLB / 272,286 THLB) and remains quarantined."
+  }
 }
