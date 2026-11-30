@@ -48,7 +48,20 @@ managed ICH_CW_M   x100 = 2,124.06   x200 = 3,488.10
 managed ICH_CW_L   x100 = 2,124.06   x200 = 3,488.10
 ```
 
-The H, M and L managed curves are identical. The natural curves are not:
+The H, M and L managed curves are identical. The build log shows why:
+
+```text
+21006: CW -> CW SI 9.0 (used 10.0) table tipsy45-db-cw-1040n00-tab
+22006: CW -> CW SI 11.3 (used 11.3) table tipsy45-db-cw-1040n00-tab
+23006: CW -> CW SI 17.1 (used 17.1) table tipsy45-db-cw-1040n00-tab
+```
+
+All three CW site classes use the same TIPSY table. The bridge selects a
+table/run block by density, not by the site-index dimension inside the table.
+This is upstream in `fresh-community-forests/scripts/tipsy_bridge.py` and
+`fresh-tipsy`, not the portal.
+
+The natural curves are not:
 
 ```text
 unmanaged ICH_CW_H x200 = 608.7
