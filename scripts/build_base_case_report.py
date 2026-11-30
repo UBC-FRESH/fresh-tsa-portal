@@ -35,6 +35,25 @@ def main() -> None:
             f"{row.objective:.3f} | {row.exact_match} | {int(row.levels_below)} | "
             f"{row.stock_ok} | {row.final_stock_ratio:.4f} |"
         )
+    audit = ROOT / "data" / "tsr" / "independence_audit.csv"
+    if audit.exists():
+        frame = pd.read_csv(audit)
+        lines.extend([
+            "",
+            "## Empty-start independence audit",
+            "",
+            "The seeded run is the portal default. This sample measures how much the",
+            "result depends on the constructed seed by rerunning from an empty schedule.",
+            "",
+            "| TSA | Seeded objective | Empty-start objective | Empty-start iterations | Exact |",
+            "|---|---:|---:|---:|---|",
+        ])
+        for row in frame.itertuples(index=False):
+            lines.append(
+                f"| {row.tsa_code} | {row.seed_run_objective:.3f} | "
+                f"{row.empty_start_objective:.3f} | {int(row.empty_start_iterations):,} | "
+                f"{row.empty_start_exact} |"
+            )
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"wrote {OUT}")

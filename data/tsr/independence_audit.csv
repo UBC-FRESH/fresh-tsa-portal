@@ -1,0 +1,4 @@
+tsa_code,seed_run_objective,empty_start_objective,empty_start_iterations,empty_start_exact,empty_start_blocks
+07,0.0,2.8050996236571333,699757,True,5254
+10,0.0,0.0,1000000,True,5977
+31,0.0,0.0,610283,True,10487

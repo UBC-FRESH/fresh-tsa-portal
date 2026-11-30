@@ -45,3 +45,14 @@ started from the constructed oldest-first seed, not empty-start optimizations.
 | 44 | Pacific | base_case_state_seeded | state | 241,259 | 0.000 | True | 0 | True | 1.4499 |
 | 45 | Cascadia | base_case_state_seeded | state | 234,621 | 0.000 | True | 0 | True | 1.2382 |
 | 48 | North Island | base_case_state_seeded | state | 166,977 | 0.000 | True | 0 | True | 1.4857 |
+
+## Empty-start independence audit
+
+The seeded run is the portal default. This sample measures how much the
+result depends on the constructed seed by rerunning from an empty schedule.
+
+| TSA | Seeded objective | Empty-start objective | Empty-start iterations | Exact |
+|---|---:|---:|---:|---|
+| 7 | 0.000 | 2.805 | 699,757 | True |
+| 10 | 0.000 | 0.000 | 1,000,000 | True |
+| 31 | 0.000 | 0.000 | 610,283 | True |
