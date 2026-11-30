@@ -102,6 +102,20 @@ observation (64% Douglas-fir/cedar, 34% hemlock/amabilis fir) is documented but
 not forced as a target because the compiled dataset has no aggregate species
 group account.
 
+## 300-year extension
+
+The 200-year baseline is preserved. A separate 300-year scenario extends the
+final revised base case at 612,000 m³/yr after year 130:
+
+- 30 ten-year minimum-only level targets
+- one non-declining (`flow: ndy`) target
+- constructed oldest-first seed
+- seeded state-watch run: **592,631 iterations, verified objective 0.0**
+- 30/30 level targets met; final stock **1.34081×** initial
+
+Run: `tsa-31/ws4/runs/base_case_state_seeded_300`.
+This is a seeded refinement, not an empty-start optimization.
+
 ## Sources
 
 - TSR 2011 AAC rationale (`31tsra11.pdf`), land base contributing to timber harvesting.

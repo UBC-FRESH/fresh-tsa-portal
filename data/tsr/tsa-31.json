@@ -296,5 +296,39 @@
     "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa31_thlb.gdb (tsa_31_2011)",
     "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
-  "docs_path": "docs/TSR_SOO.md"
+  "docs_path": "docs/TSR_SOO.md",
+  "base_case_300": {
+    "horizon_years": 300,
+    "period_width": 10,
+    "annual_total_m3": 174720000.0,
+    "levels": [
+      [
+        0,
+        59,
+        503000
+      ],
+      [
+        60,
+        74,
+        555000
+      ],
+      [
+        75,
+        129,
+        585000
+      ],
+      [
+        130,
+        299,
+        612000
+      ]
+    ],
+    "run": "tsa-31/ws4/runs/base_case_state_seeded_300",
+    "engine": "state-watch",
+    "verified_objective": 0.0,
+    "iterations": 592631,
+    "stock_ratio": 1.34081,
+    "levels_below": 0,
+    "note": "300-year extension of the revised Soo base case; seeded state refinement, not an empty-start optimization."
+  }
 }
