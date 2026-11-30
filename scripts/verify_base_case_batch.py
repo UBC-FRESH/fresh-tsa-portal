@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the batch of TSA base-case targets, seeds and optimization runs."""
+"""Verify state-watch base-case runs, level targets, and the 90% stock floor."""
 
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 INST = ROOT.parent / "tsa-instances-consistent"
 OUT = ROOT / "data" / "tsr" / "base_case_verification.csv"
+ACCOUNT = "product.HarvestedVolume.managed.Total.CC"
+STOCK = "feature.Yield.managed.Total"
 
 
 def main() -> None:
@@ -21,29 +23,54 @@ def main() -> None:
         profile = json.loads(profile_path.read_text())
         ws4 = INST / f"tsa-{code}" / "ws4"
         targets_path = ws4 / "targets" / "base_case.yaml"
-        seed_summary = ws4 / "schedules" / "base_case_seed.summary.json"
-        opt_targets = ws4 / "runs" / "base_case_opt" / "report_targets.csv"
-        target_count = 0
-        widths = set()
+        run = ws4 / "runs" / "base_case_opt"
+        summary_path = run / "summary.json"
+        accounts_path = run / "account_values.csv"
+        targets = []
         if targets_path.exists():
-            data = yaml.safe_load(targets_path.read_text()) or {}
-            targets = data.get("targets", [])
-            target_count = len(targets)
-            widths = {int(t.get("period_width", 1)) for t in targets}
-        seed = json.loads(seed_summary.read_text()) if seed_summary.exists() else {}
-        opt = pd.read_csv(opt_targets) if opt_targets.exists() else pd.DataFrame()
+            targets = (yaml.safe_load(targets_path.read_text()) or {}).get("targets", [])
+        summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+        levels_below = 0
+        stock_ok = None
+        stock_ratio = None
+        if accounts_path.exists():
+            frame = pd.read_csv(accounts_path)
+            harvest = frame[frame["account"] == ACCOUNT]
+            by_offset = harvest.groupby("offset")["value"].sum()
+            level_targets = [t for t in targets if not t.get("flow") and t.get("account") == ACCOUNT]
+            for target in level_targets:
+                p = int(target["period"])
+                width = int(target.get("period_width", 1))
+                value = float(by_offset.reindex(range((p - 1) * width, p * width)).fillna(0).sum())
+                if value < float(target["minimum"]) * 0.99:
+                    levels_below += 1
+            final_stock = float(
+                frame[(frame["offset"] == 199) & (frame["account"] == STOCK)]["value"].sum()
+            )
+            initial_stock = float(
+                frame[(frame["offset"] == -1) & (frame["account"] == STOCK)]["value"].sum()
+            )
+            stock_ratio = final_stock / initial_stock if initial_stock else None
+            stock_ok = stock_ratio is not None and stock_ratio >= 0.90
+        seed_path = ws4 / "schedules" / "base_case_seed.summary.json"
+        seed = json.loads(seed_path.read_text()) if seed_path.exists() else {}
+        seed_total = seed.get("scheduled_total_m3")
+        seed_ratio = seed_total / sum(profile["annual_m3"]) if seed_total else None
         rows.append(
             {
                 "tsa_code": code,
                 "tsa_name": profile["tsa_name"],
-                "profile_total_m3": round(sum(profile["annual_m3"]), 3),
-                "targets": target_count,
-                "period_widths": ",".join(str(x) for x in sorted(widths)),
-                "seed_total_m3": seed.get("scheduled_total_m3"),
-                "seed_feasible": seed.get("feasible"),
-                "opt_targets": len(opt),
-                "opt_met_or_above": int((opt["status"].isin(["met", "above"]).sum())) if len(opt) else 0,
-                "opt_below": int((opt["status"] == "below").sum()) if len(opt) else 0,
+                "engine": summary.get("engine"),
+                "metaheuristic": summary.get("metaheuristic"),
+                "iterations": summary.get("iterations"),
+                "objective": summary.get("verified_objective"),
+                "exact_match": summary.get("exact_match"),
+                "targets": len(targets),
+                "levels_below": levels_below,
+                "stock_ok": stock_ok,
+                "final_stock_ratio": round(stock_ratio, 5) if stock_ratio is not None else None,
+                "seed_total_m3": seed_total,
+                "seed_ratio": round(seed_ratio, 5) if seed_ratio is not None else None,
             }
         )
     frame = pd.DataFrame(rows)

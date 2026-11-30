@@ -123,7 +123,7 @@
         "end_year": 10,
         "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
@@ -131,7 +131,7 @@
         "end_year": 20,
         "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
@@ -139,149 +139,149 @@
         "end_year": 30,
         "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 30,
         "end_year": 40,
-        "harvest_m3_per_year": 591000.0,
+        "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 40,
         "end_year": 50,
-        "harvest_m3_per_year": 591000.0,
+        "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 50,
         "end_year": 60,
-        "harvest_m3_per_year": 591000.0,
+        "harvest_m3_per_year": 503000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 60,
         "end_year": 70,
-        "harvest_m3_per_year": 591000.0,
+        "harvest_m3_per_year": 555000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 70,
         "end_year": 80,
-        "harvest_m3_per_year": 633500.0,
+        "harvest_m3_per_year": 570000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 80,
         "end_year": 90,
-        "harvest_m3_per_year": 676000.0,
+        "harvest_m3_per_year": 585000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 90,
         "end_year": 100,
-        "harvest_m3_per_year": 676000.0,
+        "harvest_m3_per_year": 585000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 100,
         "end_year": 110,
-        "harvest_m3_per_year": 726000.0,
+        "harvest_m3_per_year": 585000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 110,
         "end_year": 120,
-        "harvest_m3_per_year": 726000.0,
+        "harvest_m3_per_year": 585000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 120,
         "end_year": 130,
-        "harvest_m3_per_year": 726000.0,
+        "harvest_m3_per_year": 585000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 130,
         "end_year": 140,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 140,
         "end_year": 150,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 150,
         "end_year": 160,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 160,
         "end_year": 170,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 170,
         "end_year": 180,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 180,
         "end_year": 190,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       },
       {
         "start_year": 190,
         "end_year": 200,
-        "harvest_m3_per_year": 801000.0,
+        "harvest_m3_per_year": 612000.0,
         "share_of_initial": null,
-        "source_page": 12,
+        "source_page": 31,
         "label": "10-year base-case target"
       }
     ],
     "period_width": 10,
     "horizon_years": 200,
-    "note": "Base-case profile digitized from the latest AAC rationale; 20 ten-year targets over 200 years. Source page 12.",
+    "note": "Final revised base case from the 2011 AAC rationale page 31: 503k (0-59), 555k (60-74), 585k (75-129), 612k (130-199). 20 ten-year targets.",
     "source": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Soo_31/TSR_2011/AAC_Rationale/31tsra11.pdf",
     "extraction_method": "text_extraction"
   },

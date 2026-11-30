@@ -47,7 +47,7 @@ def _volume(ages, track_ids, lookup):
     return lookup[track_ids, np.clip(np.asarray(ages, dtype=int), 0, MAX_AGE)]
 
 
-def _run(blocks, lookup, period_targets, period_years, min_age):
+def _run(blocks, lookup, period_targets, period_years, min_age, max_overshoot=0.05):
     block_ids = blocks["block_id"].to_numpy(np.int64)
     track_ids = blocks["track_id"].to_numpy(int)
     areas = blocks["area_ha"].to_numpy(float)
@@ -67,8 +67,11 @@ def _run(blocks, lookup, period_targets, period_years, min_age):
         chosen, total = [], 0.0
         for position in order:
             index = int(eligible[position])
+            block_volume = float(volume[position])
+            if total > 0 and total + block_volume > target * (1.0 + max_overshoot):
+                continue
             chosen.append(index)
-            total += float(volume[position])
+            total += block_volume
             if total >= target:
                 break
         last_harvest[chosen] = float(year)
@@ -90,6 +93,7 @@ def main() -> None:
     parser.add_argument("--summary", type=Path, default=None)
     parser.add_argument("--period-years", type=int, default=PERIOD_YEARS)
     parser.add_argument("--min-age", type=int, default=MIN_AGE)
+    parser.add_argument("--max-overshoot", type=float, default=0.05)
     args = parser.parse_args()
     profile = pd.read_csv(args.profile).sort_values("offset")
     annual = profile["annual_m3"].to_numpy(float)
@@ -100,7 +104,7 @@ def main() -> None:
         targets.append(float(seg.sum()))
     blocks, lookup = _managed_blocks(args.dataset)
     schedule, achieved, standing = _run(
-        blocks, lookup, targets, args.period_years, args.min_age
+        blocks, lookup, targets, args.period_years, args.min_age, args.max_overshoot
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(schedule).to_csv(args.out, index=False)

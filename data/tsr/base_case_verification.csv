@@ -1,35 +1,36 @@
-tsa_code,tsa_name,profile_total_m3,targets,period_widths,seed_total_m3,seed_feasible,opt_targets,opt_met_or_above,opt_below
-01,Arrow,125560000.0,20,10,125740133.336,True,20,20,0
-02,Boundary,145440000.0,20,10,145535793.147,True,20,20,0
-03,Bulkley,163051200.0,20,10,163373799.282,True,0,0,0
-04,Cassiar,33120000.0,20,10,33607727.208,True,0,0,0
-05,Cranbrook,164940000.0,20,10,165024726.762,True,0,0,0
-07,Golden,102600000.0,20,10,116279867.436,True,0,0,0
-08,Fort Nelson,632600000.0,20,10,632927032.593,True,0,0,0
-09,Invermere,89431600.0,20,10,89555410.024,True,0,0,0
-10,Kalum,79843860.0,20,10,81189067.953,True,0,0,0
-11,Kamloops,408400000.0,20,10,409361429.159,True,0,0,0
-12,Kispiox,161600000.0,20,10,162583583.428,True,0,0,0
-13,Kootenay Lake,111380000.0,20,10,112783743.216,True,0,0,0
-14,Lakes,157750000.0,20,10,159041928.182,True,0,0,0
-15,Lillooet,97742300.0,20,10,97842928.832,True,0,0,0
-16,Mackenzie,585700000.0,20,10,585783045.527,True,0,0,0
-17,Robson Valley,68350000.0,20,10,68770487.643,True,0,0,0
-18,Merritt,278200000.0,20,10,278428092.845,True,0,0,0
-20,Morice,373225000.0,20,10,373513269.923,True,0,0,0
-22,Okanagan,496966000.0,20,10,497081093.419,True,0,0,0
-23,100 Mile House,281620000.0,20,10,281724032.565,True,20,20,0
-24,Prince George,1759500000.0,20,10,1759612503.165,True,0,0,0
-25,Haida Gwaii,96061000.0,20,10,96439798.63,True,0,0,0
-26,Quesnel,403175000.0,20,10,403233507.736,True,20,20,0
-27,Revelstoke,42388000.0,20,10,49069741.834,True,0,0,0
-29,Williams Lake,524185000.0,20,10,524819460.136,True,0,0,0
-30,Fraser,252000000.0,20,10,252316949.143,True,0,0,0
-31,Soo,136435000.0,20,10,137518579.219,True,0,0,0
-38,Arrowsmith,79100000.0,20,10,79121565.356,True,0,0,0
-39,Sunshine Coast,275675000.0,20,10,276107154.201,True,0,0,0
-40,Fort St. John,375750000.0,20,10,375839828.526,True,0,0,0
-41,Dawson Creek,292595400.0,20,10,297345403.572,True,0,0,0
-43,Nass,95689660.0,20,10,96926460.178,True,0,0,0
-44,Pacific,123388250.0,20,10,125780509.426,True,0,0,0
-45,Cascadia,60343900.0,20,10,60589962.562,True,0,0,0
+tsa_code,tsa_name,engine,metaheuristic,iterations,objective,exact_match,targets,levels_below,stock_ok,final_stock_ratio,seed_total_m3,seed_ratio
+01,Arrow,state,state-watch,94474,0.0,True,20,0,True,1.22965,125740133.336,1.00143
+02,Boundary,state,state-watch,100000,0.0,True,20,0,True,1.48028,145535793.147,1.00066
+03,Bulkley,state,state-watch,89724,0.0,True,20,0,True,1.01311,163373799.282,1.00198
+04,Cassiar,state,state-watch,100000,0.0,True,20,0,True,1.29096,33607727.208,1.01473
+05,Cranbrook,state,state-watch,57241,0.0,True,21,0,True,1.49255,165024726.762,1.00051
+07,Golden,state,state-watch,898172,0.0,True,21,0,True,1.19762,110708013.421,1.07903
+08,Fort Nelson,state,state-watch,32672,0.0,True,21,0,False,0.55946,632927032.593,1.00052
+09,Invermere,state,state-watch,66641,0.0,True,21,0,True,1.69472,89555410.024,1.00138
+10,Kalum,state,state-watch,100000,0.0,True,20,0,True,0.96831,81189067.953,1.01685
+11,Kamloops,state,state-watch,76153,0.0,True,20,0,True,1.57036,409361429.159,1.00235
+12,Kispiox,state,state-watch,100000,0.0,True,20,0,True,1.01002,162583583.428,1.00609
+13,Kootenay Lake,state,state-watch,69304,0.0,True,20,0,True,1.47205,112783743.216,1.0126
+14,Lakes,state,state-watch,62621,0.0,True,20,0,True,1.17243,159041928.182,1.00819
+15,Lillooet,state,state-watch,61562,0.0,True,20,0,True,1.15078,97842928.832,1.00103
+16,Mackenzie,state,state-watch,59412,0.0,True,20,0,True,1.16392,585783045.527,1.00014
+17,Robson Valley,state,state-watch,100000,0.0,True,20,0,True,1.09645,68770487.643,1.00615
+18,Merritt,state,state-watch,86058,0.0,True,20,0,True,1.44323,278428092.845,1.00082
+20,Morice,state,state-watch,74103,0.0,True,20,0,True,1.15142,373513269.923,1.00077
+22,Okanagan,state,state-watch,45038,0.0,True,20,0,True,1.40245,497081093.419,1.00023
+23,100 Mile House,state,state-watch,75102,0.0,True,20,0,True,1.51756,281724032.565,1.00037
+24,Prince George,state,state-watch,48974,0.0,True,20,0,True,0.97374,1759612503.165,1.00006
+25,Haida Gwaii,state,state-watch,60409,0.0,True,20,0,True,1.12779,96439798.63,1.00394
+26,Quesnel,state,state-watch,64335,0.0,True,20,0,True,1.57351,403233507.736,1.00015
+27,Revelstoke,state,state-watch,100000,0.0,True,20,0,True,1.51665,49069741.834,1.15763
+29,Williams Lake,state,state-watch,245532,0.0,True,20,0,True,1.53728,524819460.136,1.00121
+30,Fraser,state,state-watch,98269,0.0,True,21,0,True,1.56232,252316949.143,1.00126
+31,Soo,state,state-watch,263391,0.0,True,21,0,True,1.33456,114437881.495,1.00809
+38,Arrowsmith,state,state-watch,90553,0.0,True,20,0,True,1.18206,79121565.356,1.00027
+39,Sunshine Coast,state,state-watch,100000,0.0,True,20,0,True,1.53217,276107154.201,1.00157
+40,Fort St. John,state,state-watch,277338,0.0,True,20,0,True,1.11167,375839828.526,1.00024
+41,Dawson Creek,state,state-watch,100000,0.0,True,20,0,True,1.3688,297345403.572,1.01623
+43,Nass,state,state-watch,100000,0.0,True,20,0,True,1.1026,96926460.178,1.01293
+44,Pacific,state,state-watch,241259,0.0,True,20,0,True,1.44986,125780509.426,1.01939
+45,Cascadia,state,state-watch,234621,0.0,True,20,0,True,1.23818,60589962.562,1.00408
+48,North Island,state,state-watch,166977,0.0,True,20,0,True,1.48568,237319353.187,1.00095

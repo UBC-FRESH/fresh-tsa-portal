@@ -131,12 +131,11 @@ PROFILES = {
     "30": ("Fraser", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fraser_30/TSR_2013/Rationale_final/30tsra2016.pdf", 10, [
         ("step", 0, 200, 1260000, 1260000, "even-flow"),
     ]),
-    "31": ("Soo", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Soo_31/TSR_2011/AAC_Rationale/31tsra11.pdf", 12, [
-        ("step", 0, 30, 503000, 503000, "initial"),
-        ("step", 30, 75, 591000, 591000, "mid-term"),
-        ("step", 75, 100, 676000, 676000, "step"),
-        ("step", 100, 130, 726000, 726000, "step"),
-        ("step", 130, 200, 801000, 801000, "long-term"),
+    "31": ("Soo", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Soo_31/TSR_2011/AAC_Rationale/31tsra11.pdf", 31, [
+        ("step", 0, 60, 503000, 503000, "revised base case initial"),
+        ("step", 60, 75, 555000, 555000, "revised base case step"),
+        ("step", 75, 130, 585000, 585000, "revised base case step"),
+        ("step", 130, 200, 612000, 612000, "revised base case long-term"),
     ]),
     "38": ("Arrowsmith", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Arrowsmith_38/TSR_2015/Rationale_2018/38tsra2018_signed.pdf", 11, [
         ("step", 0, 10, 420000, 420000, "initial"),
@@ -174,6 +173,11 @@ PROFILES = {
         ("step", 0, 10, 688245, 688245, "initial"),
         ("step", 10, 20, 630080, 630080, "second level"),
         ("step", 20, 200, 612250, 612250, "long-term"),
+    ]),
+    "48": ("North Island", "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/stewardship/forest-analysis-inventory/tsr-annual-allowable-cut/48ts_ra_2024.pdf", 17, [
+        ("step", 0, 10, 1323100, 1323100, "base case + committed volume"),
+        ("step", 10, 30, 1248100, 1248100, "base case"),
+        ("step", 30, 200, 1170000, 1170000, "long-term"),
     ]),
 }
 
@@ -236,7 +240,7 @@ def main() -> None:
                     "period": period + 1,
                     "period_width": PERIOD,
                     "minimum": round(total, 3),
-                    "maximum": round(total, 3),
+                    "maximum": round(total * 1.02, 3),
                     "min_weight": 1.0,
                     "max_weight": 1.0,
                     "shape": "non_linear",

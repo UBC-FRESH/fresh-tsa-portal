@@ -76,6 +76,32 @@ the licence before redistribution.
 - Max sustainable at 70% floor: **756,235.3 m³/yr**
 - Schedule: feasible greedy even flow, not metaheuristic-optimized
 
+## Revised base-case scenario
+
+The final revised base case is on rationale page 31:
+
+| Period | Harvest level |
+|---|---:|
+| Years 0–59 | 503,000 m³/yr |
+| Years 60–74 | 555,000 m³/yr |
+| Years 75–129 | 585,000 m³/yr |
+| Years 130–199 | 612,000 m³/yr |
+
+The original profile on page 12 (503k/591k/676k/726k/801k) is the pre-revision
+base case and is not used. The 200-year total is **113,520,000 m³**.
+
+WS4 uses 20 ten-year minimum-only level targets, a dominant non-declining
+(`flow: ndy`) target, and a 90% final managed-stock floor. The state-watch run
+from the constructed seed reports a verified objective of **0.0**.
+
+The base-case land-base and spatial assumptions — OGMAs (19,170 ha), WHAs
+(1,893 ha), ungulate winter range (4,778 ha), spotted-owl management
+(11,911 ha), visual/community-watershed/riparian/cultural constraints — are
+already embedded in the THLB netdown, not period targets. The species-profile
+observation (64% Douglas-fir/cedar, 34% hemlock/amabilis fir) is documented but
+not forced as a target because the compiled dataset has no aggregate species
+group account.
+
 ## Sources
 
 - TSR 2011 AAC rationale (`31tsra11.pdf`), land base contributing to timber harvesting.
