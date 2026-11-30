@@ -5,7 +5,10 @@ from pathlib import Path
 
 import pytest
 
-INSTANCES_DIR = Path(os.environ.get("TSA_INSTANCES_ROOT", Path(__file__).resolve().parents[1] / "instances"))
+_ARCHIVE_INSTANCES = Path(__file__).resolve().parents[1] / "instances"
+_CONSISTENT_INSTANCES = Path(__file__).resolve().parents[2] / "tsa-instances-consistent"
+_DEFAULT_INSTANCES = _CONSISTENT_INSTANCES if _CONSISTENT_INSTANCES.is_dir() else _ARCHIVE_INSTANCES
+INSTANCES_DIR = Path(os.environ.get("TSA_INSTANCES_ROOT", _DEFAULT_INSTANCES))
 pytestmark = pytest.mark.skipif(
     not (INSTANCES_DIR / "tsa-01" / "instance.json").exists(),
     reason="portal instances are not packaged in this checkout",
