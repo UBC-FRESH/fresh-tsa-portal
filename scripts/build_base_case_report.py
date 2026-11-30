@@ -21,15 +21,16 @@ def main() -> None:
         "",
         "Level targets are minimum-only aspirations. Flat profiles add a dominant",
         "±5% even-flow band. Every instance has a 90% final managed-stock floor.",
-        "The state-watch engine is single-core; `objective` is the verified weighted",
-        "penalty, and `exact` means the reported state objective replays exactly.",
+        "All runs are `base_case_state_seeded`: single-core state-watch refinements",
+        "started from the constructed oldest-first seed, not empty-start optimizations.",
+        "`objective` is the verified weighted penalty and `exact` means it replays exactly.",
         "",
-        "| TSA | Name | Engine | Iterations | Objective | Exact | Levels below | Stock floor | Final stock/initial |",
+        "| TSA | Name | Run | Engine | Iterations | Objective | Exact | Levels below | Stock floor | Final stock/initial |",
         "|---|---|---|---:|---:|---|---:|---|---:|",
     ]
     for row in frame.itertuples(index=False):
         lines.append(
-            f"| {row.tsa_code} | {row.tsa_name} | {row.engine or '—'} | "
+            f"| {row.tsa_code} | {row.tsa_name} | base_case_state_seeded | {row.engine or '—'} | "
             f"{int(row.iterations) if pd.notna(row.iterations) else 0:,} | "
             f"{row.objective:.3f} | {row.exact_match} | {int(row.levels_below)} | "
             f"{row.stock_ok} | {row.final_stock_ratio:.4f} |"

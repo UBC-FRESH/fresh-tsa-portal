@@ -23,7 +23,7 @@ def main() -> None:
         profile = json.loads(profile_path.read_text())
         ws4 = INST / f"tsa-{code}" / "ws4"
         targets_path = ws4 / "targets" / "base_case.yaml"
-        run = ws4 / "runs" / "base_case_opt"
+        run = ws4 / "runs" / "base_case_state_seeded"
         summary_path = run / "summary.json"
         accounts_path = run / "account_values.csv"
         targets = []
@@ -60,6 +60,8 @@ def main() -> None:
             {
                 "tsa_code": code,
                 "tsa_name": profile["tsa_name"],
+                "run_id": "base_case_state_seeded",
+                "run_type": "seeded_state_refinement",
                 "engine": summary.get("engine"),
                 "metaheuristic": summary.get("metaheuristic"),
                 "iterations": summary.get("iterations"),
