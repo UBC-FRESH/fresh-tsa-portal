@@ -90,6 +90,55 @@ the licence before redistribution.
 - Max sustainable at 70% floor: **505,451.138 m³/yr**
 - Schedule: feasible greedy even flow, not metaheuristic-optimized
 
+## Base-case scenario (corrected)
+
+The final published Kalum base case is from the 2011 AAC rationale and the
+March 2010 discussion paper. The published analysis is a 250-year forecast;
+this WS4 instance uses the project-wide 200-year horizon.
+
+| Period | Harvest level |
+|---|---:|
+| Years 0–19 | 436,884 m³/yr |
+| Years 20–29 | 393,196 m³/yr |
+| Years 30–89 | 353,876 m³/yr |
+| Years 90–199 | 421,226 m³/yr |
+
+The 200-year total is **80,237,060 m³**.
+
+The initial AAC is held for two decades, then falls by two 10 percent steps:
+436,884 → 393,196 → 353,876. The rationale describes this as “about nine
+percent per decade”; the figure and the stated 10-percent-or-less policy give
+the two exact 10 percent steps. The portal previously collapsed the transition
+into a single 19 percent drop at decade 3. That is superseded.
+
+WS4 encodes 20 ten-year minimum-only level aspirations plus dominant ±5 percent
+even-flow bands for periods 1–2 (initial), 4–9 (mid-term) and 10–20
+(long-term). Level targets have no maximum, so over-performance is free. The
+base case does not impose a 90 percent stock floor; `base_case_stock_guard.yaml`
+is a separate diagnostic scenario.
+
+The seeded state-watch run reports:
+
+```text
+iterations:            742,451
+verified objective:    0.0
+exact replay:          true
+level targets:         20 / 20 met
+flow bands:            all within ±5%
+scheduled total:       81,183,735 m³
+profile total:         80,237,060 m³
+final stock ratio:     0.97039
+```
+
+Run: `ws4/runs/base_case_state_seeded`. It is a seeded refinement, not an
+empty-start optimization.
+
+The detailed constraint mapping, land-base numbers and unresolved data gaps
+are in `tsa-10/ws4/targets/base_case_source.md`. The main gaps are unsalvaged
+losses (5,000 m³/yr), the 2010 mountain pine beetle exclusion, Dothistroma
+species/age reassignments, and the 2010 VRI adjustment; the aspatial dataset
+does not carry separate accounts for them.
+
 ## Sources
 
 - TSR 2011 AAC rationale (`10ts11ra.pdf`), land base contributing to timber harvesting.

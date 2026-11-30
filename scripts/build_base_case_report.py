@@ -25,15 +25,16 @@ def main() -> None:
         "started from the constructed oldest-first seed, not empty-start optimizations.",
         "`objective` is the verified weighted penalty and `exact` means it replays exactly.",
         "",
-        "| TSA | Name | Run | Engine | Iterations | Objective | Exact | Levels below | Stock floor | Final stock/initial |",
-        "|---|---|---|---:|---:|---|---:|---|---:|",
+        "| TSA | Name | Run | Engine | Iterations | Objective | Exact | Levels below | Flow OK | Stock floor | Final stock/initial |",
+        "|---|---|---|---:|---:|---|---:|---|---|---:|",
     ]
     for row in frame.itertuples(index=False):
+        flow_label = "—" if pd.isna(row.flow_ok) else str(row.flow_ok)
         lines.append(
             f"| {row.tsa_code} | {row.tsa_name} | base_case_state_seeded | {row.engine or '—'} | "
             f"{int(row.iterations) if pd.notna(row.iterations) else 0:,} | "
             f"{row.objective:.3f} | {row.exact_match} | {int(row.levels_below)} | "
-            f"{row.stock_ok} | {row.final_stock_ratio:.4f} |"
+            f"{flow_label} | {row.stock_ok} | {row.final_stock_ratio:.4f} |"
         )
     audit = ROOT / "data" / "tsr" / "independence_audit.csv"
     if audit.exists():
@@ -44,15 +45,17 @@ def main() -> None:
             "",
             "The seeded run is the portal default. This sample measures how much the",
             "result depends on the constructed seed by rerunning from an empty schedule.",
+            "TSA 10 uses the level-only target set for this audit because its even-flow bands",
+            "need a nonzero reference balance; the seeded base case uses the full target set.",
             "",
-            "| TSA | Seeded objective | Empty-start objective | Empty-start iterations | Exact |",
-            "|---|---:|---:|---:|---|",
+            "| TSA | Seeded objective | Empty-start objective | Empty-start iterations | Exact | Empty-start targets |",
+            "|---|---:|---:|---:|---|---|",
         ])
         for row in frame.itertuples(index=False):
             lines.append(
                 f"| {row.tsa_code} | {row.seed_run_objective:.3f} | "
                 f"{row.empty_start_objective:.3f} | {int(row.empty_start_iterations):,} | "
-                f"{row.empty_start_exact} |"
+                f"{row.empty_start_exact} | {row.empty_start_targets} |"
             )
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

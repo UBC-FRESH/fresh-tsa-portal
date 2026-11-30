@@ -31,6 +31,8 @@ def main() -> None:
             targets = (yaml.safe_load(targets_path.read_text()) or {}).get("targets", [])
         summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
         levels_below = 0
+        flow_ok = None
+        flow_max_deviation = None
         stock_ok = None
         stock_ratio = None
         if accounts_path.exists():
@@ -44,6 +46,50 @@ def main() -> None:
                 value = float(by_offset.reindex(range((p - 1) * width, p * width)).fillna(0).sum())
                 if value < float(target["minimum"]) * 0.99:
                     levels_below += 1
+            flow_targets = [t for t in targets if t.get("flow") and t.get("account") == ACCOUNT]
+            if flow_targets:
+                flow_ok = True
+                flow_max_deviation = 0.0
+                for target in flow_targets:
+                    width = int(target.get("period_width", 1))
+                    start = int(target.get("flow_start_period", 1))
+                    end = int(target.get("flow_end_period", 20))
+                    values = [
+                        float(by_offset.reindex(range((p - 1) * width, p * width)).fillna(0).sum())
+                        for p in range(start, end + 1)
+                    ]
+                    if target["flow"] == "even":
+                        ref_period = int(target.get("flow_reference_period", end))
+                        ref_value = float(
+                            by_offset.reindex(
+                                range((ref_period - 1) * width, ref_period * width)
+                            ).fillna(0).sum()
+                        )
+                        if ref_value <= 0:
+                            ok = False
+                            deviation = float("inf")
+                        else:
+                            deviation = max(abs(100.0 * (v - ref_value) / ref_value) for v in values)
+                            limit = max(
+                                abs(float(target.get("minimum", 0.0))),
+                                abs(float(target.get("maximum", 0.0) or 0.0)),
+                            )
+                            ok = deviation <= limit + 1e-9
+                    elif target["flow"] == "ndy":
+                        deviation = max(
+                            [
+                                100.0 * (values[i - 1] - values[i]) / values[i - 1]
+                                for i in range(1, len(values))
+                                if values[i - 1] > 0 and values[i] < values[i - 1]
+                            ]
+                            or [0.0]
+                        )
+                        ok = all(values[i] >= values[i - 1] - 1e-6 for i in range(1, len(values)))
+                    else:
+                        ok = False
+                        deviation = float("inf")
+                    flow_ok = flow_ok and ok
+                    flow_max_deviation = max(flow_max_deviation, deviation)
             final_stock = float(
                 frame[(frame["offset"] == 199) & (frame["account"] == STOCK)]["value"].sum()
             )
@@ -69,6 +115,10 @@ def main() -> None:
                 "exact_match": summary.get("exact_match"),
                 "targets": len(targets),
                 "levels_below": levels_below,
+                "flow_ok": flow_ok,
+                "flow_max_deviation_pct": (
+                    round(flow_max_deviation, 4) if flow_max_deviation is not None else None
+                ),
                 "stock_ok": stock_ok,
                 "final_stock_ratio": round(stock_ratio, 5) if stock_ratio is not None else None,
                 "seed_total_m3": seed_total,

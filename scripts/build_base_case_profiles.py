@@ -51,7 +51,8 @@ PROFILES = {
     ]),
     "10": ("Kalum", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kalum_10/TSR_2011/AAC_Rationale/10ts11ra.pdf", 10, [
         ("step", 0, 20, 436884, 436884, "initial"),
-        ("step", 20, 90, 353876, 353876, "mid-term"),
+        ("step", 20, 30, 393196, 393196, "first 10% decline"),
+        ("step", 30, 90, 353876, 353876, "mid-term"),
         ("step", 90, 200, 421226, 421226, "long-term"),
     ]),
     "11": ("Kamloops", "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kamloops_11/TSR_2014/Rationale_2016/11tsra2016_2.pdf", 13, [

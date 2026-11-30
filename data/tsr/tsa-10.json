@@ -143,7 +143,7 @@
       {
         "start_year": 20,
         "end_year": 30,
-        "harvest_m3_per_year": 353876.0,
+        "harvest_m3_per_year": 393196.0,
         "share_of_initial": null,
         "source_page": 10,
         "label": "10-year base-case target"
@@ -289,7 +289,10 @@
     "horizon_years": 200,
     "note": "Base-case profile digitized from the latest AAC rationale; 20 ten-year targets over 200 years. Source page 10.",
     "source": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kalum_10/TSR_2011/AAC_Rationale/10ts11ra.pdf",
-    "extraction_method": "text_extraction"
+    "extraction_method": "text_extraction",
+    "published_horizon_years": 250,
+    "total_m3": 80237060,
+    "profile_note": "Two-step decline: 436,884 -> 393,196 (10%) -> 353,876 (10%), then 421,226 from year 90. The earlier one-step profile is superseded."
   },
   "flags": [
     "greedy schedule is feasible but not an optimized WS4 schedule",
@@ -302,5 +305,24 @@
     "FAIB Provincial THLB TSR Compilation: BC Data Catalogue dataset 8a87abbd-7623-426a-94c4-12e9dfea7cb0; tsa10_thlb.gdb (tsa_10_2010, version 31)",
     "2025 provincial VRI: VEG_COMP_LYR_R1_POLY_2025.gdb"
   ],
-  "docs_path": "docs/TSR_KALUM.md"
+  "docs_path": "docs/TSR_KALUM.md",
+  "base_case_run": {
+    "run": "tsa-10/ws4/runs/base_case_state_seeded",
+    "run_type": "seeded_state_refinement",
+    "empty_start": false,
+    "engine": "state-watch",
+    "horizon_years": 200,
+    "period_width": 10,
+    "iterations": 742451,
+    "verified_objective": 0.0,
+    "exact_match": true,
+    "levels_below": 0,
+    "scheduled_total_m3": 81183735.1,
+    "profile_total_m3": 80237060.0,
+    "initial_stock_m3": 48726864.505,
+    "final_stock_m3": 47284251.639,
+    "stock_ratio": 0.97039,
+    "seed": "tsa-10/ws4/schedules/base_case_seed.csv",
+    "note": "Seeded state-watch refinement of the constructed oldest-first seed; not an empty-start optimization."
+  }
 }
