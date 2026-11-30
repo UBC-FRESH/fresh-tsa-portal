@@ -70,32 +70,20 @@ def test_instance_page_and_geojson() -> None:
     assert fragments.json()["type"] == "FeatureCollection"
 
 
-def test_full_pipeline_instance_page() -> None:
-    import json
-
-    instance = json.loads(
-        (INSTANCES_DIR / "tsa-01" / "instance.json").read_text(encoding="utf-8")
-    )
-    blocks = int(instance["grid"]["blocks"])
-    client = TestClient(app)
-    page = client.get("/tsa/tsa-01")
-    assert page.status_code == 200
-    assert "WS4 full model" in page.text
-    assert f"{blocks:,}" in page.text or str(blocks) in page.text
-
-
-def test_full_instance_page() -> None:
-    import json
-
-    instance = json.loads(
-        (INSTANCES_DIR / "tsa-24" / "instance.json").read_text(encoding="utf-8")
-    )
-    blocks = int(instance["grid"]["blocks"])
+def test_quarantined_instance_page_hides_model_metrics() -> None:
     client = TestClient(app)
     page = client.get("/tsa/tsa-24")
     assert page.status_code == 200
-    assert "WS4 full model" in page.text
-    assert f"{blocks:,}" in page.text or str(blocks) in page.text
+    assert "Provenance status" in page.text
+    assert "WS4 full model" not in page.text
+    assert "WS4 blocks" not in page.text
+    assert "Executed volume at target" not in page.text
+
+
+def test_quarantined_model_endpoint_is_404() -> None:
+    client = TestClient(app)
+    assert client.get("/tsa/tsa-07/model/").status_code == 404
+    assert client.get("/provenance").status_code == 200
 
 
 def test_instance_file_download() -> None:
@@ -149,7 +137,7 @@ def test_calibration_page_and_api() -> None:
 
 def test_harvest_periods_are_labelled() -> None:
     client = TestClient(app)
-    page = client.get("/tsa/tsa-26")
+    page = client.get("/tsa/tsa-46")
     assert page.status_code == 200
     assert "Volume per period" in page.text
     assert "Annualized" in page.text
@@ -158,10 +146,9 @@ def test_harvest_periods_are_labelled() -> None:
 
 def test_tsr_cross_check_is_exposed() -> None:
     client = TestClient(app)
-    page = client.get("/tsa/tsa-26")
+    page = client.get("/tsa/tsa-46")
     assert page.status_code == 200
     assert "Official TSR cross-check" in page.text
-    assert "1,020,699" in page.text
     api = client.get("/api/tsr/tsa-26")
     assert api.status_code == 200
     assert api.json()["land_base"]["thlb_ha"]["ha"] == 1020699

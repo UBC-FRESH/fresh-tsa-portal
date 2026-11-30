@@ -21,6 +21,27 @@
 <p><a class="button primary" href="/tsa/{{ row.slug }}/model/">Open WS4 model and base-case run →</a></p>
 {% endif %}
 
+{% if provenance and provenance.quarantined %}
+<section class="card">
+  <h2>Provenance status</h2>
+  <div class="kv">
+    <span>Status</span><span>{{ provenance.status }}</span>
+    <span>Geometry</span><span>{{ provenance.geometry }}</span>
+    <span>Stand universe</span><span>{{ provenance.universe }}</span>
+    <span>Curve source</span><span>{{ "documented" if provenance.curve_source else "missing" }}</span>
+    <span>Reason</span><span>{{ provenance.reason }}</span>
+  </div>
+  <p class="muted">
+    No WS4 model metrics are shown for this instance. It remains quarantined
+    until the provenance gate passes.
+  </p>
+  <p>
+    <a href="/provenance">Instance provenance ledger</a> ·
+    <a href="/tsa/{{ row.slug }}/files/instance.json">instance.json</a>
+  </p>
+</section>
+{% else %}
+
 <div class="grid-4">
   <div class="metric"><span>Gross TSA area</span><strong>{{ "{:,.0f}".format(row.area_ha) }} ha</strong></div>
   <div class="metric"><span>Current AAC</span><strong>{{ "{:,.0f}".format(row.aac_m3) }} m³/yr</strong></div>
@@ -221,9 +242,11 @@
     {% endfor %}
   </ul>
 </section>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}
+{% if not (provenance and provenance.quarantined) %}
 <script>
 const map = L.map("blockmap", {scrollWheelZoom: false}).setView([{{ row.centroid_lat }}, {{ row.centroid_lon }}], 6);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -285,4 +308,5 @@ fetch("/tsa/{{ row.slug }}/surface.geojson")
     if (boundaryLayer) map.fitBounds(boundaryLayer.getBounds(), {padding: [20, 20]});
   });
 </script>
+{% endif %}
 {% endblock %}

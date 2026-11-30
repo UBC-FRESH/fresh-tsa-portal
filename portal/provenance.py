@@ -30,11 +30,12 @@ def provenance(slug: str) -> dict[str, object]:
             "quarantined": True,
         }
     status = row.get("base_case_status", "missing")
+    curve_source = str(row.get("curve_source_documented", "")).lower() == "true"
     return {
         "status": status,
         "geometry": row.get("geometry_status"),
         "universe": row.get("universe_class"),
-        "curve_source": row.get("curve_source_documented"),
+        "curve_source": curve_source,
         "reason": row.get("reason"),
         "quarantined": status in QUARANTINE_STATUSES,
     }
