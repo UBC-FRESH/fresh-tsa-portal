@@ -9,6 +9,8 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
+from .provenance import provenance
+
 # The public demo tree carries the state-watch WS4 build. Prefer it over an
 # older installed ws4 package so the UI uses the single-core state engine.
 _WS4_SOURCE = Path(__file__).resolve().parents[2] / "ws4-public-demo"
@@ -43,6 +45,9 @@ def mount_ws4_instances(app: FastAPI, instances_root: Path) -> list[str]:
             except (OSError, json.JSONDecodeError):
                 continue
         slug = instance_dir.name
+        audit = provenance(slug)
+        if audit.get("quarantined"):
+            continue
         runs = ws4 / "runs"
         runs.mkdir(parents=True, exist_ok=True)
         cache = cache_root / slug

@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.requests import Request
 
+from .provenance import provenance
 from .ws4_ui import mount_ws4_instances
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,6 +149,7 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
         }
         for item in harvest
     ]
+    audit = provenance(slug)
     context = {
         "request": request,
         "catalog": catalog,
@@ -162,9 +164,22 @@ def tsa_page(request: Request, slug: str) -> HTMLResponse:
             3,
         ),
         "tsr": _load_tsr(slug),
-        "ws4_ready": slug in WS4_UI_SLUGS,
+        "provenance": audit,
+        "ws4_ready": slug in WS4_UI_SLUGS and not bool(audit.get("quarantined")),
     }
     return TEMPLATES.TemplateResponse(request, "instance.html", context)
+
+
+@app.get("/provenance", response_class=HTMLResponse)
+def provenance_page(request: Request) -> HTMLResponse:
+    path = ROOT / "docs" / "INSTANCE_PROVENANCE.md"
+    text = path.read_text(encoding="utf-8") if path.is_file() else "Provenance ledger not found."
+    return HTMLResponse(
+        "<!doctype html><html><head><title>Instance provenance</title></head>"
+        "<body style='font-family:system-ui;max-width:1100px;margin:2rem auto;'>"
+        "<p><a href='/'>&larr; Portal</a></p><pre style='white-space:pre-wrap'>"
+        f"{text}</pre></body></html>"
+    )
 
 
 @app.get("/about", response_class=HTMLResponse)

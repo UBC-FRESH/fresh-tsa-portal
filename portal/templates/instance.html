@@ -10,6 +10,13 @@
   </div>
   <span class="badge {{ instance.model_status }}">{{ instance.model_status|replace("_", " ")|title }}</span>
 </section>
+{% if provenance and provenance.quarantined %}
+<div class="flag">
+  <strong>Provenance quarantine.</strong>
+  This instance is not a validated TSR base case. {{ provenance.reason }}.
+  See <a href="/provenance">the instance provenance ledger</a>.
+</div>
+{% endif %}
 {% if ws4_ready %}
 <p><a class="button primary" href="/tsa/{{ row.slug }}/model/">Open WS4 model and base-case run →</a></p>
 {% endif %}
