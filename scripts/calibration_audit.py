@@ -214,7 +214,7 @@ def main() -> int:
         "",
         "## Results",
         "",
-        "| TSA | AAC (m3/yr) | Managed (ha) | Managed m3/ha | max50 (m3/yr) | max70 (m3/yr) | AAC/max50 | AAC/max70 | Robust cap | Policy cap |",
+        "| TSA | AAC (m3/yr) | Modelled managed (ha) | Managed m3/ha | max50 (m3/yr) | max70 (m3/yr) | AAC/max50 | AAC/max70 | Robust cap | Policy cap |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     for row in rows:

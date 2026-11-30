@@ -216,7 +216,7 @@ def main() -> int:
         "",
         "## Instance metrics",
         "",
-        "| TSA | Blocks | Area (ha) | Managed (ha) | Standing (m3) | m3/ha | Harvest (m3) | Harvest/AAC | Flags |",
+        "| TSA | Blocks | Area (ha) | Modelled managed (ha) | Standing (m3) | m3/ha | Harvest (m3) | Harvest/AAC | Flags |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for row in rows:

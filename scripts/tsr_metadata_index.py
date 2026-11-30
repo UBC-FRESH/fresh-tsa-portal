@@ -105,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--instance-root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--markdown", type=Path, default=None)
+    parser.add_argument("--diagnosis", type=Path, default=None)
     args = parser.parse_args(argv)
 
     code = args.tsa.zfill(2)
@@ -210,6 +211,12 @@ def main(argv: list[str] | None = None) -> int:
     instance_path = args.instance_root / f"tsa-{code}" / "instance.json"
     instance = json.loads(instance_path.read_text(encoding="utf-8"))
     instance_thlb = instance.get("grid", {}).get("managed_area_ha")
+    proxy_summary_path = args.instance_root / f"tsa-{code}" / "provenance" / "thlb.summary.json"
+    proxy_thlb = None
+    if proxy_summary_path.exists():
+        proxy_thlb = json.loads(proxy_summary_path.read_text(encoding="utf-8")).get(
+            "window_area_ha"
+        )
     official_thlb = normalised.get("thlb_ha", {}).get("ha")
     official_cfmlb = normalised.get("cfmlb_ha", {}).get("ha")
     official_total = normalised.get("total_tsa_ha", {}).get("ha")
@@ -218,10 +225,17 @@ def main(argv: list[str] | None = None) -> int:
     if official_thlb and official_total:
         normalised["thlb_share_of_tsa"] = round(official_thlb / official_total, 4)
     comparison = {
-        "instance_managed_area_ha": instance_thlb,
+        "instance_modelled_area_ha": instance_thlb,
         "official_thlb_ha": official_thlb,
-        "instance_over_official_thlb": round(float(instance_thlb) / official_thlb, 4)
+        "proxy_thlb_ha": proxy_thlb,
+        "modelled_over_official_thlb": round(float(instance_thlb) / official_thlb, 4)
         if instance_thlb and official_thlb
+        else None,
+        "proxy_over_official_thlb": round(float(proxy_thlb) / official_thlb, 4)
+        if proxy_thlb and official_thlb
+        else None,
+        "modelled_over_proxy_thlb": round(float(instance_thlb) / proxy_thlb, 4)
+        if instance_thlb and proxy_thlb
         else None,
         "instance_aac_m3": instance.get("aac_m3"),
         "instance_max_sustainable_m3_per_year": instance.get("ws4", {}).get(
@@ -240,13 +254,22 @@ def main(argv: list[str] | None = None) -> int:
         ),
     }
     flags = []
-    if comparison["instance_over_official_thlb"] is not None and comparison[
-        "instance_over_official_thlb"
+    if comparison["modelled_over_official_thlb"] is not None and comparison[
+        "modelled_over_official_thlb"
     ] < 0.8:
-        flags.append("instance THLB is below 80% of the official TSR THLB")
+        flags.append("modelled fragment area is below 80% of the official TSR THLB")
+    if comparison["proxy_over_official_thlb"] is not None and comparison[
+        "proxy_over_official_thlb"
+    ] < 0.8:
+        flags.append("proxy THLB is below 80% of the official TSR THLB")
     if comparison["instance_target_capped"]:
         flags.append("instance harvest target is capped")
 
+    diagnosis = (
+        json.loads(args.diagnosis.read_text(encoding="utf-8"))
+        if args.diagnosis is not None and args.diagnosis.exists()
+        else None
+    )
     index = {
         "tsa_code": code,
         "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -266,6 +289,7 @@ def main(argv: list[str] | None = None) -> int:
             "source": str(rationale_pdf),
         },
         "instance": comparison,
+        "diagnosis": diagnosis,
         "flags": flags,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -301,13 +325,36 @@ def main(argv: list[str] | None = None) -> int:
             "",
             "## Instance comparison",
             "",
-            f"- Instance managed area: **{comparison['instance_managed_area_ha']:,} ha**",
-            f"- Official THLB: **{comparison['official_thlb_ha']:,} ha**",
-            f"- Instance / official THLB: **{comparison['instance_over_official_thlb']:.1%}**",
-            f"- THLB shortfall: **{comparison['instance_thlb_shortfall_ha']:,} ha**",
+            f"- Instance modelled managed area: **{comparison['instance_modelled_area_ha']:,} ha**",
+            f"- Official TSR THLB: **{comparison['official_thlb_ha']:,} ha**",
+            f"- Proxy THLB: **{comparison['proxy_thlb_ha']:,} ha**",
+            f"- Modelled area / official THLB: **{comparison['modelled_over_official_thlb']:.1%}**",
+            f"- Proxy THLB / official THLB: **{comparison['proxy_over_official_thlb']:.1%}**",
+            f"- Official THLB shortfall against modelled area: **{comparison['instance_thlb_shortfall_ha']:,} ha**",
             f"- Instance max 100-year harvest: **{comparison['instance_max_sustainable_m3_per_year']:,} m3/yr**",
             f"- Instance target: **{comparison['instance_harvest_target_m3_per_year']:,} m3/yr**",
             f"- Target capped: **{comparison['instance_target_capped']}**",
+            "",
+            "## Modelled area vs THLB",
+            "",
+        ]
+        if diagnosis:
+            lines += [
+                f"- Official TSR THLB: **{diagnosis.get('official_thlb_ha', 0):,} ha**",
+                f"- Proxy THLB input: **{diagnosis.get('proxy_thlb_input_ha', 0):,} ha**",
+                f"- Proxy THLB inside all productive forest: **{diagnosis.get('thlb_inside_all_productive_forest_ha', 0):,} ha**",
+                f"- Proxy THLB inside age >= 30 forest: **{diagnosis.get('thlb_inside_age30_plus_ha', 0):,} ha**",
+                f"- Proxy THLB inside age >= 30 + BA >= 5 + live volume >= 1: **{diagnosis.get('thlb_inside_age30_ba5_vol1_ha', 0):,} ha**",
+                f"- Instance modelled managed area: **{diagnosis.get('instance_managed_ha', 0):,} ha**",
+                "",
+            ]
+        lines += [
+            "The checkpoint-2 age/BA/volume filters are **not THLB netdown steps**.",
+            "FEMIC's `initialize_aflb_land_base_records` docstring calls them",
+            "AU/VDYP-only pruning, and the pipeline overview defines the model",
+            "universe as the AFLB/CMFLB resultant with THLB carried as a treatment",
+            "state. The instance's `managed_area_ha` is a modelled fragment area,",
+            "not a THLB estimate.",
             "",
             "## Flags",
             "",

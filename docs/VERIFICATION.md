@@ -10,7 +10,7 @@ The consistent DataLad bundle contains all **37/37** catalog TSAs.
 37 full, 0 full_sample, 0 screening
 6,311,207 WS4 blocks
 47,317,944 ha modelled fragment area
-12,897,910 ha managed (Proxy THLB)
+12,897,910 ha modelled managed fragment area (after Proxy THLB split)
 15,155,509,475 m3 standing volume
 4,269,825,001 m3 scheduled over 100 years
 44,372,144 m3/yr catalog AAC
