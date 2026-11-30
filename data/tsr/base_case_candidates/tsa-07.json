@@ -1,0 +1,64 @@
+{
+  "tsa_code": "07",
+  "tsa_name": "Golden",
+  "cycle": "TSR_2009",
+  "cycle_year": 2009,
+  "file_name": "07ts10ra.pdf",
+  "url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Golden_07/TSR_2009/AAC_Rationale/07ts10ra.pdf",
+  "page_count": 32,
+  "candidates": [
+    {
+      "page": 10,
+      "sentences": [
+        "AAC Rationale for Golden TSA, June 2010 \nPage 8 \nBase case for the Golden TSA \nThe 2009 timber supply analysis (\u2015the analysis\u2016) was completed by Forsite Consulting \nLimited (Forsite) on behalf of the Golden DFAM group under MFR oversight, using \nproprietary forest estate model Forest Planning Studio (FPS) Version 6.0.2.0.",
+        "The base case objectives were to: \n1) maintain the current AAC of 485 000 cubic metres for as long as possible; 2) not \nreduce the mid-term harvest level below the sustainable long-term harvest level; 3) if \nnecessary, reduce the harvest flow at a maximum rate of 10 percent in any one decade; \n4) minimize the length of any period in which the harvest rate fell below the sustainable \nlong-term level; 5) when possible, increase the harvest flow at a maximum rate of \n10 percent per decade; and 6) reach a stable long-term harvest flow rate associated with a \nconstant (flat line) total inventory.",
+        "The resulting projection showed that a harvest rate of 513 000 cubic metres per year \ncould be sustained over the 250-year time horizon.",
+        "In the harvest projection, the initial \nvolume of stands growing on the THLB\u2014the land base estimated to be economically and \nbiologically available for timber harvesting\u2014is 26.5 million cubic metres, and it \ndecreases to about 18.2 million cubic metres after the first five decades as the oldest \nstands are harvested.",
+        "The merchantable volume (from stands older than the minimum \nharvestable age) is initially 23.3 million cubic metres.",
+        "Merchantable volume declines to \n7.5 million cubic metres after 25 decades and was confirmed to stabilize slightly below \nthis in a scenario run over a 300-year time horizon.",
+        "The most constrained timber supply \noccurs in decades 13 and 14, when the merchantable volume is between 6.7 and \n7.0 million cubic metres.",
+        "The average volume of harvested stands over the entire planning horizon is also \nrelatively stable around a mean of 339 cubic metres per hectare, in spite of the transition \nfrom old-growth to managed-stand harvesting."
+      ]
+    },
+    {
+      "page": 11,
+      "sentences": [
+        "AAC Rationale for Golden TSA, June 2010 \nPage 9 \nIn the 2003 analysis, which supported the last AAC determination in 2004, the base case \nharvest level started at the then-current AAC of 530 000 cubic metres.",
+        "It declined over \ntwo decades and stabilized at 440 000 cubic metres for nine decades, followed by a small \nincrease after the eleventh decade.",
+        "Relative to the current base case, the previous base \ncase was 14.2 percent lower in the mid-term and 9.7 percent lower in the long term.",
+        "The base case in the current analysis incorporates a number of changes in input data and \nmethodology from the base case generated in the 2003 analysis."
+      ]
+    },
+    {
+      "page": 19,
+      "sentences": [
+        "Sensitivity analysis results showed that decreasing the classification of all visually \nsensitive areas by one class, resulted in a 24 000 cubic metres (4.7 percent) increase in \nthe mid- to long-term timber supply.",
+        "In a second sensitivity analysis, all non-spatial \nforest requirements for VQOs, ungulate winter range, and green-up were removed; which \nresulted in a 45 000 cubic metre (8.8 percent) increase in the mid- and long-term harvest \nlevel."
+      ]
+    },
+    {
+      "page": 22,
+      "sentences": [
+        "Over the entire forecast period, harvest levels in the north \nfluctuated from a maximum of 94 800 cubic metres in decade two to a minimum of \n17 400 cubic metres in decade seven.",
+        "Therefore, I am accounting for a 3.5 percent overestimation in \nthe mid- to long-term harvest levels projected in the base case due to this factors, as \ndiscussed in my \u2018Reasons for Decision\u2019."
+      ]
+    },
+    {
+      "page": 24,
+      "sentences": [
+        "In the analysis, the base case projected a stable harvest level of 513 000 cubic metres per \nyear over the 250-year forecast period.",
+        "I have identified the following factors in my considerations as indicating that the timber \nsupply projected in the base case may have been overestimated: \n\uf0b7 Volume estimates for regenerated stands:  The base case estimate of a 21 percent \ngenetic gain for Douglas-fir beginning in decade two appears too high given the lack \nof Class \u2017A\u2018 seed for this species in the Golden TSA.",
+        "The base case included this timber in its harvest \nprojections, and I concluded that this resulted in about a 3.5 percent overestimation in \nthe mid- and long-term harvest levels projected in the base case."
+      ]
+    },
+    {
+      "page": 25,
+      "sentences": [
+        "I concluded that this resulted in an \nunderestimation in the projected timber supply corresponding to an area of \n1129 hectares \u2013 0.8 percent of the THLB \u2013 throughout the forecast period; \n\uf0b7 Site productivity:  Consistent with the prevailing provincial trend, use of the site \nindices based on old stands to project the growth of regenerating, managed stands \nresulted in an unquantified underestimation of mid- and long-term harvest levels \nprojected in the base case; \n\uf0b7 Utilization standards:  Assumptions applied in the base case for utilization standards \ndid not reflect the actual merchantable harvest under current utilization standards and \nlog grades.",
+        "I concluded that this resulted in a 7.7 percent underestimation in all of the \nharvest levels projected in the base case.",
+        "Although the net result of my considerations suggests that there may be an opportunity to \nincrease the harvest in the Golden TSA above the current AAC of 485 000 cubic metres, \nI believe it would be imprudent to do so at present.",
+        "When I take into account the over- and under-estimation of harvest levels, sensitivity \nanalyses, uncertainties, and risks, I conclude that it is appropriate to determine an AAC \nfor the Golden TSA of 485 000 cubic metres per year."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "tsa_code": "30",
+  "tsa_name": "Fraser",
+  "cycle": "TSR_2013",
+  "cycle_year": 2013,
+  "file_name": "30tsra2016.pdf",
+  "url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fraser_30/TSR_2013/Rationale_final/30tsra2016.pdf",
+  "page_count": 37,
+  "candidates": [
+    {
+      "page": 10,
+      "sentences": [
+        "AAC Rationale for Fraser TSA, February 2016 \nPage 8 \nBase case for the Fraser TSA \nThe base case prepared for the Fraser TSA showed that a harvest level of 1 260 000 cubic metres per \nyear could be maintained across the entire forecast period.",
+        "This harvest level is two percent higher \nthan the current effective AAC of 1 235 700 cubic metres.",
+        "The base case harvest level is 17 percent lower than the long-term level projected in the 2003 base \ncase, primarily as a result of the new lower site productivity estimates for managed stands.",
+        "Alder-leading stands initially contribute 10 000 cubic metres per year to the base case.",
+        "This \ncontribution decreases over time to 7400 cubic metres per year.",
+        "Section 8 of the Forest Act: factors accepted as modelled in the base case \nForest Act section and description Factors accepted as modelled \n8(8)(a)(i) Composition of the forest and its \nexpected rate of growth \n\uf0b7 Land Ownership and Forest Tenures Not \nContributing to Timber Supply \n\uf0b7 Non-Forest Areas \n\uf0b7 Parks and Protected Areas \n\uf0b7 Exclusion of Geographically Defined \nAreas \n\uf0b7 Existing and Future Roads, Trails and \nLandings \n\uf0b7 Environmentally sensitive areas \n\uf0b7 Sites with Low Timber Growing \nPotential \n\uf0b7 Unmerchantable Forest Types \n\uf0b7 Sites with Adequate Timber Potential but \nInsufficient Volume \n\uf0b7 Timber Licence Reversions \n\uf0b7 Forest Inventory  \n\uf0b7 Volume Estimates for Existing Stands \n8(8)(a)(ii) Expected time that it will take the \nforest to become re-established following \ndenudation \n\uf0b7 Site Productivity Estimates \n\uf0b7 Regeneration Delays \n\uf0b7 NSR and Backlog"
+      ]
+    },
+    {
+      "page": 12,
+      "sentences": [
+        "The \noperability mapping used in the base case was developed in 1996 in collaboration with timber \nlicensees.",
+        "FLNR staff note that all stands harvested up to 2013, both inside and outside the operability line, were \nincluded in the THLB for the base case."
+      ]
+    },
+    {
+      "page": 14,
+      "sentences": [
+        "In considering the timber supply implications of this \nuncertainty, I am guided by the results of the sensitivity analysis described above in which a \nthree percent decrease in the OAF 1 value for Douglas-fir leading stands resulted in a harvest level \ntwo percent lower than in the base case.",
+        "The MHV for conventional harvesting was 350 cubic \nmetres per hectare for all stand types except pine/larch and alder for which the MHV was 300 cubic \nmetres per hectare and 150 cubic metres per hectare, respectively.",
+        "In order to be eligible for helicopter \nlogging, stands had to have a MHV of at least 400 cubic metres per hectare."
+      ]
+    },
+    {
+      "page": 15,
+      "sentences": [
+        "In order to assess the timber supply effects of harvesting lower volume stands, a sensitivity analysis \nwas prepared in which only the MHV criteria were applied and the criterion for conventional conifer \nharvesting was reduced from 350 cubic metres per hectare to 300 cubic metres per hectare.",
+        "The lower MHAs \nhad the effect of reducing the average harvest age and average volume per hectare, and as a \nconsequence the long-term harvest level in the base case decreased by three percent starting in \ndecade 14.",
+        "However, I note that the cruise inventory \ninformation indicates that 97 percent of the cruised stands had volumes of at least 350 cubic metres per \nhectare."
+      ]
+    },
+    {
+      "page": 23,
+      "sentences": [
+        "The TTML analysis indicates that the Chilliwack River Valley contributes approximately \n130 000 cubic metres to the Fraser TSA timber supply."
+      ]
+    },
+    {
+      "page": 27,
+      "sentences": [
+        "Section 8 (8) (e) abnormal infestations in and devastations of, and major salvage programs planned \nfor, timber on the area: \nUnsalvaged losses and abnormal infestations \nEstimated average annual unsalvaged volume loss due to catastrophic events such as insect epidemics, \nfires, wind damage or other agents were incorporated into the base case.",
+        "The base case showed that a harvest level of 1 260 000 cubic metres per year could be maintained \nthroughout the forecast period.",
+        "This level is 24 300 cubic metres, or two percent higher than the level \nof effective AAC.",
+        "One factor was identified as a reason why the timber supply projected in the base case may have been \noverestimated: \n\u2022 Cutblock adjacency and green up \u2013 the application of aspatial adjacency constraints in the base \ncase results in up to a 2.5 percent overestimation across the entire forecast period."
+      ]
+    },
+    {
+      "page": 28,
+      "sentences": [
+        "In the first \nsensitivity analysis, the projected harvest level was 10 percent below the base case level after 20 years.",
+        "It is my determination that a timber harvest level that \naccommodates objectives for all forest resources during the next 10 years and that reflects current \nmanagement practices as well as the socio-economic objectives of the Crown, can be best achieved in \nthe TSA by establishing an AAC of 1 235 700 cubic metres."
+      ]
+    }
+  ]
+}

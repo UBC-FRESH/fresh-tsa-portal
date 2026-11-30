@@ -1,0 +1,280 @@
+{
+  "tsa_code": "24",
+  "tsa_name": "Prince George",
+  "cycle": "TSR_2015",
+  "cycle_year": 2015,
+  "file_name": "prince_george_tsa_rationale_2017.pdf",
+  "url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Prince_George_24/TSR_2015/2017_Rationale/prince_george_tsa_rationale_2017.pdf",
+  "page_count": 86,
+  "candidates": [
+    {
+      "page": 19,
+      "sentences": [
+        "AAC Rationale for Prince George TSA, October 2017 \n \n15 \n \n\u2022 Establish a maximum even-flow harvest level; \n\u2022 Maximize the short-term harvest projection without lowering the mid-term harvest projection \nbelow the maximum even-flow harvest level; \n\u2022 Attain a long-term harvest projection that is equal to or greater than the pre-mountain pine beetle \nAAC of 9.3 million cubic metres; and \n\u2022 Attain a stable or increasing growing stock for the last half of the projection period, while ending \nthe harvest projection with the same volume of growing stock that was available at the beginning \nof the projection.",
+        "The original base case was presented in the Prince George Timber Supply Area \nTimber Supply Analysis Discussion Paper (Discussion Paper) in March 2016.",
+        "In addition to the age requirement, stands with salvageable volume are required to achieve a \nminimum net volume of 140 cubic metres per hectare to be eligible for the harvest (refer to the \n\u2018minimum harvestable age and volume\u2019 factor below); \niii."
+      ]
+    },
+    {
+      "page": 20,
+      "sentences": [
+        "In the original base case harvest projection, the initial harvest was set at 10.1 million cubic metres per \nyear, which reflects the five-year average harvest for the TSA from 2010 to 2014.",
+        "After one decade, the \nstart of the mid term is marked by a decline in the harvest level to 6.35 million cubic metres per year for \n50 years before increasing to a long-term harvest level of 9.85 million cubic metres per year.",
+        "In addition \nto these harvest levels, in order to achieve 10.1 million cubic metres of merchantable sawlog volume, \napproximately 32 million cubic metres of non-sawlog fibre is harvested during the first decade of the \nprojection.",
+        "The original base case harvest projection included the assumption that salvage harvest would continue to \nbe a primary focus of harvest activities for the first 10 years."
+      ]
+    },
+    {
+      "page": 21,
+      "sentences": [
+        "AAC Rationale for Prince George TSA, October 2017 \n \n17 \n \nModified base case \nBased on new information from public review (as discussed above) a modified base case was prepared, to \nincorporate both the shortened MPB-salvage period and revised hauling pattern and cycle times \ncommunicated by licensees.",
+        "In the modified base case harvest projection (referred to as the \u2018base case\u2019 for the remainder of this \ndocument), beginning in 2014 the initial harvest level was set at 10.1 million cubic metres per year, which \nreflects the five-year average harvest for the TSA from 2010 \u2013 2014.",
+        "After one decade, the mid term \nbegins and the harvest level declines to 6.1 million cubic metres per year for 55 years before increasing to \na long-term harvest level of 9.8 million cubic metres per year.",
+        "In addition to these harvest levels, in order \nto achieve 10.1 million cubic metres per year of merchantable sawlog volume during the short term, \napproximately 19 million cubic metres of non-sawlog fibre is harvested over the first decade of the \nprojection.",
+        "In the base case the transition from natural to managed stands occurs over a 20-year period beginning at \nyear 45."
+      ]
+    },
+    {
+      "page": 22,
+      "sentences": [
+        "For the Prince George TSA, the THLB used in the base case is 3 070 301 hectares, which is \napproximately 26 000 hectares or less than one percent smaller than in the previous TSR."
+      ]
+    },
+    {
+      "page": 24,
+      "sentences": [
+        "Using the original spatial index and restricting harvest to the upper bound \n(99th percentile) of historic cycle time practices (16.5 hours) reduces the THLB by 214 000 hectares \nrelative to the base case, and reduces short-term harvest level to 7.8 million cubic metres per year.",
+        "In \ncomparison, using the Houston weighted spatial index and restricting harvest to cycle times less than \n16.5 hours, the THLB is not impacted and the base case can be achieved in the short- and mid-term \nharvest periods."
+      ]
+    },
+    {
+      "page": 25,
+      "sentences": [
+        "From this analysis, a minimum volume per hectare criterion was established at \n182 cubic metres per hectare.",
+        "To simulate the salvage harvesting of MPB-impacted stands, a shelf life loss adjustment factor was \napplied to inventory volumes, and a minimum net salvageable volume of 140 cubic metres per hectare \nwas applied.",
+        "Removal of the park and protected area has negligible \nimpact on harvest flow for the TSA but does reduce the harvest from western redcedar-leading stands by \n7500 cubic metres per year."
+      ]
+    },
+    {
+      "page": 26,
+      "sentences": [
+        "In 2016 a bioenergy opportunity was \noffered as a 10-year non-replaceable forest licence (NRFL) for 25 000 cubic metres per year in this stand \nprofile.",
+        "In the base case the majority of black spruce-leading stands (94 percent) were excluded from the \nTHLB based on other criteria, the remaining 8292 hectares (six percent) of these stands contributes \nsignificantly to stand-level retention."
+      ]
+    },
+    {
+      "page": 27,
+      "sentences": [
+        "After the removal of the Ancient Forest/Chun T\u2019oh Whudujut Provincial Park and Protected Area the \neven-flow contribution of cedar stands to the base case is 27 500 cubic metres per year.",
+        "In the 2011 AAC determination, in order to maintain biodiversity in the ICH in the Prince George TSA, \nthe cedar partition was lowered to 23 000 cubic metres per year.",
+        "The current AAC includes a 160 000 cubic metre per year partition attributable to deciduous-leading \nstands.",
+        "For this TSR, the base case includes a maximum even-flow harvest contribution of 400 000 cubic \nmetres per year from deciduous-leading stands in the Prince George and former Fort St.",
+        "Harvest performance by licences specifically targeting deciduous-leading stands has averaged \n21 000 cubic metres per year over the past 10 years.",
+        "Sensitivity analysis tested the new \ndeciduous operability parameters, which resulted in a maximum even-flow harvest contribution of \n62 000 cubic metres per year from deciduous-leading stands.",
+        "Reducing the contribution of \ndeciduous-leading stands to 62 000 cubic metres per year, while maintaining the base case mid-term \nharvest level of 6.1 million cubic metres per year, results in a seven percent reduction in the base case \nshort-term harvest level."
+      ]
+    },
+    {
+      "page": 28,
+      "sentences": [
+        "Exclusion of the uneconomic \ndeciduous-leading stands reduces the short-term timber supply by about seven percent or approximately \n700 000-cubic metres per year."
+      ]
+    },
+    {
+      "page": 29,
+      "sentences": [
+        "By applying the assumptions from the base case, the maximum even-flow harvest \nlevel for pure balsam stands (>=80 percent balsam) is 385 000 cubic metres per year.",
+        "If the harvest of \npure balsam stands were set at this maximum even-flow harvest level, maintaining the mid-term harvest \nlevel of 6.1 million cubic metres per year would require a reduction of the short-term harvest level to \n9.1 million cubic metres per year.",
+        "In order to maintain the base case mid-term harvest level of 6.1 million cubic metres per year the \nshort-term harvest level is reduced by 29 percent to 7.2 million cubic metres per year.",
+        "Based on this information I conclude that the base case overestimates timber \nsupply in the short term by 29 percent."
+      ]
+    },
+    {
+      "page": 31,
+      "sentences": [
+        "The base case simulates the growth and yield of remaining overstorey and understorey in \npine-leading stands (greater than 60 years old) with greater than 50 percent MPB mortality.",
+        "In the base case secondary stand \nstructure contributes approximately 500 000 cubic metres per year to the harvest projection between years \n50 and 100.",
+        "The Forest Act Silviculture Regulation was enacted in 1987; in the base case stands \nwith a known harvest history originating in or after 1987 are considered managed stands.",
+        "In the base case \nmanaged stand volume estimates were produced using Table Interpolation Program for Stand Yields \n(TIPSY) model version 4.3."
+      ]
+    },
+    {
+      "page": 32,
+      "sentences": [
+        "Results of this sensitivity \nanalysis show that if the base case mid-term harvest level of 6.1 million cubic metres per year is \nmaintained, the short-term harvest level can be increased by 29.7 percent.",
+        "I conclude that the base case mid-term \nharvest projection is underestimated by 11.5 percent, or alternatively that volume available for the \nshort term may be up to 29.7 percent higher than in the base case."
+      ]
+    },
+    {
+      "page": 34,
+      "sentences": [
+        "In the base case the MHA was identified as the age at which 95 percent \nof the maximum mean annual growth increment is first achieved.",
+        "As well as reaching at least 75 years of age, \nstands must achieve 182 cubic metres per hectare to be eligible for harvest (refer to \u2018low productivity and \nnon-economic stands\u2019.",
+        "In summary, analysis \nshows that the land base definition, harvest queue and harvest projection are highly sensitive to changes \nto merchantability assumptions, and the base case mid term could increase by up to 26 percent if lower \nMHV and MHA thresholds are realized in practice.",
+        "Comments received from licensees expressed support for lowering MHV to 100 cubic metres per hectare, \nbut cautioned against supporting an elevated mid-term harvest level by lowering the MHA threshold.",
+        "Analysis indicates there has been negligible \nharvest performance in stands with net volumes of less than 100 cubic metres per hectare by major \nlicensees."
+      ]
+    },
+    {
+      "page": 35,
+      "sentences": [
+        "These treatments are expected to \nincrease the available volume in the mid-term harvest period by over 780 000 cubic metres in total.",
+        "I have reviewed the growth and yield estimates resulting from incremental silviculture treatments and \nconclude that there is a small underestimation of the base case of 20 000 cubic metres per year in the \nmid-term harvest period.",
+        "Mortality estimates applied in the base case, using \nthe BCMPBv11 model, only considers stands greater than 60 years of age."
+      ]
+    },
+    {
+      "page": 41,
+      "sentences": [
+        "An aspatial stand-level retention reduction factor of 9.5 percent was applied in the base case to the \nmerchantable volume for each hectare in the THLB."
+      ]
+    },
+    {
+      "page": 44,
+      "sentences": [
+        "AAC Rationale for Prince George TSA, October 2017 \n \n40 \n \nI have reviewed the methodology and results and conclude that the base case appropriately applied \nharvesting constraints for the management objectives for the existing, established FSWs and therefore \nreflects current practice.",
+        "Approximately 100 000 hectares \nwithin the UWRs are subject to conditional harvest requirements to maintain specified forest cover \nconditions, which with one exception noted below were reflected in the base case."
+      ]
+    },
+    {
+      "page": 51,
+      "sentences": [
+        "Since 2005 over 128 million cubic metres of timber was \nharvested, of which approximately 67 percent has been pine.",
+        "In the period of 2010 to 2014 the mean \nannual harvest billed was 10.1 million cubic metres per year of which approximately 62 percent has been \npine (the annual average for 2010-2016 was 9.5 million cubic meters, reflecting declining harvests in the \nlast two years)."
+      ]
+    },
+    {
+      "page": 52,
+      "sentences": [
+        "The first was a partition directed at non-pine species, in non-cedar and non-deciduous-leading stands \n(referred to as non-pine partition), which was set at 3 500 000 cubic metres per year.",
+        "The second was an \nexpectation that no more than 875 000 cubic metres per year of the partition be harvested from \nspruce-leading stands.",
+        "The previous AAC determination included a contribution of 1.5 million \ncubic metres per year from bioenergy stands; however, the rationale did not provide a clear definition of \nthe characteristics of bioenergy stands."
+      ]
+    },
+    {
+      "page": 53,
+      "sentences": [
+        "Over the first 10 years of the base case harvest projection, an average of 1.9 million cubic metres per year \nof non-sawlog fibre is produced as by-catch during the harvest of sawlog profile stands.",
+        "Using merchantability criteria described in the \u2018low productivity and non-economic stands\u2019 \nfactor, the exponential decay shelf life curve was applied to estimate volume that could be available, \neither as fibre by-catch or in stands that have declined below the minimum net salvageable volume of \n140 cubic metres per hectare.",
+        "At the beginning of the harvest projection approximately 5.8 million cubic \nmetres of merchantable sawlog volume is available in stands with net salvageable volume below \n140 cubic metres per hectare; these stands are considered to meet these bioenergy fibre criteria.",
+        "The shelf \nlife decline is expected to accelerate over the following 20 years, such that in 2055 approximately \n28 million cubic metres of sawlog volume is projected to be available from those low volume stands.",
+        "Additional analysis was conducted to assess total inventory of fibre in pine-leading stands outside the \nTHLB (i.e., less than 182 cubic metre per hectare, greater than 70 percent dead, and not constrained by \nother economic and/or stewardship management objectives).",
+        "Results show that when combined with \nstands in the THLB that are no longer eligible for harvest (less than 140 cubic metres per hectare net \nsalvageable volume), 57 million cubic metres of timber currently meet the bioenergy criteria in the \nPrince George TSA.",
+        "I believe that it is reasonable to include an opportunity for bioenergy in my AAC \ndetermination, but at a lower level than the previous determination, and will establish a partition of \n750 000 cubic metres per year for this profile.",
+        "Ministry staff \nindicate that major licensees in the Prince George TSA have received Grade 4 credits totalling over \n2.4 million cubic metres since 2011, or an average of 480 850 cubic metres per year."
+      ]
+    },
+    {
+      "page": 54,
+      "sentences": [
+        "In the base \ncase, an incidental fibre by-catch of 3.2 million cubic metres per year was associated with the \nachievement of the short-term harvest of 10.1 million cubic metres per year.",
+        "I conclude that because of the difficulty in predicting licensee use of the Grade 4 credit, there is some \nuncertainty related to the base case in the mid-term; however I will not adjust the base case for this factor."
+      ]
+    },
+    {
+      "page": 66,
+      "sentences": [
+        "This would result in a five percent (500 000 cubic metres per year) reduction in the short-term \nharvest level."
+      ]
+    },
+    {
+      "page": 67,
+      "sentences": [
+        "Within the THLB there are approximately \n27 million cubic metres of timber in spruce-beetle impacted stands, of which approximately six million \ncubic metres is dead spruce.",
+        "The scenario achieves the base case short-term harvest level of 10.1 million cubic metres for the first \nfive years.",
+        "In year six the harvest level drops to 8.1 million cubic metres per year with no further \nMPB salvage focus.",
+        "At year 10, the mid-term harvest level is 6.2 million cubic metres per year for \n55 years after which it climbs to 9.4 million cubic metres per year and achieves the base case long-term \nharvest level of 9.8 million cubic metres per year by year 130 of the harvest projection.",
+        "The second scenario has a starting harvest level of 9.4 million cubic metres per year while maintaining a \nsalvage focus for five years with 50 percent of the harvest directed at pine\u2013leading and 50 percent \nexplicitly prioritizing non-pine harvest at the current spruce beetle outbreak.",
+        "In year six the harvest level \ndrops to 7.5 million cubic metres per year with no further salvage focus.",
+        "The mid-term harvest level, \nbeginning at year 10 is 6.4 million cubic metres per year for 50 years after which it climbs to 9.4 million \ncubic metres and achieves the base case long-term harvest level of 9.8 million cubic metres per year by \nyear 130 of the harvest projection.",
+        "The third scenario applies the assumptions from the base case and simulates a harvest partition in supply \nblocks E and H, directing 50 percent of the harvest to these units for the first five years of the projection.",
+        "In this projection the harvest of affected stands from the spruce beetle detection surveys are prioritized, \nwith 15 million cubic metres of simulated harvest occurring in the first five years.",
+        "This scenario has a starting harvest level of 9.9 million cubic \nmetres for five years after which the harvest level falls to 9.1 million cubic metres per year.",
+        "This scenario \nachieves the base case mid-term harvest level of 6.1 million cubic metres per year at year 10 and climbs"
+      ]
+    },
+    {
+      "page": 68,
+      "sentences": [
+        "AAC Rationale for Prince George TSA, October 2017 \n \n64 \n \nto achieve the base case long-term harvest level of 9.8 million cubic metres per year at year 75 of the \nprojection.",
+        "Based on the action plan from January 2017, staff indicate that licensees plan to harvest over \neight  million cubic metres between 2016 and 2019 to address spruce beetle in the Prince George TSA.",
+        "Preliminary reporting estimates that in \nthe Prince George Natural Resource District (both TSA and non-TSA portions), approximately \n1.8 million cubic metres of timber was harvested in response to spruce beetle from November 1, 2016 to \nMarch 31, 2017."
+      ]
+    },
+    {
+      "page": 70,
+      "sentences": [
+        "I believe that the impacts from the 2017 fire season are \nconsistent with the unsalvaged loss assumptions applied in the base case harvest projection.",
+        "The harvest contribution from \ndeciduous-leading stands was set to 62 000 cubic metres per year, based on the economic operability \nassessment.",
+        "In the base case volume estimates for managed stands established between 1987 and \n2001 were modelled using TIPSY natural yield curves and stands established prior to 1987 were modelled \nusing VDYP."
+      ]
+    },
+    {
+      "page": 71,
+      "sentences": [
+        "A key objective of these \nsupplemental analyses was to maintain the base case mid-term harvest level of 6 100 000 cubic metres per \nyear.",
+        "The first supplemental harvest projection has a starting harvest level of 8 400 000 cubic metres per year \nfor the first five years.",
+        "At year six the harvest level declines to 7 200 000 cubic metres per year, and \nremains at that level until year 10, at which time the harvest projection declines to the base case mid-term \nharvest level of 6 100 000 cubic metres per year.",
+        "This scenario has \nas starting harvest level of 8 100 000 cubic metres per year for the first five years.",
+        "At year six the harvest \nlevel declines to 6 850 000 cubic metres per year, and remains at that level until year 10, at which time \nthe harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+        "The third sensitivity analysis built on the assumptions applied in the second scenario, and tested the \neffects of implementing a geographic partition for supply blocks A and B, limiting harvest in these units \nto the maximum long-term sustainable harvest level of 1 500 000 cubic metres per year.",
+        "This scenario \nhas a starting harvest level of 7 600 000 cubic metres per year for the first five years.",
+        "At year six the \nharvest level declines to 6 600 000 cubic metres per year, and remains at that level until year 10, at which \ntime the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per \nyear.",
+        "In the base case, the initial harvest was set at 10.1 million cubic metres per year, which reflects the recent \nfive-year (2010-2014) average harvest for the TSA.",
+        "This is approximately 19 percent lower than the \nAAC in place prior to my determination of 12.5 million cubic metres per year and was selected, even \nthough it is significantly lower than the current AAC, to reflect current practice by licensees within the \nTSA.",
+        "The initial harvest level includes 400 000 cubic metres per year of harvest attributable to \ndeciduous-leading stands.",
+        "In order to \nachieve 10.1 million cubic metres per year of merchantable sawlog volume, approximately 19 million \ncubic metres of non-sawlog fibre by-catch is projected to be harvested over the first decade of the base \ncase."
+      ]
+    },
+    {
+      "page": 72,
+      "sentences": [
+        "I am aware of one factor which indicates a potential underestimation in the base case harvest projection: \n\u2022 Volume estimates for managed stands \u2013 the base case assumes that regenerating stands \nestablished in or after 1987 have improved growth and yield, and are modelled using the TIPSY \ngrowth and yield model.",
+        "In the base case, stands established before 1987 are modelled using \nVDYP.",
+        "If TIPSY is applied to these stands, the \nmid-term harvest level increases by 11.5 percent relative to the base case.",
+        "This change results in \nthe ability for modelled harvest to shift into managed stands 10 years earlier, meaning that \nvolume that used to maintain the mid term in the base case may be shifted to the short term.",
+        "Results of a sensitivity analysis show that if this yield change is made and the base case mid-term \nharvest level of 6.1 million cubic metres per year is maintained, the short-term harvest level can \nbe increased by 30 percent.",
+        "In considering the assignment of yield estimates to older regenerated stands I have reviewed the \npreliminary results from the YSM program and I accept that the base case underestimates volume for \nmanaged stands established between 1980 and 1986.",
+        "\u2022 Problem forest types: deciduous-leading stands \u2013 based on the economic operability assessment it \nis reasonable to expect harvests of 62 000 cubic metres per year from deciduous-leading stands, \nas compared to the even-flow of 400 000 cubic metres in the base case.",
+        "To maintain the \nbase case mid-term harvest level of 6.1 million cubic metres per year, while excluding the \nnon-economic deciduous-leading stands requires a reduction of the short-term timber supply of \nseven percent.",
+        "To achieve the base case mid-term harvest level of 6.1 million cubic \nmetres with the reduced THLB, the short-term harvest level must be reduced by 29 percent for \nthe first 10 years of the harvest projection."
+      ]
+    },
+    {
+      "page": 73,
+      "sentences": [
+        "AAC Rationale for Prince George TSA, October 2017 \n \n69 \n \n\u2022 Wildlife, ungulate winter range, wildlife habitat areas \u2013 the base case does not account for newly \nestablished UWR U-7-026, resulting in a one percent overestimation of the base case mid-term \nharvest level.",
+        "If there were no harvest in supply block F during the short-term period, \nthe short-term harvest level must be reduced by five percent in order to achieve the mid-term \nharvest level of 6.1 million cubic metres.",
+        "This increased flexibility may result in a small, unquantified overestimation in the base case; \n\u2022 Stand-level retention - the base case projection is based on current practice, not on best practice \nas presented in Guidance on Landscape and Stand-level Structural Retention on Large-scale \nMountain Pine Beetle Salvage Operations (Snetsinger 2005) provided by the chief forester.",
+        "\u2022 Existing forest inventory \u2013 inventory and disturbance information for the base case harvest \nprojection is current to 2014."
+      ]
+    },
+    {
+      "page": 74,
+      "sentences": [
+        "\u2022 Volume estimates for natural stands (inventory adjustment) - inventory adjustments based on \nPhase II ground sampling increased merchantable volume estimates in the THLB by 38 million \ncubic metres primarily in the balsam-leading profile.",
+        "Analysis of quantified factors which over and underestimate timber supply indicates that the base case \noverestimates short-term timber supply by 12 percent."
+      ]
+    },
+    {
+      "page": 76,
+      "sentences": [
+        "Analysis showed that the sustainable harvest level from supply blocks A and B is approximately \n1 500 000 cubic metres per year.",
+        "The supplemental analysis also showed that a harvest scenario which \nconsiders management for spruce beetle, recent land base changes due to approved First Nations tenures, \nand a limit on harvest in supply blocks A and B to the sustainable harvest level, results in a short-term \nharvest level of approximately 7 600 000 cubic metres per year for the first five years of the projection, \nwith a decline to approximately 6 600 000 cubic metres per year at year six.",
+        "This harvest level can be \nmaintained from year six to year 10 of the projection, after which time the projected harvest level further \ndeclines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+        "I note that this \nprojection did not include the contribution of bioenergy profile stands, which as discussed in \u2018bioenergy\u2019, \nI believe can provide up to 750 000 cubic metres per year."
+      ]
+    },
+    {
+      "page": 77,
+      "sentences": [
+        "Analysis \nbased on socio-economic coefficients developed using information from 2011indicated that a harvest \nlevel of 10.8 million cubic metres (average annual harvest from May 2012 to April 2017) generated \n$132 million per year in stumpage revenue, supported direct, indirect and induced full-time employment \nfor approximately 8200 community members, with an annual government tax revenue of $169 million.",
+        "This analysis suggests that an immediate decline to the base case mid-term harvest level of 6.1 million \ncubic metres per year would reduce stumpage revenue, employment, government tax revenue \nsubstantially, by 44 percent.",
+        "I believe establishing an AAC for the Prince George TSA \nof 8 350 000 cubic metres per year for the first five years of the decision achieves an appropriate balance.",
+        "In consideration of the balance among these values, I have concluded that it is \nappropriate to establish an AAC for the Prince George TSA of 8 350 000 cubic metres per year for the \nfirst five years of the decision, which consists of various components as described immediately below.",
+        "For the first five years, beginning on October 11, 2017 the \nnew AAC will be 8 350 000 cubic metres per year, 33 percent lower than the current AAC.",
+        "A maximum of 1 500 000 cubic metres per year is attributed to supply blocks A and B;"
+      ]
+    }
+  ]
+}

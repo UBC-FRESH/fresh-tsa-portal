@@ -1,0 +1,74 @@
+{
+  "tsa_code": "27",
+  "tsa_name": "Revelstoke",
+  "cycle": "TSR_2010",
+  "cycle_year": 2010,
+  "file_name": "27ts11ra.pdf",
+  "url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Revelstoke_27/TSR_2010/Rationale/27ts11ra.pdf",
+  "page_count": 34,
+  "candidates": [
+    {
+      "page": 10,
+      "sentences": [
+        "In the base case the initial harvest level could not be maintained at the current AAC level \nof 230 000 cubic metres per year.",
+        "The lowest \nharvest level in the forecast horizon \u2013 135 900 cubic metres per year \u2013 was reached in"
+      ]
+    },
+    {
+      "page": 11,
+      "sentences": [
+        "Beginning in the sixth decade, the harvest level increased each decade for \nfive decades to a long-term level of 240 500 cubic metres per year.",
+        "Mean harvest volume starts at 390 cubic metres per hectare with \nvolume primarily from older stands and then increases as future managed stands, which \nare predicted to have higher volumes than existing natural stands, become available for \nharvesting.",
+        "The annual harvest area is forecast to average 468 hectares per year during the first \n100 years and 567 hectares during the last 150 years of the base case forecast.",
+        "This \nincrease in the average annual harvest area occurs despite the shift to harvesting higher \nvolume managed stands because more total area is required to meet the higher long-term \nharvest level of 240 500 cubic metres per year."
+      ]
+    },
+    {
+      "page": 18,
+      "sentences": [
+        "In the base case, these spatial \nconstraints were applied for the first 10 years of the forecast, after which aspatial forest \ncover constraints were applied."
+      ]
+    },
+    {
+      "page": 22,
+      "sentences": [
+        "In the first alternative, maintaining an initial harvest level of 230 000 cubic metres per \nyear \u2014 the level of the current AAC \u2014 for as long as possible resulted in more than a \n10-percent decrease in timber supply at the end of the first decade.",
+        "In the second alternative, the harvest level was decreased to the highest, non-declining \nlevel, which was 164 300 cubic metres per year or 29 percent less than the current AAC.",
+        "In the third alternative, an initial harvest level of 192 300 cubic metres per year could be \nmaintained for one decade before declining in two decadal steps to a mid-term level of \n155 700 cubic metres per year."
+      ]
+    },
+    {
+      "page": 23,
+      "sentences": [
+        "The \naverage total direct forest industry employment supported by the Revelstoke TSA for the \nperiod 2006 \u2013 2008 was 232 person-years, which equates to almost one person-year per \n1000 cubic metres of current (2004) AAC and 309 person-years of provincial \nemployment."
+      ]
+    },
+    {
+      "page": 24,
+      "sentences": [
+        "In the base case an initial harvest level of 207 000 cubic metres per year \u2014 about \n10 percent lower than the current AAC of 230 000 cubic metres \u2014 was maintained for \none decade before declining by 10 percent per decade for the next four decades.",
+        "The \nlowest harvest level in the forecast horizon \u2014 135 900 cubic metres per year \u2014 was \nreached in decade five.",
+        "Beginning in the sixth decade, the harvest level increased each \ndecade for five decades to a long-term level of 240 500 cubic metres per year."
+      ]
+    },
+    {
+      "page": 25,
+      "sentences": [
+        "AAC Rationale for Revelstoke TSA, July 2011 \nPage 23 \nIn determining an AAC for the Revelstoke TSA, I have identified a number of factors \nwhich, considered separately, indicate that the timber supply may be either greater or less \nthan that projected in the base case.",
+        "I have identified the following factors in my considerations as indicating that the timber \nsupply projected in the base case may have been underestimated: \n\uf0b7 Existing stand volumes: the existing stand volume estimates used in the base case \nwere not based on the VRI-audit adjusted inventory information and I concluded \nthat this resulted in a 7 percent and 4 percent underestimation in the short-to \nmid-term timber supply, respectively.",
+        "\uf0b7 Interior log grade changes: Estimates of timber volume in the base case did not \ninclude dead potential volume, which is estimated to be about 3.7 percent to \n5.1 percent of green stand volume of existing stands older than 60 years of age.",
+        "In combination, these factors indicate that the short- and mid-term timber supply \nprojected in the base case has likely been underestimated by about 9 percent and \n4 percent, respectively.",
+        "If these adjustments were applied to the base case, the resultant \ninitial harvest level would be about 226 000 cubic metres per year and the resultant \nmid-term level would be about 141 000 cubic metres per year.",
+        "In the sensitivity analysis prepared by FAIB in which MHA was based on volume per \nhectare and piece size criteria, it was possible to maintain the current AAC for the next \n10 years by harvesting stands at younger ages than indicated in the base case."
+      ]
+    },
+    {
+      "page": 26,
+      "sentences": [
+        "At this point, given the adjustments to the base case short-term timber supply that \nincreased the initial harvest level to about 226 000 cubic metres per year, the flexibility in \nshort- to mid-term timber supply and the result of removing the CMAI requirement in the \nmodel, it could be argued that it would be appropriate to maintain the current AAC.",
+        "On this basis, I have decided to set the new AAC at 225 000 cubic metres.",
+        "It is my determination that a timber \nharvest level that accommodates objectives for all forest resources during the next \n10 years and that reflects current management practices as well as the socio-economic \nobjectives of the Crown, can be best achieved in the TSA by establishing an AAC of \n225 000 cubic metres."
+      ]
+    }
+  ]
+}
