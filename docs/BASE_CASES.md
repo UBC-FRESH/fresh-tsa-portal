@@ -1,5 +1,10 @@
 # TSA base-case rollout
 
+> **Provenance block.** This report is not a validation of the TSR
+> base cases. See `docs/INSTANCE_PROVENANCE.md`: 0 instances have a
+> documented yield-curve source, 19 use land-base polygons as stands,
+> and 3 use synthetic grids. The runs below are unvalidated diagnostics.
+
 200-year horizon, 20 ten-year accounting periods.
 
 Level targets are minimum-only aspirations. Flat profiles and stable profile
