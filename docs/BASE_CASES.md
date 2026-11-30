@@ -3,8 +3,8 @@
 200-year horizon, 20 ten-year accounting periods.
 
 Level targets are minimum-only aspirations. Flat profiles add a dominant
-±5% even-flow band. Every instance has a 90% final managed-stock floor.
-All runs are `base_case_state_seeded`: single-core state-watch refinements
+±5% even-flow band. The stock column is a separate 90% diagnostic, not a
+base-case constraint. All runs are `base_case_state_seeded`: single-core state-watch refinements
 started from the constructed oldest-first seed, not empty-start optimizations.
 `objective` is the verified weighted penalty and `exact` means it replays exactly.
 
