@@ -95,6 +95,49 @@ The build did not apply the published TSA 07 THLB overlay. Promoting it would
 replace one provenance error with another: correct VRI stand geometry but the
 wrong land base and the wrong yield curves.
 
+
+
+## FAIB THLB overlay
+
+The official FAIB TSA 07 THLB layer was applied to the VRI stands:
+
+```text
+scripts/apply_faib_thlb.py
+  --instance-root full-builds/tsa-07
+  --thlb /srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb
+  --thlb-layer tsa07_thlb
+  --target-aflb-ha 432677
+  --target-thlb-ha 141530
+```
+
+Result:
+
+```text
+AFLB:          432,677 ha
+THLB:          141,530 ha
+NTHLB:         291,147 ha
+THLB share:    32.7103%
+WS4 blocks:    62,983
+max block:     786.9 ha
+mean block:    6.87 ha
+blocks >1,000 ha: 0
+```
+
+The overlay is calibrated, not a pure polygon intersection:
+
+```text
+raw VRI coverage of official AFLB:  386,845.7 ha
+raw VRI coverage of official THLB:  107,940.6 ha
+AFLB scale:                          1.118474
+THLB scale:                          1.311184
+NTHLB scale:                         1.043893
+```
+
+The VRI stands cover only 76.3% of the official THLB area. The remaining
+33,589 ha has no VRI stand geometry and is represented by scaling the covered
+area to the published total. That is a documented calibration gap, not a
+completed land-base reconstruction.
+
 ## Decision
 
 The candidate is **not promoted**. TSA 07 remains quarantined from the portal
