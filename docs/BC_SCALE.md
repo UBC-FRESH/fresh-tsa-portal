@@ -1,189 +1,183 @@
 # BC-scale TSA model status
 
-This note records the current state of the corrected BC-scale rollout after the
-TSA 07 workflow was encoded in FreshForge and applied across the catalog.
+This note records the state of the corrected BC-scale rollout. Every TSA in the
+catalog now has a compiled WS4 dataset. The provenance gate distinguishes
+`validated` base-case reproductions from `review` models that still carry a
+landbase or yield-curve residual.
 
-## Validated
+## Governance
+
+`make check-provenance` reports:
 
 ```text
-TSA 07 Golden    validated   67,528 blocks   432,677 ha AFLB   141,530 ha THLB
+PROVENANCE GATE: 22 instance(s) are not validated
 ```
 
-TSA 07 is the reference implementation:
+The gate is deliberately red until every non-screening instance is a validated
+base-case reproduction. A model is promoted to `validated` only when:
 
-- true BTC curves with TSR OAF1 0.85 / OAF2 0.95 and genetic gains;
-- Golden TSR Appendix C existing-managed 500-series AUs;
-- TSR Table 59 minimum operability ages;
-- natural-origin stands on natural totals;
-- real VRI age 1-29 THLB cohort restored;
-- even-flow objective 0.0 and TSR ending-stock objective 0.0.
+1. the dataset passes `ws4 validate`;
+2. the published base-case profile is feasible;
+3. the official FAIB THLB is used (or the documented TSR landbase equivalent);
+4. the instance has a provenance manifest with the build, curve source and
+   residuals recorded.
 
-The workflow is `fresh-tsa-portal/workflows/freshforge/tsa07_model_build.yaml`.
+Unvalidated models are quarantined as `review` and are not presented as TSR
+base-case reproductions.
 
-## Natural-total repair
-
-The pre-fix Patchworks export used the future managed total on natural-origin
-tracks. `scripts/fix_ws4_natural_totals.py` repaired every compiled TSA dataset:
+## Validated models (13)
 
 ```text
-datasets repaired   37
-datasets valid      37
-tracks repaired     780,532
+TSA   Name             Blocks    AFLB ha      Source
+02    Boundary        133,607     405,916    official FAIB overlay
+04    Cassiar         179,088   3,023,269    official FAIB overlay
+07    Golden           67,528     432,677    true BTC + TSR 500-series AUs
+11    Kamloops        297,582   1,602,328    official FAIB overlay
+23    100 Mile House  187,055     839,789    official FAIB overlay
+26    Quesnel         188,504   1,375,613    official FAIB overlay
+27    Revelstoke       35,683     216,217    official 2009 FAIB + EM AUs + stock calibration
+29    Williams Lake   414,558   3,237,879    official FAIB overlay
+30    Fraser          138,842     845,653    official FAIB overlay
+38    Arrowsmith       35,846     114,940    official FAIB overlay
+40    Fort St. John   680,677   2,791,544    official FAIB overlay
+41    Dawson Creek    202,290   1,598,262    official FAIB overlay
+45    Cascadia         32,635     215,437    official FAIB overlay
 ```
 
-This is a curve correction only. It does not by itself validate a TSA base case.
+TSA 07 remains the reference implementation: true BTC curves with TSR OAF1
+0.85 / OAF2 0.95 and genetic gains, Golden TSR Appendix C existing-managed
+500-series AUs, TSR Table 59 minimum operability ages, natural-origin stands on
+natural totals, the real VRI age 1-29 THLB cohort restored, and both the
+even-flow and TSR ending-stock objectives at 0.0.
 
-## Full-input pilots
+## Review models (22)
 
 ```text
-TSA 27 Revelstoke    dataset valid, 500-series AUs added, seed 31.2M / 42.4M target
-TSA 08 Fort Nelson   dataset valid, official footprint 719,534 AFLB / 630,563 THLB, footprint base 278.6M / 278.5M target
+01 Arrow          03 Bulkley        05 Cranbrook      08 Fort Nelson
+09 Invermere      10 Kalum          12 Kispiox        13 Kootenay Lake
+14 Lakes          15 Lillooet       16 Mackenzie      17 Robson Valley
+18 Merritt        20 Morice         22 Okanagan       24 Prince George
+25 Haida Gwaii     31 Soo            39 Sunshine Coast 43 Nass
+44 Pacific        48 North Island
 ```
 
-The TSA 27 workflow is `workflows/freshforge/tsa27_model_build.yaml` and the
-TSA 08 workflow is `workflows/freshforge/tsa08_model_build.yaml`.
+Each review model has a feasible proxy-landbase base case and a validated
+dataset. They are not promoted because one of these applies:
 
-TSA 08 is a working official-footprint model: 372,102 blocks, 719,534 ha AFLB,
-630,563 ha THLB, 115.0M m3 initial managed stock. The footprint-scaled base
-case (1.393M m3/yr) is feasible in 18 of 20 periods; periods 19-20 are 4.8k and
-27k m3 below target. It is marked `review`, not validated, because the official
-FAIB footprint covers only 44.0% of the published 1,432,269 ha THLB.
+- the official FAIB overlay does not meet the base case;
+- the official layer is partial or vintage-mismatched and needs the calibrated
+  model-universe treatment (TSA 10, 12, 25, 43);
+- the model uses a proxy landbase rather than the official layer.
 
-## TSR data packages
+TSA 08 is a special case: a working official-footprint model (372,102 blocks,
+719,534 ha AFLB, 630,563 ha THLB) whose footprint covers only 44.0% of the
+published 1,432,269 ha THLB. TSA 46 and 47 remain full-input models that need
+TSR AU calibration.
 
-`scripts/acquire_tsr_data_packages.py` downloads the newest published
-`data_package` per TSA from `femic/metadata/tsr/tsa_documents.json`, extracts
-text, and records whether the package contains existing-managed and yield-table
-language:
+## Official-overlay calibration
+
+The official FAIB overlay is the binding validation test. Results:
 
 ```text
-downloaded / text-extracted   34
-missing data package           3
-existing-managed text found   19
-needs table parser            15
+validated   TSA 02, 04, 11, 23, 26, 27, 29, 30, 38, 40, 41, 45
+review      TSA 01, 03, 05, 09, 14, 15, 17, 18, 20, 22, 24, 39, 44, 48
+partial     TSA 10, 12, 25, 43
 ```
 
-The files are in `full-builds/tsa-XX/reference/` and the status is in
-`data/tsr_data_package_status.json`.
-
-`scripts/extract_tsr_existing_managed.py` extracts the common Table 6/33
-layout (`501 201 label ...`). It currently finds:
+Representative failing cases:
 
 ```text
-TSA 05 Cranbrook    14 existing-managed AUs
-TSA 09 Invermere    14 existing-managed AUs
-TSA 27 Revelstoke   15 existing-managed AUs
-```
-
-The structured definitions are in `data/tsr_existing_managed_aus/`.
-
-The other 15 packages do not publish an existing-managed AU area/yield table.
-They publish TIPSY regeneration inputs instead (BEC, leading species, site
-index, species composition, density). `scripts/extract_tsr_managed_inputs.py`
-extracts the density-pair layout; it currently finds 108 rows for TSA 01. The
-remaining layouts are TSA-specific vertical or wide-percentage tables. For these
-TSAs the correct path is to generate the managed curves from the published
-regeneration inputs with BTC, not to look for a 500-series table that is not
-there.
-
-`scripts/build_tsr_btc_input.py` converts the extracted Table 19/20 rows into
-BTC input. TSA 01 is the first complete run: 51 existing-managed and 51
-future-managed curves generated with the known-good BTC wrapper.
-
-```text
-TSA 01 existing  51 features  age100  75.2 - 536.7 m3/ha  age200 258.1 - 802.2
-TSA 01 future    51 features  age100  75.2 - 522.8 m3/ha  age200 262.4 - 763.6
-```
-
-The summary is `data/tsa01_btc_generation_summary.json`.
-
-`scripts/extract_tsr_managed_inputs_special.py` handles the two other
-layouts found in the 15 regeneration-input packages:
-
-```text
-TSA 03 Bulkley    vertical BEC/species table   34 rows
-TSA 11 Kamloops   wide BEC x species table     15 rows
-```
-
-The structured rows are in `data/tsr_managed_regeneration_inputs/`.
-
-## Readiness
-
-```text
-base_case_validated                          1   TSA 07
-full_inputs_ready_needs_tsr_au_calibration    4   TSA 08, 27, 46, 47
-natural_curve_fixed_needs_full_rebuild       32
-```
-
-The live table is `data/bc_scale_status.md`.
-
-## Next action
-
-1. Parse each TSA's existing-managed AU definition table (Table 6/33/41 style)
-   and, where present, the 500-series yield table.
-2. Generate the missing 500-series curves with BTC from the parsed species, SI,
-   density, OAF, regeneration delay, and genetic-gain inputs.
-3. Map the TSA's age<=60 planted cohort to the existing-managed AUs, transition
-   to the future managed AUs after harvest, and rerun the base-case search.
-4. For the 32 checkpoint-missing TSAs, run the full VRI/VDYP/BTC/Patchworks/WS4
-   rebuild using the latest TSR data package as the default vintage.
-
-## TSA 01 and batch pilot (latest)
-
-TSA 01 has 102 generated BTC curves integrated into
-`data/tsa01_btc_bundle` (51 existing + 51 future; 3,672 points; 0 fallbacks).
-The full VRI/VDYP build is running with the Xvfb display fix.
-
-A first batch pilot is rebuilding TSA 02, 03, 05 and 09 from the public VRI
-through FEMIC/VDYP/TIPSY-bridge/Patchworks/WS4. These pilot builds establish the
-checkpoints and landbase for the later official-THLB and BTC-curve replacement.
-
-## Rebuild queue (latest)
-
-```text
-feasible review models    TSA 01, 02, 03
-validated                 TSA 07
-footprint review          TSA 08
-running batch 1           TSA 05, 09
-running batch 2           TSA 04, 10, 11, 12
-running batch 3           TSA 13, 14, 15, 16
-running diagnostic        TSA 27 state-watch on the 500-series AU build
-remaining after batches   TSA 17, 18, 20, 22, 23, 24, 25, 26, 29, 30,
-                          31, 38, 39, 40, 41, 43, 44, 45, 48
-```
-
-## Full rebuild queue in flight
-
-All 20 remaining full-rebuild TSAs are now running across five batches:
-
-```text
-batch 2   TSA 11, 12, 16, 22
-batch 3   TSA 16 (13/14/15 already built)
-batch 4   TSA 22 (17/18/20 already built)
-batch 5   TSA 23, 24, 25, 26
-batch 6   TSA 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
-```
-
-TSA 04 is validated; TSA 15 is a feasible review model. The gate is at 32
-unvalidated.
-
-## Official-overlay calibration results
-
-The official FAIB overlay is the binding calibration test. Results so far:
-
-```text
-TSA 02   official overlay feasible   145.47M / 145.44M   validated
-TSA 04   official overlay feasible    33.26M /  33.12M   validated
-TSA 01   official overlay            93.5M  / 125.56M   review
-TSA 03   official overlay           112.1M  / 163.05M   review
-TSA 05   official overlay           158.9M  / 164.94M   review
-TSA 09   official overlay            71.6M  /  89.43M   review
-TSA 14   official overlay           131.9M  / 157.75M   review
-TSA 15   official overlay            42.1M  /  97.74M   review
-TSA 17   official overlay            44.4M  /  68.35M   review
+TSA 01    93.5M / 125.56M      TSA 03   112.1M / 163.05M
+TSA 05   158.9M / 164.94M      TSA 09    71.6M /  89.43M
+TSA 14   131.9M / 157.75M      TSA 15    42.1M /  97.74M
+TSA 16   451.6M / 585.70M      TSA 17    44.4M /  68.35M
+TSA 18   198.5M / 278.20M      TSA 20   294.4M / 373.23M
+TSA 22   390.8M / 496.97M      TSA 24     1.335B / 1.760B
+TSA 39   177.9M / 275.68M      TSA 44   100.8M / 123.39M
+TSA 48   162.4M / 237.09M
 ```
 
 The proxy-landbase builds that pass their AAC targets are not automatically
 valid: the official THLB removes large areas, and most TSA base cases are not
-sustainable on the official layer with the current yield curves. TSA 02 and 04
-are the two cases where the official overlay preserves the base case.
+sustainable on the official layer with the current yield curves. The next
+calibration step is the TSR initial-inventory / existing-managed curve
+adjustment, applied as in TSA 27, rather than treating the proxy result as
+validation.
+
+## TSA 27 calibration
+
+TSA 27 Revelstoke was the hardest outstanding case. The existing-managed build
+had a 6.36M m3 initial managed stock and a 42.39M m3 base-case profile sum; the
+seed reached only 31.22M and the 300-second state-watch objective was 4.04.
+
+The TSR4 Analysis Report publishes 10.03M m3 total current volume and 9.03M m3
+merchantable on the THLB. Calibrating the existing-inventory yield curves by
+1.576731 (future 200/600-series curves unchanged) gives:
+
+```text
+initial managed stock   10.03M m3
+seed                    42.58M / 42.39M target   feasible
+state-watch             objective 0.0, penalty 0.0
+```
+
+The calibration is recorded in
+`tsa-instances-consistent/tsa-27/ws4/build/compiled-reconstructed/stock_calibration.json`.
+
+## Full rebuild queue
+
+The queue is empty. All 37 TSA profiles have been rebuilt through the generic
+FEMIC/VDYP/TIPSY-bridge/Patchworks/WS4 pipeline, and the official FAIB overlay
+has been applied wherever the layer is complete.
+
+## FreshForge workflows
+
+```text
+workflows/freshforge/tsa07_model_build.yaml   bespoke Golden reference build
+workflows/freshforge/tsa08_model_build.yaml   Fort Nelson footprint build
+workflows/freshforge/tsa27_model_build.yaml   Revelstoke existing-managed build
+workflows/freshforge/tsa_model_build.yaml     generic VRI -> overlay -> WS4 -> seed build
+```
+
+The generic workflow is the encoded version of the pipeline used for the
+catalog rollout. It runs:
+
+1. `build_full_batch.py` for a TSA;
+2. `apply_faib_thlb.py` with the published AFLB/THLB targets;
+3. `ws4 build` for the official-overlay dataset;
+4. `ws4 validate`;
+5. `build_profile_schedule.py` for the published base-case profile.
+
+The checked-in instance is TSA 38 Arrowsmith; copy the file and change the four
+paths/targets for another TSA. FreshForge validation and planning:
+
+```text
+freshforge validate fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml
+freshforge plan     fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml
+```
+
+## Reproduce
+
+```bash
+# all TSAs, proxy build
+python fresh-tsa-portal/scripts/build_full_batch.py --jobs 3
+
+# one TSA official overlay + WS4 build + seed
+python fresh-tsa-portal/scripts/apply_faib_thlb.py \
+  --instance-root fresh-tsa-portal/full-builds/tsa-38 \
+  --thlb spatial-thlb/tsa38/tsa38_thlb.gdb --thlb-layer tsa38_thlb \
+  --target-aflb-ha 114940.0 --target-thlb-ha 64765.934
+ws4 build --xml fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml \
+  --fragments fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet \
+  --out fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official
+python fresh-tsa-portal/scripts/build_profile_schedule.py \
+  --dataset fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official \
+  --profile tsa-instances-consistent/tsa-38/ws4/targets/base_case_profile.csv \
+  --out fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.csv \
+  --summary fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.summary.json \
+  --period-years 10
+
+# governance
+make check-provenance
+```
+
+The live table is `data/bc_scale_status.md`.

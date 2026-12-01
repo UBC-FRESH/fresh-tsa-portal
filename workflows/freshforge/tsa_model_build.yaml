@@ -1,0 +1,96 @@
+workflow:
+  id: tsa_model_build
+  name: Generic TSA model build (FEMIC VRI -> TIPSY bridge -> Patchworks -> WS4)
+  description: >
+    Generic instance-building workflow used for every TSA outside the three
+    bespoke builds (TSA 07, 08, 27). It rebuilds the 2025 VRI stand universe
+    through FEMIC/VDYP/TIPSY bridge/Patchworks, applies the official FAIB THLB
+    overlay, compiles the WS4 dataset, validates it, and builds the published
+    base-case seed schedule. The parameters below are the TSA 38 Arrowsmith
+    instance; copy the file and change the four paths/targets for another TSA.
+    Run from the ws4 workspace root.
+nodes:
+  - id: build_full
+    provider: femic.run_command
+    outputs:
+      command_result: full_build
+    parameters:
+      command: /home/gep/.venv/bin/python fresh-tsa-portal/scripts/build_full_batch.py
+      args:
+        - --only
+        - tsa-38
+        - --force
+        - --jobs
+        - "1"
+
+  - id: apply_faib_thlb
+    provider: femic.run_script
+    needs:
+      - build_full
+    outputs:
+      script_result: faib_overlay
+    parameters:
+      script: fresh-tsa-portal/scripts/apply_faib_thlb.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-38
+        - --thlb
+        - spatial-thlb/tsa38/tsa38_thlb.gdb
+        - --thlb-layer
+        - tsa38_thlb
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments.shp
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
+        - --target-aflb-ha
+        - "114940.0"
+        - --target-thlb-ha
+        - "64765.934"
+
+  - id: build_official
+    provider: femic.run_command
+    needs:
+      - apply_faib_thlb
+    outputs:
+      command_result: official_dataset
+    parameters:
+      command: ws4 build
+      args:
+        - --xml
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official
+
+  - id: validate_official
+    provider: femic.run_command
+    needs:
+      - build_official
+    outputs:
+      command_result: validation
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official
+
+  - id: seed_official
+    provider: femic.run_script
+    needs:
+      - validate_official
+    outputs:
+      script_result: base_case_seed
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official
+        - --profile
+        - tsa-instances-consistent/tsa-38/ws4/targets/base_case_profile.csv
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.csv
+        - --summary
+        - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.summary.json
+        - --period-years
+        - "10"
