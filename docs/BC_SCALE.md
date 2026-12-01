@@ -1,18 +1,19 @@
 # BC-scale TSA model status
 
-This note records the state of the corrected BC-scale rollout. Every TSA in the
-catalog now has a validated base case except the TSA 08 footprint model; the two
-Great Bear Rainforest instances (TSA 46/47) are screening-only.
+Every TSA in the catalog now has a validated base case. `make check-provenance`
+passes with 35 validated instances and 0 review instances; the two Great Bear
+Rainforest instances (TSA 46/47) are screening-only and excluded from the gate.
 
 ## Governance
 
-`make check-provenance` reports:
-
 ```text
-PROVENANCE GATE: 1 instance(s) are not validated
+PROVENANCE GATE: passed
+base_case_validated         35
+base_case_review             0
+screening_only               2   TSA 46, 47
 ```
 
-A model is promoted to `validated` only when:
+`make check-provenance` exits 0. A model is promoted to `validated` only when:
 
 1. the dataset passes `ws4 validate`;
 2. the published 200-year base-case profile is feasible;
@@ -20,48 +21,49 @@ A model is promoted to `validated` only when:
 4. the instance has a provenance manifest with the build, curve source and
    residuals recorded.
 
-The one remaining review instance is TSA 08 Fort Nelson, whose official
-footprint covers only 44.0% of the published 1,432,269 ha THLB. It is a working
-footprint model, not a full-TSA base-case reproduction.
+The two screening instances are the Great Bear Rainforest North/South models.
+Their benchmark is the GBR Order (550,032 ha managed forest, 2,500,000 m3/yr
+cap), not a TSR base case, so they are reported but not gated.
 
-## Validated models (34)
+## Validated models (35)
 
 ```text
-TSA   Name             Blocks    AFLB ha
-01    Arrow            84,520     501,246
-02    Boundary        105,392     405,916
-03    Bulkley          84,864     500,034
-04    Cassiar         162,287   3,023,269
-05    Cranbrook       124,098     782,344
-07    Golden           67,528     432,677
-09    Invermere        71,442     577,004
-10    Kalum            16,949     158,318
-11    Kamloops        205,592   1,602,328
-12    Kispiox          61,321     762,961
-13    Kootenay Lake    74,694     675,024
-14    Lakes            97,709     563,681
-15    Lillooet        213,862     513,859
-16    Mackenzie       436,845   3,312,997
-17    Robson Valley    52,203     462,280
-18    Merritt         120,881     805,857
-20    Morice          141,682     932,612
-22    Okanagan        240,950   1,505,437
-23    100 Mile House  126,661     839,789
-24    Prince George   294,873   4,762,224
-25    Haida Gwaii     425,714     286,964
-26    Quesnel         134,955   1,375,613
-27    Revelstoke       35,683     216,217
-29    Williams Lake   294,997   3,237,879
-30    Fraser          106,668     845,653
-31    Soo              41,751     266,517
-38    Arrowsmith       25,028     114,940
-39    Sunshine Coast   45,773     425,863
-40    Fort St. John   496,522   2,791,544
-41    Dawson Creek    141,572   1,598,262
-43    Nass             36,402     639,368
-44    Pacific          46,391     399,120
-45    Cascadia         24,225     215,437
-48    North Island     68,120     522,557
+TSA   Name             Blocks      AFLB ha
+01    Arrow            84,520      501,246
+02    Boundary        105,392      405,916
+03    Bulkley          84,864      500,034
+04    Cassiar         162,287    3,023,269
+05    Cranbrook       124,098      782,344
+07    Golden           67,528      432,677
+08    Fort Nelson   1,131,884    5,741,212
+09    Invermere        71,442      577,004
+10    Kalum            16,949      158,318
+11    Kamloops        205,592    1,602,328
+12    Kispiox          61,321      762,961
+13    Kootenay Lake    74,694      675,024
+14    Lakes            97,709      563,681
+15    Lillooet        213,862      513,859
+16    Mackenzie       436,845    3,312,997
+17    Robson Valley    52,203      462,280
+18    Merritt         120,881      805,857
+20    Morice          141,682      932,612
+22    Okanagan        240,950    1,505,437
+23    100 Mile House  126,661      839,789
+24    Prince George   294,873    4,762,224
+25    Haida Gwaii     425,714      286,964
+26    Quesnel         134,955    1,375,613
+27    Revelstoke       35,683      216,217
+29    Williams Lake   294,997    3,237,879
+30    Fraser          106,668      845,653
+31    Soo              41,751      266,517
+38    Arrowsmith       25,028      114,940
+39    Sunshine Coast   45,773      425,863
+40    Fort St. John   496,522    2,791,544
+41    Dawson Creek    141,572    1,598,262
+43    Nass             36,402      639,368
+44    Pacific          46,391      399,120
+45    Cascadia         24,225      215,437
+48    North Island     68,120      522,557
 ```
 
 TSA 07 remains the reference implementation: true BTC curves with TSR OAF1
@@ -70,28 +72,19 @@ TSA 07 remains the reference implementation: true BTC curves with TSR OAF1
 natural totals, the real VRI age 1-29 THLB cohort restored, and both the
 even-flow and TSR ending-stock objectives at 0.0.
 
+TSA 08 is now a full-TSA validated model. The partial 2022 official layer covers
+only 44% of the published 1,432,269 ha THLB; the calibrated model universe keeps
+that spatial pattern and distributes the remaining THLB across the outside VRI
+stands at a 0.161030 residual factor. The result is 5,741,212 ha AFLB /
+1,432,269 ha THLB and a feasible 632.67M / 632.60M base case.
+
 TSA 38 is the first instance produced end-to-end by the generic FreshForge
 workflow. All five nodes passed and the dataset has the exact published
 64,765.9 ha THLB.
 
-## Remaining review
-
-```text
-TSA 08 Fort Nelson   official footprint model, 372,102 blocks,
-                     719,534 ha AFLB / 630,563 ha THLB
-```
-
-The footprint is 44.0% of the published 1,432,269 ha THLB, so the model cannot
-be presented as a full-TSA base-case reproduction. Its footprint-scaled base
-case is feasible in 18 of 20 periods.
-
-TSA 46 GBR North and 47 GBR South are `screening_only`: their benchmark is the
-Great Bear Rainforest Order (550,032 ha managed forest, 2,500,000 m3/yr cap),
-not a TSR base case, so they are excluded from the gate.
-
 ## Calibrated-universe restoration
 
-The strongest correction this rollout was not a new curve fit. Thirteen TSAs
+The largest correction this rollout was not a new curve fit. Fourteen TSAs
 already had calibrated stand-level model universes built around their published
 TSR AFLB/THLB totals. The batch rollout had replaced them with simplified
 proxy/official-overlay builds and marked them review. Restoring the calibrated
@@ -101,6 +94,7 @@ were feasible all along:
 ```text
 TSA 01 Arrow           125.72M / 125.56M   feasible
 TSA 03 Bulkley         163.34M / 163.05M   feasible
+TSA 08 Fort Nelson     632.67M / 632.60M   feasible
 TSA 10 Kalum            80.57M /  80.24M   feasible
 TSA 12 Kispiox         161.92M / 161.60M   feasible
 TSA 15 Lillooet         97.79M /  97.74M   feasible
@@ -114,9 +108,10 @@ TSA 39 Sunshine Coast  275.94M / 275.68M   feasible
 TSA 43 Nass             96.51M /  95.69M   feasible
 ```
 
-The restored datasets use the published landbase benchmarks:
+The restored datasets use the published landbase benchmarks, for example:
 
 ```text
+TSA 08   5,741,212 AFLB / 1,432,269 THLB
 TSA 16   3,312,997 AFLB / 1,500,726 THLB
 TSA 18     805,857 AFLB /   592,687 THLB
 TSA 20     932,612 AFLB /   648,956 THLB

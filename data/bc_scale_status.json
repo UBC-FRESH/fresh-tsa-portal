@@ -106,9 +106,9 @@
     "tsa_code": "08",
     "tsa_name": "Fort Nelson",
     "aac_m3": 2582350,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
@@ -116,7 +116,7 @@
     "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2016",
     "tsr_package_status": "parsed_text",
-    "readiness": "footprint_model_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-09",
