@@ -1,0 +1,410 @@
+{
+  "101000": {
+    "stratum_code": "ESSFwc_BL+SE",
+    "si_level": "L",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "102000": {
+    "stratum_code": "ESSFwc_BL+SE",
+    "si_level": "M",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "103000": {
+    "stratum_code": "ESSFwc_BL+SE",
+    "si_level": "H",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "101001": {
+    "stratum_code": "ESSFwcw_BL+SE",
+    "si_level": "L",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "102001": {
+    "stratum_code": "ESSFwcw_BL+SE",
+    "si_level": "M",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "103001": {
+    "stratum_code": "ESSFwcw_BL+SE",
+    "si_level": "H",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "101002": {
+    "stratum_code": "ICHmw_FDI+LW",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22044,
+    "existing_si": 16.6,
+    "future_si": 15.5
+  },
+  "102002": {
+    "stratum_code": "ICHmw_FDI+LW",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "103002": {
+    "stratum_code": "ICHmw_FDI+LW",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "101003": {
+    "stratum_code": "ICHmw_HW+CW",
+    "si_level": "L",
+    "existing_feature": 21001,
+    "future_feature": 22001,
+    "existing_si": 18.5,
+    "future_si": 18.5
+  },
+  "102003": {
+    "stratum_code": "ICHmw_HW+CW",
+    "si_level": "M",
+    "existing_feature": 21018,
+    "future_feature": 22018,
+    "existing_si": 19.4,
+    "future_si": 19.4
+  },
+  "103003": {
+    "stratum_code": "ICHmw_HW+CW",
+    "si_level": "H",
+    "existing_feature": 21018,
+    "future_feature": 22018,
+    "existing_si": 19.4,
+    "future_si": 19.4
+  },
+  "101004": {
+    "stratum_code": "ICHdw_FDI+LW",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22044,
+    "existing_si": 16.6,
+    "future_si": 15.5
+  },
+  "102004": {
+    "stratum_code": "ICHdw_FDI+LW",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "103004": {
+    "stratum_code": "ICHdw_FDI+LW",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "101005": {
+    "stratum_code": "ESSFwc_SE+BL",
+    "si_level": "L",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "102005": {
+    "stratum_code": "ESSFwc_SE+BL",
+    "si_level": "M",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "103005": {
+    "stratum_code": "ESSFwc_SE+BL",
+    "si_level": "H",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "101006": {
+    "stratum_code": "ICHmw_FDI+HW",
+    "si_level": "L",
+    "existing_feature": 21004,
+    "future_feature": 22007,
+    "existing_si": 14.8,
+    "future_si": 15.0
+  },
+  "102006": {
+    "stratum_code": "ICHmw_FDI+HW",
+    "si_level": "M",
+    "existing_feature": 21025,
+    "future_feature": 22006,
+    "existing_si": 18.6,
+    "future_si": 20.0
+  },
+  "103006": {
+    "stratum_code": "ICHmw_FDI+HW",
+    "si_level": "H",
+    "existing_feature": 21006,
+    "future_feature": 22017,
+    "existing_si": 20.0,
+    "future_si": 24.0
+  },
+  "101007": {
+    "stratum_code": "ICHmw_FDI+PLI",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22016,
+    "existing_si": 16.6,
+    "future_si": 16.6
+  },
+  "102007": {
+    "stratum_code": "ICHmw_FDI+PLI",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22027,
+    "existing_si": 19.9,
+    "future_si": 20.9
+  },
+  "103007": {
+    "stratum_code": "ICHmw_FDI+PLI",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22026,
+    "existing_si": 19.9,
+    "future_si": 23.1
+  },
+  "101008": {
+    "stratum_code": "ICHdw_FDI+PLI",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22016,
+    "existing_si": 16.6,
+    "future_si": 16.6
+  },
+  "102008": {
+    "stratum_code": "ICHdw_FDI+PLI",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22027,
+    "existing_si": 19.9,
+    "future_si": 20.9
+  },
+  "103008": {
+    "stratum_code": "ICHdw_FDI+PLI",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22026,
+    "existing_si": 19.9,
+    "future_si": 23.1
+  },
+  "101009": {
+    "stratum_code": "ICHmw_LW+FDI",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22044,
+    "existing_si": 16.6,
+    "future_si": 15.5
+  },
+  "102009": {
+    "stratum_code": "ICHmw_LW+FDI",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "103009": {
+    "stratum_code": "ICHmw_LW+FDI",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "101010": {
+    "stratum_code": "ESSFwh_BL+SE",
+    "si_level": "L",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "102010": {
+    "stratum_code": "ESSFwh_BL+SE",
+    "si_level": "M",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "103010": {
+    "stratum_code": "ESSFwh_BL+SE",
+    "si_level": "H",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "101011": {
+    "stratum_code": "ESSFwh_SE+BL",
+    "si_level": "L",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "102011": {
+    "stratum_code": "ESSFwh_SE+BL",
+    "si_level": "M",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "103011": {
+    "stratum_code": "ESSFwh_SE+BL",
+    "si_level": "H",
+    "existing_feature": 21032,
+    "future_feature": 22032,
+    "existing_si": 13.0,
+    "future_si": 13.0
+  },
+  "101012": {
+    "stratum_code": "ICHmw_HW+FDI",
+    "si_level": "L",
+    "existing_feature": 21004,
+    "future_feature": 22007,
+    "existing_si": 14.8,
+    "future_si": 15.0
+  },
+  "102012": {
+    "stratum_code": "ICHmw_HW+FDI",
+    "si_level": "M",
+    "existing_feature": 21025,
+    "future_feature": 22006,
+    "existing_si": 18.6,
+    "future_si": 20.0
+  },
+  "103012": {
+    "stratum_code": "ICHmw_HW+FDI",
+    "si_level": "H",
+    "existing_feature": 21006,
+    "future_feature": 22017,
+    "existing_si": 20.0,
+    "future_si": 24.0
+  },
+  "101013": {
+    "stratum_code": "ICHmw_FDI+CW",
+    "si_level": "L",
+    "existing_feature": 21003,
+    "future_feature": 22024,
+    "existing_si": 18.0,
+    "future_si": 18.7
+  },
+  "102013": {
+    "stratum_code": "ICHmw_FDI+CW",
+    "si_level": "M",
+    "existing_feature": 21018,
+    "future_feature": 22024,
+    "existing_si": 19.4,
+    "future_si": 18.7
+  },
+  "103013": {
+    "stratum_code": "ICHmw_FDI+CW",
+    "si_level": "H",
+    "existing_feature": 21005,
+    "future_feature": 22024,
+    "existing_si": 21.1,
+    "future_si": 18.7
+  },
+  "101014": {
+    "stratum_code": "ICHmw_PLI+FDI",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22016,
+    "existing_si": 16.6,
+    "future_si": 16.6
+  },
+  "102014": {
+    "stratum_code": "ICHmw_PLI+FDI",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22027,
+    "existing_si": 19.9,
+    "future_si": 20.9
+  },
+  "103014": {
+    "stratum_code": "ICHmw_PLI+FDI",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22026,
+    "existing_si": 19.9,
+    "future_si": 23.1
+  },
+  "101015": {
+    "stratum_code": "ICHdw_LW+FDI",
+    "si_level": "L",
+    "existing_feature": 21016,
+    "future_feature": 22044,
+    "existing_si": 16.6,
+    "future_si": 15.5
+  },
+  "102015": {
+    "stratum_code": "ICHdw_LW+FDI",
+    "si_level": "M",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "103015": {
+    "stratum_code": "ICHdw_LW+FDI",
+    "si_level": "H",
+    "existing_feature": 21023,
+    "future_feature": 22044,
+    "existing_si": 19.9,
+    "future_si": 15.5
+  },
+  "101016": {
+    "stratum_code": "ICHdw_FDI+CW",
+    "si_level": "L",
+    "existing_feature": 21003,
+    "future_feature": 22024,
+    "existing_si": 18.0,
+    "future_si": 18.7
+  },
+  "102016": {
+    "stratum_code": "ICHdw_FDI+CW",
+    "si_level": "M",
+    "existing_feature": 21018,
+    "future_feature": 22024,
+    "existing_si": 19.4,
+    "future_si": 18.7
+  },
+  "103016": {
+    "stratum_code": "ICHdw_FDI+CW",
+    "si_level": "H",
+    "existing_feature": 21005,
+    "future_feature": 22024,
+    "existing_si": 21.1,
+    "future_si": 18.7
+  }
+}
