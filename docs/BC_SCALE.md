@@ -50,14 +50,29 @@ make release-check
 python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1
 ```
 
-**v1.1 fix:** the seed builder now values each stand with the simulator's CC
-product curve, follows the dataset's ``new_track`` transition after harvest, and
-fits the smallest block that reaches the target instead of the largest block
-that overshoots it. The realized harvest now tracks the published profile:
-9.295B m3 simulated against a 9.288B m3 target, maximum per-period ratio 1.037,
-and zero instances over the 5% band. TSA 07 keeps its validated even-flow run
-because accurate accounting shows the 513k profile is not sustainable in the
-late periods.
+**v1.1 fix and correction:** the seed builder now values each stand with the
+simulator's CC product curve, follows the dataset's ``new_track`` transition
+after harvest, and fits the smallest block that reaches the target instead of
+the largest block that overshoots it.
+
+An earlier audit wrongly reported TSA 07 as infeasible. TSA 07's schedule
+harvests at arbitrary years, and the audit summed only offsets divisible by 10,
+ignoring harvests at years 1-9, 11-19, and so on. Aggregated by period bin, the
+existing TSA 07 even-flow run realizes **5.13M m3 per period, 102.65M total**,
+exactly the 513k m3/yr profile.
+
+The quality audit (`data/model_quality_audit.md`) now separates the standards:
+
+```text
+tsr_faithful        1   TSA 07
+existing_managed    1   TSA 27
+bridge_curves      33
+```
+
+The 33 bridge-curve instances are base-case feasible but not TSR-faithful: they
+use TIPSY/VDYP bridge curves, and most are missing the age 1-29 managed cohort
+that the TSA 07 rebuild restored. They should not be described as validated TSR
+reproductions until they are rebuilt to the TSA 07 standard.
 
 ## Validated models (35)
 

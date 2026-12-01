@@ -155,7 +155,15 @@ def build_audit() -> pd.DataFrame:
         )
         if manifest.get("base_case_status"):
             status = str(manifest["base_case_status"])
+        quality_tier = str(manifest.get("quality_tier") or "")
+        # Only the TSA 07-standard BTC build counts as a validated TSR
+        # reproduction. Bridge-curve models remain review even when their
+        # narrow base-case harvest profile is feasible.
+        if status == "validated" and quality_tier != "tsr_faithful":
+            status = "review"
         reasons = []
+        if quality_tier and quality_tier != "tsr_faithful":
+            reasons.append(f"quality tier is {quality_tier}, not tsr_faithful")
         if geometry_status == "blocked":
             reasons.append("stand universe built from land-base/official polygons, not AFLB/VRI stands")
         elif geometry_status == "synthetic":
@@ -177,6 +185,7 @@ def build_audit() -> pd.DataFrame:
                 "universe_class": universe_class,
                 "geometry_status": geometry_status,
                 "curve_source_documented": curve_documented,
+                "quality_tier": quality_tier or None,
                 "base_case_status": status,
                 "reason": str(manifest.get("reason"))
                 if manifest.get("reason")

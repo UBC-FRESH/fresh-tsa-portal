@@ -1,0 +1,80 @@
+workflow:
+  id: tsa01_btc_model_build
+  name: TSA 01 Arrow BTC curve rebuild from the TSA 07 known-good path
+  description: >
+    Applies the TSA 07 known-good curve logic to the TSA 01 calibrated stand
+    universe. The TSA 01 calibrated dataset already carries the age 1-29
+    managed cohort and the BTC 51-AU table; this workflow replaces the bridge
+    managed curves with the real BTC bundle, validates the WS4 dataset, builds
+    the base-case seed and simulates it so the realized profile is checked
+    against the published profile. Run from the ws4 workspace root.
+nodes:
+  - id: replace_curves
+    provider: femic.run_script
+    outputs:
+      script_result: tsa01_btc_dataset
+    parameters:
+      script: fresh-tsa-portal/scripts/replace_curves_with_btc.py
+      args:
+        - --dataset
+        - tsa-instances-consistent/tsa-01/ws4/build/compiled-reconstructed
+        - --out
+        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - --btc-bundle
+        - fresh-tsa-portal/data/tsa01_btc_bundle
+
+  - id: validate_dataset
+    provider: femic.run_command
+    needs:
+      - replace_curves
+    inputs:
+      command_result: replace_curves.script_result
+    outputs:
+      command_result: tsa01_btc_validated
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+
+  - id: seed_schedule
+    provider: femic.run_script
+    needs:
+      - validate_dataset
+    inputs:
+      command_result: validate_dataset.command_result
+    outputs:
+      script_result: tsa01_btc_seed
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - --profile
+        - tsa-instances-consistent/tsa-01/ws4/targets/base_case_profile.csv
+        - --out
+        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv
+        - --summary
+        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/summary.json
+        - --period-years
+        - "10"
+
+  - id: simulate_schedule
+    provider: femic.run_command
+    needs:
+      - seed_schedule
+    inputs:
+      command_result: seed_schedule.script_result
+    outputs:
+      command_result: tsa01_btc_simulated
+    parameters:
+      command: ws4 simulate
+      args:
+        - --dataset
+        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - --schedule
+        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv
+        - --years
+        - "200"
+        - --out
+        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/simulation

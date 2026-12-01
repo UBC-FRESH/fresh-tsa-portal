@@ -74,20 +74,55 @@ def audit_one(slug: str, band: float, workroot: Path) -> dict:
         .sort_index()
     )
     targets = summary["target_m3_per_year"]
-    realized = [float(harvest.get(index * 10, 0.0)) / 10 for index in range(len(targets))]
-    ratios = [
+    # Schedules may harvest at arbitrary years; aggregate by period bin, not
+    # only by offsets divisible by the period width.
+    harvest_period = harvest.groupby(harvest.index // 10).sum()
+    realized = [float(harvest_period.get(index, 0.0)) / 10 for index in range(len(targets))]
+    seed_ratios = [
         realized[index] / targets[index] if targets[index] else 0.0
         for index in range(len(targets))
     ]
-    max_ratio = max(ratios)
-    min_ratio = min(ratios)
-    status = "evenflow_ok"
-    if not summary["feasible"]:
-        status = "infeasible"
-    elif max_ratio > 1.0 + band:
-        status = "overshoot"
-    elif min_ratio < 0.99:
-        status = "below_target"
+    seed_ok = summary["feasible"] and max(seed_ratios) <= 1.0 + band and min(seed_ratios) >= 0.99
+
+    # Evaluate the schedule the instance actually promotes, which may be an
+    # optimizer run with arbitrary harvest years rather than a decade seed.
+    instance_root = INSTANCES / slug
+    instance = json.loads((instance_root / "instance.json").read_text(encoding="utf-8"))
+    active_run = instance.get("ws4", {}).get("run")
+    active_ratios = []
+    active_ok = False
+    if active_run:
+        active_schedule = instance_root / active_run / "schedule.csv"
+        active_sim = workroot / f"{slug}_active"
+        active_result = subprocess.run(
+            [
+                "ws4", "simulate", "--dataset", str(dataset),
+                "--schedule", str(active_schedule),
+                "--years", str(HORIZON), "--out", str(active_sim),
+            ],
+            capture_output=True, text=True, check=False,
+        )
+        if active_result.returncode == 0:
+            active_values = pd.read_csv(active_sim / "account_values.csv")
+            active_harvest = (
+                active_values[active_values["account"] == "product.HarvestedVolume.managed.Total.CC"]
+                .groupby("offset")["value"].sum().sort_index()
+            )
+            active_period = active_harvest.groupby(active_harvest.index // 10).sum()
+            active_realized = [
+                float(active_period.get(index, 0.0)) / 10 for index in range(len(targets))
+            ]
+            active_ratios = [
+                active_realized[index] / targets[index] if targets[index] else 0.0
+                for index in range(len(targets))
+            ]
+            active_ok = (
+                min(active_ratios) >= 0.99 and max(active_ratios) <= 1.0 + band
+            )
+
+    status = "active_ok" if active_ok else ("seed_ok" if seed_ok else "infeasible")
+    max_ratio = max(seed_ratios)
+    min_ratio = min(seed_ratios)
     return {
         "slug": slug,
         "status": status,
@@ -96,8 +131,12 @@ def audit_one(slug: str, band: float, workroot: Path) -> dict:
         "sim_m3": round(float(harvest.sum()), 3),
         "max_ratio": round(max_ratio, 4),
         "min_ratio": round(min_ratio, 4),
-        "periods_over_band": sum(1 for value in ratios if value > 1.0 + band),
-        "periods_under_target": sum(1 for value in ratios if value < 0.99),
+        "periods_over_band": sum(1 for value in seed_ratios if value > 1.0 + band),
+        "periods_under_target": sum(1 for value in seed_ratios if value < 0.99),
+        "active_run": str(active_run) if active_run else None,
+        "active_ok": active_ok,
+        "active_max_ratio": round(max(active_ratios), 4) if active_ratios else None,
+        "active_min_ratio": round(min(active_ratios), 4) if active_ratios else None,
     }
 
 

@@ -1,0 +1,186 @@
+{
+  "diagnostics": [],
+  "freshforge_version": "0.1.0a5",
+  "manifest_version": "freshforge.workflow-run-evidence.v1",
+  "run": {
+    "diagnostics": [],
+    "nodes": [
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "/home/gep/.venv/bin/python",
+            "fresh-tsa-portal/scripts/replace_curves_with_btc.py",
+            "--dataset",
+            "tsa-instances-consistent/tsa-01/ws4/build/compiled-reconstructed",
+            "--out",
+            "tsa-instances-consistent/tsa-01/ws4/build/compiled-btc",
+            "--btc-bundle",
+            "fresh-tsa-portal/data/tsa01_btc_bundle"
+          ],
+          "returncode": 0,
+          "stdout": "replaced 30 curve ids on tsa-instances-consistent/tsa-01/ws4/build/compiled-btc\n  curve 2499 <- BTC 140002: y100=171.8 y200=399.8\n  curve 2500 <- BTC 140000: y100=171.8 y200=399.8\n  curve 2501 <- BTC 140001: y100=171.8 y200=399.8\n  curve 2514 <- BTC 140050: y100=337.9 y200=595.3\n  curve 2515 <- BTC 140048: y100=337.9 y200=595.3\n  curve 2516 <- BTC 140049: y100=337.9 y200=595.3\n  curve 2517 <- BTC 140014: y100=177.5 y200=334.2\n  curve 2518 <- BTC 140012: y100=177.5 y200=334.2\n"
+        },
+        "diagnostics": [],
+        "id": "replace_curves",
+        "node_type": "run_script",
+        "outputs": {
+          "script_result": "tsa01_btc_dataset"
+        },
+        "provider": "femic.run_script",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "ws4",
+            "validate",
+            "--dataset",
+            "tsa-instances-consistent/tsa-01/ws4/build/compiled-btc"
+          ],
+          "returncode": 0,
+          "stdout": "Dataset is valid \u2192 tsa-instances-consistent/tsa-01/ws4/build/compiled-btc\n"
+        },
+        "diagnostics": [],
+        "id": "validate_dataset",
+        "node_type": "run_command",
+        "outputs": {
+          "command_result": "tsa01_btc_validated"
+        },
+        "provider": "femic.run_command",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "/home/gep/.venv/bin/python",
+            "fresh-tsa-portal/scripts/build_profile_schedule.py",
+            "--dataset",
+            "tsa-instances-consistent/tsa-01/ws4/build/compiled-btc",
+            "--profile",
+            "tsa-instances-consistent/tsa-01/ws4/targets/base_case_profile.csv",
+            "--out",
+            "tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv",
+            "--summary",
+            "tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/summary.json",
+            "--period-years",
+            "10"
+          ],
+          "returncode": 0,
+          "stdout": "{\n  \"periods\": 20,\n  \"profile_total_m3\": 125560000.0,\n  \"scheduled_total_m3\": 112771698.235,\n  \"scheduled_blocks\": 51396,\n  \"feasible\": false\n}\n"
+        },
+        "diagnostics": [],
+        "id": "seed_schedule",
+        "node_type": "run_script",
+        "outputs": {
+          "script_result": "tsa01_btc_seed"
+        },
+        "provider": "femic.run_script",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "ws4",
+            "simulate",
+            "--dataset",
+            "tsa-instances-consistent/tsa-01/ws4/build/compiled-btc",
+            "--schedule",
+            "tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv",
+            "--years",
+            "200",
+            "--out",
+            "tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/simulation"
+          ],
+          "returncode": 0,
+          "stdout": "Simulation complete \u2192 tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/simulation\n"
+        },
+        "diagnostics": [],
+        "id": "simulate_schedule",
+        "node_type": "run_command",
+        "outputs": {
+          "command_result": "tsa01_btc_simulated"
+        },
+        "provider": "femic.run_command",
+        "provider_id": "femic",
+        "status": "success"
+      }
+    ],
+    "run_namespace": "tsa01_btc_check",
+    "status": "success",
+    "workflow_id": "tsa01_btc_model_build"
+  },
+  "run_namespace": "tsa01_btc_check",
+  "source": {
+    "path": "fresh-tsa-portal/workflows/freshforge/tsa01_btc_model_build.yaml",
+    "type": "workflow"
+  },
+  "status": "success",
+  "summary": {
+    "artifact_count": 0,
+    "diagnostic_count": 0,
+    "error_count": 0,
+    "failed_count": 0,
+    "node_count": 4,
+    "nodes": [
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "replace_curves",
+        "node_type": "run_script",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "validate_dataset",
+        "node_type": "run_command",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "seed_schedule",
+        "node_type": "run_script",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "simulate_schedule",
+        "node_type": "run_command",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      }
+    ],
+    "run_namespace": "tsa01_btc_check",
+    "skipped_count": 0,
+    "status": "success",
+    "succeeded_count": 4,
+    "warning_count": 0,
+    "workflow_id": "tsa01_btc_model_build"
+  },
+  "workdir": "/srv/shared-data/gep/ws4",
+  "workflow_id": "tsa01_btc_model_build"
+}
