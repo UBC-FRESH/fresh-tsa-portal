@@ -37,15 +37,17 @@ This is a curve correction only. It does not by itself validate a TSA base case.
 
 ```text
 TSA 27 Revelstoke    dataset valid, 500-series AUs added, seed 31.2M / 42.4M target
-TSA 08 Fort Nelson   dataset valid, partial FAIB footprint scaled to full THLB, seed 196M / 633M target
+TSA 08 Fort Nelson   dataset valid, official footprint 719,534 AFLB / 630,563 THLB, footprint base 278.6M / 278.5M target
 ```
 
-The TSA 27 workflow is `workflows/freshforge/tsa27_model_build.yaml`. Both
-pilots show that the generic export/overlay/build chain works, but the TSA
-base case also needs the TSA-specific existing-managed AU areas and age-class
-calibration. The TSA 08 official FAIB footprint covers 630,563 ha of the
-1,432,269 ha published THLB, so the overlay scaling is not a substitute for a
-land-base reconstruction.
+The TSA 27 workflow is `workflows/freshforge/tsa27_model_build.yaml` and the
+TSA 08 workflow is `workflows/freshforge/tsa08_model_build.yaml`.
+
+TSA 08 is a working official-footprint model: 372,102 blocks, 719,534 ha AFLB,
+630,563 ha THLB, 115.0M m3 initial managed stock. The footprint-scaled base
+case (1.393M m3/yr) is feasible in 18 of 20 periods; periods 19-20 are 4.8k and
+27k m3 below target. It is marked `review`, not validated, because the official
+FAIB footprint covers only 44.0% of the published 1,432,269 ha THLB.
 
 ## TSR data packages
 

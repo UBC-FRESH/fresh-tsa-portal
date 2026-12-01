@@ -1,0 +1,120 @@
+workflow:
+  id: tsa08_model_build
+  name: Fort Nelson TSA 08 corrected FEMIC/WS4 footprint model build
+  description: >
+    Generic corrected instance-build workflow for the official FAIB TSA 08
+    footprint. Patches the THLB layer's missing aflb_ha, exports Patchworks from
+    the full VRI checkpoint (age>=5), applies the official-footprint overlay to
+    719,534 ha AFLB / 630,563 ha THLB, compiles and validates the WS4 dataset,
+    and builds the footprint-scaled base-case seed. Run from the ws4 workspace root.
+nodes:
+  - id: prepare_thlb
+    provider: femic.run_script
+    outputs:
+      script_result: tsa08_patched_thlb
+    parameters:
+      script: fresh-tsa-portal/scripts/prepare_tsa08_thlb.py
+      args:
+        - --thlb
+        - /srv/shared-data/gep/ws4/spatial-thlb/tsa08/tsa08_thlb.gdb
+        - --out
+        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+
+  - id: export_patchworks
+    provider: femic.export_patchworks
+    needs:
+      - prepare_thlb
+    inputs:
+      model_input_bundle: data/model_input_bundle
+    outputs:
+      patchworks_package: tsa08_patchworks
+    parameters:
+      instance_root: femic/external/femic-tsa08-instance
+      run_config: config/run_profile.tsa08.yaml
+      tsa: "08"
+      bundle_dir: data/model_input_bundle
+      checkpoint: data/vri_vclr1p_checkpoint7.feather
+      output_dir: output/patchworks_ws4
+    artifacts:
+      forestmodel_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
+      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+
+  - id: apply_faib_thlb
+    provider: femic.run_script
+    needs:
+      - export_patchworks
+    inputs:
+      model_input_bundle: export_patchworks.patchworks_package
+    outputs:
+      script_result: tsa08_faib_fragments
+    parameters:
+      script: fresh-tsa-portal/scripts/apply_faib_thlb.py
+      args:
+        - --instance-root
+        - femic/external/femic-tsa08-instance
+        - --thlb
+        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+        - --thlb-layer
+        - tsa08_thlb
+        - --fragments
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+        - --out
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_footprint.parquet
+        - --target-aflb-ha
+        - "719534"
+        - --target-thlb-ha
+        - "630563"
+
+  - id: build_dataset
+    provider: femic.run_command
+    needs:
+      - apply_faib_thlb
+    inputs:
+      model_input_bundle: apply_faib_thlb.script_result
+    outputs:
+      command_result: tsa08_ws4_dataset
+    parameters:
+      command: ws4 build
+      args:
+        - --xml
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
+        - --fragments
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_footprint.parquet
+        - --out
+        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+
+  - id: validate_dataset
+    provider: femic.run_command
+    needs:
+      - build_dataset
+    inputs:
+      command_result: build_dataset.command_result
+    outputs:
+      command_result: tsa08_ws4_validated
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+
+  - id: seed_schedule
+    provider: femic.run_script
+    needs:
+      - validate_dataset
+    inputs:
+      command_result: validate_dataset.command_result
+    outputs:
+      script_result: tsa08_seed_schedule
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+        - --profile
+        - tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
+        - --out
+        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint/base_case_seed.csv
+        - --summary
+        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint/base_case_seed.summary.json
+        - --period-years
+        - "10"
