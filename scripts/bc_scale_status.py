@@ -76,6 +76,8 @@ def build_status() -> list[dict[str, object]]:
         full_inputs = _exists(checkpoint) and _exists(bundle) and _exists(thlb)
         if status == "validated":
             readiness = "base_case_validated"
+        elif status == "review" and full_inputs:
+            readiness = "footprint_model_review"
         elif full_inputs and natural["natural_total_fixed"]:
             readiness = "full_inputs_ready_needs_tsr_au_calibration"
         elif natural["natural_total_fixed"]:
