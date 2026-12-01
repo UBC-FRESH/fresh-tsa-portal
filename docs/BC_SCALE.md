@@ -77,6 +77,15 @@ TSA 27 Revelstoke   15 existing-managed AUs
 
 The structured definitions are in `data/tsr_existing_managed_aus/`.
 
+The other 15 packages do not publish an existing-managed AU area/yield table.
+They publish TIPSY regeneration inputs instead (BEC, leading species, site
+index, species composition, density). `scripts/extract_tsr_managed_inputs.py`
+extracts the density-pair layout; it currently finds 108 rows for TSA 01. The
+remaining layouts are TSA-specific vertical or wide-percentage tables. For these
+TSAs the correct path is to generate the managed curves from the published
+regeneration inputs with BTC, not to look for a 500-series table that is not
+there.
+
 ## Readiness
 
 ```text

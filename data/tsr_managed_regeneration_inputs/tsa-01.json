@@ -1,0 +1,1459 @@
+{
+  "slug": "tsa-01",
+  "source": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-01/reference/01tsdp16.txt",
+  "rows": [
+    {
+      "raw": "23.9 Fdi>22/Lw>24 Fdi30 Lw20 Cw20 Pli15 Sx15 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw20",
+        "Cw20",
+        "Pli15",
+        "Sx15"
+      ],
+      "site_index": 23.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "23.9 Fdi>22/Lw>24 Fdi30 Lw20 Cw20 Pli15 Sx15"
+    },
+    {
+      "raw": "Fdi30 Lw20 Cw20 Pli15 Sx15 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw20",
+        "Cw20",
+        "Pli15",
+        "Sx15"
+      ],
+      "site_index": null,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Fdi30 Lw20 Cw20 Pli15 Sx15"
+    },
+    {
+      "raw": "18.5 Fdi<=19/Lw<=20 Pli30 Fdi20 Lw20 Hw20 Cw10 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Hw20",
+        "Cw10"
+      ],
+      "site_index": 18.5,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.5 Fdi<=19/Lw<=20 Pli30 Fdi20 Lw20 Hw20 Cw10"
+    },
+    {
+      "raw": "20.4 >18 Fdi20 Lw20 Pli20 Sx20 Cw20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Cw20"
+      ],
+      "site_index": 20.4,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "20.4 >18 Fdi20 Lw20 Pli20 Sx20 Cw20"
+    },
+    {
+      "raw": "18.0 17 to <=18M Fdi20 Lw20 Pli20 Sx20 Cw20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Cw20"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.0 17 to <=18M Fdi20 Lw20 Pli20 Sx20 Cw20"
+    },
+    {
+      "raw": "14.8 <=17 Pli30 Fdi20 Lw20 Bl20 Hw10 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Bl20",
+        "Hw10"
+      ],
+      "site_index": 14.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "14.8 <=17 Pli30 Fdi20 Lw20 Bl20 Hw10"
+    },
+    {
+      "raw": "21.1 >20 Fdi20 Lw20 Pli20 Sx20 Cw20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Cw20"
+      ],
+      "site_index": 21.1,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "21.1 >20 Fdi20 Lw20 Pli20 Sx20 Cw20"
+    },
+    {
+      "raw": "20.0 >15 to <=20M Fdi20 Lw20 Pli20 Sx20 Hw20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Hw20"
+      ],
+      "site_index": 20.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "20.0 >15 to <=20M Fdi20 Lw20 Pli20 Sx20 Hw20"
+    },
+    {
+      "raw": "15.0 <=15 Pli30 Fdi20 Lw20 Bl15 Hw15 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Bl15",
+        "Hw15"
+      ],
+      "site_index": 15.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "15.0 <=15 Pli30 Fdi20 Lw20 Bl15 Hw15"
+    },
+    {
+      "raw": "23.0 >19 Fdi20 Lw20 Pli20 Sx20 Bl20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Bl20"
+      ],
+      "site_index": 23.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "23.0 >19 Fdi20 Lw20 Pli20 Sx20 Bl20"
+    },
+    {
+      "raw": "16.2 >12 to <=19 Fdi20 Lw20 Pli20 Sx20 Bl20 1400 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Bl20"
+      ],
+      "site_index": 16.2,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "16.2 >12 to <=19 Fdi20 Lw20 Pli20 Sx20 Bl20"
+    },
+    {
+      "raw": "10.8 <=12 Pli30 Sx20 Fdi20 Bl15 Pw15 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Sx20",
+        "Fdi20",
+        "Bl15",
+        "Pw15"
+      ],
+      "site_index": 10.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "10.8 <=12 Pli30 Sx20 Fdi20 Bl15 Pw15"
+    },
+    {
+      "raw": "18.8 >17 Sx30 Pl30 Bl20 Lw10 Fd10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pl30",
+        "Bl20",
+        "Lw10",
+        "Fd10"
+      ],
+      "site_index": 18.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.8 >17 Sx30 Pl30 Bl20 Lw10 Fd10"
+    },
+    {
+      "raw": "Bl 14.8 >12 to <=17 Sx30 Pl30 Bl20 Lw10 Fd10 1400 / 2000",
+      "species_composition": [
+        "Bl 14",
+        "Sx30",
+        "Pl30",
+        "Bl20",
+        "Lw10",
+        "Fd10"
+      ],
+      "site_index": 14.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Bl 14.8 >12 to <=17 Sx30 Pl30 Bl20 Lw10 Fd10"
+    },
+    {
+      "raw": "10.2 <=12 Sx40 Pl40 Bl20 14000 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pl40",
+        "Bl20"
+      ],
+      "site_index": 10.2,
+      "density_planted": 14000,
+      "density_natural": 2000,
+      "prefix": "10.2 <=12 Sx40 Pl40 Bl20"
+    },
+    {
+      "raw": "22.2 >21 Pli30 Lw30 Fdi20 Bl10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Lw30",
+        "Fdi20",
+        "Bl10",
+        "Pw10"
+      ],
+      "site_index": 22.2,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "22.2 >21 Pli30 Lw30 Fdi20 Bl10 Pw10"
+    },
+    {
+      "raw": "20.9 >18 to<=21 Pli30 Lw30 Fdi20 Bl10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Lw30",
+        "Fdi20",
+        "Bl10",
+        "Pw10"
+      ],
+      "site_index": 20.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "20.9 >18 to<=21 Pli30 Lw30 Fdi20 Bl10 Pw10"
+    },
+    {
+      "raw": "16.6 <=18 Pli40 Lw30 Fdi20 Bl0 1400 / 2000",
+      "species_composition": [
+        "Pli40",
+        "Lw30",
+        "Fdi20",
+        "Bl0"
+      ],
+      "site_index": 16.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "16.6 <=18 Pli40 Lw30 Fdi20 Bl0"
+    },
+    {
+      "raw": "Fdi/Lw 24.0 All SI Fdi30 Sx20 Pli20 Lw15 Hw15 1400 / 2000",
+      "species_composition": [
+        "Lw 24",
+        "Fdi30",
+        "Sx20",
+        "Pli20",
+        "Lw15",
+        "Hw15"
+      ],
+      "site_index": 24.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Fdi/Lw 24.0 All SI Fdi30 Sx20 Pli20 Lw15 Hw15"
+    },
+    {
+      "raw": "19.4 All SI Sx30 Fdi20 Cw20 Hw15 Pli15 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Fdi20",
+        "Cw20",
+        "Hw15",
+        "Pli15"
+      ],
+      "site_index": 19.4,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "19.4 All SI Sx30 Fdi20 Cw20 Hw15 Pli15"
+    },
+    {
+      "raw": "Sxw/Pli 15.8 All SI Sx40 Fdi20 Pw15 Hw15 Cw10 1400 / 2000",
+      "species_composition": [
+        "Pli 15",
+        "Sx40",
+        "Fdi20",
+        "Pw15",
+        "Hw15",
+        "Cw10"
+      ],
+      "site_index": 15.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Sxw/Pli 15.8 All SI Sx40 Fdi20 Pw15 Hw15 Cw10"
+    },
+    {
+      "raw": "24.6 Fdi>23/Lw>24 Fdi30 Lw30 Pli20 Py10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 24.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "24.6 Fdi>23/Lw>24 Fdi30 Lw30 Pli20 Py10 Pw10"
+    },
+    {
+      "raw": "22.7 Fdi>17 to <=23 Lw >22 to <=24 Fdi30 Lw30 Pli20 Py10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 22.7,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "22.7 Fdi>17 to <=23 Lw >22 to <=24 Fdi30 Lw30 Pli20 Py10 Pw10"
+    },
+    {
+      "raw": "17.8 Fdi<=17/Lw<=22 Fdi30 Pli30 Lw20 Py10 Pw10 1200 / 1800",
+      "species_composition": [
+        "Fdi30",
+        "Pli30",
+        "Lw20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 17.8,
+      "density_planted": 1200,
+      "density_natural": 1800,
+      "prefix": "17.8 Fdi<=17/Lw<=22 Fdi30 Pli30 Lw20 Py10 Pw10"
+    },
+    {
+      "raw": "Fdi/Py 19.9 All SI Fdi50 Lw30 Py10 Pli10 1400 / 2000",
+      "species_composition": [
+        "Py 19",
+        "Fdi50",
+        "Lw30",
+        "Py10",
+        "Pli10"
+      ],
+      "site_index": 19.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Fdi/Py 19.9 All SI Fdi50 Lw30 Py10 Pli10"
+    },
+    {
+      "raw": "Cw 18.7 All SI Lw40 Fdi30 Pli10 Pw10 Cw10 1400 / 2000",
+      "species_composition": [
+        "Cw 18",
+        "Lw40",
+        "Fdi30",
+        "Pli10",
+        "Pw10",
+        "Cw10"
+      ],
+      "site_index": 18.7,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Cw 18.7 All SI Lw40 Fdi30 Pli10 Pw10 Cw10"
+    },
+    {
+      "raw": "Hw 18.6 All SI Lw40 Fdi30 Pli10 Pw10 Hw10 1400 / 2000",
+      "species_composition": [
+        "Hw 18",
+        "Lw40",
+        "Fdi30",
+        "Pli10",
+        "Pw10",
+        "Hw10"
+      ],
+      "site_index": 18.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Hw 18.6 All SI Lw40 Fdi30 Pli10 Pw10 Hw10"
+    },
+    {
+      "raw": "23.1 >21 Fdi30 Lw30 Pli20 Py10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 23.1,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "23.1 >21 Fdi30 Lw30 Pli20 Py10 Pw10"
+    },
+    {
+      "raw": "20.9 <=21 Fdi30 Lw30 Pli20 Py10 Pw10 1400 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 20.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "20.9 <=21 Fdi30 Lw30 Pli20 Py10 Pw10"
+    },
+    {
+      "raw": "18.1 >17 Sxw70 Bl20 Pli10 1400 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 18.1,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.1 >17 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "*16.0 <=17 Sxw70 Bl20 Pli10 1400 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 16.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "*16.0 <=17 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "15.1 >14 Sxw 70 Bl20 Pli10 1400 / 2000",
+      "species_composition": [
+        "Sxw 70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 15.1,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "15.1 >14 Sxw 70 Bl20 Pli10"
+    },
+    {
+      "raw": "14.0 <=14 Sxw 70 Bl20 Pli10 1400 / 2000",
+      "species_composition": [
+        "Sxw 70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 14.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "14.0 <=14 Sxw 70 Bl20 Pli10"
+    },
+    {
+      "raw": "Woodland Sx/Bl 13.0 All SI Sx80 BL20 1400 / 2000",
+      "species_composition": [
+        "Bl 13",
+        "Sx80"
+      ],
+      "site_index": 13.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Woodland Sx/Bl 13.0 All SI Sx80 BL20"
+    },
+    {
+      "raw": "21.7 >20 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 21.7,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "21.7 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "18.4 15 to <=20 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 18.4,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.4 15 to <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "14.5 <=15 Sx40 Pli40 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 14.5,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "14.5 <=15 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "21.0 >20 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 21.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "21.0 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "17.6 <=20 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 17.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "17.6 <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "21.3 Fdi>18/Lw>19 Sx30 Pli30 Fdi15 Lw15 Bl10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 21.3,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "21.3 Fdi>18/Lw>19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "18.0 Fdi>15 to<=18 Lw>16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.0 Fdi>15 to<=18 Lw>16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "14.5 Fdi<=15/Lw<=16 Sx40 Pli40 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 14.5,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "14.5 Fdi<=15/Lw<=16 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "Hw *16.9 >17 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 16.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Hw *16.9 >17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "16.4 >15 to <=17 Sx30 Pli30 Bl20 Lw10 Fdi10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 16.4,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "16.4 >15 to <=17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "13.8 <=15 Sx40 Pli40 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 13.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "13.8 <=15 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "20.6 >19 Sx30 Pli30 Fdi15 Lw15 Bl10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 20.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "20.6 >19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "18.0 >16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.0 >16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "15.5 <=16 Sx40 Pli40 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 15.5,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "15.5 <=16 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "Sxw 17.9 >16 Sxw50 Pli30 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sxw 17",
+        "Sxw50",
+        "Pli30",
+        "Bl20"
+      ],
+      "site_index": 17.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Sxw 17.9 >16 Sxw50 Pli30 Bl20"
+    },
+    {
+      "raw": "14.6 <=16 Sxw50 Pli30 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sxw50",
+        "Pli30",
+        "Bl20"
+      ],
+      "site_index": 14.6,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "14.6 <=16 Sxw50 Pli30 Bl20"
+    },
+    {
+      "raw": "Bl 18.8 >15 Sxw50 Pli30 Bl20 1400 / 2000",
+      "species_composition": [
+        "Bl 18",
+        "Sxw50",
+        "Pli30",
+        "Bl20"
+      ],
+      "site_index": 18.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Bl 18.8 >15 Sxw50 Pli30 Bl20"
+    },
+    {
+      "raw": "15.0 <=15 Sxw50 Pli30 Bl20 1400 / 2000",
+      "species_composition": [
+        "Sxw50",
+        "Pli30",
+        "Bl20"
+      ],
+      "site_index": 15.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "15.0 <=15 Sxw50 Pli30 Bl20"
+    },
+    {
+      "raw": "Pli 18.9 >17 Pli60 Sx20 Bl20 1400 / 2000",
+      "species_composition": [
+        "Pli 18",
+        "Pli60",
+        "Sx20",
+        "Bl20"
+      ],
+      "site_index": 18.9,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Pli 18.9 >17 Pli60 Sx20 Bl20"
+    },
+    {
+      "raw": "*16.0 <=17 Pli60 Sx20 Bl20 1400 / 2000",
+      "species_composition": [
+        "Pli60",
+        "Sx20",
+        "Bl20"
+      ],
+      "site_index": 16.0,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "*16.0 <=17 Pli60 Sx20 Bl20"
+    },
+    {
+      "raw": "23.9 Fdi>22/Lw>24 Fdi30 Pli20 Lw20 Sx15 Cw15 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Pli20",
+        "Lw20",
+        "Sx15",
+        "Cw15"
+      ],
+      "site_index": 23.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "23.9 Fdi>22/Lw>24 Fdi30 Pli20 Lw20 Sx15 Cw15"
+    },
+    {
+      "raw": "Lw>20 to <=24 Fdi30 Pli20 Lw20 Sx15 Cw15 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Pli20",
+        "Lw20",
+        "Sx15",
+        "Cw15"
+      ],
+      "site_index": null,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Lw>20 to <=24 Fdi30 Pli20 Lw20 Sx15 Cw15"
+    },
+    {
+      "raw": "18.5 Fdi<=19/Lw<=20 Pli30 Fdi20 Lw20 Hw20 Cw10 1500 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Hw20",
+        "Cw10"
+      ],
+      "site_index": 18.5,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.5 Fdi<=19/Lw<=20 Pli30 Fdi20 Lw20 Hw20 Cw10"
+    },
+    {
+      "raw": "20.4 >18 Fdi20 Lw20 Pli20 Sx20 Cw20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Cw20"
+      ],
+      "site_index": 20.4,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "20.4 >18 Fdi20 Lw20 Pli20 Sx20 Cw20"
+    },
+    {
+      "raw": "18.0 17 to <=18M Fdi20 Lw20 Pli20 Sx20 Cw20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Cw20"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.0 17 to <=18M Fdi20 Lw20 Pli20 Sx20 Cw20"
+    },
+    {
+      "raw": "14.8 <=17 Pli30 Fdi20 Lw20 Bl10 Cw20 1500 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Bl10",
+        "Cw20"
+      ],
+      "site_index": 14.8,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "14.8 <=17 Pli30 Fdi20 Lw20 Bl10 Cw20"
+    },
+    {
+      "raw": "21.1 >20 Fdi20 Lw20 Pli20 Sx20 Hw20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Hw20"
+      ],
+      "site_index": 21.1,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "21.1 >20 Fdi20 Lw20 Pli20 Sx20 Hw20"
+    },
+    {
+      "raw": "20.0 >15 to <=20M Fdi20 Lw20 Pli20 Sx20 Hw20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Hw20"
+      ],
+      "site_index": 20.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "20.0 >15 to <=20M Fdi20 Lw20 Pli20 Sx20 Hw20"
+    },
+    {
+      "raw": "15.0 <=15 Pli30 Fdi20 Lw20 Bl10 Hw20 1500 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Fdi20",
+        "Lw20",
+        "Bl10",
+        "Hw20"
+      ],
+      "site_index": 15.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "15.0 <=15 Pli30 Fdi20 Lw20 Bl10 Hw20"
+    },
+    {
+      "raw": "23.0 >19 Fdi20 Lw20 Pli20 Sx20 Pw20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Pw20"
+      ],
+      "site_index": 23.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "23.0 >19 Fdi20 Lw20 Pli20 Sx20 Pw20"
+    },
+    {
+      "raw": "16.2 >12 to <=19 Fdi20 Lw20 Pli20 Sx20 Bl20 1500 / 2000",
+      "species_composition": [
+        "Fdi20",
+        "Lw20",
+        "Pli20",
+        "Sx20",
+        "Bl20"
+      ],
+      "site_index": 16.2,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "16.2 >12 to <=19 Fdi20 Lw20 Pli20 Sx20 Bl20"
+    },
+    {
+      "raw": "10.8 <=12 Pli30 Sx20 Fdi20 Bl15 Pw15 1500 / 2000",
+      "species_composition": [
+        "Pli30",
+        "Sx20",
+        "Fdi20",
+        "Bl15",
+        "Pw15"
+      ],
+      "site_index": 10.8,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "10.8 <=12 Pli30 Sx20 Fdi20 Bl15 Pw15"
+    },
+    {
+      "raw": "18.8 >17 Sx30 Pl30 Bl20 Lw10 Fd10 1400 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pl30",
+        "Bl20",
+        "Lw10",
+        "Fd10"
+      ],
+      "site_index": 18.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "18.8 >17 Sx30 Pl30 Bl20 Lw10 Fd10"
+    },
+    {
+      "raw": "Bl 14.8 >12 to <=17 Sx30 Pl30 Bl20 Lw10 Fd10 1400 / 2000",
+      "species_composition": [
+        "Bl 14",
+        "Sx30",
+        "Pl30",
+        "Bl20",
+        "Lw10",
+        "Fd10"
+      ],
+      "site_index": 14.8,
+      "density_planted": 1400,
+      "density_natural": 2000,
+      "prefix": "Bl 14.8 >12 to <=17 Sx30 Pl30 Bl20 Lw10 Fd10"
+    },
+    {
+      "raw": "10.2 <=12 Sx40 Pl40 Bl20 14000 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pl40",
+        "Bl20"
+      ],
+      "site_index": 10.2,
+      "density_planted": 14000,
+      "density_natural": 2000,
+      "prefix": "10.2 <=12 Sx40 Pl40 Bl20"
+    },
+    {
+      "raw": "22.2 >21 Pli40 Lw20 Fdi20 Bl10 Pw10 1500 / 2000",
+      "species_composition": [
+        "Pli40",
+        "Lw20",
+        "Fdi20",
+        "Bl10",
+        "Pw10"
+      ],
+      "site_index": 22.2,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "22.2 >21 Pli40 Lw20 Fdi20 Bl10 Pw10"
+    },
+    {
+      "raw": "20.9 >18 to<=21 Pli40 Lw20 Fdi20 Bl10 Pw10 1500 / 2000",
+      "species_composition": [
+        "Pli40",
+        "Lw20",
+        "Fdi20",
+        "Bl10",
+        "Pw10"
+      ],
+      "site_index": 20.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "20.9 >18 to<=21 Pli40 Lw20 Fdi20 Bl10 Pw10"
+    },
+    {
+      "raw": "16.6 <=18 Pli40 Lw30 Fdi20 Bl0 1500 / 2000",
+      "species_composition": [
+        "Pli40",
+        "Lw30",
+        "Fdi20",
+        "Bl0"
+      ],
+      "site_index": 16.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "16.6 <=18 Pli40 Lw30 Fdi20 Bl0"
+    },
+    {
+      "raw": "Fdi/Lw 24.0 All SI Fdi30 Sx20 Pli20 Lw15 Hw15 1500 / 2000",
+      "species_composition": [
+        "Lw 24",
+        "Fdi30",
+        "Sx20",
+        "Pli20",
+        "Lw15",
+        "Hw15"
+      ],
+      "site_index": 24.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Fdi/Lw 24.0 All SI Fdi30 Sx20 Pli20 Lw15 Hw15"
+    },
+    {
+      "raw": "Bl/Cw/Hw 19.4 All SI Sx40 Fdi20 Cw20 Hw10 Pw10 1500 / 2000",
+      "species_composition": [
+        "Hw 19",
+        "Sx40",
+        "Fdi20",
+        "Cw20",
+        "Hw10",
+        "Pw10"
+      ],
+      "site_index": 19.4,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Bl/Cw/Hw 19.4 All SI Sx40 Fdi20 Cw20 Hw10 Pw10"
+    },
+    {
+      "raw": "Sxw/Pli 15.8 All SI Sx40 Fdi20 Pw15 Hw15 Cw10 1500 / 2000",
+      "species_composition": [
+        "Pli 15",
+        "Sx40",
+        "Fdi20",
+        "Pw15",
+        "Hw15",
+        "Cw10"
+      ],
+      "site_index": 15.8,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Sxw/Pli 15.8 All SI Sx40 Fdi20 Pw15 Hw15 Cw10"
+    },
+    {
+      "raw": "24.6 Fdi>23/Lw>24 Fdi30 Lw30 Pli20 Py10 Bg10 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10"
+      ],
+      "site_index": 24.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "24.6 Fdi>23/Lw>24 Fdi30 Lw30 Pli20 Py10 Bg10"
+    },
+    {
+      "raw": "22.7 Fdi>17 to <=23 Lw >22 to <=24 Fdi30 Lw30 Pli20 Py10 Bg10 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10"
+      ],
+      "site_index": 22.7,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "22.7 Fdi>17 to <=23 Lw >22 to <=24 Fdi30 Lw30 Pli20 Py10 Bg10"
+    },
+    {
+      "raw": "17.8 Fdi<=17/Lw<=22 Fdi30 Pli30 Lw20 Py10 Pw10 1200 / 1800",
+      "species_composition": [
+        "Fdi30",
+        "Pli30",
+        "Lw20",
+        "Py10",
+        "Pw10"
+      ],
+      "site_index": 17.8,
+      "density_planted": 1200,
+      "density_natural": 1800,
+      "prefix": "17.8 Fdi<=17/Lw<=22 Fdi30 Pli30 Lw20 Py10 Pw10"
+    },
+    {
+      "raw": "Fdi/Py 19.9 All SI Fdi50 Lw30 Py10 Pli10 1500 / 2000",
+      "species_composition": [
+        "Py 19",
+        "Fdi50",
+        "Lw30",
+        "Py10",
+        "Pli10"
+      ],
+      "site_index": 19.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Fdi/Py 19.9 All SI Fdi50 Lw30 Py10 Pli10"
+    },
+    {
+      "raw": "Cw 18.7 All SI Lw40 Fdi30 Pli10 Cw10 Bg10 1500 / 2000",
+      "species_composition": [
+        "Cw 18",
+        "Lw40",
+        "Fdi30",
+        "Pli10",
+        "Cw10"
+      ],
+      "site_index": 18.7,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Cw 18.7 All SI Lw40 Fdi30 Pli10 Cw10 Bg10"
+    },
+    {
+      "raw": "Hw 18.6 All SI Lw40 Fdi30 Pli10 Pw10 Cw10 1500 / 2000",
+      "species_composition": [
+        "Hw 18",
+        "Lw40",
+        "Fdi30",
+        "Pli10",
+        "Pw10",
+        "Cw10"
+      ],
+      "site_index": 18.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Hw 18.6 All SI Lw40 Fdi30 Pli10 Pw10 Cw10"
+    },
+    {
+      "raw": "23.1 >21 Fdi30 Lw30 Pli20 Py10 Bg10 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10"
+      ],
+      "site_index": 23.1,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "23.1 >21 Fdi30 Lw30 Pli20 Py10 Bg10"
+    },
+    {
+      "raw": "20.9 <=21 Fdi30 Lw30 Pli20 Py10 Bg10 1500 / 2000",
+      "species_composition": [
+        "Fdi30",
+        "Lw30",
+        "Pli20",
+        "Py10"
+      ],
+      "site_index": 20.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "20.9 <=21 Fdi30 Lw30 Pli20 Py10 Bg10"
+    },
+    {
+      "raw": "18.1 >17 Sxw70 Bl20 Pli10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 18.1,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.1 >17 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "16.1 <=17 Sxw70 Bl20 Pli10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 16.1,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "16.1 <=17 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "15.1 >14 Sxw70 Bl20 Pli10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 15.1,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "15.1 >14 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "14.0 <=14 Sxw70 Bl20 Pli10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Bl20",
+        "Pli10"
+      ],
+      "site_index": 14.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "14.0 <=14 Sxw70 Bl20 Pli10"
+    },
+    {
+      "raw": "Woodland Sx/Bl 13.0 All SI Sx80 BL20 1500 / 2000",
+      "species_composition": [
+        "Bl 13",
+        "Sx80"
+      ],
+      "site_index": 13.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "Woodland Sx/Bl 13.0 All SI Sx80 BL20"
+    },
+    {
+      "raw": "21.7 >20 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 21.7,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "21.7 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "18.4 >15 to <=20 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 18.4,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.4 >15 to <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "14.5 <=15 Sx40 Pli40 Bl20 1500 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 14.5,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "14.5 <=15 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "21.0 >20 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 21.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "21.0 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "17.6 <=20 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 17.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "17.6 <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "21.3 Fdi>18/Lw>19 Sx30 Pli30 Fdi15 Lw15 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 21.3,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "21.3 Fdi>18/Lw>19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "18.0 Fdi>15 to<=18 Lw>16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.0 Fdi>15 to<=18 Lw>16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "14.5 Fdi<=15/Lw<=16 Sx40 Pli40 Bl20 1500 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 14.5,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "14.5 Fdi<=15/Lw<=16 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "*16.9 >17 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 16.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "*16.9 >17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "16.4 >15 to <=17 Sx30 Pli30 Bl20 Lw10 Fdi10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Bl20",
+        "Lw10",
+        "Fdi10"
+      ],
+      "site_index": 16.4,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "16.4 >15 to <=17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+    },
+    {
+      "raw": "13.8 <=15 Sx40 Pli40 Bl20 1500 / 2000",
+      "species_composition": [
+        "Sx40",
+        "Pli40",
+        "Bl20"
+      ],
+      "site_index": 13.8,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "13.8 <=15 Sx40 Pli40 Bl20"
+    },
+    {
+      "raw": "20.6 >19 Sx30 Pli30 Fdi15 Lw15 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 20.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "20.6 >19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "18.0 >16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sx30",
+        "Pli30",
+        "Fdi15",
+        "Lw15",
+        "Bl10"
+      ],
+      "site_index": 18.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.0 >16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+    },
+    {
+      "raw": "15.5 <=16 Pli40Sx20 Bl20 Fdi10 Lw10 1500 / 2000",
+      "species_composition": [
+        "Bl20",
+        "Fdi10",
+        "Lw10"
+      ],
+      "site_index": 15.5,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "15.5 <=16 Pli40Sx20 Bl20 Fdi10 Lw10"
+    },
+    {
+      "raw": "17.9 >17 Sxw60 Pli30 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sxw60",
+        "Pli30",
+        "Bl10"
+      ],
+      "site_index": 17.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "17.9 >17 Sxw60 Pli30 Bl10"
+    },
+    {
+      "raw": "14.6 <=17 Sxw60 Pli30 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sxw60",
+        "Pli30",
+        "Bl10"
+      ],
+      "site_index": 14.6,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "14.6 <=17 Sxw60 Pli30 Bl10"
+    },
+    {
+      "raw": "18.8 >15 Sxw70 Pli20 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Pli20",
+        "Bl10"
+      ],
+      "site_index": 18.8,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.8 >15 Sxw70 Pli20 Bl10"
+    },
+    {
+      "raw": "15.0 <=15 Sxw70 Pli20 Bl10 1500 / 2000",
+      "species_composition": [
+        "Sxw70",
+        "Pli20",
+        "Bl10"
+      ],
+      "site_index": 15.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "15.0 <=15 Sxw70 Pli20 Bl10"
+    },
+    {
+      "raw": "18.9 >17 Pli50 Sx40 Bl10 1500 / 2000",
+      "species_composition": [
+        "Pli50",
+        "Sx40",
+        "Bl10"
+      ],
+      "site_index": 18.9,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "18.9 >17 Pli50 Sx40 Bl10"
+    },
+    {
+      "raw": "*16.0 <=17 Pli50 Sx40 Bl10 1500 / 2000",
+      "species_composition": [
+        "Pli50",
+        "Sx40",
+        "Bl10"
+      ],
+      "site_index": 16.0,
+      "density_planted": 1500,
+      "density_natural": 2000,
+      "prefix": "*16.0 <=17 Pli50 Sx40 Bl10"
+    }
+  ]
+}
