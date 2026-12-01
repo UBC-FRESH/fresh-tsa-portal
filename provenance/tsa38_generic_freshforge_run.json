@@ -1,0 +1,229 @@
+{
+  "diagnostics": [],
+  "freshforge_version": "0.1.0a5",
+  "manifest_version": "freshforge.workflow-run-evidence.v1",
+  "run": {
+    "diagnostics": [],
+    "nodes": [
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "/home/gep/.venv/bin/python",
+            "fresh-tsa-portal/scripts/build_full_batch.py",
+            "--only",
+            "tsa-38",
+            "--force",
+            "--jobs",
+            "1"
+          ],
+          "returncode": 0,
+          "stderr": "/home/gep/.venv/lib/python3.12/site-packages/osgeo/gdal.py:312: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.\n  warnings.warn(\nWarning 1: organizePolygons() received a polygon with more than 100 parts. The processing may be really slow.  You can skip the processing by setting METHOD=SKIP, or only make it analyze counter-clock wise parts by setting METHOD=ONLY_CCW if you can assume that the outline of holes is counter-clock wise defined\n",
+          "stdout": "BUILT tsa-38 -> /srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-38\nBuilt 1; failed 0\n"
+        },
+        "diagnostics": [],
+        "id": "build_full",
+        "node_type": "run_command",
+        "outputs": {
+          "command_result": "full_build"
+        },
+        "provider": "femic.run_command",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "/home/gep/.venv/bin/python",
+            "fresh-tsa-portal/scripts/apply_faib_thlb.py",
+            "--instance-root",
+            "fresh-tsa-portal/full-builds/tsa-38",
+            "--thlb",
+            "spatial-thlb/tsa38/tsa38_thlb.gdb",
+            "--thlb-layer",
+            "tsa38_thlb",
+            "--fragments",
+            "fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments.shp",
+            "--out",
+            "fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet",
+            "--target-aflb-ha",
+            "114940.0",
+            "--target-thlb-ha",
+            "64765.934"
+          ],
+          "returncode": 0,
+          "stdout": "{\n  \"fragments\": 81390,\n  \"rows\": 25028,\n  \"resolution_m\": 20.0,\n  \"aflb_ha\": 114939.999,\n  \"managed_ha\": 64765.934,\n  \"unmanaged_ha\": 50174.065,\n  \"managed_fraction\": 0.563476,\n  \"target_aflb_ha\": 114940.0,\n  \"target_thlb_ha\": 64765.934,\n  \"raw_aflb_ha\": 99847.508,\n  \"raw_thlb_ha\": 52602.054,\n  \"raw_nthlb_ha\": 47245.454,\n  \"aflb_scale\": 1.151155417,\n  \"thlb_scale\": 1.231243435,\n  \"nthlb_scale\": 1.061987171,\n  \"thlb_source\": \"spatial-thlb/tsa38/tsa38_thlb.gdb\",\n  \"thlb_layer\": \"tsa38_thlb\",\n  \"output\": \"fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet\"\n}\n"
+        },
+        "diagnostics": [],
+        "id": "apply_faib_thlb",
+        "node_type": "run_script",
+        "outputs": {
+          "script_result": "faib_overlay"
+        },
+        "provider": "femic.run_script",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "ws4",
+            "build",
+            "--xml",
+            "fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml",
+            "--fragments",
+            "fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet",
+            "--out",
+            "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official"
+          ],
+          "returncode": 0,
+          "stdout": "Built dataset \u2192 fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official\n"
+        },
+        "diagnostics": [],
+        "id": "build_official",
+        "node_type": "run_command",
+        "outputs": {
+          "command_result": "official_dataset"
+        },
+        "provider": "femic.run_command",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "ws4",
+            "validate",
+            "--dataset",
+            "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official"
+          ],
+          "returncode": 0,
+          "stdout": "Dataset is valid \u2192 fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official\n"
+        },
+        "diagnostics": [],
+        "id": "validate_official",
+        "node_type": "run_command",
+        "outputs": {
+          "command_result": "validation"
+        },
+        "provider": "femic.run_command",
+        "provider_id": "femic",
+        "status": "success"
+      },
+      {
+        "artifacts": {},
+        "data": {
+          "command": [
+            "/home/gep/.venv/bin/python",
+            "fresh-tsa-portal/scripts/build_profile_schedule.py",
+            "--dataset",
+            "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official",
+            "--profile",
+            "tsa-instances-consistent/tsa-38/ws4/targets/base_case_profile.csv",
+            "--out",
+            "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.csv",
+            "--summary",
+            "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official/base_case_seed.summary.json",
+            "--period-years",
+            "10"
+          ],
+          "returncode": 0,
+          "stdout": "{\n  \"periods\": 20,\n  \"profile_total_m3\": 79100000.0,\n  \"scheduled_total_m3\": 79480358.484,\n  \"scheduled_blocks\": 10839,\n  \"feasible\": true\n}\n"
+        },
+        "diagnostics": [],
+        "id": "seed_official",
+        "node_type": "run_script",
+        "outputs": {
+          "script_result": "base_case_seed"
+        },
+        "provider": "femic.run_script",
+        "provider_id": "femic",
+        "status": "success"
+      }
+    ],
+    "run_namespace": "tsa38_generic_check",
+    "status": "success",
+    "workflow_id": "tsa_model_build"
+  },
+  "run_namespace": "tsa38_generic_check",
+  "source": {
+    "path": "fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml",
+    "type": "workflow"
+  },
+  "status": "success",
+  "summary": {
+    "artifact_count": 0,
+    "diagnostic_count": 0,
+    "error_count": 0,
+    "failed_count": 0,
+    "node_count": 5,
+    "nodes": [
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "build_full",
+        "node_type": "run_command",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "apply_faib_thlb",
+        "node_type": "run_script",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "build_official",
+        "node_type": "run_command",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "validate_official",
+        "node_type": "run_command",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      },
+      {
+        "artifact_count": 0,
+        "artifacts": {},
+        "diagnostic_count": 0,
+        "error_count": 0,
+        "id": "seed_official",
+        "node_type": "run_script",
+        "provider_id": "femic",
+        "status": "success",
+        "warning_count": 0
+      }
+    ],
+    "run_namespace": "tsa38_generic_check",
+    "skipped_count": 0,
+    "status": "success",
+    "succeeded_count": 5,
+    "warning_count": 0,
+    "workflow_id": "tsa_model_build"
+  },
+  "workdir": "/srv/shared-data/gep/ws4",
+  "workflow_id": "tsa_model_build"
+}

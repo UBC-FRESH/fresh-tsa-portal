@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -11,10 +12,16 @@ ROOT = Path("/srv/shared-data/gep/ws4")
 PORTAL = ROOT / "fresh-tsa-portal"
 PY = "/home/gep/.venv/bin/python"
 
-TSAS = [
+DEFAULT_TSAS = [
     "02", "04", "09", "11", "13", "14", "22", "23", "26",
     "29", "30", "31", "40", "41", "44", "45", "48",
 ]
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--tsas", nargs="*", default=DEFAULT_TSAS)
+parser.add_argument("--results", type=Path, default=Path("/tmp/tsa_official_fixed_results.json"))
+args = parser.parse_args()
+TSAS = [str(value).zfill(2) for value in args.tsas]
 
 results: list[dict[str, object]] = []
 for tsa in TSAS:
@@ -75,4 +82,4 @@ for tsa in TSAS:
     )
     print(json.dumps(results[-1]), flush=True)
 
-Path("/tmp/tsa_official_fixed_results.json").write_text(json.dumps(results, indent=2) + "\n")
+args.results.write_text(json.dumps(results, indent=2) + "\n")
