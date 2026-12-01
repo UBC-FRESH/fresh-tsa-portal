@@ -142,6 +142,7 @@ def main() -> int:
             ["ws4", "validate", "--dataset", str(dst)],
             capture_output=True,
             text=True,
+            check=False,
         )
         (provenance_dir / "dataset_validation.txt").write_text(
             proc.stdout + proc.stderr, encoding="utf-8"

@@ -64,7 +64,7 @@ for tsa in TSAS:
     ]
     ok = True
     for command in commands:
-        proc = subprocess.run(command, capture_output=True, text=True)
+        proc = subprocess.run(command, capture_output=True, text=True, check=False)
         logs.append(f"$ {' '.join(command)}\n{proc.stdout[-800:]}{proc.stderr[-800:]}")
         if proc.returncode != 0:
             ok = False

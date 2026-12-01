@@ -18,15 +18,14 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 
 - Catalog: **37/37** current TSAs.
 - Province AAC represented: **44,372,144 m³/yr**.
-- Model instances: **37/37** WS4 + FHOPS builds.
-- Full WS4: **37/37** — every TSA in the catalog.
-- Consistent DataLad bundle: **37/37** full instances, **37/37** with Proxy THLB.
-- Original archive instances: **preserved** in `instances/` for TSA 08, 16, 24, 27, 29, 40, 41, 46, 47, 48.
-- Even-flow optimized schedules: **37/37**; 6 are capped at the 70% inventory floor and TSA 26 is the only robust cap at the 50% floor.
-- Screening WS4: **0/37**.
-- Portal: FastAPI app with a province map, searchable catalog, and per-TSA pages.
-- Routes: `/`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/qa`, `/docs`.
-- Maturity: full public-data builds, Proxy THLB on all consistent instances, and even-flow schedules with a published calibration audit. Not a spatial optimization or an operational plan. Do not use for AAC decisions, operational planning, or carbon claims.
+- **BC-scale v1 validation: 35/35 non-screening TSAs validated, 0 review, 2 GBR screening-only.**
+- Provenance gate: **passes** (`make check-provenance` exits 0).
+- Validated AAC total: **42,738,644 m³/yr**; validated AFLB **41,797,007 ha**; THLB **18,441,507 ha**.
+- Base-case harvest (200 years): **9.296B m³**, mean **46.48M m³/yr**.
+- Release bundle: `releases/bc-scale-v1/` with pinned instances, provincial rollup and `SHA256SUMS`.
+- Portal: FastAPI app with a province map, searchable catalog, per-TSA pages and a release page.
+- Routes: `/`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
+- Maturity: validated 200-year base-case reproductions on published TSR landbases. Not AAC determinations, operational plans, or carbon claims.
 
 ## Requirements
 

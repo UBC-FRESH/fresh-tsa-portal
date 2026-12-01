@@ -287,6 +287,31 @@ def api_calibration() -> JSONResponse:
     return JSONResponse(_load_calibration())
 
 
+def _load_release() -> dict[str, Any]:
+    path = ROOT / "releases" / "bc-scale-v1"
+    manifest_path = path / "release_manifest.json"
+    summary_path = path / "provincial_summary.json"
+    if not manifest_path.is_file() or not summary_path.is_file():
+        return {"available": False, "manifest": None, "summary": None}
+    return {
+        "available": True,
+        "manifest": json.loads(manifest_path.read_text(encoding="utf-8")),
+        "summary": json.loads(summary_path.read_text(encoding="utf-8")),
+    }
+
+
+@app.get("/release", response_class=HTMLResponse)
+def release(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request, "release.html", {"request": request, "release": _load_release()}
+    )
+
+
+@app.get("/api/release")
+def api_release() -> JSONResponse:
+    return JSONResponse(_load_release())
+
+
 @app.get("/api/catalog")
 def api_catalog() -> JSONResponse:
     return JSONResponse({"catalog": _load_catalog(), "rows": _catalog_rows()})

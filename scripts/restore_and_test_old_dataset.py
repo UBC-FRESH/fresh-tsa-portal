@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -29,6 +28,7 @@ def main() -> int:
         ["git", "archive", COMMIT, f"{slug}/ws4/build/compiled-reconstructed"],
         cwd=REPO,
         capture_output=True,
+        check=False,
     )
     if archive.returncode != 0:
         print("archive failed", archive.stderr.decode()[-300:])
@@ -39,14 +39,14 @@ def main() -> int:
     for path in dataset.glob("*.parquet"):
         if path.stat().st_size < 200:
             key = path.read_text(encoding="utf-8").strip().rsplit("/", 1)[-1]
-            subprocess.run(["git", "annex", "get", f"--key={key}"], cwd=REPO, capture_output=True)
+            subprocess.run(["git", "annex", "get", f"--key={key}"], cwd=REPO, capture_output=True, check=False)
             objects = list((REPO / ".git/annex/objects").glob(f"*/*/{key}/{key}"))
             if objects:
                 shutil.copy2(objects[0], path)
             else:
                 print("missing annex key", key)
     validate = subprocess.run(
-        ["ws4", "validate", "--dataset", str(dataset)], capture_output=True, text=True
+        ["ws4", "validate", "--dataset", str(dataset)], capture_output=True, text=True, check=False
     )
     print(validate.stdout.strip())
     seed = subprocess.run(
@@ -61,6 +61,7 @@ def main() -> int:
         ],
         capture_output=True,
         text=True,
+        check=False,
     )
     print(seed.stdout[-600:])
     if seed.returncode != 0:

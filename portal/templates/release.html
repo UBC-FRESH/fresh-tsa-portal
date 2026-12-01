@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}BC-scale v1 release · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Release</p>
+  <h1>BC-scale v1.<br><em>35 validated TSA base cases.</em></h1>
+  {% if release.available %}
+  <p class="lede">
+    Generated {{ release.manifest.generated_utc }}. The provenance gate passed with
+    {{ release.manifest.gate.validated }} validated, {{ release.manifest.gate.review }} review
+    and {{ release.manifest.gate.screening_only }} screening-only instances.
+  </p>
+  {% else %}
+  <p class="lede">No release bundle is present in this checkout.</p>
+  {% endif %}
+</section>
+
+{% if release.available %}
+<section class="stats" aria-label="Release totals">
+  <div><strong>{{ release.summary.tsa_count }}</strong><span>validated TSAs</span></div>
+  <div><strong>{{ "{:,.0f}".format(release.summary.aac_total_m3_per_year) }}</strong><span>total AAC m³/yr</span></div>
+  <div><strong>{{ "{:,.0f}".format(release.summary.aflb_total_ha) }}</strong><span>AFLB ha</span></div>
+  <div><strong>{{ "{:,.0f}".format(release.summary.thlb_total_ha) }}</strong><span>THLB ha</span></div>
+  <div><strong>{{ "{:,.0f}".format(release.summary.base_case_mean_m3_per_year) }}</strong><span>base-case m³/yr</span></div>
+  <div><strong>{{ "{:,.1f}".format(release.summary.initial_managed_stock_m3 / 1e6) }}M</strong><span>initial managed m³</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Provincial rollup</p>
+      <h2>Validated instances</h2>
+    </div>
+    <span class="muted"><a href="/api/release">JSON</a></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>TSA</th><th>Blocks</th><th>AFLB ha</th><th>THLB ha</th>
+          <th>200-year harvest m³</th><th>Initial stock m³</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in release.manifest.instances %}
+        <tr>
+          <td><a href="/tsa/{{ row.slug }}">{{ row.tsa_code }} {{ row.tsa_name }}</a></td>
+          <td>{{ "{:,}".format(row.blocks) }}</td>
+          <td>{{ "{:,.0f}".format(row.aflb_ha) }}</td>
+          <td>{{ "{:,.0f}".format(row.thlb_ha) }}</td>
+          <td>{{ "{:,.0f}".format(row.base_case_scheduled_m3) }}</td>
+          <td>{% if row.initial_managed_stock_m3 %}{{ "{:,.0f}".format(row.initial_managed_stock_m3) }}{% else %}—{% endif %}</td>
+          <td>{% if row.feasible %}<span class="ok">feasible</span>{% else %}<span class="flag">infeasible</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Verification</p>
+      <h2>Release checks</h2>
+    </div>
+  </div>
+  <ul>
+    <li>Gate: {{ "passed" if release.manifest.gate.passed else "failed" }} (exit {{ release.manifest.gate.exit_code }})</li>
+    <li>Portal commit: <code>{{ release.manifest.portal_git_commit or "unknown" }}</code></li>
+    <li>Instances commit: <code>{{ release.manifest.instances_git_commit or "unknown" }}</code></li>
+    <li>Problems recorded: {{ release.manifest.problems|length }}</li>
+    <li><code>python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1</code></li>
+  </ul>
+</section>
+
+<section class="limits">
+  <strong>Limits</strong>
+  <ul>
+    <li>These are 200-year base-case reproductions, not AAC determinations.</li>
+    <li>TSA 46 and 47 are Great Bear Rainforest screening models outside the TSR gate.</li>
+    <li>Ending stock is simulated from each base-case schedule; it is not yet a binding TSR stock floor for every TSA.</li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -2,7 +2,7 @@ SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
 
-.PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance clean
+.PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance release release-check ci clean
 
 all: catalog instances
 
@@ -44,6 +44,14 @@ provenance:
 
 check-provenance:
 	$(PYTHON) scripts/audit_instance_provenance.py --check
+
+release:
+	$(PYTHON) scripts/build_bc_scale_release.py --version bc-scale-v1
+
+release-check:
+	$(PYTHON) scripts/verify_bc_scale_release.py --release releases/bc-scale-v1
+
+ci: test check-provenance release-check
 
 clean:
 	rm -rf instances/tsa-* instances/manifest.json

@@ -70,20 +70,28 @@ def test_instance_page_and_geojson() -> None:
     assert fragments.json()["type"] == "FeatureCollection"
 
 
-def test_quarantined_instance_page_hides_model_metrics() -> None:
+def test_validated_instance_page_shows_model_metrics() -> None:
     client = TestClient(app)
     page = client.get("/tsa/tsa-24")
     assert page.status_code == 200
-    assert "Provenance status" in page.text
-    assert "WS4 full model" not in page.text
-    assert "WS4 blocks" not in page.text
-    assert "Executed volume at target" not in page.text
+    assert "WS4 blocks" in page.text
+    assert "Provenance quarantine" not in page.text
 
 
-def test_quarantined_model_endpoint_is_404() -> None:
+def test_validated_model_endpoint_is_200() -> None:
     client = TestClient(app)
-    assert client.get("/tsa/tsa-07/model/").status_code == 404
+    assert client.get("/tsa/tsa-07/model/").status_code == 200
     assert client.get("/provenance").status_code == 200
+
+
+def test_release_page_renders() -> None:
+    release = Path(__file__).resolve().parents[1] / "releases" / "bc-scale-v1" / "release_manifest.json"
+    if not release.is_file():
+        pytest.skip("bc-scale-v1 release bundle is not built")
+    client = TestClient(app)
+    page = client.get("/release")
+    assert page.status_code == 200
+    assert "BC-scale v1" in page.text
 
 
 def test_instance_file_download() -> None:
