@@ -6,6 +6,12 @@ VRI stand universe to the FAIB AFLB footprint, then splits each stand into
 managed/THLB and unmanaged/NTHLB area using the layer's ``thlb_area_ha`` and
 ``aflb_ha`` fields. Totals are calibrated to the published AFLB/THLB targets.
 
+The output carries one managed row and one unmanaged row per stand. Because
+``ws4 build`` applies ``RETENTION`` to every fragment, the managed row is
+written with ``RETENTION = 0`` and the unmanaged row with ``RETENTION = 1``.
+Writing the stand-level NTHLB share on both rows would apply retention twice
+and move that share of the THLB into NTHLB.
+
 The output is a tabular Parquet fragment inventory that ``ws4 build`` consumes
 directly. No shapefile rewrite is required.
 """
@@ -121,14 +127,20 @@ def _split(
         out=np.zeros_like(managed_area),
         where=base["AREA_HA_TOTAL"] > 0,
     )
-    base["RETENTION"] = 1.0 - base["THLB_FRAC"]
 
+    # ``ws4 build`` interprets RETENTION on every fragment as the share of that
+    # fragment's AREA_HA that becomes unmanaged. The managed and unmanaged rows
+    # here are already split, so the managed row must have RETENTION 0 and the
+    # unmanaged row RETENTION 1. Writing 1 - THLB_FRAC on both rows would apply
+    # the retention a second time and move that share of the THLB to NTHLB.
     managed = base.copy()
     managed["AREA_HA"] = managed_area
     managed["IFM"] = "managed"
+    managed["RETENTION"] = 0.0
     unmanaged = base.copy()
     unmanaged["AREA_HA"] = unmanaged_area
     unmanaged["IFM"] = "unmanaged"
+    unmanaged["RETENTION"] = 1.0
     managed = managed[managed["AREA_HA"] >= MIN_AREA_HA]
     unmanaged = unmanaged[unmanaged["AREA_HA"] >= MIN_AREA_HA]
     result = pd.concat([managed, unmanaged], ignore_index=True)
