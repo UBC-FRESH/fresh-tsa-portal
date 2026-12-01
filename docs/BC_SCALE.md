@@ -1,12 +1,12 @@
 # BC-scale TSA model status
 
-> **BTC rebuild: 24 of 28 young builds on the combined workflow.** The
+> **BTC rebuild: 25 of 28 young builds on the combined workflow.** The
 > v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
-> now BTC-based: 24 `btc_young_au` on the block-level official universe with
+> now BTC-based: 25 `btc_young_au` on the block-level official universe with
 > the corrected BEC/species/SI young AU, 4 BTC on calibrated landbases, 1 BTC
 > natural + TSR existing-managed (TSA 27), and 1 BTC managed/natural (TSA 08;
-> all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). Four young builds (TSA 22,
-> 23, 24, 26) remain `btc_young_nearest` because their official block universe
+> all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). Three young builds (TSA 22,
+> 23, 26) remain `btc_young_nearest` because their official block universe
 > does not reconcile with the instance landbase; they are explicitly blocked.
 > On the corrected area-split curves 6 meet their base case (TSA 02, 04, 25,
 > 30, 38, 43) and 28 are infeasible. Only TSA 07 is `validated`; all BTC

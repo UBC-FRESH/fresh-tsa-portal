@@ -83,11 +83,11 @@ def main() -> int:
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "
         "the TSR/VDYP bundle (TSA 08). The landbase is calibrated.",
-        "- `btc_young_nearest`: TSA 22, 23, 26 and 24 remain on the earlier "
-        "nearest-AU dataset. For TSA 22/23/26 the official block universe's "
-        "retention does not reconcile with the instance landbase (the combined "
-        "build is 100% young), so it was not promoted. TSA 24 is pending its "
-        "spatial grid universe. These four are explicitly blocked, not validated.",
+        "- `btc_young_nearest`: TSA 22, 23 and 26 remain on the earlier "
+        "nearest-AU dataset. The official block universe's retention does not "
+        "reconcile with the instance landbase (the combined build is 100% young), "
+        "so it was not promoted. TSA 24 is now `btc_young_au` on its spatial grid "
+        "universe. These three are explicitly blocked, not validated.",
         "- The gate still reports 1 validated (TSA 07), 34 review and 2 "
         "screening-only; BTC rebuilds are review, not validated.",
     ]

@@ -25,7 +25,7 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 | 20 | Morice | btc_young_au | 373.2 | 294.7 | False | 34.88 |
 | 22 | Okanagan | btc_young_nearest | 497.0 | 359.9 | False | 25.99 |
 | 23 | 100 Mile House | btc_young_nearest | 281.6 | 210.6 | False | 27.36 |
-| 24 | Prince George | btc_young_nearest | 1,759.5 | 1,366.2 | False | 27.18 |
+| 24 | Prince George | btc_young_au | 1,759.5 | 1,301.3 | False | 34.28 |
 | 25 | Haida Gwaii | btc_calibrated | 96.1 | 96.1 | True | 6.76 |
 | 26 | Quesnel | btc_young_nearest | 403.2 | 301.8 | False | 36.73 |
 | 27 | Revelstoke | btc_existing_managed | 42.4 | 34.6 | False | 18.31 |
@@ -47,5 +47,5 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 - `btc_calibrated`: BTC curves on the calibrated/partial official landbase (TSA 12, 15, 25, 43).
 - `btc_existing_managed`: BTC natural curves plus the TSR existing-managed 500-series AUs (TSA 27).
 - `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use the TSR/VDYP bundle (TSA 08). The landbase is calibrated.
-- `btc_young_nearest`: TSA 22, 23, 26 and 24 remain on the earlier nearest-AU dataset. For TSA 22/23/26 the official block universe's retention does not reconcile with the instance landbase (the combined build is 100% young), so it was not promoted. TSA 24 is pending its spatial grid universe. These four are explicitly blocked, not validated.
+- `btc_young_nearest`: TSA 22, 23 and 26 remain on the earlier nearest-AU dataset. The official block universe's retention does not reconcile with the instance landbase (the combined build is 100% young), so it was not promoted. TSA 24 is now `btc_young_au` on its spatial grid universe. These three are explicitly blocked, not validated.
 - The gate still reports 1 validated (TSA 07), 34 review and 2 screening-only; BTC rebuilds are review, not validated.
