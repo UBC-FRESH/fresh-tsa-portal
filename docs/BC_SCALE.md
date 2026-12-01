@@ -166,3 +166,24 @@ batch 6   TSA 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
 
 TSA 04 is validated; TSA 15 is a feasible review model. The gate is at 32
 unvalidated.
+
+## Official-overlay calibration results
+
+The official FAIB overlay is the binding calibration test. Results so far:
+
+```text
+TSA 02   official overlay feasible   145.47M / 145.44M   validated
+TSA 04   official overlay feasible    33.26M /  33.12M   validated
+TSA 01   official overlay            93.5M  / 125.56M   review
+TSA 03   official overlay           112.1M  / 163.05M   review
+TSA 05   official overlay           158.9M  / 164.94M   review
+TSA 09   official overlay            71.6M  /  89.43M   review
+TSA 14   official overlay           131.9M  / 157.75M   review
+TSA 15   official overlay            42.1M  /  97.74M   review
+TSA 17   official overlay            44.4M  /  68.35M   review
+```
+
+The proxy-landbase builds that pass their AAC targets are not automatically
+valid: the official THLB removes large areas, and most TSA base cases are not
+sustainable on the official layer with the current yield curves. TSA 02 and 04
+are the two cases where the official overlay preserves the base case.
