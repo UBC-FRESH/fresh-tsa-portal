@@ -7,15 +7,15 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **15**
+- Documented curve-source manifests: **20**
 - Base cases validated: **4**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 8 |
-| `review` | 20 |
+| `blocked` | 7 |
+| `review` | 21 |
 | `screening` | 2 |
 | `synthetic` | 3 |
 | `validated` | 4 |
@@ -24,8 +24,8 @@ Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 20 |
-| `review` | 11 |
+| `blocked_unprovenanced_curves` | 15 |
+| `review` | 16 |
 | `screening_only` | 2 |
 | `validated` | 4 |
 
@@ -52,15 +52,15 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-09 | Invermere | 58055 | 579740.0 | 2518.1 | 1 | raw_vri_stands | review | documented | review |
 | tsa-10 | Kalum | 45100 | 580845.1 | 331.2 | 0 | raw_vri_stands | review | documented | review |
 | tsa-11 | Kamloops | 297582 | 1602327.9 | 4991.1 | 50 | raw_vri_stands | validated | documented | validated |
-| tsa-12 | Kispiox | 61321 | 762961.0 | 1482.7 | 2 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-12 | Kispiox | 38961 | 769623.4 | 2110.3 | 3 | raw_vri_stands | review | documented | review |
 | tsa-13 | Kootenay Lake | 65532 | 768769.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
 | tsa-14 | Lakes | 106043 | 828630.8 | 5524.2 | 1 | raw_vri_stands | review | documented | review |
 | tsa-15 | Lillooet | 78778 | 546496.0 | 444.9 | 0 | raw_vri_stands | review | documented | review |
-| tsa-16 | Mackenzie | 436845 | 3312997.0 | 4053.6 | 18 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-16 | Mackenzie | 234774 | 2807261.2 | 4053.5 | 18 | raw_vri_stands | review | documented | review |
 | tsa-17 | Robson Valley | 36584 | 528402.8 | 759.0 | 0 | raw_vri_stands | review | documented | review |
-| tsa-18 | Merritt | 120881 | 805857.0 | 532.3 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-18 | Merritt | 76910 | 681453.4 | 552.1 | 0 | raw_vri_stands | review | documented | review |
 | tsa-20 | Morice | 68812 | 826286.3 | 581.1 | 0 | raw_vri_stands | review | documented | review |
-| tsa-22 | Okanagan | 433856 | 1505437.0 | 896.9 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-22 | Okanagan | 186453 | 1491142.3 | 483.6 | 0 | raw_vri_stands | review | documented | review |
 | tsa-23 | 100 Mile House | 186383 | 839789.0 | 9552.1 | 6 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-24 | Prince George | 294873 | 4762224.0 | 25.0 | 0 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
 | tsa-25 | Haida Gwaii | 425714 | 286964.0 | 1080.8 | 1 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
@@ -68,7 +68,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-27 | Revelstoke | 11880 | 216217.0 | 15401.5 | 30 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-29 | Williams Lake | 796532 | 3098168.0 | 2482.4 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-30 | Fraser | 103860 | 816847.0 | 2097.1 | 1 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-31 | Soo | 26911 | 266646.0 | 14953.2 | 24 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-31 | Soo | 41337 | 420818.3 | 935.6 | 0 | raw_vri_stands | review | documented | review |
 | tsa-38 | Arrowsmith | 186712 | 114940.0 | 1.0 | 0 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
 | tsa-39 | Sunshine Coast | 45773 | 425863.0 | 218.0 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-40 | Fort St. John | 557764 | 2757161.0 | 1221.1 | 1 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
