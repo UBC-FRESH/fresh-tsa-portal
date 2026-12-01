@@ -15,4 +15,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check scripts portal tests
       - run: python -m pytest -q
-      - run: python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1 --skip-instance-files
+      - run: python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.1 --skip-instance-files

@@ -9,10 +9,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "releases" / "bc-scale-v1"
+RELEASE = ROOT / "releases" / "bc-scale-v1.1"
 pytestmark = pytest.mark.skipif(
     not (RELEASE / "release_manifest.json").is_file(),
-    reason="bc-scale-v1 release bundle is not built in this checkout",
+    reason="bc-scale-v1.1 release bundle is not built in this checkout",
 )
 
 

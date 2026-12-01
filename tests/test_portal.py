@@ -85,9 +85,9 @@ def test_validated_model_endpoint_is_200() -> None:
 
 
 def test_release_page_renders() -> None:
-    release = Path(__file__).resolve().parents[1] / "releases" / "bc-scale-v1" / "release_manifest.json"
+    release = Path(__file__).resolve().parents[1] / "releases" / "bc-scale-v1.1" / "release_manifest.json"
     if not release.is_file():
-        pytest.skip("bc-scale-v1 release bundle is not built")
+        pytest.skip("bc-scale-v1.1 release bundle is not built")
     client = TestClient(app)
     page = client.get("/release")
     assert page.status_code == 200

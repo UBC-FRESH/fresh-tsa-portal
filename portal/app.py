@@ -288,7 +288,9 @@ def api_calibration() -> JSONResponse:
 
 
 def _load_release() -> dict[str, Any]:
-    path = ROOT / "releases" / "bc-scale-v1"
+    path = ROOT / "releases" / "bc-scale-v1.1"
+    if not (path / "release_manifest.json").is_file():
+        path = ROOT / "releases" / "bc-scale-v1"
     manifest_path = path / "release_manifest.json"
     summary_path = path / "provincial_summary.json"
     if not manifest_path.is_file() or not summary_path.is_file():

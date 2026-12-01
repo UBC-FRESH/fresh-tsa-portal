@@ -407,7 +407,7 @@ def write_readme(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="bc-scale-v1")
+    parser.add_argument("--version", default="bc-scale-v1.1")
     parser.add_argument("--instances", type=Path, default=DEFAULT_INSTANCES)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--skip-simulate", action="store_true")

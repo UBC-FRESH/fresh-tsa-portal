@@ -1,6 +1,7 @@
 SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
+RELEASE ?= bc-scale-v1.1
 
 .PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance release release-check ci clean
 
@@ -46,10 +47,10 @@ check-provenance:
 	$(PYTHON) scripts/audit_instance_provenance.py --check
 
 release:
-	$(PYTHON) scripts/build_bc_scale_release.py --version bc-scale-v1
+	$(PYTHON) scripts/build_bc_scale_release.py --version $(RELEASE)
 
 release-check:
-	$(PYTHON) scripts/verify_bc_scale_release.py --release releases/bc-scale-v1
+	$(PYTHON) scripts/verify_bc_scale_release.py --release releases/$(RELEASE)
 
 ci: test check-provenance release-check
 
