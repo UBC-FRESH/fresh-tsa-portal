@@ -127,3 +127,13 @@ The live table is `data/bc_scale_status.md`.
    to the future managed AUs after harvest, and rerun the base-case search.
 4. For the 32 checkpoint-missing TSAs, run the full VRI/VDYP/BTC/Patchworks/WS4
    rebuild using the latest TSR data package as the default vintage.
+
+## TSA 01 and batch pilot (latest)
+
+TSA 01 has 102 generated BTC curves integrated into
+`data/tsa01_btc_bundle` (51 existing + 51 future; 3,672 points; 0 fallbacks).
+The full VRI/VDYP build is running with the Xvfb display fix.
+
+A first batch pilot is rebuilding TSA 02, 03, 05 and 09 from the public VRI
+through FEMIC/VDYP/TIPSY-bridge/Patchworks/WS4. These pilot builds establish the
+checkpoints and landbase for the later official-THLB and BTC-curve replacement.
