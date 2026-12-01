@@ -137,26 +137,20 @@ scripts/rebuild_tsa07_existing_managed.sh
 
 ## Current results
 
+The pre-young-cohort dataset (`compiled-faib-thlb-em`) is useful as a control:
+
 ```text
 AFLB                    432,677 ha
 THLB                    141,530 ha
 WS4 blocks               62,983
-max block                 786.9 ha
 initial managed stock     28.82M m³   (TSR 26.50M)
 harvest volume/ha         ~400 m³/ha  (TSR 339)
 mean first-harvest age    ~153 years  (TSR ~100 after decade 7)
 ```
 
-A 10M-iteration `state-watch` run is the current base-case search:
-
-```text
-dataset   ws4/build/compiled-faib-thlb-em
-targets   targets/base_case.yaml
-run       ws4/runs/base_case_state_em_10m
-```
-
-The 300-second pilot reached a stable 4.92M m³/yr in periods 9-20, about 96% of
-the 5.13M target. The full 10M run is in progress.
+It cannot meet periods 3 and 6 because the VRI age 1-29 cohort is missing.
+The final dataset is the real young-cohort reconstruction
+(`compiled-faib-thlb-em-young`), described below.
 
 ## Remaining blocker: 2025 age structure
 
@@ -270,15 +264,85 @@ A diagnostic age calibration to the TSR Table 29 distribution was built
 between the 2009 TSR and the 2025 VRI has to be resolved before that
 calibration can be treated as provenance-valid. It is not promoted.
 
+### Real reconstruction: the missing age 1-29 cohort
+
+The missing young cohort was not actually absent from the VRI. It was dropped
+by the legacy checkpoint filter in `femic/src/femic/pipeline/vri.py`:
+
+```text
+normalize_and_filter_checkpoint2_records
+  PROJ_AGE_1 >= 30
+  BASAL_AREA >= 5
+  LIVE_STAND_VOLUME_125 >= 1
+```
+
+The FAIB overlay then scaled the remaining 107,941 ha of VRI-covered THLB by
+1.311 to reach 141,530 ha. That is why the prepared checkpoint had no stands
+younger than 30.
+
+`scripts/reconstruct_tsa07_young_thlb.py` reads the full 2025 VRI, keeps the
+productive conifer stands aged 1-29 inside the official FAIB THLB, assigns
+them to the seven existing-managed AUs by leading species, and appends them
+to the checkpoint:
+
+```text
+VRI age 1-29 polygons added   2,454
+THLB area added              23,529 ha
+age 1-5                       2,223 ha
+age 6-10                      3,915 ha
+age 11-15                     3,398 ha
+age 16-20                     4,949 ha
+age 21-25                     4,557 ha
+age 26-29                     4,488 ha
+```
+
+The FAIB THLB scaling factor falls from 1.311 to 1.082, and the residual
+THLB area with no VRI geometry falls from 33,589 ha to about 10,060 ha (7.1%).
+
+The reconstructed dataset is:
+
+```text
+dataset   ws4/build/compiled-faib-thlb-em-young
+blocks    67,528
+AFLB      432,677 ha
+THLB      141,530 ha
+initial managed stock       23.20M m³
+initial merchantable >=60   19.73M m³
+```
+
+The 2025 THLB age distribution is now:
+
+| Age range | THLB ha |
+|---|---:|
+| 0-20 | 15,925 |
+| 21-40 | 26,312 |
+| 41-60 | 23,294 |
+| 61-80 | 5,390 |
+| 80-100 | 17,039 |
+| 101-120 | 11,616 |
+| 121-140 | 6,804 |
+| 141-250 | 20,860 |
+| 251+ | 14,290 |
+
+Results on the real reconstructed data:
+
+```text
+greedy seed schedule     all 20 periods at 5.13M m³/yr, feasible
+even-flow state-watch    objective 0.0, penalty 0.0, all periods at 5.13M
+TSR ending-stock target  objective 0.0, period 19 stock 27.0M > 17.27M floor
+```
+
+The TSR ending-stock run is the strongest check: it meets both the flat
+5.13M m³/yr harvest and the Golden TSR Table 4 decade-20 stock floor.
+
 ## Decision
 
-The curve, OAF/genetic-gain, existing-managed, minimum-age and natural-yield
-fixes are validated and reproducible. The synthetic young-cohort diagnostic
-shows that these fixes are sufficient to sustain 5.13M m³/yr in every period
-once the missing 2025 young cohort is present.
+The curve, OAF/genetic-gain, existing-managed, minimum-age, natural-yield and
+young-cohort fixes are now validated on the 2025 VRI. The model reproduces the
+Golden TSA 5.13M m³/yr base case with the TSR ending-stock floor.
 
-TSA 07 remains quarantined for one reason: the 33,589 ha of official THLB with
-no VRI stand geometry has not been reconstructed from a documented source. The
-next step is to add that area from the harvest/opening records (or the FAIB
-THLB layer's non-VRI polygons) with real ages and species, then rerun the 10M
-search. The synthetic cohort is a diagnostic and must not be promoted.
+TSA 07 can move from `blocked_unprovenanced_curves` to provenance review. The
+remaining 10,060 ha of official THLB with no VRI geometry is a documented 7.1%
+calibration gap, not a curve or operability defect. Before promotion, update
+the provenance ledger with the young-cohort reconstruction and rerun
+`make check-provenance`.
