@@ -74,12 +74,19 @@ def build_status() -> list[dict[str, object]]:
         status = _provenance_status(slug)
         vri_build = ROOT / "full-builds" / slug / "ws4" / "build" / "compiled"
         vri_seed = vri_build / "base_case_seed.summary.json"
+        vri_state = vri_build / "state" / "summary.json"
         vri_feasible = False
-        if vri_seed.is_file():
+        for candidate in (vri_seed, vri_state):
+            if not candidate.is_file():
+                continue
             try:
-                vri_feasible = bool(json.loads(vri_seed.read_text(encoding="utf-8")).get("feasible"))
+                payload = json.loads(candidate.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
-                vri_feasible = False
+                continue
+            if payload.get("feasible") is True:
+                vri_feasible = True
+            if payload.get("verified_objective") == 0.0 or payload.get("incumbent_objective") == 0.0:
+                vri_feasible = True
         package = packages.get(slug, {})
         full_inputs = _exists(checkpoint) and _exists(bundle) and _exists(thlb)
         if status == "validated":

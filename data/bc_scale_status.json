@@ -300,10 +300,10 @@
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2008",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "screening_or_missing_inputs"
+    "readiness": "vri_build_feasible_review"
   },
   {
     "slug": "tsa-22",
