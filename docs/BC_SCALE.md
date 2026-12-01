@@ -1,28 +1,32 @@
 # BC-scale TSA model status
 
-> **BTC rebuild in progress.** The v1/v1.1 bridge releases are withdrawn.
-> 33 of the 34 non-TSA-07 instances have now been rebuilt on the BTC path:
-> 28 full-build BTC+young, 4 BTC on calibrated landbases, and 1 BTC natural +
-> TSR existing-managed. On the corrected curves 8 meet their base case and 25
-> are infeasible; the bridge had been inflating them. TSA 08 remains outside
-> the set because its available BTC input covers only 9 of 45 AUs. Only TSA 07
-> is `validated`; all BTC rebuilds are `review` until the young-cohort AU
-> assignment is TSR existing-managed. See `data/btc_rebuild_report.md`.
+> **BTC rebuild: 24 of 28 young builds on the combined workflow.** The
+> v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
+> now BTC-based: 24 `btc_young_au` on the block-level official universe with
+> the corrected BEC/species/SI young AU, 4 BTC on calibrated landbases, 1 BTC
+> natural + TSR existing-managed (TSA 27), and 1 BTC managed/natural (TSA 08;
+> all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). Four young builds (TSA 22,
+> 23, 24, 26) remain `btc_young_nearest` because their official block universe
+> does not reconcile with the instance landbase; they are explicitly blocked.
+> On the corrected area-split curves 6 meet their base case (TSA 02, 04, 25,
+> 30, 38, 43) and 28 are infeasible. Only TSA 07 is `validated`; all BTC
+> rebuilds are `review`. See `data/btc_rebuild_report.md`.
 
-Every TSA in the catalog now has a validated base case. `make check-provenance`
-passes with 35 validated instances and 0 review instances; the two Great Bear
-Rainforest instances (TSA 46/47) are screening-only and excluded from the gate.
+Only TSA 07 is validated. The other 34 full instances are `review`; the two
+Great Bear Rainforest instances (TSA 46/47) are screening-only and excluded
+from the gate. The gate intentionally fails until the review instances are
+TSR-faithful.
 
 ## Governance
 
 ```text
-PROVENANCE GATE: passed
-base_case_validated         35
-base_case_review             0
+PROVENANCE GATE: 34 instance(s) are not validated
+base_case_validated          1   TSA 07
+base_case_review            34
 screening_only               2   TSA 46, 47
 ```
 
-`make check-provenance` exits 0. A model is promoted to `validated` only when:
+A model is promoted to `validated` only when:
 
 1. the dataset passes `ws4 validate`;
 2. the published 200-year base-case profile is feasible;

@@ -26,6 +26,17 @@ INSTANCES = ROOT / "tsa-instances-consistent"
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--tier", default="btc_young_au")
+    parser.add_argument(
+        "--review-reason",
+        default=(
+            "BTC curves and the age 1-29 cohort are present; the young cohort is assigned "
+            "to the model universe's BEC/species/SI AU. The base is the block-level "
+            "official model universe, and the FAIB overlay encodes retention as a "
+            "managed/unmanaged area split. Base case feasibility is recorded, not "
+            "promoted to validated."
+        ),
+    )
     args = parser.parse_args(argv)
     report = json.loads(args.report.read_text(encoding="utf-8"))
     installed = []
@@ -45,6 +56,14 @@ def main(argv: list[str] | None = None) -> int:
         block_count = len(blocks)
         area = round(float(blocks["area_ha"].sum()), 1)
 
+        run_summary_path = INSTANCES / slug / "ws4/runs/base_case_btc/summary.json"
+        run_summary = (
+            json.loads(run_summary_path.read_text(encoding="utf-8"))
+            if run_summary_path.is_file()
+            else {}
+        )
+        scheduled_blocks = run_summary.get("scheduled_blocks")
+
         instance_path = INSTANCES / slug / "instance.json"
         instance = json.loads(instance_path.read_text(encoding="utf-8"))
         instance["model_status"] = "full"
@@ -56,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
             "summary": "ws4/runs/base_case_btc/summary.json",
             "schedule": "ws4/runs/base_case_btc/schedule.csv",
             "scheduled_volume_m3": row.get("scheduled_m3"),
-            "scheduled_blocks": None,
+            "scheduled_blocks": scheduled_blocks,
             "optimized": True,
         }
         instance["grid"] = {
@@ -73,13 +92,9 @@ def main(argv: list[str] | None = None) -> int:
 
         provenance_path = INSTANCES / slug / "provenance/instance_provenance.json"
         manifest = json.loads(provenance_path.read_text(encoding="utf-8"))
-        manifest["quality_tier"] = "btc_young_nearest"
+        manifest["quality_tier"] = args.tier
         manifest["base_case_status"] = "review"
-        manifest["review_reason"] = (
-            "BTC curves and the age 1-29 cohort are present, but the young cohort's AU "
-            "assignment is nearest-neighbour to the build AU, not the TSR existing-managed "
-            "500-series AU. Base case feasibility is recorded, not promoted to validated."
-        )
+        manifest["review_reason"] = args.review_reason
         manifest["build"] = {
             "dataset": "ws4/build/compiled-btc",
             "blocks": block_count,
@@ -90,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
             "target_m3": row.get("target_m3"),
             "scheduled_total_m3": row.get("scheduled_m3"),
             "simulated_total_m3": row.get("simulated_m3"),
+            "scheduled_blocks": scheduled_blocks,
             "feasible": row.get("feasible"),
             "min_period_ratio": row.get("min_ratio"),
             "max_period_ratio": row.get("max_ratio"),
@@ -100,7 +116,9 @@ def main(argv: list[str] | None = None) -> int:
             "young_pct": row.get("young_pct"),
         }
         manifest["residuals"] = [
-            "Young cohort AU assignment is nearest-neighbour, not the TSR 500-series existing-managed AU.",
+            "Young cohort AU assignment uses the model universe's BEC/species/SI AU, not a separate TSR existing-managed 500-series AU where the TSR defines one.",
+            "The FAIB overlay encodes retention as a managed/unmanaged area split, so track names show RETENTION(0)/1 rather than the continuous stand retention.",
+            "The base case is the seed schedule; the 200-year simulation was not rerun for the corrected young AU assignment.",
             "The base case is a minimum-only harvest profile; feasibility does not imply TSR-faithful yields.",
         ]
         provenance_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

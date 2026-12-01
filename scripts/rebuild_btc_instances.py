@@ -37,7 +37,7 @@ def run(command: list[str], cwd: Path, log: Path) -> int:
     return result.returncode
 
 
-def rebuild(slug: str) -> dict:
+def rebuild(slug: str, skip_simulate: bool = False) -> dict:
     code = slug.split("-")[1]
     root = BUILDS / slug
     data = root / "data"
@@ -45,8 +45,25 @@ def rebuild(slug: str) -> dict:
     if not btc.is_file():
         return {"slug": slug, "status": "missing_btc"}
     checkpoint = data / "vri_vclr1p_checkpoint7.feather"
+    for candidate in (
+        data / "vri_vclr1p_checkpoint7_young_au.feather",
+        data / "vri_vclr1p_checkpoint7_young.feather",
+    ):
+        if candidate.is_file():
+            checkpoint = candidate
+            break
     if not checkpoint.is_file():
         return {"slug": slug, "status": "missing_checkpoint7"}
+
+    official_candidates = [
+        ROOT / f"tsa{code}-tsr-instance/output/tsa{code}_model_universe_official.gpkg",
+        ROOT / f"tsa{code}-tsr-instance/output/tsa{code}_model_universe_spatial.gpkg",
+    ]
+    official = next((path for path in official_candidates if path.is_file()), None)
+    combined = data / "vri_combined_universe.feather"
+    export_checkpoint = combined if official is not None else checkpoint
+    ifm_source = "THLB_FACT" if official is not None else None
+    checkpoint_rel = export_checkpoint.relative_to(root)
     instance = json.loads((INSTANCES / slug / "instance.json").read_text(encoding="utf-8"))
     land = instance.get("reconstructed_land_base", {})
     aflb = float(land.get("aflb_ha") or 0)
@@ -54,30 +71,48 @@ def rebuild(slug: str) -> dict:
     if not aflb or not thlb:
         return {"slug": slug, "status": "missing_landbase_targets"}
 
-    steps: list[tuple[str, list[str], Path]] = [
-        (
-            "integrate",
-            [PY, str(PORTAL / "scripts" / "integrate_btc_bundle.py"),
-             "--instance-root", str(root), "--btc-output", str(btc)],
-            Path(f"/tmp/btc_rebuild_{slug}_integrate.log"),
-        ),
-        (
-            "export",
-            [PY, "-m", "femic", "export", "patchworks", "--instance-root", ".",
-             "--tsa", code, "--bundle-dir", "data/model_input_bundle_btc",
-             "--checkpoint", "data/vri_vclr1p_checkpoint7_young.feather"
-             if (data / "vri_vclr1p_checkpoint7_young.feather").is_file()
-             else "data/vri_vclr1p_checkpoint7.feather",
-             "--output-dir", "output/patchworks_btc",
-             "--ifm-mode", "legacy_binary", "--ifm-threshold", "-1"],
-            Path(f"/tmp/btc_rebuild_{slug}_export.log"),
-        ),
+    steps: list[tuple[str, list[str], Path]] = []
+    if official is not None:
+        steps.append(
+            (
+                "combine",
+                [PY, str(PORTAL / "scripts" / "build_combined_universe.py"),
+                 "--universe", str(official),
+                 "--young-checkpoint", str(checkpoint),
+                 "--au-table", str(INSTANCES / slug / "provenance/model_input_bundle/au_table.csv"),
+                 "--tsa-code", code, "--out", str(combined)],
+                Path(f"/tmp/btc_rebuild_{slug}_combine.log"),
+            )
+        )
+    steps.extend(
+        [
+            (
+                "integrate",
+                [PY, str(PORTAL / "scripts" / "integrate_btc_bundle.py"),
+                 "--instance-root", str(root), "--btc-output", str(btc)],
+                Path(f"/tmp/btc_rebuild_{slug}_integrate.log"),
+            ),
+            (
+                "export",
+                [PY, "-m", "femic", "export", "patchworks", "--instance-root", ".",
+                 "--tsa", code, "--bundle-dir", "data/model_input_bundle_btc",
+                 "--checkpoint", str(checkpoint_rel),
+                 "--output-dir", "output/patchworks_btc"]
+                + (["--ifm-source-col", ifm_source] if ifm_source else []),
+                Path(f"/tmp/btc_rebuild_{slug}_export.log"),
+            ),
+        ]
+    )
+    steps.extend(
+        [
         (
             "faib",
             [PY, str(PORTAL / "scripts" / "apply_faib_thlb.py"), "--instance-root", ".",
              "--thlb", str(ROOT / "spatial-thlb" / f"tsa{code}" / f"tsa{code}_thlb.gdb"),
              "--thlb-layer", f"tsa{code}_thlb",
-             "--fragments", "output/patchworks_btc/fragments/fragments.shp",
+             "--fragments",
+             str(combined.relative_to(root)) if official is not None
+             else "output/patchworks_btc/fragments/fragments.shp",
              "--out", "output/patchworks_btc/fragments/fragments_faib_thlb.parquet",
              "--target-aflb-ha", str(aflb), "--target-thlb-ha", str(thlb)],
             Path(f"/tmp/btc_rebuild_{slug}_faib.log"),
@@ -94,7 +129,8 @@ def rebuild(slug: str) -> dict:
             ["ws4", "validate", "--dataset", "ws4/build/compiled_btc"],
             Path(f"/tmp/btc_rebuild_{slug}_validate.log"),
         ),
-    ]
+        ]
+    )
     for name, command, log in steps:
         if run(command, root, log) != 0:
             return {"slug": slug, "status": f"failed_{name}", "log": str(log)}
@@ -114,24 +150,34 @@ def rebuild(slug: str) -> dict:
     ) != 0:
         return {"slug": slug, "status": "failed_seed"}
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    sim_dir = run_dir / "simulation"
-    if run(
-        ["ws4", "simulate", "--dataset", str(root / "ws4/build/compiled_btc"),
-         "--schedule", str(schedule), "--years", "200", "--out", str(sim_dir)],
-        ROOT,
-        Path(f"/tmp/btc_rebuild_{slug}_simulate.log"),
-    ) != 0:
-        return {"slug": slug, "status": "failed_simulate"}
+    if skip_simulate:
+        realized = [float(value) for value in summary.get("achieved_m3_per_year", [])]
+        targets = [float(value) for value in summary.get("target_m3_per_year", [])]
+        ratios = [
+            realized[index] / targets[index] if targets[index] else 0
+            for index in range(min(len(realized), len(targets)))
+        ]
+        simulated_m3 = round(float(summary["scheduled_total_m3"]), 3)
+    else:
+        sim_dir = run_dir / "simulation"
+        if run(
+            ["ws4", "simulate", "--dataset", str(root / "ws4/build/compiled_btc"),
+             "--schedule", str(schedule), "--years", "200", "--out", str(sim_dir)],
+            ROOT,
+            Path(f"/tmp/btc_rebuild_{slug}_simulate.log"),
+        ) != 0:
+            return {"slug": slug, "status": "failed_simulate"}
 
-    values = pd.read_csv(sim_dir / "account_values.csv")
-    harvest = (
-        values[values["account"] == "product.HarvestedVolume.managed.Total.CC"]
-        .groupby("offset")["value"].sum().sort_index()
-    )
-    period = harvest.groupby(harvest.index // 10).sum()
-    targets = summary["target_m3_per_year"]
-    realized = [float(period.get(index, 0.0)) / 10 for index in range(len(targets))]
-    ratios = [realized[i] / targets[i] if targets[i] else 0 for i in range(len(targets))]
+        values = pd.read_csv(sim_dir / "account_values.csv")
+        harvest = (
+            values[values["account"] == "product.HarvestedVolume.managed.Total.CC"]
+            .groupby("offset")["value"].sum().sort_index()
+        )
+        period = harvest.groupby(harvest.index // 10).sum()
+        targets = summary["target_m3_per_year"]
+        realized = [float(period.get(index, 0.0)) / 10 for index in range(len(targets))]
+        ratios = [realized[i] / targets[i] if targets[i] else 0 for i in range(len(targets))]
+        simulated_m3 = round(float(period.sum()), 3)
     blocks = pd.read_parquet(root / "ws4/build/compiled_btc/blocks.parquet")
     tracks = pd.read_parquet(root / "ws4/build/compiled_btc/tracks.parquet")
     managed = set(tracks[tracks["name"].str.contains("IFM(managed)", regex=False)]["track_id"].astype(int))
@@ -142,7 +188,7 @@ def rebuild(slug: str) -> dict:
         "status": "ok",
         "target_m3": summary["profile_total_m3"],
         "scheduled_m3": summary["scheduled_total_m3"],
-        "simulated_m3": round(float(period.sum()), 3),
+        "simulated_m3": simulated_m3,
         "feasible": summary["feasible"],
         "min_ratio": round(min(ratios), 4),
         "max_ratio": round(max(ratios), 4),
@@ -157,6 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tsas", nargs="*", default=None)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--skip-simulate", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("/tmp/btc_rebuild_report.json"))
     args = parser.parse_args(argv)
     report = json.loads(Path("/tmp/btc_batch_report.json").read_text(encoding="utf-8"))
@@ -166,7 +213,9 @@ def main(argv: list[str] | None = None) -> int:
         if row.get("status") == "ok" and (not args.tsas or row["slug"].split("-")[1] in args.tsas)
     ]
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        results = list(pool.map(rebuild, slugs))
+        results = list(
+            pool.map(lambda slug: rebuild(slug, skip_simulate=args.skip_simulate), slugs)
+        )
     args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     print(pd.DataFrame(results).to_string(index=False))
     print(json.dumps({"counts": pd.Series([r["status"] for r in results]).value_counts().to_dict()}, indent=2))

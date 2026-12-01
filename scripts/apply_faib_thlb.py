@@ -32,6 +32,14 @@ from rasterio.transform import from_origin
 MIN_AREA_HA = 0.001
 
 
+def _clean_geometry(frame: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Drop empty/NaN geometries that make grid bounds non-finite."""
+    valid = frame.geometry.notna() & ~frame.geometry.is_empty
+    frame = frame.loc[valid].copy()
+    bounds = frame.geometry.bounds
+    return frame.loc[bounds.notna().all(axis=1)].copy()
+
+
 def _grid(fragments: gpd.GeoDataFrame, layer: gpd.GeoDataFrame, resolution: float):
     bounds = np.array([fragments.total_bounds, layer.total_bounds])
     minx = float(bounds[:, 0].min())
@@ -174,10 +182,18 @@ def main(argv: list[str] | None = None) -> int:
     fragments_path = args.fragments or (
         root / "output" / "patchworks" / "fragments" / "fragments.shp"
     )
-    fragments = gpd.read_file(fragments_path).to_crs("EPSG:3005")
+    if str(fragments_path).lower().endswith(".feather"):
+        fragments = gpd.read_feather(fragments_path)
+    else:
+        fragments = gpd.read_file(fragments_path)
+    fragments = fragments.to_crs("EPSG:3005")
     layers = gpd.list_layers(args.thlb)
     layer_name = args.thlb_layer or str(layers.iloc[0]["name"])
     layer = gpd.read_file(args.thlb, layer=layer_name).to_crs("EPSG:3005")
+    fragments = _clean_geometry(fragments)
+    layer = _clean_geometry(layer)
+    if fragments.empty:
+        raise SystemExit("FAIB fragments footprint is empty")
     if "aflb_ha" not in layer or "thlb_area_ha" not in layer:
         raise SystemExit("FAIB layer must contain aflb_ha and thlb_area_ha")
     layer["THLB_FACT"] = (
