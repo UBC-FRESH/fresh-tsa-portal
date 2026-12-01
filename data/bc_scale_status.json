@@ -225,17 +225,17 @@
     "tsa_code": "15",
     "tsa_name": "Lillooet",
     "aac_m3": 375000,
-    "provenance_status": "full",
+    "provenance_status": "review",
     "compiled_dataset": true,
-    "natural_total_fixed": true,
+    "natural_total_fixed": false,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
-    "vri_build": false,
-    "vri_seed_feasible": false,
+    "vri_build": true,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2021",
     "tsr_package_status": "parsed_text",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "vri_build_feasible_review"
   },
   {
     "slug": "tsa-16",
