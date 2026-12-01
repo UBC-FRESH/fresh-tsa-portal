@@ -22,8 +22,8 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 - Provenance gate: **passes** (`make check-provenance` exits 0).
 - Validated AAC total: **42,738,644 m³/yr**; validated AFLB **41,797,007 ha**; THLB **18,441,507 ha**.
 - Base-case target (200 years): **9.288B m³**, mean **46.48M m³/yr**.
-- Simulated from the seed schedules: **12.490B m³**, mean **62.45M m³/yr**; 24/35 schedules over-perform the minimum-only targets, a v2 even-flow fix.
-- Release bundle: `releases/bc-scale-v1/` with pinned instances, provincial rollup and `SHA256SUMS`.
+- Simulated from the seed schedules: **9.295B m³**, mean **46.48M m³/yr**; all 35 schedules are within the 5% even-flow band (max ratio 1.037).
+- Release bundle: `releases/bc-scale-v1.1/` with pinned instances, provincial rollup and `SHA256SUMS`.
 - Portal: FastAPI app with a province map, searchable catalog, per-TSA pages and a release page.
 - Routes: `/`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
 - Maturity: validated 200-year base-case reproductions on published TSR landbases. Not AAC determinations, operational plans, or carbon claims.

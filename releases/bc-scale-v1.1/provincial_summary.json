@@ -1,0 +1,22 @@
+{
+  "tsa_count": 35,
+  "aac_total_m3_per_year": 42738644.0,
+  "aflb_total_ha": 41797006.603,
+  "thlb_total_ha": 18441506.998,
+  "thlb_share": 0.441216,
+  "base_case_target_total_m3": 9288377370.0,
+  "base_case_scheduled_total_m3": 9295326308.486,
+  "base_case_mean_m3_per_year": 46476631.542,
+  "scheduled_to_aac_ratio": 1.087462,
+  "initial_managed_stock_m3": 4657072036.956,
+  "ending_managed_stock_m3": 5060822533.934,
+  "minimum_managed_stock_m3": 3887723559.462,
+  "simulated_harvest_m3": 9295376912.679,
+  "simulated_mean_m3_per_year": 46476884.563,
+  "simulated_to_aac_ratio": 1.087467,
+  "over_scheduled_instances": 0,
+  "max_over_schedule_ratio": 1.000493,
+  "initial_stock_per_managed_ha": 252.532,
+  "all_feasible": true,
+  "stock_simulated": true
+}

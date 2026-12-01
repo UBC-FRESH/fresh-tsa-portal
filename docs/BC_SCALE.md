@@ -25,20 +25,21 @@ The two screening instances are the Great Bear Rainforest North/South models.
 Their benchmark is the GBR Order (550,032 ha managed forest, 2,500,000 m3/yr
 cap), not a TSR base case, so they are reported but not gated.
 
-## BC-scale v1 release
+## BC-scale v1.1 release
 
 ```text
-bundle          releases/bc-scale-v1
-portal commit   c50f926
-instances      5758651
+bundle          releases/bc-scale-v1.1
+instances      6966cd9
 gate            passed (35 validated, 0 review, 2 screening-only)
 aac             42,738,644 m3/yr
 AFLB            41,797,007 ha
 THLB            18,441,507 ha
 target (200 y)  9.288B m3   (46.48M m3/yr)
-simulated       12.490B m3  (62.45M m3/yr)
+simulated       9.295B m3   (46.48M m3/yr)
 initial stock   4.657B m3
-ending stock    5.595B m3
+ending stock    5.061B m3
+minimum stock   3.888B m3
+over-scheduled  0 instances
 ```
 
 The bundle contains a pinned manifest, provincial rollup, validated-instance
@@ -49,12 +50,14 @@ make release-check
 python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1
 ```
 
-**v1 caveat:** 24 of 35 seed schedules realize more harvest than their
-target-satisfying volume because the seed builder values the stand at its
-current age, while the simulator grows it to the scheduled treatment age. The
-release reports both numbers. The v2 fidelity item is to make the seed volume
-accounting match the simulator and enforce the even-flow band, so the realized
-harvest tracks the published profile instead of over-performing it.
+**v1.1 fix:** the seed builder now values each stand with the simulator's CC
+product curve, follows the dataset's ``new_track`` transition after harvest, and
+fits the smallest block that reaches the target instead of the largest block
+that overshoots it. The realized harvest now tracks the published profile:
+9.295B m3 simulated against a 9.288B m3 target, maximum per-period ratio 1.037,
+and zero instances over the 5% band. TSA 07 keeps its validated even-flow run
+because accurate accounting shows the 513k profile is not sustainable in the
+late periods.
 
 ## Validated models (35)
 
