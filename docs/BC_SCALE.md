@@ -97,6 +97,16 @@ TSA 01 future    51 features  age100  75.2 - 522.8 m3/ha  age200 262.4 - 763.6
 
 The summary is `data/tsa01_btc_generation_summary.json`.
 
+`scripts/extract_tsr_managed_inputs_special.py` handles the two other
+layouts found in the 15 regeneration-input packages:
+
+```text
+TSA 03 Bulkley    vertical BEC/species table   34 rows
+TSA 11 Kamloops   wide BEC x species table     15 rows
+```
+
+The structured rows are in `data/tsr_managed_regeneration_inputs/`.
+
 ## Readiness
 
 ```text

@@ -1,0 +1,506 @@
+{
+  "slug": "tsa-03",
+  "layout": "vertical",
+  "rows": [
+    {
+      "bec": "CWHws2",
+      "site": "dry",
+      "species_composition": [
+        "Pli40",
+        "Hw40",
+        "Cw20"
+      ],
+      "site_index": [
+        12.0,
+        12.0,
+        8.0
+      ],
+      "density": 600
+    },
+    {
+      "bec": "CWHws2",
+      "site": "fresh",
+      "species_composition": [
+        "Sx50",
+        "Bl20",
+        "Hw15",
+        "Pli15"
+      ],
+      "site_index": [
+        20.0,
+        21.3,
+        18.1,
+        19.7
+      ],
+      "density": 900
+    },
+    {
+      "bec": "CWHws2",
+      "site": "moist",
+      "species_composition": [
+        "Sx40",
+        "Bl20",
+        "Hw20",
+        "Bl20"
+      ],
+      "site_index": [
+        24.8,
+        24.8,
+        24.0,
+        24.8
+      ],
+      "density": 900
+    },
+    {
+      "bec": "CWHws2",
+      "site": "very moist",
+      "species_composition": [
+        "Sx70",
+        "Cw15",
+        "Bl15"
+      ],
+      "site_index": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "density": 800
+    },
+    {
+      "bec": "CWHws2",
+      "site": "wet",
+      "species_composition": [
+        "Pli80",
+        "Cw20"
+      ],
+      "site_index": [
+        12.0,
+        8.0
+      ],
+      "density": 400
+    },
+    {
+      "bec": "ESSFmc",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Bl20"
+      ],
+      "site_index": [
+        13.5,
+        13.3
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ESSFmc",
+      "site": "fresh",
+      "species_composition": [
+        "Sx40",
+        "Bl40",
+        "Pli20"
+      ],
+      "site_index": [
+        15.3,
+        13.7,
+        16.0
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFmc",
+      "site": "moist",
+      "species_composition": [
+        "Sx45",
+        "Bl35",
+        "Pli20"
+      ],
+      "site_index": [
+        11.7,
+        14.9,
+        18.3
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFmc",
+      "site": "wet",
+      "species_composition": [
+        "Sx55",
+        "Bl45"
+      ],
+      "site_index": [
+        12.6,
+        10.8
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ESSFmk",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Bl20"
+      ],
+      "site_index": [
+        9.0,
+        9.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ESSFmk",
+      "site": "fresh",
+      "species_composition": [
+        "Bl50",
+        "Sx30",
+        "Hm20"
+      ],
+      "site_index": [
+        11.4,
+        11.4,
+        11.4
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFmk",
+      "site": "moist",
+      "species_composition": [
+        "Bl50",
+        "Sx30",
+        "Hm20"
+      ],
+      "site_index": [
+        12.0,
+        12.8,
+        12.0
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFmk",
+      "site": "wet",
+      "species_composition": [
+        "Bl60",
+        "Sx40"
+      ],
+      "site_index": [
+        9.0,
+        9.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ESSFwv",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Bl20"
+      ],
+      "site_index": [
+        9.0,
+        9.0
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFwv",
+      "site": "fresh",
+      "species_composition": [
+        "Sx50",
+        "Bl30",
+        "Pli20"
+      ],
+      "site_index": [
+        14.8,
+        11.4,
+        15.0
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFwv",
+      "site": "moist",
+      "species_composition": [
+        "Sx50",
+        "Bl30",
+        "Pli20"
+      ],
+      "site_index": [
+        12.4,
+        12.0,
+        12.4
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ESSFwv",
+      "site": "wet",
+      "species_composition": [
+        "Bl60",
+        "Sx40"
+      ],
+      "site_index": [
+        9.0,
+        9.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ICHmc1",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Hw20"
+      ],
+      "site_index": [
+        19.6,
+        17.1
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ICHmc1",
+      "site": "fresh",
+      "species_composition": [
+        "Sx50",
+        "Hw20",
+        "Bl15",
+        "Pli15"
+      ],
+      "site_index": [
+        23.3,
+        18.5,
+        18.8,
+        22.4
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ICHmc1",
+      "site": "wet",
+      "species_composition": [
+        "Sx55",
+        "Bl25",
+        "Hw20"
+      ],
+      "site_index": [
+        21.0,
+        15.0,
+        15.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ICHmc2",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Hw20"
+      ],
+      "site_index": [
+        15.0,
+        12.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "ICHmc2",
+      "site": "fresh",
+      "species_composition": [
+        "Sx65",
+        "Pli20",
+        "Hw15"
+      ],
+      "site_index": [
+        22.3,
+        21.8,
+        18.4
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "ICHmc2",
+      "site": "moist",
+      "species_composition": [
+        "Sx65",
+        "Bl20",
+        "Hw15"
+      ],
+      "site_index": [
+        21.0,
+        15.0,
+        15.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "MHmm2",
+      "site": "dry",
+      "species_composition": [
+        "Hm80",
+        "Bl20"
+      ],
+      "site_index": [
+        8.0,
+        8.0
+      ],
+      "density": 800
+    },
+    {
+      "bec": "MHmm2",
+      "site": "fresh",
+      "species_composition": [
+        "Bl70",
+        "Hm15",
+        "Bl15"
+      ],
+      "site_index": [
+        12.6,
+        12.6,
+        12.6
+      ],
+      "density": 900
+    },
+    {
+      "bec": "MHmm2",
+      "site": "moist",
+      "species_composition": [
+        "Hm50",
+        "Bl30",
+        "Bl20"
+      ],
+      "site_index": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "density": 900
+    },
+    {
+      "bec": "SBSdk",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Sx20"
+      ],
+      "site_index": [
+        16.1,
+        14.9
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "SBSdk",
+      "site": "fresh",
+      "species_composition": [
+        "Pli60",
+        "Sx20"
+      ],
+      "site_index": [
+        20.0,
+        20.3
+      ],
+      "density": 19
+    },
+    {
+      "bec": "SBSdk",
+      "site": "moist",
+      "species_composition": [
+        "Sx80",
+        "Pli20"
+      ],
+      "site_index": [
+        20.0,
+        21.7
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "SBSdk",
+      "site": "wet",
+      "species_composition": [
+        "Sx60",
+        "Pli20"
+      ],
+      "site_index": [
+        20.0,
+        14.6
+      ],
+      "density": 15
+    },
+    {
+      "bec": "SBSmc2",
+      "site": "dry",
+      "species_composition": [
+        "Pli80",
+        "Bl20"
+      ],
+      "site_index": [
+        16.2,
+        12.0
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "SBSmc2",
+      "site": "fresh",
+      "species_composition": [
+        "Pli50",
+        "Sx35",
+        "Bl15"
+      ],
+      "site_index": [
+        19.3,
+        19.3,
+        15.6
+      ],
+      "density": 1200
+    },
+    {
+      "bec": "SBSmc2",
+      "site": "moist",
+      "species_composition": [
+        "Sx50",
+        "Bl30",
+        "Pli20"
+      ],
+      "site_index": [
+        18.6,
+        19.0,
+        18.8
+      ],
+      "density": 1000
+    },
+    {
+      "bec": "SBSmc2",
+      "site": "wet",
+      "species_composition": [
+        "Sx50",
+        "Sx50",
+        "Pli400",
+        "Hw400",
+        "Pli1",
+        "Sx1",
+        "Sx1",
+        "Pli1",
+        "Pli28",
+        "Sx2"
+      ],
+      "site_index": [
+        2.0,
+        13.0,
+        14.0,
+        43.0,
+        2000.0,
+        1.0,
+        2009.0,
+        28.0,
+        44.0,
+        2008.0
+      ],
+      "density": 10
+    }
+  ]
+}
