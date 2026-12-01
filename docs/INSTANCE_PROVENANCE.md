@@ -7,26 +7,24 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **27**
-- Base cases validated: **9**
+- Documented curve-source manifests: **35**
+- Base cases validated: **13**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 5 |
-| `review` | 21 |
+| `review` | 22 |
 | `screening` | 2 |
-| `validated` | 9 |
+| `validated` | 13 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 8 |
-| `review` | 18 |
+| `review` | 22 |
 | `screening_only` | 2 |
-| `validated` | 9 |
+| `validated` | 13 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -65,19 +63,19 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-25 | Haida Gwaii | 68844 | 834256.6 | 808.2 | 0 | raw_vri_stands | review | documented | review |
 | tsa-26 | Quesnel | 188504 | 1375612.9 | 1238.9 | 2 | raw_vri_stands | validated | documented | validated |
 | tsa-27 | Revelstoke | 35683 | 216217.0 | 177.5 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-29 | Williams Lake | 796532 | 3098168.0 | 2482.4 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-29 | Williams Lake | 414558 | 3237879.3 | 8945.3 | 20 | raw_vri_stands | validated | documented | validated |
 | tsa-30 | Fraser | 138842 | 845652.6 | 232.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-31 | Soo | 41337 | 420818.3 | 935.6 | 0 | raw_vri_stands | review | documented | review |
 | tsa-38 | Arrowsmith | 35846 | 114940.0 | 198.2 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-39 | Sunshine Coast | 45773 | 425863.0 | 218.0 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-40 | Fort St. John | 557764 | 2757161.0 | 1221.1 | 1 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-41 | Dawson Creek | 57146 | 1598263.0 | 81096.3 | 135 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-43 | Nass | 36402 | 639368.0 | 2284.9 | 8 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-44 | Pacific | 92954 | 393559.0 | 27254.2 | 47 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-45 | Cascadia | 110771 | 215437.0 | 15683.4 | 21 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-39 | Sunshine Coast | 59995 | 640429.9 | 686.6 | 0 | raw_vri_stands | review | documented | review |
+| tsa-40 | Fort St. John | 680677 | 2791544.4 | 1087.0 | 1 | raw_vri_stands | validated | documented | validated |
+| tsa-41 | Dawson Creek | 202290 | 1598262.3 | 1021.2 | 1 | raw_vri_stands | validated | documented | validated |
+| tsa-43 | Nass | 23789 | 545327.1 | 1458.7 | 2 | raw_vri_stands | review | documented | review |
+| tsa-44 | Pacific | 32026 | 382500.3 | 459.3 | 0 | raw_vri_stands | review | documented | review |
+| tsa-45 | Cascadia | 32635 | 215437.4 | 266.8 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-46 | GBR North | 446446 | 2376233.6 | 4037.3 | 19 | aac_mai_synthetic | screening | missing | screening_only |
 | tsa-47 | GBR South | 212616 | 692823.7 | 637.4 | 0 | aac_mai_synthetic | screening | missing | screening_only |
-| tsa-48 | North Island | 330757 | 522557.0 | 36713.0 | 36 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-48 | North Island | 110728 | 1092831.6 | 524.1 | 0 | raw_vri_stands | review | documented | review |
 
 ## Unblock protocol
 
