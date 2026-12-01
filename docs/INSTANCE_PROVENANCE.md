@@ -7,26 +7,26 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **26**
-- Base cases validated: **8**
+- Documented curve-source manifests: **27**
+- Base cases validated: **9**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 6 |
+| `blocked` | 5 |
 | `review` | 21 |
 | `screening` | 2 |
-| `validated` | 8 |
+| `validated` | 9 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 9 |
+| `blocked_unprovenanced_curves` | 8 |
 | `review` | 18 |
 | `screening_only` | 2 |
-| `validated` | 8 |
+| `validated` | 9 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -64,7 +64,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-24 | Prince George | 445022 | 4762814.6 | 1171.9 | 1 | raw_vri_stands | review | documented | review |
 | tsa-25 | Haida Gwaii | 68844 | 834256.6 | 808.2 | 0 | raw_vri_stands | review | documented | review |
 | tsa-26 | Quesnel | 188504 | 1375612.9 | 1238.9 | 2 | raw_vri_stands | validated | documented | validated |
-| tsa-27 | Revelstoke | 11880 | 216217.0 | 15401.5 | 30 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-27 | Revelstoke | 35683 | 216217.0 | 177.5 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-29 | Williams Lake | 796532 | 3098168.0 | 2482.4 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-30 | Fraser | 138842 | 845652.6 | 232.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-31 | Soo | 41337 | 420818.3 | 935.6 | 0 | raw_vri_stands | review | documented | review |

@@ -395,9 +395,9 @@
     "tsa_code": "27",
     "tsa_name": "Revelstoke",
     "aac_m3": 225000,
-    "provenance_status": "full",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": true,
+    "natural_total_fixed": false,
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
@@ -405,7 +405,7 @@
     "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2010",
     "tsr_package_status": "parsed_text",
-    "readiness": "full_inputs_ready_needs_tsr_au_calibration"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-29",
@@ -554,7 +554,7 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
-    "vri_build": false,
+    "vri_build": true,
     "vri_seed_feasible": false,
     "tsr_package_cycle": "Analysis",
     "tsr_package_status": "parsed_text",
@@ -571,7 +571,7 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
-    "vri_build": false,
+    "vri_build": true,
     "vri_seed_feasible": false,
     "tsr_package_cycle": null,
     "tsr_package_status": "missing_data_package",
