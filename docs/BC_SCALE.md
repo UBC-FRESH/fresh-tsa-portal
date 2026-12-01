@@ -74,6 +74,22 @@ TSA 08 is a special case: a working official-footprint model (372,102 blocks,
 published 1,432,269 ha THLB. TSA 46 and 47 remain full-input models that need
 TSR AU calibration.
 
+## Retention encoding fix
+
+`apply_faib_thlb.py` splits every stand into a managed row and an unmanaged row.
+It previously wrote the stand-level NTHLB share as `RETENTION` on both rows.
+`ws4 build` applies `RETENTION` to every fragment, so the already-managed row
+lost that share a second time and 6-30% of the published THLB was moved into
+NTHLB on every official overlay.
+
+The corrected encoding writes `RETENTION = 0` on managed rows and
+`RETENTION = 1` on unmanaged rows. TSA 05 is the first check: the corrected
+dataset has 351,764.6 ha managed / 430,579.2 ha unmanaged, exactly the
+published 782,343.8 ha landbase, and the official base case is now feasible at
+165.02M / 164.94M m3. The fix has a regression test in
+`tests/test_apply_faib_thlb.py`; `scripts/rebuild_official_overlays_fixed.py`
+rebuilds the affected overlays.
+
 ## Official-overlay calibration
 
 The official FAIB overlay is the binding validation test. Results:
