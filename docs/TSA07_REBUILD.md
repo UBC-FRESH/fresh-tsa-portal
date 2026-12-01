@@ -297,7 +297,7 @@ age 26-29                     4,488 ha
 ```
 
 The FAIB THLB scaling factor falls from 1.311 to 1.082, and the residual
-THLB area with no VRI geometry falls from 33,589 ha to about 10,060 ha (7.1%).
+THLB area with no VRI geometry falls from 33,589 ha to about 10,715 ha (7.6%).
 
 The reconstructed dataset is:
 
@@ -342,7 +342,7 @@ young-cohort fixes are now validated on the 2025 VRI. The model reproduces the
 Golden TSA 5.13M m³/yr base case with the TSR ending-stock floor.
 
 TSA 07 can move from `blocked_unprovenanced_curves` to provenance review. The
-remaining 10,060 ha of official THLB with no VRI geometry is a documented 7.1%
+remaining 10,715 ha of official THLB with no VRI geometry is a documented 7.6%
 calibration gap, not a curve or operability defect. Before promotion, update
 the provenance ledger with the young-cohort reconstruction and rerun
 `make check-provenance`.
