@@ -1,152 +1,282 @@
-# TSA 07 FEMIC rebuild candidate
+# TSA 07 corrected FEMIC/WS4 build
 
-This note records a full public-data FEMIC rebuild of TSA 07. The candidate
-was **not promoted**. It fixed the stand geometry but did not pass the curve
-and land-base provenance requirements.
+This note records the corrected TSA 07 build after replacing the TIPSY bridge
+curves with true BTC output, applying the published OAFs and genetic gains, and
+adding the Golden TSR existing-managed (500-series) analysis units.
+
+TSA 07 is **still not promoted**. The curve and operability fixes below are
+validated; the remaining blocker is the 2025 VRI age structure, which is
+described at the end.
+
+## Data sources
+
+```text
+land base       FAIB TSA 07 THLB layer (tsa07_thlb.gdb, tsa07_thlb)
+AFLB / THLB     432,677 ha / 141,530 ha
+inventory       2025 Crown vegetated VRI checkpoint (vri_vclr1p_checkpoint7)
+yield curves    true BatchTIPSY (BTC) TSR runs, not tipsy_bridge.py
+TSR tables      Golden TSA TSR4 Data Package, Appendices B and C
+TSR rationale   AAC Rationale for Golden TSA, June 2010
+```
+
+The earlier `04_output` bridge curves are not used. The bogus 3,488 m³/ha Cw
+curve came from `tipsy_bridge.py`, not from BTC.
+
+## Curve inputs
+
+The BTC input now carries the documented TSR assumptions:
+
+```text
+OAF1                 0.85  (15% reduction)
+OAF2                 0.95  ( 5% reduction)
+planting density     2,000 sph
+genetic gain         existing managed: Se 2.9%, Pl 0.3%, Lw 1.6%
+                     future managed:   Se 20.8%, Pl 12.0%, Lw 20.0%, Fd 21.1%
+```
+
+The future managed curves for TSA 07 are:
+
+```text
+Cw  low / mid / high at age 100:   124 / 243 / 539 m³/ha
+Cw  low / mid / high at age 200:   513 / 665 / 1022 m³/ha
+```
+
+These are consistent with the TSR Appendix B future managed range (Cw poorest
+221, moderate 359, best 499 at age 100). They are not uniformly low; the
+earlier diagnosis that "all curves are too low" was incomplete.
+
+## Existing-managed 500-series AUs
+
+The Golden TSA TSR defines 45,803 ha of THLB as existing managed stands. Those
+stands start on the published Appendix C 500-series curves and move to future
+managed curves after harvest. The generic FEMIC bundle only carries natural
+(100-series) and future managed (200-series) AUs, so the rebuild adds seven
+conifer existing-managed AUs:
+
+| AU | Type | TSR AU | TSR area (ha) | Age 100 m³/ha |
+|---:|---|---:|---:|---:|
+| 715001 | Fd dry | 501 | 3,779 | 614 |
+| 715002 | Fd wet | 502 | 2,477 | 686 |
+| 715003 | Cw | 503 | 4,036 | 966 |
+| 715004 | Hw | 504 | 1,376 | 816 |
+| 715005 | B, S | 505 | 15,479 | 728 |
+| 715006 | S mixed | 506 | 7,722 | 685 |
+| 715007 | Pine | 507 | 7,228 | 617 |
+
+The 2025 VRI age<=60 planted cohort is 45,814 ha, almost exactly the TSR's
+45,803 ha. The rebuild reassigns that cohort to the new AUs by leading species
+and moves each AU to its future managed AU after clearcut.
+
+The seven new AUs cover 45,260 ha of the 45,814 ha planted cohort. The
+remaining 554 ha is deciduous-leading and is left on its existing AU.
+
+## Minimum operability ages
+
+The generic Patchworks exporter sets the clearcut minimum age to the managed
+curve's CMAI age minus 20 years. For low-site AUs this produced minimum ages of
+180-230 years, far above the TSR Table 59 merchantability ages. The rebuild
+sets the TSR values explicitly:
+
+```text
+Fd dry / Fd wet / Hw / B,S / S mixed   60 years
+Cw                                     50 years
+Pine                                   40 years
+```
+
+This opens the full operable age domain to the search. It was the second major
+cause of the middle-third bottleneck: the heuristic could only harvest a
+narrow band of old stands.
+
+## Natural-origin yield bug
+
+The FEMIC Patchworks exporter was using the *managed* total curve for the
+`feature.Yield.managed.Total` account even on natural-origin stands. The
+species curves on the same select were natural, so the total and the species
+sums disagreed. The effect was to overstate the initial managed growing stock
+and make the harvest sequence cut too few hectares of too-old timber.
+
+The exporter now uses the untreated/natural total for natural origin and the
+managed total for planted origin. A regression test is in
+`femic/tests/test_fmg_patchworks.py::test_build_forestmodel_xml_tree_uses_natural_total_for_natural_origin`.
+
+Initial managed growing stock:
+
+```text
+before natural-origin fix   36.87M m³
+after natural-origin fix    28.82M m³
+Golden TSR Table 4 start    26.50M m³
+```
 
 ## Workflow
 
 ```text
-scripts/build_full_batch.py --only tsa-07 --force
-```
+scripts/prepare_tsa07_existing_managed.py
+  add the seven 500-series AUs to the bundle
+  reassign the age<=60 planted VRI cohort to them
 
-This is the documented public pipeline:
+femic export patchworks
+  --bundle-dir data/model_input_bundle_em
+  --checkpoint data/vri_vclr1p_checkpoint7_em.feather
 
-```text
-FEMIC instance init
-→ GDAL VRI clip
-→ FEMIC inventory / VDYP
-→ TIPSY bridge
-→ FEMIC post-TIPSY bundle
-→ Patchworks export
-→ WS4 build
-```
+scripts/fix_tsa07_existing_managed_xml.py
+  set TSR Table 59 minimum ages
+  add the existing-managed -> future-managed AU transition
 
-No custom THLB-polygon runbook was used.
-
-## Candidate geometry
-
-```text
-path:             fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled
-blocks:           55,573 VRI stands
-area:             548,800.0 ha
-mean block:       9.875 ha
-max block:        777.9 ha
-blocks >1,000 ha: 0
-```
-
-This is the correct direction: the 3,775-ha and 19,127-ha “stands” from the
-old THLB-polygon universe are gone. Geometry is now VRI stand scale.
-
-## Candidate yield problem
-
-The rebuilt curve bundle still has the same managed ICH_CW defect:
-
-```text
-managed ICH_CW_H   x100 = 2,124.06   x200 = 3,488.10
-managed ICH_CW_M   x100 = 2,124.06   x200 = 3,488.10
-managed ICH_CW_L   x100 = 2,124.06   x200 = 3,488.10
-```
-
-The H, M and L managed curves are identical. The build log shows why:
-
-```text
-21006: CW -> CW SI 9.0 (used 10.0) table tipsy45-db-cw-1040n00-tab
-22006: CW -> CW SI 11.3 (used 11.3) table tipsy45-db-cw-1040n00-tab
-23006: CW -> CW SI 17.1 (used 17.1) table tipsy45-db-cw-1040n00-tab
-```
-
-All three CW site classes use the same TIPSY table. The bridge selects a
-table/run block by density, not by the site-index dimension inside the table.
-This is upstream in `fresh-community-forests/scripts/tipsy_bridge.py` and
-`fresh-tipsy`, not the portal.
-
-The natural curves are not:
-
-```text
-unmanaged ICH_CW_H x200 = 608.7
-unmanaged ICH_CW_M x200 = 405.3
-unmanaged ICH_CW_L x200 = 304.8
-```
-
-The rebuilt managed standing volume is:
-
-```text
-standing volume:  362,475,653 m³
-managed area:     548,800 ha
-average:          660.5 m³/ha
-```
-
-That is still too high, and the managed curves still do not respond to site
-class. The defect is therefore upstream in the public FEMIC/TIPSY curve
-generation, not just in the old custom TSA 07 runbook.
-
-## Candidate land-base mismatch
-
-The candidate is an AFLB/VRI universe, not the published TSA 07 THLB universe:
-
-```text
-candidate AFLB:       548,800 ha
-published TSA 07 AFLB: 432,677 ha
-published TSA 07 THLB: 141,530 ha
-```
-
-The build did not apply the published TSA 07 THLB overlay. Promoting it would
-replace one provenance error with another: correct VRI stand geometry but the
-wrong land base and the wrong yield curves.
-
-
-
-## FAIB THLB overlay
-
-The official FAIB TSA 07 THLB layer was applied to the VRI stands:
-
-```text
 scripts/apply_faib_thlb.py
-  --instance-root full-builds/tsa-07
-  --thlb /srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb
-  --thlb-layer tsa07_thlb
-  --target-aflb-ha 432677
-  --target-thlb-ha 141530
+  official FAIB TSA 07 THLB overlay
+
+ws4 build
+  -> ws4/build/compiled-faib-thlb-em
 ```
 
-Result:
+The whole sequence is wrapped by:
 
 ```text
-AFLB:          432,677 ha
-THLB:          141,530 ha
-NTHLB:         291,147 ha
-THLB share:    32.7103%
-WS4 blocks:    62,983
-max block:     786.9 ha
-mean block:    6.87 ha
-blocks >1,000 ha: 0
+scripts/rebuild_tsa07_existing_managed.sh
 ```
 
-The overlay is calibrated, not a pure polygon intersection:
+## Current results
 
 ```text
-raw VRI coverage of official AFLB:  386,845.7 ha
-raw VRI coverage of official THLB:  107,940.6 ha
-AFLB scale:                          1.118474
-THLB scale:                          1.311184
-NTHLB scale:                         1.043893
+AFLB                    432,677 ha
+THLB                    141,530 ha
+WS4 blocks               62,983
+max block                 786.9 ha
+initial managed stock     28.82M m³   (TSR 26.50M)
+harvest volume/ha         ~400 m³/ha  (TSR 339)
+mean first-harvest age    ~153 years  (TSR ~100 after decade 7)
 ```
 
-The VRI stands cover only 76.3% of the official THLB area. The remaining
-33,589 ha has no VRI stand geometry and is represented by scaling the covered
-area to the published total. That is a documented calibration gap, not a
-completed land-base reconstruction.
+A 10M-iteration `state-watch` run is the current base-case search:
+
+```text
+dataset   ws4/build/compiled-faib-thlb-em
+targets   targets/base_case.yaml
+run       ws4/runs/base_case_state_em_10m
+```
+
+The 300-second pilot reached a stable 4.92M m³/yr in periods 9-20, about 96% of
+the 5.13M target. The full 10M run is in progress.
+
+## Remaining blocker: 2025 age structure
+
+The 2025 VRI age distribution does not match the Golden TSR Table 29
+distribution. The published table is the 2009 THLB distribution:
+
+| TSR 2009 age range | TSR THLB ha |
+|---|---:|
+| 0 | 5,552 |
+| 1-20 | 13,287 |
+| 21-40 | 39,911 |
+| 41-60 | 4,615 |
+| 61-80 | 10,767 |
+| 80-100 | 17,914 |
+| 101-120 | 10,082 |
+| 121-140 | 8,409 |
+| 141-250 | 17,894 |
+| 251+ | 13,099 |
+
+Our 2025 model distribution is:
+
+| Model 2025 age range | THLB ha |
+|---|---:|
+| 0-20 | 0 |
+| 21-40 | 19,656 |
+| 41-60 | 28,290 |
+| 61-80 | 6,550 |
+| 80-100 | 20,843 |
+| 101-120 | 14,239 |
+| 121-140 | 8,377 |
+| 141-250 | 25,871 |
+| 251+ | 17,704 |
+
+The VRI has no stands younger than 30 years and too much old forest. The TSR's
+21-40 cohort (39,911 ha in 2009) is the cohort that carries the middle third of
+the TSR forecast; after the 16-year calendar shift it is roughly the 37-56
+class in 2025. The VRI has only ~28,000 ha there and compensates with excess
+area in the 80-100 and 141+ classes. The 2009-2025 regeneration area (about
+24,000 ha at the base-case rate) is also absent from the VRI.
+
+The FAIB overlay summary shows the same gap directly:
+
+```text
+official THLB                 141,530 ha
+raw VRI coverage of THLB      107,941 ha
+THLB with no VRI geometry      33,589 ha  (23.7%)
+```
+
+The overlay scales the covered area by 1.311 to hit 141,530 ha. That preserves
+the total but inflates the existing stands instead of adding the missing
+young/regenerating area. The missing 33,589 ha is the 0-20 cohort and part of
+the 21-40 cohort in the TSR table.
+
+### Diagnostic: level-only search
+
+Removing the even-flow band and asking only for the 5.13M level shows where the
+age gap binds:
+
+```text
+period  1      2      3      4      5      6      7-20
+Mm³     5.13   5.13   1.81   5.06   5.12   3.35   5.13 (all)
+```
+
+Periods 3 and 6 are the gaps. Period 3 is the 2025 age 20-29 cohort and period
+6 is the 2025 age 0-9 cohort; both are missing from the VRI. Every other
+period can meet 5.13M. This is a timing gap, not a long-run yield gap.
+
+### Diagnostic: TSR ending stock
+
+A second run adds the Golden TSR Table 4 decade-20 stock target
+(17.27M m³ at our year 184-189) to the 20 level targets:
+
+```text
+run                    ws4/runs/base_case_stock_tsr20
+period 19 stock        17.3M m³  (target met)
+period harvest         4.3-4.75M m³/yr
+```
+
+The stock target is binding. Enforcing the TSR ending inventory at the 2025
+VRI age structure costs about 0.4-0.8M m³/yr of harvest. That is the
+quantified trade-off between the flat 5.13M flow and the TSR stock floor.
+
+### Diagnostic: add the missing young cohort
+
+A synthetic diagnostic adds 20,000 ha of young existing-managed stands
+(10,000 ha at age 10 and 10,000 ha at age 0, distributed across the seven
+500-series AUs by TSR area). This is **not** a provenance-valid dataset; it
+tests whether the period 3 and 6 gaps are caused by the missing young cohort.
+
+```text
+dataset   ws4/build/compiled-faib-thlb-em-synthyoung-v2
+targets   targets/base_case_level_only.yaml
+run       ws4/runs/base_case_level_synthyoung_v2
+
+objective          0.0
+penalty            0.0
+periods 1-20       5.13M m³/yr or better
+```
+
+The level-only search now meets every period. Period 6 rises from 3.35M to
+5.14M, and all later periods remain at 5.13M. This confirms that the entire
+remaining gap is the missing 2025 young cohort, not the yield curves or the
+operability rules.
+
+A diagnostic age calibration to the TSR Table 29 distribution was built
+(`scripts/calibrate_tsa07_age_structure.py`, dataset
+`compiled-faib-thlb-em-agecal`). It confirms that moving area into the missing
+37-56 class changes the middle-third behaviour, but the calendar alignment
+between the 2009 TSR and the 2025 VRI has to be resolved before that
+calibration can be treated as provenance-valid. It is not promoted.
 
 ## Decision
 
-The candidate is **not promoted**. TSA 07 remains quarantined from the portal
-and from base-case claims. The provenance gate still fails.
+The curve, OAF/genetic-gain, existing-managed, minimum-age and natural-yield
+fixes are validated and reproducible. The synthetic young-cohort diagnostic
+shows that these fixes are sufficient to sustain 5.13M m³/yr in every period
+once the missing 2025 young cohort is present.
 
-To unblock TSA 07:
-
-1. Fix or replace the FEMIC/TIPSY managed curve source so H/M/L are distinct
-   and the m³/ha values are plausible.
-2. Apply the published TSA 07 AFLB/THLB land-base overlay to the VRI stands.
-3. Rebuild the base-case seed and state-watch run against the corrected dataset.
-4. Rerun `make check-provenance` and only then mount TSA 07 in the portal.
+TSA 07 remains quarantined for one reason: the 33,589 ha of official THLB with
+no VRI stand geometry has not been reconstructed from a documented source. The
+next step is to add that area from the harvest/opening records (or the FAIB
+THLB layer's non-VRI polygons) with real ages and species, then rerun the 10M
+search. The synthetic cohort is a diagnostic and must not be promoted.
