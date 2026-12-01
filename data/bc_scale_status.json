@@ -4,9 +4,9 @@
     "tsa_code": "01",
     "tsa_name": "Arrow",
     "aac_m3": 500000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -14,7 +14,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2016",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-02",
@@ -38,9 +38,9 @@
     "tsa_code": "03",
     "tsa_name": "Bulkley",
     "aac_m3": 833268,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -48,7 +48,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2011",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-04",
@@ -140,9 +140,9 @@
     "tsa_code": "10",
     "tsa_name": "Kalum",
     "aac_m3": 329024,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -150,7 +150,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2011",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-11",
@@ -174,9 +174,9 @@
     "tsa_code": "12",
     "tsa_name": "Kispiox",
     "aac_m3": 496000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -184,7 +184,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2007",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-13",
@@ -225,9 +225,9 @@
     "tsa_code": "15",
     "tsa_name": "Lillooet",
     "aac_m3": 375000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -235,16 +235,16 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2021",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-16",
     "tsa_code": "16",
     "tsa_name": "Mackenzie",
     "aac_m3": 2321476,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
@@ -252,16 +252,16 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2012",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-17",
     "tsa_code": "17",
     "tsa_name": "Robson Valley",
     "aac_m3": 337574,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -269,16 +269,16 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2012",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-18",
     "tsa_code": "18",
     "tsa_name": "Merritt",
     "aac_m3": 1200000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -286,16 +286,16 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2009",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-20",
     "tsa_code": "20",
     "tsa_name": "Morice",
     "aac_m3": 1395081,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -303,7 +303,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2008",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-22",
@@ -344,9 +344,9 @@
     "tsa_code": "24",
     "tsa_name": "Prince George",
     "aac_m3": 6917231,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
@@ -354,16 +354,16 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2015",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-25",
     "tsa_code": "25",
     "tsa_name": "Haida Gwaii",
     "aac_m3": 272061,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -371,7 +371,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2011",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-26",
@@ -480,9 +480,9 @@
     "tsa_code": "39",
     "tsa_name": "Sunshine Coast",
     "aac_m3": 1050000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -490,7 +490,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2012",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-40",
@@ -531,9 +531,9 @@
     "tsa_code": "43",
     "tsa_name": "Nass",
     "aac_m3": 865000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": false,
+    "natural_total_fixed": true,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
@@ -541,7 +541,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2019",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-44",

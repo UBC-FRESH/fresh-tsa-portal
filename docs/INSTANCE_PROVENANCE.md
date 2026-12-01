@@ -8,23 +8,23 @@ instance is a validated reproduction of its TSR base case.
 
 - Instances audited: **37**
 - Documented curve-source manifests: **35**
-- Base cases validated: **21**
+- Base cases validated: **34**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `review` | 14 |
+| `review` | 1 |
 | `screening` | 2 |
-| `validated` | 21 |
+| `validated` | 34 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `review` | 14 |
+| `review` | 1 |
 | `screening_only` | 2 |
-| `validated` | 21 |
+| `validated` | 34 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -39,38 +39,38 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 
 | TSA | Name | Blocks | Area ha | Max block ha | >1,000 ha | Universe | Geometry | Curve source | Base case |
 |---|---|---:|---:|---:|---:|---|---|---|---|
-| tsa-01 | Arrow | 75885 | 862372.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
+| tsa-01 | Arrow | 84520 | 501246.0 | 6215.8 | 33 | raw_vri_stands | validated | documented | validated |
 | tsa-02 | Boundary | 105392 | 405916.0 | 459.2 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-03 | Bulkley | 45588 | 493932.8 | 443.2 | 0 | raw_vri_stands | review | documented | review |
+| tsa-03 | Bulkley | 84864 | 500034.0 | 11224.2 | 27 | raw_vri_stands | validated | documented | validated |
 | tsa-04 | Cassiar | 162287 | 3023269.4 | 3717.0 | 5 | raw_vri_stands | validated | documented | validated |
 | tsa-05 | Cranbrook | 124098 | 782343.8 | 607.3 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-08 | Fort Nelson | 372102 | 719534.0 | 1345.1 | 1 | raw_vri_stands | review | documented | review |
 | tsa-09 | Invermere | 71442 | 577004.3 | 1167.6 | 2 | raw_vri_stands | validated | documented | validated |
-| tsa-10 | Kalum | 45100 | 580845.1 | 331.2 | 0 | raw_vri_stands | review | documented | review |
+| tsa-10 | Kalum | 16949 | 158318.0 | 1923.6 | 6 | raw_vri_stands | validated | documented | validated |
 | tsa-11 | Kamloops | 205592 | 1602327.9 | 4991.1 | 50 | raw_vri_stands | validated | documented | validated |
-| tsa-12 | Kispiox | 38961 | 769623.4 | 2110.3 | 3 | raw_vri_stands | review | documented | review |
+| tsa-12 | Kispiox | 61321 | 762961.0 | 1482.7 | 2 | raw_vri_stands | validated | documented | validated |
 | tsa-13 | Kootenay Lake | 74694 | 675024.0 | 687.7 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-14 | Lakes | 97709 | 563681.0 | 855.5 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-15 | Lillooet | 78778 | 546496.0 | 444.9 | 0 | raw_vri_stands | review | documented | review |
-| tsa-16 | Mackenzie | 234774 | 2807261.2 | 4053.5 | 18 | raw_vri_stands | review | documented | review |
-| tsa-17 | Robson Valley | 36584 | 528402.8 | 759.0 | 0 | raw_vri_stands | review | documented | review |
-| tsa-18 | Merritt | 76910 | 681453.4 | 552.1 | 0 | raw_vri_stands | review | documented | review |
-| tsa-20 | Morice | 68812 | 826286.3 | 581.1 | 0 | raw_vri_stands | review | documented | review |
+| tsa-15 | Lillooet | 213862 | 513859.0 | 704.5 | 0 | raw_vri_stands | validated | documented | validated |
+| tsa-16 | Mackenzie | 436845 | 3312997.0 | 4053.6 | 18 | raw_vri_stands | validated | documented | validated |
+| tsa-17 | Robson Valley | 52203 | 462280.0 | 1842.9 | 2 | raw_vri_stands | validated | documented | validated |
+| tsa-18 | Merritt | 120881 | 805857.0 | 532.3 | 0 | raw_vri_stands | validated | documented | validated |
+| tsa-20 | Morice | 141682 | 932612.0 | 15004.4 | 45 | raw_vri_stands | validated | documented | validated |
 | tsa-22 | Okanagan | 240950 | 1505437.2 | 575.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-23 | 100 Mile House | 126661 | 839789.1 | 735.4 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-24 | Prince George | 445022 | 4762814.6 | 1171.9 | 1 | raw_vri_stands | review | documented | review |
-| tsa-25 | Haida Gwaii | 68844 | 834256.6 | 808.2 | 0 | raw_vri_stands | review | documented | review |
+| tsa-24 | Prince George | 294873 | 4762224.0 | 25.0 | 0 | raw_vri_stands | validated | documented | validated |
+| tsa-25 | Haida Gwaii | 425714 | 286964.0 | 1080.8 | 1 | raw_vri_stands | validated | documented | validated |
 | tsa-26 | Quesnel | 134955 | 1375612.9 | 1278.4 | 2 | raw_vri_stands | validated | documented | validated |
 | tsa-27 | Revelstoke | 35683 | 216217.0 | 177.5 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-29 | Williams Lake | 294997 | 3237879.3 | 12013.9 | 23 | raw_vri_stands | validated | documented | validated |
 | tsa-30 | Fraser | 106668 | 845652.6 | 232.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-31 | Soo | 41751 | 266517.0 | 818.1 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-38 | Arrowsmith | 25028 | 114940.0 | 235.7 | 0 | raw_vri_stands | validated | documented | validated |
-| tsa-39 | Sunshine Coast | 59995 | 640429.9 | 686.6 | 0 | raw_vri_stands | review | documented | review |
+| tsa-39 | Sunshine Coast | 45773 | 425863.0 | 218.0 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-40 | Fort St. John | 496522 | 2791544.4 | 1087.0 | 1 | raw_vri_stands | validated | documented | validated |
 | tsa-41 | Dawson Creek | 141572 | 1598262.3 | 1021.2 | 1 | raw_vri_stands | validated | documented | validated |
-| tsa-43 | Nass | 23789 | 545327.1 | 1458.7 | 2 | raw_vri_stands | review | documented | review |
+| tsa-43 | Nass | 36402 | 639368.0 | 2284.9 | 8 | raw_vri_stands | validated | documented | validated |
 | tsa-44 | Pacific | 46391 | 399120.3 | 521.9 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-45 | Cascadia | 24225 | 215437.4 | 282.1 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-46 | GBR North | 446446 | 2376233.6 | 4037.3 | 19 | aac_mai_synthetic | screening | missing | screening_only |
