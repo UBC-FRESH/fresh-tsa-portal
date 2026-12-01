@@ -220,9 +220,11 @@ period  1      2      3      4      5      6      7-20
 Mm³     5.13   5.13   1.81   5.06   5.12   3.35   5.13 (all)
 ```
 
-Periods 3 and 6 are the gaps. Period 3 is the 2025 age 20-29 cohort and period
-6 is the 2025 age 0-9 cohort; both are missing from the VRI. Every other
-period can meet 5.13M. This is a timing gap, not a long-run yield gap.
+Periods 3 and 6 are the gaps. Both correspond to age classes that are
+under-represented in the VRI: the 2025 age 20-29 cohort (period 3, stands that
+reach 50-60 years in 2045-2054) and the 2009-2025 regeneration cohort
+(period 6, stands that reach 50-60 years in 2075-2084). Every other period can
+meet 5.13M. This is a timing gap, not a long-run yield gap.
 
 ### Diagnostic: TSR ending stock
 
