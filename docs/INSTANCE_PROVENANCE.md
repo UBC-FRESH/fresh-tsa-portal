@@ -7,27 +7,27 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **5**
-- Base cases validated: **2**
+- Documented curve-source manifests: **13**
+- Base cases validated: **3**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 16 |
-| `review` | 14 |
+| `blocked` | 9 |
+| `review` | 20 |
 | `screening` | 2 |
 | `synthetic` | 3 |
-| `validated` | 2 |
+| `validated` | 3 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 30 |
-| `review` | 3 |
+| `blocked_unprovenanced_curves` | 22 |
+| `review` | 10 |
 | `screening_only` | 2 |
-| `validated` | 2 |
+| `validated` | 3 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -45,21 +45,21 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-01 | Arrow | 75885 | 862372.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
 | tsa-02 | Boundary | 133607 | 405916.0 | 448.2 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-03 | Bulkley | 45588 | 493932.8 | 443.2 | 0 | raw_vri_stands | review | documented | review |
-| tsa-04 | Cassiar | 112332 | 2504089.0 | 2341.5 | 3 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-05 | Cranbrook | 449733 | 782474.0 | 415.5 | 0 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-04 | Cassiar | 179088 | 3023269.4 | 3717.0 | 5 | raw_vri_stands | validated | documented | validated |
+| tsa-05 | Cranbrook | 102159 | 958787.5 | 584.8 | 0 | raw_vri_stands | review | documented | review |
 | tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-08 | Fort Nelson | 372102 | 719534.0 | 1345.1 | 1 | raw_vri_stands | review | documented | review |
-| tsa-09 | Invermere | 306911 | 577095.0 | 1561.6 | 1 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-10 | Kalum | 16949 | 158318.0 | 1923.6 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-09 | Invermere | 58055 | 579740.0 | 2518.1 | 1 | raw_vri_stands | review | documented | review |
+| tsa-10 | Kalum | 45100 | 580845.1 | 331.2 | 0 | raw_vri_stands | review | documented | review |
 | tsa-11 | Kamloops | 330575 | 1686363.0 | 29231.4 | 96 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
 | tsa-12 | Kispiox | 61321 | 762961.0 | 1482.7 | 2 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-13 | Kootenay Lake | 253933 | 675024.0 | 27620.0 | 85 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-14 | Lakes | 373450 | 552983.0 | 17095.3 | 34 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-13 | Kootenay Lake | 65532 | 768769.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
+| tsa-14 | Lakes | 106043 | 828630.8 | 5524.2 | 1 | raw_vri_stands | review | documented | review |
 | tsa-15 | Lillooet | 213862 | 513859.0 | 704.5 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-16 | Mackenzie | 436845 | 3312997.0 | 4053.6 | 18 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-17 | Robson Valley | 52203 | 462280.0 | 1842.9 | 2 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-17 | Robson Valley | 36584 | 528402.8 | 759.0 | 0 | raw_vri_stands | review | documented | review |
 | tsa-18 | Merritt | 120881 | 805857.0 | 532.3 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-20 | Morice | 141682 | 932612.0 | 15004.4 | 45 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-20 | Morice | 68812 | 826286.3 | 581.1 | 0 | raw_vri_stands | review | documented | review |
 | tsa-22 | Okanagan | 433856 | 1505437.0 | 896.9 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-23 | 100 Mile House | 186383 | 839789.0 | 9552.1 | 6 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-24 | Prince George | 294873 | 4762224.0 | 25.0 | 0 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
