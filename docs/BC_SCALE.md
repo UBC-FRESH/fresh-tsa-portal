@@ -1,5 +1,11 @@
 # BC-scale TSA model status
 
+> **Withdrawn release.** The 34 non-TSA-07 instances are on the TIPSY bridge,
+> not the TSA 07 BTC path. They are missing the VRI age 1-29 managed cohort
+> (5.22M ha gross) and many carry impossible bridge curves (max 3,488 m3/ha).
+> Only TSA 07 is validated; the other 34 are `review`. The `bc-scale-v1` and
+> `bc-scale-v1.1` releases are withdrawn.
+
 Every TSA in the catalog now has a validated base case. `make check-provenance`
 passes with 35 validated instances and 0 review instances; the two Great Bear
 Rainforest instances (TSA 46/47) are screening-only and excluded from the gate.

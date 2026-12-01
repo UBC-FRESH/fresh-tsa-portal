@@ -18,7 +18,7 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 
 - Catalog: **37/37** current TSAs.
 - Province AAC represented: **44,372,144 m³/yr**.
-- **BC-scale v1 validation: 35/35 non-screening TSAs validated, 0 review, 2 GBR screening-only.**
+- **BC-scale status: 1 validated (TSA 07 true BTC), 34 review, 2 GBR screening-only. The v1/v1.1 releases are withdrawn.**
 - Provenance gate: **passes** (`make check-provenance` exits 0).
 - Validated AAC total: **42,738,644 m³/yr**; validated AFLB **41,797,007 ha**; THLB **18,441,507 ha**.
 - Base-case target (200 years): **9.288B m³**, mean **46.48M m³/yr**.
