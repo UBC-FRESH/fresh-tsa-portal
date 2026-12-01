@@ -151,3 +151,18 @@ running diagnostic        TSA 27 state-watch on the 500-series AU build
 remaining after batches   TSA 17, 18, 20, 22, 23, 24, 25, 26, 29, 30,
                           31, 38, 39, 40, 41, 43, 44, 45, 48
 ```
+
+## Full rebuild queue in flight
+
+All 20 remaining full-rebuild TSAs are now running across five batches:
+
+```text
+batch 2   TSA 11, 12, 16, 22
+batch 3   TSA 16 (13/14/15 already built)
+batch 4   TSA 22 (17/18/20 already built)
+batch 5   TSA 23, 24, 25, 26
+batch 6   TSA 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
+```
+
+TSA 04 is validated; TSA 15 is a feasible review model. The gate is at 32
+unvalidated.
