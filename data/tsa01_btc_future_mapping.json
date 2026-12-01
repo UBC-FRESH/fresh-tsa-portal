@@ -1,0 +1,1113 @@
+[
+  {
+    "feature_id": 22000,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Pli",
+      "Lw",
+      "Sx",
+      "Cw"
+    ],
+    "species_percent": [
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      15.0
+    ],
+    "site_index": 23.9,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Fdi/Lw",
+    "prefix": "23.9 Fdi>22/Lw>24 Fdi30 Pli20 Lw20 Sx15 Cw15"
+  },
+  {
+    "feature_id": 22001,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Hw",
+      "Cw"
+    ],
+    "species_percent": [
+      30.0,
+      20.0,
+      20.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 18.5,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Fdi/Lw",
+    "prefix": "18.5 Fdi<=19/Lw<=20 Pli30 Fdi20 Lw20 Hw20 Cw10"
+  },
+  {
+    "feature_id": 22002,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Cw"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 20.4,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Cw",
+    "prefix": "20.4 >18 Fdi20 Lw20 Pli20 Sx20 Cw20"
+  },
+  {
+    "feature_id": 22003,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Cw"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 18.0,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Cw",
+    "prefix": "18.0 17 to <=18M Fdi20 Lw20 Pli20 Sx20 Cw20"
+  },
+  {
+    "feature_id": 22004,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Bl",
+      "Cw"
+    ],
+    "species_percent": [
+      30.0,
+      20.0,
+      20.0,
+      10.0,
+      20.0
+    ],
+    "site_index": 14.8,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Cw",
+    "prefix": "14.8 <=17 Pli30 Fdi20 Lw20 Bl10 Cw20"
+  },
+  {
+    "feature_id": 22005,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Hw"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 21.1,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Hw",
+    "prefix": "21.1 >20 Fdi20 Lw20 Pli20 Sx20 Hw20"
+  },
+  {
+    "feature_id": 22006,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Hw"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 20.0,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Hw",
+    "prefix": "20.0 >15 to <=20M Fdi20 Lw20 Pli20 Sx20 Hw20"
+  },
+  {
+    "feature_id": 22007,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Bl",
+      "Hw"
+    ],
+    "species_percent": [
+      30.0,
+      20.0,
+      20.0,
+      10.0,
+      20.0
+    ],
+    "site_index": 15.0,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Hw",
+    "prefix": "15.0 <=15 Pli30 Fdi20 Lw20 Bl10 Hw20"
+  },
+  {
+    "feature_id": 22008,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Pw"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 23.0,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "23.0 >19 Fdi20 Lw20 Pli20 Sx20 Pw20"
+  },
+  {
+    "feature_id": 22009,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Sx",
+      "Bl"
+    ],
+    "species_percent": [
+      20.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "site_index": 16.2,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "16.2 >12 to <=19 Fdi20 Lw20 Pli20 Sx20 Bl20"
+  },
+  {
+    "feature_id": 22010,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Sx",
+      "Fdi",
+      "Bl",
+      "Pw"
+    ],
+    "species_percent": [
+      30.0,
+      20.0,
+      20.0,
+      15.0,
+      15.0
+    ],
+    "site_index": 10.8,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "10.8 <=12 Pli30 Sx20 Fdi20 Bl15 Pw15"
+  },
+  {
+    "feature_id": 22011,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fd"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 18.8,
+    "density": 1400,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "18.8 >17 Sx30 Pl30 Bl20 Lw10 Fd10"
+  },
+  {
+    "feature_id": 22012,
+    "table": "Table 20",
+    "species_composition": [
+      "Bl",
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fd"
+    ],
+    "species_percent": [
+      12.3,
+      26.3,
+      26.3,
+      17.5,
+      8.8,
+      8.8
+    ],
+    "site_index": 14.8,
+    "density": 1400,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "Bl 14.8 >12 to <=17 Sx30 Pl30 Bl20 Lw10 Fd10"
+  },
+  {
+    "feature_id": 22013,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      40.0,
+      40.0,
+      20.0
+    ],
+    "site_index": 10.2,
+    "density": 14000,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Sxw",
+    "prefix": "10.2 <=12 Sx40 Pl40 Bl20"
+  },
+  {
+    "feature_id": 22014,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Lw",
+      "Fdi",
+      "Bl",
+      "Pw"
+    ],
+    "species_percent": [
+      40.0,
+      20.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 22.2,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Pli",
+    "prefix": "22.2 >21 Pli40 Lw20 Fdi20 Bl10 Pw10"
+  },
+  {
+    "feature_id": 22015,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Lw",
+      "Fdi",
+      "Bl",
+      "Pw"
+    ],
+    "species_percent": [
+      40.0,
+      20.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 20.9,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Pli",
+    "prefix": "20.9 >18 to<=21 Pli40 Lw20 Fdi20 Bl10 Pw10"
+  },
+  {
+    "feature_id": 22016,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Lw",
+      "Fdi",
+      "Bl"
+    ],
+    "species_percent": [
+      44.4,
+      33.3,
+      22.2,
+      0.0
+    ],
+    "site_index": 16.6,
+    "density": 1500,
+    "bec_group": "Dry ESSF",
+    "leading_group": "Pli",
+    "prefix": "16.6 <=18 Pli40 Lw30 Fdi20 Bl0"
+  },
+  {
+    "feature_id": 22017,
+    "table": "Table 20",
+    "species_composition": [
+      "Lw",
+      "Fdi",
+      "Sx",
+      "Pli",
+      "Lw",
+      "Hw"
+    ],
+    "species_percent": [
+      19.4,
+      24.2,
+      16.1,
+      16.1,
+      12.1,
+      12.1
+    ],
+    "site_index": 24.0,
+    "density": 1500,
+    "bec_group": "Wet ICH",
+    "leading_group": "Pli",
+    "prefix": "Fdi/Lw 24.0 All SI Fdi30 Sx20 Pli20 Lw15 Hw15"
+  },
+  {
+    "feature_id": 22018,
+    "table": "Table 20",
+    "species_composition": [
+      "Hw",
+      "Sx",
+      "Fdi",
+      "Cw",
+      "Hw",
+      "Pw"
+    ],
+    "species_percent": [
+      16.0,
+      33.6,
+      16.8,
+      16.8,
+      8.4,
+      8.4
+    ],
+    "site_index": 19.4,
+    "density": 1500,
+    "bec_group": "Wet ICH",
+    "leading_group": "Pli",
+    "prefix": "Bl/Cw/Hw 19.4 All SI Sx40 Fdi20 Cw20 Hw10 Pw10"
+  },
+  {
+    "feature_id": 22019,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Sx",
+      "Fdi",
+      "Pw",
+      "Hw",
+      "Cw"
+    ],
+    "species_percent": [
+      13.0,
+      34.8,
+      17.4,
+      13.0,
+      13.0,
+      8.7
+    ],
+    "site_index": 15.8,
+    "density": 1500,
+    "bec_group": "Wet ICH",
+    "leading_group": "Pli",
+    "prefix": "Sxw/Pli 15.8 All SI Sx40 Fdi20 Pw15 Hw15 Cw10"
+  },
+  {
+    "feature_id": 22020,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Py"
+    ],
+    "species_percent": [
+      33.3,
+      33.3,
+      22.2,
+      11.1
+    ],
+    "site_index": 24.6,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "24.6 Fdi>23/Lw>24 Fdi30 Lw30 Pli20 Py10 Bg10"
+  },
+  {
+    "feature_id": 22021,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Py"
+    ],
+    "species_percent": [
+      33.3,
+      33.3,
+      22.2,
+      11.1
+    ],
+    "site_index": 22.7,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "22.7 Fdi>17 to <=23 Lw >22 to <=24 Fdi30 Lw30 Pli20 Py10 Bg10"
+  },
+  {
+    "feature_id": 22022,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Pli",
+      "Lw",
+      "Py",
+      "Pw"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 17.8,
+    "density": 1200,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "17.8 Fdi<=17/Lw<=22 Fdi30 Pli30 Lw20 Py10 Pw10"
+  },
+  {
+    "feature_id": 22023,
+    "table": "Table 20",
+    "species_composition": [
+      "Py",
+      "Fdi",
+      "Lw",
+      "Py",
+      "Pli"
+    ],
+    "species_percent": [
+      16.0,
+      42.0,
+      25.2,
+      8.4,
+      8.4
+    ],
+    "site_index": 19.9,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "Fdi/Py 19.9 All SI Fdi50 Lw30 Py10 Pli10"
+  },
+  {
+    "feature_id": 22024,
+    "table": "Table 20",
+    "species_composition": [
+      "Cw",
+      "Lw",
+      "Fdi",
+      "Pli",
+      "Cw"
+    ],
+    "species_percent": [
+      16.7,
+      37.0,
+      27.8,
+      9.3,
+      9.3
+    ],
+    "site_index": 18.7,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "Cw 18.7 All SI Lw40 Fdi30 Pli10 Cw10 Bg10"
+  },
+  {
+    "feature_id": 22025,
+    "table": "Table 20",
+    "species_composition": [
+      "Hw",
+      "Lw",
+      "Fdi",
+      "Pli",
+      "Pw",
+      "Cw"
+    ],
+    "species_percent": [
+      15.3,
+      33.9,
+      25.4,
+      8.5,
+      8.5,
+      8.5
+    ],
+    "site_index": 18.6,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "Hw 18.6 All SI Lw40 Fdi30 Pli10 Pw10 Cw10"
+  },
+  {
+    "feature_id": 22026,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Py"
+    ],
+    "species_percent": [
+      33.3,
+      33.3,
+      22.2,
+      11.1
+    ],
+    "site_index": 23.1,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "23.1 >21 Fdi30 Lw30 Pli20 Py10 Bg10"
+  },
+  {
+    "feature_id": 22027,
+    "table": "Table 20",
+    "species_composition": [
+      "Fdi",
+      "Lw",
+      "Pli",
+      "Py"
+    ],
+    "species_percent": [
+      33.3,
+      33.3,
+      22.2,
+      11.1
+    ],
+    "site_index": 20.9,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "20.9 <=21 Fdi30 Lw30 Pli20 Py10 Bg10"
+  },
+  {
+    "feature_id": 22028,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Bl",
+      "Pli"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 18.1,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "18.1 >17 Sxw70 Bl20 Pli10"
+  },
+  {
+    "feature_id": 22029,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Bl",
+      "Pli"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 16.1,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "16.1 <=17 Sxw70 Bl20 Pli10"
+  },
+  {
+    "feature_id": 22030,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Bl",
+      "Pli"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 15.1,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "15.1 >14 Sxw70 Bl20 Pli10"
+  },
+  {
+    "feature_id": 22031,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Bl",
+      "Pli"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 14.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "14.0 <=14 Sxw70 Bl20 Pli10"
+  },
+  {
+    "feature_id": 22032,
+    "table": "Table 20",
+    "species_composition": [
+      "Bl",
+      "Sx"
+    ],
+    "species_percent": [
+      14.0,
+      86.0
+    ],
+    "site_index": 13.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "Woodland Sx/Bl 13.0 All SI Sx80 BL20"
+  },
+  {
+    "feature_id": 22033,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 21.7,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "21.7 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22034,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 18.4,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "18.4 >15 to <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22035,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      40.0,
+      40.0,
+      20.0
+    ],
+    "site_index": 14.5,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "14.5 <=15 Sx40 Pli40 Bl20"
+  },
+  {
+    "feature_id": 22036,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 21.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "21.0 >20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22037,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 17.6,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "17.6 <=20 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22038,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Bl"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      10.0
+    ],
+    "site_index": 21.3,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "21.3 Fdi>18/Lw>19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+  },
+  {
+    "feature_id": 22039,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Bl"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      10.0
+    ],
+    "site_index": 18.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "18.0 Fdi>15 to<=18 Lw>16 to <=19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+  },
+  {
+    "feature_id": 22040,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 16.9,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "*16.9 >17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22041,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl",
+      "Lw",
+      "Fdi"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      20.0,
+      10.0,
+      10.0
+    ],
+    "site_index": 16.4,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "16.4 >15 to <=17 Sx30 Pli30 Bl20 Lw10 Fdi10"
+  },
+  {
+    "feature_id": 22042,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      40.0,
+      40.0,
+      20.0
+    ],
+    "site_index": 13.8,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Fdi/Lw",
+    "prefix": "13.8 <=15 Sx40 Pli40 Bl20"
+  },
+  {
+    "feature_id": 22043,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Fdi",
+      "Lw",
+      "Bl"
+    ],
+    "species_percent": [
+      30.0,
+      30.0,
+      15.0,
+      15.0,
+      10.0
+    ],
+    "site_index": 20.6,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "20.6 >19 Sx30 Pli30 Fdi15 Lw15 Bl10"
+  },
+  {
+    "feature_id": 22044,
+    "table": "Table 20",
+    "species_composition": [
+      "Bl",
+      "Fdi",
+      "Lw"
+    ],
+    "species_percent": [
+      50.0,
+      25.0,
+      25.0
+    ],
+    "site_index": 15.5,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "15.5 <=16 Pli40Sx20 Bl20 Fdi10 Lw10"
+  },
+  {
+    "feature_id": 22045,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      60.0,
+      30.0,
+      10.0
+    ],
+    "site_index": 17.9,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "17.9 >17 Sxw60 Pli30 Bl10"
+  },
+  {
+    "feature_id": 22046,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      60.0,
+      30.0,
+      10.0
+    ],
+    "site_index": 14.6,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Sxw",
+    "prefix": "14.6 <=17 Sxw60 Pli30 Bl10"
+  },
+  {
+    "feature_id": 22047,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 18.8,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "18.8 >15 Sxw70 Pli20 Bl10"
+  },
+  {
+    "feature_id": 22048,
+    "table": "Table 20",
+    "species_composition": [
+      "Sx",
+      "Pli",
+      "Bl"
+    ],
+    "species_percent": [
+      70.0,
+      20.0,
+      10.0
+    ],
+    "site_index": 15.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Bl",
+    "prefix": "15.0 <=15 Sxw70 Pli20 Bl10"
+  },
+  {
+    "feature_id": 22049,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Sx",
+      "Bl"
+    ],
+    "species_percent": [
+      50.0,
+      40.0,
+      10.0
+    ],
+    "site_index": 18.9,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "18.9 >17 Pli50 Sx40 Bl10"
+  },
+  {
+    "feature_id": 22050,
+    "table": "Table 20",
+    "species_composition": [
+      "Pli",
+      "Sx",
+      "Bl"
+    ],
+    "species_percent": [
+      50.0,
+      40.0,
+      10.0
+    ],
+    "site_index": 16.0,
+    "density": 1500,
+    "bec_group": "Dry ICH",
+    "leading_group": "Pli",
+    "prefix": "*16.0 <=17 Pli50 Sx40 Bl10"
+  }
+]

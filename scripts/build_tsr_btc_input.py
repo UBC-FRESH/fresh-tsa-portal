@@ -77,6 +77,7 @@ def main() -> int:
     parser.add_argument("--oaf2", type=float, default=0.95)
     parser.add_argument("--planting-delay", type=int, default=2)
     parser.add_argument("--bec-zone", default="ICH")
+    parser.add_argument("--mapping-out", type=Path, default=None)
     args = parser.parse_args()
 
     payload = json.loads(args.inputs.read_text(encoding="utf-8"))
@@ -136,6 +137,26 @@ def main() -> int:
             if column in SI_COLUMNS:
                 record[column] = si
         output.append(record)
+
+    if args.mapping_out is not None:
+        mapping_rows = []
+        for index, (row, composition) in enumerate(unique):
+            mapping_rows.append(
+                {
+                    "feature_id": args.feature_start + index,
+                    "table": args.table,
+                    "species_composition": [code for code, _pct in composition],
+                    "species_percent": [round(pct, 1) for _code, pct in composition],
+                    "site_index": float(row["site_index"]),
+                    "density": int(row["density_planted"]),
+                    "bec_group": row.get("bec_group"),
+                    "leading_group": row.get("leading_group"),
+                    "prefix": row.get("prefix"),
+                }
+            )
+        args.mapping_out.parent.mkdir(parents=True, exist_ok=True)
+        args.mapping_out.write_text(json.dumps(mapping_rows, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.mapping_out} rows={len(mapping_rows)}")
 
     frame = pd.DataFrame(output)
     column_order = [
