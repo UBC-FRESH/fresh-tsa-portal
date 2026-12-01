@@ -26,6 +26,8 @@ INSTANCES = ROOT.parent / "tsa-instances-consistent"
 OUT_CSV = ROOT / "data" / "tsr" / "instance_provenance_audit.csv"
 OUT_MD = ROOT / "docs" / "INSTANCE_PROVENANCE.md"
 
+PROVENANCE_MANIFEST = "provenance/instance_provenance.json"
+
 CURVE_SOURCE_FILES = (
     "provenance/curve_source.json",
     "provenance/curve_provenance.json",
@@ -89,6 +91,18 @@ def _classify(note: str) -> tuple[str, str]:
     return "unclassified", "review"
 
 
+def _provenance_manifest(slug: str) -> dict[str, object]:
+    """Return an explicit provenance manifest when the instance provides one."""
+    path = INSTANCES / slug / PROVENANCE_MANIFEST
+    if not path.is_file():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
 def _curve_source_documented(slug: str, instance: dict[str, object]) -> bool:
     if any(key in instance for key in CURVE_SOURCE_KEYS):
         return True
@@ -124,12 +138,23 @@ def build_audit() -> pd.DataFrame:
         blocks, area_ha, max_block_ha, blocks_gt_1000 = _blocks(slug)
         curve_documented = _curve_source_documented(slug, instance)
         model_status = str(instance.get("model_status") or "unknown")
+        manifest = _provenance_manifest(slug)
+        if manifest:
+            universe_class = str(
+                manifest.get("stand_universe_class", universe_class)
+            )
+            geometry_status = str(manifest.get("geometry_status", geometry_status))
+            curve_documented = bool(
+                manifest.get("curve_source_documented", curve_documented)
+            )
         status = _base_case_status(
             model_status=model_status,
             universe_class=universe_class,
             geometry_status=geometry_status,
             curve_documented=curve_documented,
         )
+        if manifest.get("base_case_status"):
+            status = str(manifest["base_case_status"])
         reasons = []
         if geometry_status == "blocked":
             reasons.append("stand universe built from land-base/official polygons, not AFLB/VRI stands")
@@ -153,7 +178,9 @@ def build_audit() -> pd.DataFrame:
                 "geometry_status": geometry_status,
                 "curve_source_documented": curve_documented,
                 "base_case_status": status,
-                "reason": "; ".join(reasons) if reasons else "validated provenance recorded",
+                "reason": str(manifest.get("reason"))
+                if manifest.get("reason")
+                else ("; ".join(reasons) if reasons else "validated provenance recorded"),
                 "model_note": note,
             }
         )

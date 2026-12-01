@@ -1,0 +1,154 @@
+workflow:
+  id: tsa07_model_build
+  name: Golden TSA 07 corrected FEMIC/WS4 model build
+  description: >
+    Known-good TSA 07 instance build. Reconstructs the VRI age 1-29 THLB cohort
+    that the legacy checkpoint filter dropped, adds the Golden TSR existing-managed
+    500-series AUs, exports Patchworks, applies the TSR minimum operability ages and
+    AU transitions, applies the FAIB THLB overlay, compiles the WS4 dataset, and
+    checks it. Run from the ws4 workspace root.
+nodes:
+  - id: reconstruct_young
+    provider: femic.run_script
+    outputs:
+      script_result: vri_young_checkpoint
+    parameters:
+      script: fresh-tsa-portal/scripts/reconstruct_tsa07_young_thlb.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-07
+        - --checkpoint
+        - data/vri_vclr1p_checkpoint7.feather
+        - --out
+        - data/vri_vclr1p_checkpoint7_em_young.feather
+
+  - id: prepare_existing_managed
+    provider: femic.run_script
+    needs:
+      - reconstruct_young
+    outputs:
+      script_result: existing_managed_bundle
+    parameters:
+      script: fresh-tsa-portal/scripts/prepare_tsa07_existing_managed.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-07
+        - --checkpoint
+        - data/vri_vclr1p_checkpoint7_em_young.feather
+        - --checkpoint-out
+        - data/vri_vclr1p_checkpoint7_em_young2.feather
+
+  - id: export_patchworks
+    provider: femic.export_patchworks
+    needs:
+      - prepare_existing_managed
+    inputs:
+      model_input_bundle: prepare_existing_managed.script_result
+    outputs:
+      patchworks_package: tsa07_patchworks
+    parameters:
+      instance_root: fresh-tsa-portal/full-builds/tsa-07
+      run_config: config/run_profile.tsa-07.yaml
+      tsa: "07"
+      bundle_dir: data/model_input_bundle_em
+      checkpoint: data/vri_vclr1p_checkpoint7_em_young2.feather
+      output_dir: output/patchworks_em_young
+    artifacts:
+      forestmodel_xml: output/patchworks_em_young/forestmodel.xml
+      fragments: output/patchworks_em_young/fragments/fragments.shp
+
+  - id: fix_existing_managed_xml
+    provider: femic.run_script
+    needs:
+      - export_patchworks
+    inputs:
+      model_input_bundle: export_patchworks.patchworks_package
+    outputs:
+      script_result: tsa07_fixed_xml
+    parameters:
+      script: fresh-tsa-portal/scripts/fix_tsa07_existing_managed_xml.py
+      args:
+        - --input
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel.xml
+        - --output
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
+
+  - id: apply_faib_thlb
+    provider: femic.run_script
+    needs:
+      - fix_existing_managed_xml
+    inputs:
+      model_input_bundle: fix_existing_managed_xml.script_result
+    outputs:
+      script_result: tsa07_faib_fragments
+    parameters:
+      script: fresh-tsa-portal/scripts/apply_faib_thlb.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-07
+        - --thlb
+        - /srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb
+        - --thlb-layer
+        - tsa07_thlb
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments.shp
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
+        - --target-aflb-ha
+        - "432677"
+        - --target-thlb-ha
+        - "141530"
+
+  - id: build_dataset
+    provider: femic.run_command
+    needs:
+      - apply_faib_thlb
+    inputs:
+      model_input_bundle: apply_faib_thlb.script_result
+    outputs:
+      command_result: tsa07_ws4_dataset
+    parameters:
+      command: ws4 build
+      args:
+        - --xml
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+
+  - id: validate_dataset
+    provider: femic.run_command
+    needs:
+      - build_dataset
+    inputs:
+      command_result: build_dataset.command_result
+    outputs:
+      command_result: tsa07_ws4_validated
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+
+  - id: seed_schedule
+    provider: femic.run_script
+    needs:
+      - validate_dataset
+    inputs:
+      command_result: validate_dataset.command_result
+    outputs:
+      script_result: tsa07_seed_schedule
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+        - --profile
+        - tsa-instances-consistent/tsa-07/ws4/targets/base_case_profile.csv
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/schedules/base_case_seed_em_young.csv
+        - --summary
+        - fresh-tsa-portal/full-builds/tsa-07/schedules/base_case_seed_em_young.summary.json
+        - --period-years
+        - "10"

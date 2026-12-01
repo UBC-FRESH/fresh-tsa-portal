@@ -1,0 +1,106 @@
+workflow:
+  id: tsa27_model_build
+  name: Revelstoke TSA 27 generic corrected FEMIC/WS4 model build
+  description: >
+    Generic corrected instance-build workflow: export Patchworks from the
+    TSA 27 full VRI checkpoint (which retains the age 1-29 cohort), apply the
+    official FAIB TSA 27 THLB overlay to the published 216,217 / 51,454 ha
+    targets, compile and validate the WS4 dataset, and build a target-paced
+    seed schedule. Run from the ws4 workspace root.
+nodes:
+  - id: export_patchworks
+    provider: femic.export_patchworks
+    inputs:
+      model_input_bundle: data/model_input_bundle
+    outputs:
+      patchworks_package: tsa27_patchworks
+    parameters:
+      instance_root: femic/external/femic-tsa27-instance
+      run_config: config/run_profile.tsa27.yaml
+      tsa: "27"
+      bundle_dir: data/model_input_bundle
+      checkpoint: data/vri_vclr1p_checkpoint7.feather
+      output_dir: output/patchworks_ws4
+    artifacts:
+      forestmodel_xml: femic/external/femic-tsa27-instance/output/patchworks_ws4/forestmodel.xml
+      fragments: femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments.shp
+
+  - id: apply_faib_thlb
+    provider: femic.run_script
+    needs:
+      - export_patchworks
+    inputs:
+      model_input_bundle: export_patchworks.patchworks_package
+    outputs:
+      script_result: tsa27_faib_fragments
+    parameters:
+      script: fresh-tsa-portal/scripts/apply_faib_thlb.py
+      args:
+        - --instance-root
+        - femic/external/femic-tsa27-instance
+        - --thlb
+        - /srv/shared-data/gep/ws4/spatial-thlb/tsa27/tsa27_thlb.gdb
+        - --thlb-layer
+        - tsa27_thlb
+        - --fragments
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments.shp
+        - --out
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - --target-aflb-ha
+        - "216217"
+        - --target-thlb-ha
+        - "51454"
+
+  - id: build_dataset
+    provider: femic.run_command
+    needs:
+      - apply_faib_thlb
+    inputs:
+      model_input_bundle: apply_faib_thlb.script_result
+    outputs:
+      command_result: tsa27_ws4_dataset
+    parameters:
+      command: ws4 build
+      args:
+        - --xml
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/forestmodel.xml
+        - --fragments
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - --out
+        - femic/external/femic-tsa27-instance/runtime/ws4_matrix
+
+  - id: validate_dataset
+    provider: femic.run_command
+    needs:
+      - build_dataset
+    inputs:
+      command_result: build_dataset.command_result
+    outputs:
+      command_result: tsa27_ws4_validated
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - femic/external/femic-tsa27-instance/runtime/ws4_matrix
+
+  - id: seed_schedule
+    provider: femic.run_script
+    needs:
+      - validate_dataset
+    inputs:
+      command_result: validate_dataset.command_result
+    outputs:
+      script_result: tsa27_seed_schedule
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - femic/external/femic-tsa27-instance/runtime/ws4_matrix
+        - --profile
+        - tsa-instances-consistent/tsa-27/ws4/targets/base_case_profile.csv
+        - --out
+        - femic/external/femic-tsa27-instance/runtime/ws4_matrix/base_case_seed.csv
+        - --summary
+        - femic/external/femic-tsa27-instance/runtime/ws4_matrix/base_case_seed.summary.json
+        - --period-years
+        - "10"

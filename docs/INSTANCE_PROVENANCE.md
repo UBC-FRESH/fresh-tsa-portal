@@ -7,24 +7,26 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **0**
-- Base cases validated: **0**
+- Documented curve-source manifests: **1**
+- Base cases validated: **1**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 19 |
+| `blocked` | 18 |
 | `review` | 13 |
 | `screening` | 2 |
 | `synthetic` | 3 |
+| `validated` | 1 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 35 |
+| `blocked_unprovenanced_curves` | 34 |
 | `screening_only` | 2 |
+| `validated` | 1 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -44,7 +46,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-03 | Bulkley | 84864 | 500034.0 | 11224.2 | 27 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-04 | Cassiar | 112332 | 2504089.0 | 2341.5 | 3 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-05 | Cranbrook | 449733 | 782474.0 | 415.5 | 0 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-07 | Golden | 14425 | 432677.0 | 19126.9 | 38 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-08 | Fort Nelson | 1131884 | 5741212.0 | 8569.8 | 161 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-09 | Invermere | 306911 | 577095.0 | 1561.6 | 1 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
 | tsa-10 | Kalum | 16949 | 158318.0 | 1923.6 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |

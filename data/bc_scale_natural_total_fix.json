@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "tsa-01",
+    "stock_before_m3": 86.83,
+    "stock_after_m3": 63.4,
+    "tracks_repaired": 5306,
+    "valid": true
+  },
+  {
+    "slug": "tsa-02",
+    "stock_before_m3": 111.22,
+    "stock_after_m3": 108.86,
+    "tracks_repaired": 69,
+    "valid": true
+  },
+  {
+    "slug": "tsa-03",
+    "stock_before_m3": 149.69,
+    "stock_after_m3": 149.24,
+    "tracks_repaired": 22165,
+    "valid": true
+  },
+  {
+    "slug": "tsa-04",
+    "stock_before_m3": 112.68,
+    "stock_after_m3": 60.83,
+    "tracks_repaired": 1491,
+    "valid": true
+  },
+  {
+    "slug": "tsa-05",
+    "stock_before_m3": 123.42,
+    "stock_after_m3": 121.41,
+    "tracks_repaired": 107936,
+    "valid": true
+  },
+  {
+    "slug": "tsa-07",
+    "stock_before_m3": 23.2,
+    "stock_after_m3": 23.2,
+    "tracks_repaired": 0,
+    "valid": true
+  },
+  {
+    "slug": "tsa-08",
+    "stock_before_m3": 315.08,
+    "stock_after_m3": 270.77,
+    "tracks_repaired": 997,
+    "valid": true
+  },
+  {
+    "slug": "tsa-09",
+    "stock_before_m3": 68.41,
+    "stock_after_m3": 67.43,
+    "tracks_repaired": 48984,
+    "valid": true
+  },
+  {
+    "slug": "tsa-10",
+    "stock_before_m3": 48.73,
+    "stock_after_m3": 44.61,
+    "tracks_repaired": 3557,
+    "valid": true
+  },
+  {
+    "slug": "tsa-11",
+    "stock_before_m3": 401.23,
+    "stock_after_m3": 309.53,
+    "tracks_repaired": 73834,
+    "valid": true
+  },
+  {
+    "slug": "tsa-12",
+    "stock_before_m3": 180.62,
+    "stock_after_m3": 133.65,
+    "tracks_repaired": 3322,
+    "valid": true
+  },
+  {
+    "slug": "tsa-13",
+    "stock_before_m3": 61.86,
+    "stock_after_m3": 45.04,
+    "tracks_repaired": 16331,
+    "valid": true
+  },
+  {
+    "slug": "tsa-14",
+    "stock_before_m3": 150.19,
+    "stock_after_m3": 112.02,
+    "tracks_repaired": 8780,
+    "valid": true
+  },
+  {
+    "slug": "tsa-15",
+    "stock_before_m3": 81.98,
+    "stock_after_m3": 44.73,
+    "tracks_repaired": 30242,
+    "valid": true
+  },
+  {
+    "slug": "tsa-16",
+    "stock_before_m3": 520.98,
+    "stock_after_m3": 413.16,
+    "tracks_repaired": 4492,
+    "valid": true
+  },
+  {
+    "slug": "tsa-17",
+    "stock_before_m3": 80.98,
+    "stock_after_m3": 80.16,
+    "tracks_repaired": 9802,
+    "valid": true
+  },
+  {
+    "slug": "tsa-18",
+    "stock_before_m3": 212.07,
+    "stock_after_m3": 209.64,
+    "tracks_repaired": 48,
+    "valid": true
+  },
+  {
+    "slug": "tsa-20",
+    "stock_before_m3": 260.11,
+    "stock_after_m3": 249.02,
+    "tracks_repaired": 30776,
+    "valid": true
+  },
+  {
+    "slug": "tsa-22",
+    "stock_before_m3": 357.46,
+    "stock_after_m3": 186.5,
+    "tracks_repaired": 50125,
+    "valid": true
+  },
+  {
+    "slug": "tsa-23",
+    "stock_before_m3": 248.8,
+    "stock_after_m3": 237.48,
+    "tracks_repaired": 19029,
+    "valid": true
+  },
+  {
+    "slug": "tsa-24",
+    "stock_before_m3": 1046.39,
+    "stock_after_m3": 832.92,
+    "tracks_repaired": 13911,
+    "valid": true
+  },
+  {
+    "slug": "tsa-25",
+    "stock_before_m3": 97.31,
+    "stock_after_m3": 96.36,
+    "tracks_repaired": 37049,
+    "valid": true
+  },
+  {
+    "slug": "tsa-26",
+    "stock_before_m3": 335.25,
+    "stock_after_m3": 194.33,
+    "tracks_repaired": 27314,
+    "valid": true
+  },
+  {
+    "slug": "tsa-27",
+    "stock_before_m3": 38.6,
+    "stock_after_m3": 37.93,
+    "tracks_repaired": 72,
+    "valid": true
+  },
+  {
+    "slug": "tsa-29",
+    "stock_before_m3": 627.61,
+    "stock_after_m3": 543.36,
+    "tracks_repaired": 146552,
+    "valid": true
+  },
+  {
+    "slug": "tsa-30",
+    "stock_before_m3": 149.95,
+    "stock_after_m3": 123.82,
+    "tracks_repaired": 1781,
+    "valid": true
+  },
+  {
+    "slug": "tsa-31",
+    "stock_before_m3": 47.9,
+    "stock_after_m3": 39.22,
+    "tracks_repaired": 4902,
+    "valid": true
+  },
+  {
+    "slug": "tsa-38",
+    "stock_before_m3": 67.29,
+    "stock_after_m3": 50.5,
+    "tracks_repaired": 952,
+    "valid": true
+  },
+  {
+    "slug": "tsa-39",
+    "stock_before_m3": 135.1,
+    "stock_after_m3": 117.65,
+    "tracks_repaired": 195,
+    "valid": true
+  },
+  {
+    "slug": "tsa-40",
+    "stock_before_m3": 507.28,
+    "stock_after_m3": 503.15,
+    "tracks_repaired": 508,
+    "valid": true
+  },
+  {
+    "slug": "tsa-41",
+    "stock_before_m3": 291.07,
+    "stock_after_m3": 222.65,
+    "tracks_repaired": 13112,
+    "valid": true
+  },
+  {
+    "slug": "tsa-43",
+    "stock_before_m3": 141.52,
+    "stock_after_m3": 134.27,
+    "tracks_repaired": 289,
+    "valid": true
+  },
+  {
+    "slug": "tsa-44",
+    "stock_before_m3": 75.46,
+    "stock_after_m3": 64.07,
+    "tracks_repaired": 27974,
+    "valid": true
+  },
+  {
+    "slug": "tsa-45",
+    "stock_before_m3": 46.84,
+    "stock_after_m3": 42.56,
+    "tracks_repaired": 36064,
+    "valid": true
+  },
+  {
+    "slug": "tsa-46",
+    "stock_before_m3": 365.04,
+    "stock_after_m3": 280.07,
+    "tracks_repaired": 30,
+    "valid": true
+  },
+  {
+    "slug": "tsa-47",
+    "stock_before_m3": 299.53,
+    "stock_after_m3": 220.67,
+    "tracks_repaired": 26,
+    "valid": true
+  },
+  {
+    "slug": "tsa-48",
+    "stock_before_m3": 117.62,
+    "stock_after_m3": 97.11,
+    "tracks_repaired": 32515,
+    "valid": true
+  }
+]
