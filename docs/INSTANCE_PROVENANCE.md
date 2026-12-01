@@ -7,27 +7,27 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **20**
-- Base cases validated: **4**
+- Documented curve-source manifests: **23**
+- Base cases validated: **7**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
 | `blocked` | 7 |
-| `review` | 21 |
+| `review` | 19 |
 | `screening` | 2 |
-| `synthetic` | 3 |
-| `validated` | 4 |
+| `synthetic` | 2 |
+| `validated` | 7 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 15 |
+| `blocked_unprovenanced_curves` | 12 |
 | `review` | 16 |
 | `screening_only` | 2 |
-| `validated` | 4 |
+| `validated` | 7 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -61,15 +61,15 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-18 | Merritt | 76910 | 681453.4 | 552.1 | 0 | raw_vri_stands | review | documented | review |
 | tsa-20 | Morice | 68812 | 826286.3 | 581.1 | 0 | raw_vri_stands | review | documented | review |
 | tsa-22 | Okanagan | 186453 | 1491142.3 | 483.6 | 0 | raw_vri_stands | review | documented | review |
-| tsa-23 | 100 Mile House | 186383 | 839789.0 | 9552.1 | 6 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-23 | 100 Mile House | 187055 | 839789.1 | 722.8 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-24 | Prince George | 294873 | 4762224.0 | 25.0 | 0 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
 | tsa-25 | Haida Gwaii | 425714 | 286964.0 | 1080.8 | 1 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
 | tsa-26 | Quesnel | 306979 | 1374999.3 | 2811.6 | 5 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-27 | Revelstoke | 11880 | 216217.0 | 15401.5 | 30 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
 | tsa-29 | Williams Lake | 796532 | 3098168.0 | 2482.4 | 6 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
-| tsa-30 | Fraser | 103860 | 816847.0 | 2097.1 | 1 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-30 | Fraser | 138842 | 845652.6 | 232.6 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-31 | Soo | 41337 | 420818.3 | 935.6 | 0 | raw_vri_stands | review | documented | review |
-| tsa-38 | Arrowsmith | 186712 | 114940.0 | 1.0 | 0 | spatial_grid_synthetic | synthetic | missing | blocked_unprovenanced_curves |
+| tsa-38 | Arrowsmith | 35846 | 114940.0 | 198.2 | 0 | raw_vri_stands | validated | documented | validated |
 | tsa-39 | Sunshine Coast | 45773 | 425863.0 | 218.0 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-40 | Fort St. John | 557764 | 2757161.0 | 1221.1 | 1 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-41 | Dawson Creek | 57146 | 1598263.0 | 81096.3 | 135 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |

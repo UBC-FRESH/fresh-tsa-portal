@@ -327,17 +327,17 @@
     "tsa_code": "23",
     "tsa_name": "100 Mile House",
     "aac_m3": 967805,
-    "provenance_status": "full",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": true,
+    "natural_total_fixed": false,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2012",
     "tsr_package_status": "parsed_text",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-24",
@@ -351,10 +351,10 @@
     "model_input_bundle": true,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2015",
     "tsr_package_status": "parsed_text",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "vri_build_feasible_review"
   },
   {
     "slug": "tsa-25",
@@ -368,10 +368,10 @@
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2011",
     "tsr_package_status": "parsed_text",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "vri_build_feasible_review"
   },
   {
     "slug": "tsa-26",
@@ -418,7 +418,7 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
-    "vri_build": false,
+    "vri_build": true,
     "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2024",
     "tsr_package_status": "parsed_text",
@@ -429,17 +429,17 @@
     "tsa_code": "30",
     "tsa_name": "Fraser",
     "aac_m3": 1220808,
-    "provenance_status": "full",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": true,
+    "natural_total_fixed": false,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2004",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-31",
@@ -463,17 +463,17 @@
     "tsa_code": "38",
     "tsa_name": "Arrowsmith",
     "aac_m3": 272911,
-    "provenance_status": "full",
+    "provenance_status": "validated",
     "compiled_dataset": true,
-    "natural_total_fixed": true,
+    "natural_total_fixed": false,
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": false,
+    "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2015",
     "tsr_package_status": "parsed_text",
-    "readiness": "natural_curve_fixed_needs_full_rebuild"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-39",
@@ -486,7 +486,7 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
-    "vri_build": false,
+    "vri_build": true,
     "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2012",
     "tsr_package_status": "parsed_text",
@@ -537,7 +537,7 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
-    "vri_build": false,
+    "vri_build": true,
     "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2019",
     "tsr_package_status": "parsed_text",
