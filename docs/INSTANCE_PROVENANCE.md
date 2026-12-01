@@ -7,15 +7,15 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **2**
+- Documented curve-source manifests: **5**
 - Base cases validated: **1**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 18 |
-| `review` | 13 |
+| `blocked` | 16 |
+| `review` | 15 |
 | `screening` | 2 |
 | `synthetic` | 3 |
 | `validated` | 1 |
@@ -24,8 +24,8 @@ Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 33 |
-| `review` | 1 |
+| `blocked_unprovenanced_curves` | 30 |
+| `review` | 4 |
 | `screening_only` | 2 |
 | `validated` | 1 |
 
@@ -42,9 +42,9 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 
 | TSA | Name | Blocks | Area ha | Max block ha | >1,000 ha | Universe | Geometry | Curve source | Base case |
 |---|---|---:|---:|---:|---:|---|---|---|---|
-| tsa-01 | Arrow | 84520 | 501246.0 | 6215.8 | 33 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
-| tsa-02 | Boundary | 70103 | 406433.0 | 360.1 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
-| tsa-03 | Bulkley | 84864 | 500034.0 | 11224.2 | 27 | official_polygons_nearest_centroid | blocked | missing | blocked_unprovenanced_curves |
+| tsa-01 | Arrow | 75885 | 862372.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
+| tsa-02 | Boundary | 101819 | 513679.0 | 464.7 | 0 | raw_vri_stands | review | documented | review |
+| tsa-03 | Bulkley | 45588 | 493932.8 | 443.2 | 0 | raw_vri_stands | review | documented | review |
 | tsa-04 | Cassiar | 112332 | 2504089.0 | 2341.5 | 3 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-05 | Cranbrook | 449733 | 782474.0 | 415.5 | 0 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
 | tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated |
