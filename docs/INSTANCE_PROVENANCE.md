@@ -7,27 +7,27 @@ instance is a validated reproduction of its TSR base case.
 ## Summary
 
 - Instances audited: **37**
-- Documented curve-source manifests: **13**
-- Base cases validated: **3**
+- Documented curve-source manifests: **15**
+- Base cases validated: **4**
 
 Geometry status:
 
 | Status | Instances |
 |---|---:|
-| `blocked` | 9 |
+| `blocked` | 8 |
 | `review` | 20 |
 | `screening` | 2 |
 | `synthetic` | 3 |
-| `validated` | 3 |
+| `validated` | 4 |
 
 Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `blocked_unprovenanced_curves` | 22 |
-| `review` | 10 |
+| `blocked_unprovenanced_curves` | 20 |
+| `review` | 11 |
 | `screening_only` | 2 |
-| `validated` | 3 |
+| `validated` | 4 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -51,11 +51,11 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-08 | Fort Nelson | 372102 | 719534.0 | 1345.1 | 1 | raw_vri_stands | review | documented | review |
 | tsa-09 | Invermere | 58055 | 579740.0 | 2518.1 | 1 | raw_vri_stands | review | documented | review |
 | tsa-10 | Kalum | 45100 | 580845.1 | 331.2 | 0 | raw_vri_stands | review | documented | review |
-| tsa-11 | Kamloops | 330575 | 1686363.0 | 29231.4 | 96 | thlb_polygons_as_stands | blocked | missing | blocked_unprovenanced_curves |
+| tsa-11 | Kamloops | 297582 | 1602327.9 | 4991.1 | 50 | raw_vri_stands | validated | documented | validated |
 | tsa-12 | Kispiox | 61321 | 762961.0 | 1482.7 | 2 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-13 | Kootenay Lake | 65532 | 768769.3 | 917.5 | 0 | raw_vri_stands | review | documented | review |
 | tsa-14 | Lakes | 106043 | 828630.8 | 5524.2 | 1 | raw_vri_stands | review | documented | review |
-| tsa-15 | Lillooet | 213862 | 513859.0 | 704.5 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
+| tsa-15 | Lillooet | 78778 | 546496.0 | 444.9 | 0 | raw_vri_stands | review | documented | review |
 | tsa-16 | Mackenzie | 436845 | 3312997.0 | 4053.6 | 18 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
 | tsa-17 | Robson Valley | 36584 | 528402.8 | 759.0 | 0 | raw_vri_stands | review | documented | review |
 | tsa-18 | Merritt | 120881 | 805857.0 | 532.3 | 0 | raw_vri_stands | review | missing | blocked_unprovenanced_curves |
