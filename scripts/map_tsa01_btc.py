@@ -69,11 +69,27 @@ def main() -> int:
     parser.add_argument("--existing-mapping", type=Path, required=True)
     parser.add_argument("--future-mapping", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--existing-output", type=Path, default=None)
+    parser.add_argument("--future-output", type=Path, default=None)
     args = parser.parse_args()
 
     au_table = pd.read_csv(args.au_table)
     existing = json.loads(args.existing_mapping.read_text(encoding="utf-8"))
     future = json.loads(args.future_mapping.read_text(encoding="utf-8"))
+
+    def _valid_features(path: Path | None) -> set[int] | None:
+        if path is None or not path.is_file():
+            return None
+        frame = pd.read_csv(path)
+        columns = [column for column in frame.columns if str(column).startswith("MVcon_")]
+        return set(frame.loc[frame[columns].notna().any(axis=1), "feature_id"].astype(int))
+
+    valid_existing = _valid_features(args.existing_output)
+    valid_future = _valid_features(args.future_output)
+    if valid_existing is not None:
+        existing = [row for row in existing if int(row["feature_id"]) in valid_existing]
+    if valid_future is not None:
+        future = [row for row in future if int(row["feature_id"]) in valid_future]
 
     mapping = {}
     for row in au_table.itertuples(index=False):
