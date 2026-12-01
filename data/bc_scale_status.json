@@ -10,6 +10,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2016",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -23,6 +25,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -36,6 +40,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -49,6 +55,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2013",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -62,6 +70,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2015",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -75,6 +85,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2009",
+    "tsr_package_status": "parsed_text",
     "readiness": "base_case_validated"
   },
   {
@@ -88,6 +100,8 @@
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2016",
+    "tsr_package_status": "parsed_text",
     "readiness": "full_inputs_ready_needs_tsr_au_calibration"
   },
   {
@@ -101,6 +115,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2017",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -114,6 +130,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -127,6 +145,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2014",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -140,6 +160,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2007",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -153,6 +175,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2020",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -166,6 +190,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2018",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -179,6 +205,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2021",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -192,6 +220,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2012",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -205,6 +235,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2012",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -218,6 +250,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2009",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -231,6 +265,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2008",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -244,6 +280,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2017",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -257,6 +295,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2012",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -270,6 +310,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2015",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -283,6 +325,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -296,6 +340,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2015",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -309,6 +355,8 @@
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2010",
+    "tsr_package_status": "parsed_text",
     "readiness": "full_inputs_ready_needs_tsr_au_calibration"
   },
   {
@@ -322,6 +370,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2024",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -335,6 +385,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2004",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -348,6 +400,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -361,6 +415,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2015",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -374,6 +430,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2012",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -387,6 +445,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2015",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -400,6 +460,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2011",
+    "tsr_package_status": "text_extracted_needs_table_parser",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -413,6 +475,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2019",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -426,6 +490,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "Analysis",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -439,6 +505,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": null,
+    "tsr_package_status": "missing_data_package",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   },
   {
@@ -452,6 +520,8 @@
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": null,
+    "tsr_package_status": "missing_data_package",
     "readiness": "full_inputs_ready_needs_tsr_au_calibration"
   },
   {
@@ -465,6 +535,8 @@
     "femic_checkpoint": true,
     "model_input_bundle": true,
     "official_thlb": true,
+    "tsr_package_cycle": null,
+    "tsr_package_status": "missing_data_package",
     "readiness": "full_inputs_ready_needs_tsr_au_calibration"
   },
   {
@@ -478,6 +550,8 @@
     "femic_checkpoint": false,
     "model_input_bundle": false,
     "official_thlb": true,
+    "tsr_package_cycle": "TSR_2020",
+    "tsr_package_status": "parsed_text",
     "readiness": "natural_curve_fixed_needs_full_rebuild"
   }
 ]
