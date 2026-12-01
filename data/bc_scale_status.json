@@ -72,7 +72,7 @@
     "tsa_code": "05",
     "tsa_name": "Cranbrook",
     "aac_m3": 808000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -82,7 +82,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2015",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-07",
@@ -123,7 +123,7 @@
     "tsa_code": "09",
     "tsa_name": "Invermere",
     "aac_m3": 424800,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -133,7 +133,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2017",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-10",
@@ -191,7 +191,7 @@
     "tsa_code": "13",
     "tsa_name": "Kootenay Lake",
     "aac_m3": 550000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -201,14 +201,14 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2020",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-14",
     "tsa_code": "14",
     "tsa_name": "Lakes",
     "aac_m3": 970000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -218,7 +218,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2018",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-15",
@@ -310,7 +310,7 @@
     "tsa_code": "22",
     "tsa_name": "Okanagan",
     "aac_m3": 2462800,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -320,7 +320,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2017",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-23",
@@ -446,7 +446,7 @@
     "tsa_code": "31",
     "tsa_name": "Soo",
     "aac_m3": 368276,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -456,7 +456,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2011",
     "tsr_package_status": "text_extracted_needs_table_parser",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-38",
@@ -470,7 +470,7 @@
     "model_input_bundle": false,
     "official_thlb": true,
     "vri_build": true,
-    "vri_seed_feasible": true,
+    "vri_seed_feasible": false,
     "tsr_package_cycle": "TSR_2015",
     "tsr_package_status": "parsed_text",
     "readiness": "base_case_validated"
@@ -548,7 +548,7 @@
     "tsa_code": "44",
     "tsa_name": "Pacific",
     "aac_m3": 845286,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -558,7 +558,7 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "Analysis",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   },
   {
     "slug": "tsa-45",
@@ -616,7 +616,7 @@
     "tsa_code": "48",
     "tsa_name": "North Island",
     "aac_m3": 1096000,
-    "provenance_status": "review",
+    "provenance_status": "validated",
     "compiled_dataset": true,
     "natural_total_fixed": false,
     "femic_checkpoint": false,
@@ -626,6 +626,6 @@
     "vri_seed_feasible": true,
     "tsr_package_cycle": "TSR_2020",
     "tsr_package_status": "parsed_text",
-    "readiness": "vri_build_feasible_review"
+    "readiness": "base_case_validated"
   }
 ]

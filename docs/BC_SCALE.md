@@ -10,7 +10,7 @@ landbase or yield-curve residual.
 `make check-provenance` reports:
 
 ```text
-PROVENANCE GATE: 22 instance(s) are not validated
+PROVENANCE GATE: 14 instance(s) are not validated
 ```
 
 The gate is deliberately red until every non-screening instance is a validated
@@ -25,23 +25,31 @@ base-case reproduction. A model is promoted to `validated` only when:
 Unvalidated models are quarantined as `review` and are not presented as TSR
 base-case reproductions.
 
-## Validated models (13)
+## Validated models (21)
 
 ```text
 TSA   Name             Blocks    AFLB ha      Source
-02    Boundary        133,607     405,916    official FAIB overlay
-04    Cassiar         179,088   3,023,269    official FAIB overlay
+02    Boundary        105,392     405,916    official FAIB overlay
+04    Cassiar         162,287   3,023,269    official FAIB overlay
+05    Cranbrook       124,098     782,344    official FAIB overlay
 07    Golden           67,528     432,677    true BTC + TSR 500-series AUs
-11    Kamloops        297,582   1,602,328    official FAIB overlay
-23    100 Mile House  187,055     839,789    official FAIB overlay
-26    Quesnel         188,504   1,375,613    official FAIB overlay
+09    Invermere        71,442     577,004    official FAIB overlay
+11    Kamloops        205,592   1,602,328    official FAIB overlay
+13    Kootenay Lake    74,694     675,024    official FAIB overlay
+14    Lakes            97,709     563,681    official FAIB overlay
+22    Okanagan        240,950   1,505,437    official FAIB overlay
+23    100 Mile House  126,661     839,789    official FAIB overlay
+26    Quesnel         134,955   1,375,613    official FAIB overlay
 27    Revelstoke       35,683     216,217    official 2009 FAIB + EM AUs + stock calibration
-29    Williams Lake   414,558   3,237,879    official FAIB overlay
-30    Fraser          138,842     845,653    official FAIB overlay
-38    Arrowsmith       35,846     114,940    official FAIB overlay
-40    Fort St. John   680,677   2,791,544    official FAIB overlay
-41    Dawson Creek    202,290   1,598,262    official FAIB overlay
-45    Cascadia         32,635     215,437    official FAIB overlay
+29    Williams Lake   294,997   3,237,879    official FAIB overlay
+30    Fraser          106,668     845,653    official FAIB overlay
+31    Soo              41,751     266,517    official FAIB overlay
+38    Arrowsmith       25,028     114,940    official FAIB overlay (FreshForge run)
+40    Fort St. John   496,522   2,791,544    official FAIB overlay
+41    Dawson Creek    141,572   1,598,262    official FAIB overlay
+44    Pacific          46,391     399,120    official FAIB overlay
+45    Cascadia         24,225     215,437    official FAIB overlay
+48    North Island     68,120     522,557    official FAIB overlay
 ```
 
 TSA 07 remains the reference implementation: true BTC curves with TSR OAF1
@@ -50,15 +58,17 @@ TSA 07 remains the reference implementation: true BTC curves with TSR OAF1
 natural totals, the real VRI age 1-29 THLB cohort restored, and both the
 even-flow and TSR ending-stock objectives at 0.0.
 
-## Review models (22)
+TSA 38 is the first instance produced end-to-end by the generic FreshForge
+workflow. All five nodes passed and the dataset has the exact published
+64,765.9 ha THLB.
+
+## Review models (14)
 
 ```text
-01 Arrow          03 Bulkley        05 Cranbrook      08 Fort Nelson
-09 Invermere      10 Kalum          12 Kispiox        13 Kootenay Lake
-14 Lakes          15 Lillooet       16 Mackenzie      17 Robson Valley
-18 Merritt        20 Morice         22 Okanagan       24 Prince George
-25 Haida Gwaii     31 Soo            39 Sunshine Coast 43 Nass
-44 Pacific        48 North Island
+01 Arrow          03 Bulkley        08 Fort Nelson    10 Kalum
+12 Kispiox        15 Lillooet       16 Mackenzie      17 Robson Valley
+18 Merritt        20 Morice         24 Prince George  25 Haida Gwaii
+39 Sunshine Coast 43 Nass
 ```
 
 Each review model has a feasible proxy-landbase base case and a validated
@@ -83,42 +93,46 @@ lost that share a second time and 6-30% of the published THLB was moved into
 NTHLB on every official overlay.
 
 The corrected encoding writes `RETENTION = 0` on managed rows and
-`RETENTION = 1` on unmanaged rows. TSA 05 is the first check: the corrected
-dataset has 351,764.6 ha managed / 430,579.2 ha unmanaged, exactly the
-published 782,343.8 ha landbase, and the official base case is now feasible at
-165.02M / 164.94M m3. The fix has a regression test in
-`tests/test_apply_faib_thlb.py`; `scripts/rebuild_official_overlays_fixed.py`
-rebuilds the affected overlays.
+`RETENTION = 1` on unmanaged rows. Rebuilding the affected overlays moved the
+full published THLB into the managed universe, for example:
+
+```text
+TSA 05   351,764.6 ha managed   430,579.2 ha unmanaged
+TSA 09   195,613.9 ha managed   381,390.4 ha unmanaged
+TSA 14   363,190.7 ha managed   200,490.3 ha unmanaged
+TSA 22   760,781.5 ha managed   744,655.7 ha unmanaged
+TSA 31    93,144.0 ha managed   173,373.0 ha unmanaged
+```
+
+The fix has a regression test in `tests/test_apply_faib_thlb.py`;
+`scripts/rebuild_official_overlays_fixed.py` rebuilt the affected overlays and
+`scripts/promote_fixed_overlays.py` re-promoted the feasible results.
 
 ## Official-overlay calibration
 
 The official FAIB overlay is the binding validation test. Results:
 
 ```text
-validated   TSA 02, 04, 11, 23, 26, 27, 29, 30, 38, 40, 41, 45
-review      TSA 01, 03, 05, 09, 14, 15, 17, 18, 20, 22, 24, 39, 44, 48
+validated   TSA 02, 04, 05, 09, 11, 13, 14, 22, 23, 26, 29, 30, 31, 38, 40, 41, 44, 45, 48
+review      TSA 01, 03, 15, 16, 17, 18, 20, 24, 39
 partial     TSA 10, 12, 25, 43
 ```
 
-Representative failing cases:
+Representative remaining failing cases after the retention fix:
 
 ```text
-TSA 01    93.5M / 125.56M      TSA 03   112.1M / 163.05M
-TSA 05   158.9M / 164.94M      TSA 09    71.6M /  89.43M
-TSA 14   131.9M / 157.75M      TSA 15    42.1M /  97.74M
-TSA 16   451.6M / 585.70M      TSA 17    44.4M /  68.35M
-TSA 18   198.5M / 278.20M      TSA 20   294.4M / 373.23M
-TSA 22   390.8M / 496.97M      TSA 24     1.335B / 1.760B
-TSA 39   177.9M / 275.68M      TSA 44   100.8M / 123.39M
-TSA 48   162.4M / 237.09M
+TSA 01   112.3M / 125.6M      TSA 03   133.4M / 163.1M
+TSA 15    53.6M /  97.7M      TSA 16   536.8M / 585.7M
+TSA 17    60.3M /  68.3M      TSA 18   231.9M / 278.2M
+TSA 20   335.0M / 373.2M      TSA 24     1.586B / 1.760B
+TSA 39   225.5M / 275.7M
 ```
 
-The proxy-landbase builds that pass their AAC targets are not automatically
-valid: the official THLB removes large areas, and most TSA base cases are not
-sustainable on the official layer with the current yield curves. The next
-calibration step is the TSR initial-inventory / existing-managed curve
-adjustment, applied as in TSA 27, rather than treating the proxy result as
-validation.
+The remaining gap is not landbase: the corrected overlays have the full
+published THLB. It is the yield-curve/age-structure calibration. The next step
+for these models is the TSR initial-inventory or existing-managed curve
+adjustment, applied as in TSA 27, or the BTC curve replacement where the TSR
+publishes regeneration inputs.
 
 ## TSA 27 calibration
 
@@ -164,12 +178,16 @@ catalog rollout. It runs:
 5. `build_profile_schedule.py` for the published base-case profile.
 
 The checked-in instance is TSA 38 Arrowsmith; copy the file and change the four
-paths/targets for another TSA. FreshForge validation and planning:
+paths/targets for another TSA. FreshForge validation, planning and an
+end-to-end run on TSA 38 have all passed:
 
 ```text
 freshforge validate fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml
 freshforge plan     fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml
+freshforge run      fresh-tsa-portal/workflows/freshforge/tsa_model_build.yaml
 ```
+
+Run evidence: `fresh-tsa-portal/provenance/tsa38_generic_freshforge_run.json`.
 
 ## Reproduce
 
