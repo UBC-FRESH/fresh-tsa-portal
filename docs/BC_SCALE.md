@@ -137,3 +137,17 @@ The full VRI/VDYP build is running with the Xvfb display fix.
 A first batch pilot is rebuilding TSA 02, 03, 05 and 09 from the public VRI
 through FEMIC/VDYP/TIPSY-bridge/Patchworks/WS4. These pilot builds establish the
 checkpoints and landbase for the later official-THLB and BTC-curve replacement.
+
+## Rebuild queue (latest)
+
+```text
+feasible review models    TSA 01, 02, 03
+validated                 TSA 07
+footprint review          TSA 08
+running batch 1           TSA 05, 09
+running batch 2           TSA 04, 10, 11, 12
+running batch 3           TSA 13, 14, 15, 16
+running diagnostic        TSA 27 state-watch on the 500-series AU build
+remaining after batches   TSA 17, 18, 20, 22, 23, 24, 25, 26, 29, 30,
+                          31, 38, 39, 40, 41, 43, 44, 45, 48
+```
