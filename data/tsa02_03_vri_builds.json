@@ -1,0 +1,18 @@
+{
+  "tsa-02": {
+    "blocks": 101819,
+    "area_ha": 513679.0,
+    "profile_total_m3": 145440000.0,
+    "scheduled_total_m3": 145481983.706,
+    "scheduled_blocks": 83461,
+    "feasible": true
+  },
+  "tsa-03": {
+    "blocks": 45588,
+    "area_ha": 493932.8,
+    "profile_total_m3": 163051200.0,
+    "scheduled_total_m3": 163131887.86,
+    "scheduled_blocks": 45588,
+    "feasible": true
+  }
+}
