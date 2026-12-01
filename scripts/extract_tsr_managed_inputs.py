@@ -28,17 +28,27 @@ SI = re.compile(r"(?<![\d.])(\d{1,2}\.\d)(?![\d.])")
 
 
 TABLE_HEADING = re.compile(r"Table\s+(\d+)[\.\s]", re.IGNORECASE)
+BEC_GROUP = re.compile(r"^((?:Moist|Wet|Dry|Lower|Woodland|Moist/Wet)[^A-Za-z]*(?:ICH|ESSF)[^ ]*)", re.IGNORECASE)
+LEADING_GROUP = re.compile(r"^(Fdi/Lw|Fdi/Py|Cw|Hw|Sxw|Sxw/Bl|Bl|Pli|Pl)$", re.IGNORECASE)
 
 
 def extract(text: str) -> list[dict[str, object]]:
     lines = text.splitlines()
     rows = []
     current_table = None
+    bec_group = None
+    leading_group = None
     for line in lines:
         heading = TABLE_HEADING.search(line)
         if heading and int(heading.group(1)) in (19, 20, 28, 29):
             current_table = f"Table {heading.group(1)}"
         compact = " ".join(line.split())
+        bec_match = BEC_GROUP.match(compact)
+        if bec_match:
+            bec_group = bec_match.group(1).strip()
+        leading_match = LEADING_GROUP.match(compact)
+        if leading_match:
+            leading_group = leading_match.group(1).strip()
         density = DENSITY.search(compact)
         species = SPECIES.findall(compact)
         if density is None or len(species) < 2:
@@ -49,6 +59,8 @@ def extract(text: str) -> list[dict[str, object]]:
             {
                 "raw": compact,
                 "table": current_table,
+                "bec_group": bec_group,
+                "leading_group": leading_group,
                 "species_composition": species,
                 "site_index": float(si[0]) if si else None,
                 "density_planted": int(density.group(1)),
