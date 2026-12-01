@@ -180,6 +180,9 @@ def build_instances(
                 "base_case_scheduled_m3": scheduled_total,
                 "base_case_m3_per_year": round(scheduled_total / HORIZON_YEARS, 3),
                 "feasible": feasible,
+                "simulated_harvest_m3": None,
+                "simulated_m3_per_year": None,
+                "over_schedule_ratio": None,
                 **empty_stock,
                 "checksums": checksums,
             }
@@ -206,6 +209,14 @@ def build_instances(
                 for index, stock in pool.map(run, pending):
                     if stock:
                         rows[index].update(stock)
+                        simulated = stock.get("simulated_harvest_m3") or 0
+                        scheduled = rows[index]["base_case_scheduled_m3"]
+                        rows[index]["simulated_m3_per_year"] = round(
+                            simulated / HORIZON_YEARS, 3
+                        )
+                        rows[index]["over_schedule_ratio"] = (
+                            round(simulated / scheduled, 6) if scheduled else None
+                        )
                     else:
                         problems.append(f"{rows[index]['slug']}: stock simulation failed")
     return rows, problems
@@ -221,6 +232,11 @@ def provincial_summary(rows: list[dict]) -> dict:
     ending = sum(row["ending_managed_stock_m3"] or 0 for row in rows)
     minimum = sum(row["minimum_managed_stock_m3"] or 0 for row in rows)
     simulated = sum(row["simulated_harvest_m3"] or 0 for row in rows)
+    over = [
+        row
+        for row in rows
+        if (row.get("over_schedule_ratio") or 1.0) > 1.1
+    ]
     return {
         "tsa_count": len(rows),
         "aac_total_m3_per_year": round(aac, 3),
@@ -235,6 +251,12 @@ def provincial_summary(rows: list[dict]) -> dict:
         "ending_managed_stock_m3": round(ending, 3),
         "minimum_managed_stock_m3": round(minimum, 3),
         "simulated_harvest_m3": round(simulated, 3),
+        "simulated_mean_m3_per_year": round(simulated / HORIZON_YEARS, 3),
+        "simulated_to_aac_ratio": round(simulated / HORIZON_YEARS / aac, 6) if aac else None,
+        "over_scheduled_instances": len(over),
+        "max_over_schedule_ratio": round(
+            max((row.get("over_schedule_ratio") or 1.0) for row in rows), 6
+        ),
         "initial_stock_per_managed_ha": round(initial / thlb, 3) if thlb else None,
         "all_feasible": all(row["feasible"] for row in rows),
         "stock_simulated": all(row["initial_managed_stock_m3"] is not None for row in rows),
@@ -267,6 +289,8 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         "initial_managed_stock_m3",
         "ending_managed_stock_m3",
         "minimum_managed_stock_m3",
+        "simulated_harvest_m3",
+        "over_schedule_ratio",
         "run",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
@@ -293,8 +317,12 @@ def write_summary_md(path: Path, release: str, summary: dict, rows: list[dict]) 
         f"| THLB share | {summary['thlb_share'] * 100:.1f}% |" if summary["thlb_share"] else "| THLB share | n/a |",
         f"| Base-case target (200 y) | {fmt_m3(summary['base_case_target_total_m3'])} m3 |",
         f"| Base-case scheduled (200 y) | {fmt_m3(summary['base_case_scheduled_total_m3'])} m3 |",
-        f"| Base-case mean | {fmt_int(summary['base_case_mean_m3_per_year'])} m3/yr |",
+        f"| Base-case scheduled mean | {fmt_int(summary['base_case_mean_m3_per_year'])} m3/yr |",
+        f"| Simulated harvest (200 y) | {fmt_m3(summary['simulated_harvest_m3'])} m3 |",
+        f"| Simulated mean | {fmt_int(summary['simulated_mean_m3_per_year'])} m3/yr |",
         f"| Scheduled / AAC | {summary['scheduled_to_aac_ratio']:.3f} |" if summary["scheduled_to_aac_ratio"] else "| Scheduled / AAC | n/a |",
+        f"| Simulated / AAC | {summary['simulated_to_aac_ratio']:.3f} |" if summary["simulated_to_aac_ratio"] else "| Simulated / AAC | n/a |",
+        f"| Over-scheduled instances (>1.1x) | {summary['over_scheduled_instances']} |",
         f"| Initial managed stock | {fmt_m3(summary['initial_managed_stock_m3'])} m3 |",
         f"| Ending managed stock (year 200) | {fmt_m3(summary['ending_managed_stock_m3'])} m3 |",
         f"| Minimum managed stock | {fmt_m3(summary['minimum_managed_stock_m3'])} m3 |",
@@ -346,7 +374,9 @@ def write_readme(
         f"- AAC: **{fmt_int(summary['aac_total_m3_per_year'])} m3/yr**",
         f"- AFLB: **{fmt_int(summary['aflb_total_ha'])} ha**",
         f"- THLB: **{fmt_int(summary['thlb_total_ha'])} ha**",
-        f"- base-case mean: **{fmt_int(summary['base_case_mean_m3_per_year'])} m3/yr**",
+        f"- base-case target mean: **{fmt_int(summary['base_case_mean_m3_per_year'])} m3/yr**",
+        f"- simulated harvest mean: **{fmt_int(summary['simulated_mean_m3_per_year'])} m3/yr**",
+        f"- over-scheduled instances (>1.1x): **{summary['over_scheduled_instances']}**",
         f"- initial managed stock: **{fmt_m3(summary['initial_managed_stock_m3'])} m3**",
         f"- ending managed stock: **{fmt_m3(summary['ending_managed_stock_m3'])} m3**",
         "",
@@ -366,6 +396,10 @@ def write_readme(
         "  the TSR base-case gate.",
         "- Ending stock is simulated from each instance's base-case schedule; it is",
         "  a release metric, not yet a binding TSR stock-floor constraint for every TSA.",
+        f"- {summary['over_scheduled_instances']} instances over-schedule by more than 1.1x",
+        "  because the published level targets are minimum-only. The release reports the",
+        "  target-satisfying volume and the simulated harvest separately; tightening the",
+        "  even-flow band is a v2 item.",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
