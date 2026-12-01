@@ -72,10 +72,20 @@ def build_status() -> list[dict[str, object]]:
         thlb = THLB_ROOT / f"tsa{code}" / f"tsa{code}_thlb.gdb"
         natural = _natural_fix_record(slug)
         status = _provenance_status(slug)
+        vri_build = ROOT / "full-builds" / slug / "ws4" / "build" / "compiled"
+        vri_seed = vri_build / "base_case_seed.summary.json"
+        vri_feasible = False
+        if vri_seed.is_file():
+            try:
+                vri_feasible = bool(json.loads(vri_seed.read_text(encoding="utf-8")).get("feasible"))
+            except json.JSONDecodeError:
+                vri_feasible = False
         package = packages.get(slug, {})
         full_inputs = _exists(checkpoint) and _exists(bundle) and _exists(thlb)
         if status == "validated":
             readiness = "base_case_validated"
+        elif vri_feasible:
+            readiness = "vri_build_feasible_review"
         elif status == "review" and full_inputs:
             readiness = "footprint_model_review"
         elif full_inputs and natural["natural_total_fixed"]:
@@ -96,6 +106,8 @@ def build_status() -> list[dict[str, object]]:
                 "femic_checkpoint": _exists(checkpoint),
                 "model_input_bundle": _exists(bundle),
                 "official_thlb": _exists(thlb),
+                "vri_build": _exists(vri_build),
+                "vri_seed_feasible": vri_feasible,
                 "tsr_package_cycle": package.get("cycle_label"),
                 "tsr_package_status": package.get("status"),
                 "readiness": readiness,
@@ -123,13 +135,14 @@ def render_markdown(rows: list[dict[str, object]]) -> str:
         "",
         "## Status",
         "",
-        "| TSA | Name | AAC m³/yr | Provenance | Natural fix | Full inputs | TSR package | Readiness |",
-        "|---|---|---:|---|---|---|---|---|",
+        "| TSA | Name | AAC m³/yr | Provenance | Natural fix | VRI seed | Full inputs | TSR package | Readiness |",
+        "|---|---|---:|---|---|---|---|---|---|",
     ]
     for row in rows:
         lines.append(
             f"| {row['slug']} | {row['tsa_name']} | {row['aac_m3']} | "
             f"{row['provenance_status']} | {row['natural_total_fixed']} | "
+            f"{row.get('vri_seed_feasible')} | "
             f"{row['femic_checkpoint'] and row['model_input_bundle'] and row['official_thlb']} | "
             f"{row['tsr_package_cycle'] or 'missing'}:{row['tsr_package_status'] or 'missing'} | "
             f"{row['readiness']} |"
