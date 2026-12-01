@@ -1,10 +1,13 @@
 # BC-scale TSA model status
 
-> **Withdrawn release.** The 34 non-TSA-07 instances are on the TIPSY bridge,
-> not the TSA 07 BTC path. They are missing the VRI age 1-29 managed cohort
-> (5.22M ha gross) and many carry impossible bridge curves (max 3,488 m3/ha).
-> Only TSA 07 is validated; the other 34 are `review`. The `bc-scale-v1` and
-> `bc-scale-v1.1` releases are withdrawn.
+> **BTC rebuild in progress.** The v1/v1.1 bridge releases are withdrawn.
+> 33 of the 34 non-TSA-07 instances have now been rebuilt on the BTC path:
+> 28 full-build BTC+young, 4 BTC on calibrated landbases, and 1 BTC natural +
+> TSR existing-managed. On the corrected curves 8 meet their base case and 25
+> are infeasible; the bridge had been inflating them. TSA 08 remains outside
+> the set because its available BTC input covers only 9 of 45 AUs. Only TSA 07
+> is `validated`; all BTC rebuilds are `review` until the young-cohort AU
+> assignment is TSR existing-managed. See `data/btc_rebuild_report.md`.
 
 Every TSA in the catalog now has a validated base case. `make check-provenance`
 passes with 35 validated instances and 0 review instances; the two Great Bear

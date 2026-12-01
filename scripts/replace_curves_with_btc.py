@@ -44,41 +44,46 @@ def main() -> int:
     tracks["managed"] = tracks["name"].str.contains("IFM(managed)", regex=False)
     tracks["treated"] = tracks["name"].str.contains("SILV_STATE(cc_pl)", regex=False)
 
+    feature_map = {
+        int(track): {int(curve) for curve in curves}
+        for track, curves in features[features["label"] == "feature.Yield.managed.Total"]
+        .groupby("track_id")["curve_id"].apply(list).items()
+    }
+    product_map = {
+        int(track): {int(curve) for curve in curves}
+        for track, curves in products[
+            (products["treatment"] == "CC")
+            & (products["label"] == "product.HarvestedVolume.managed.Total.CC")
+        ].groupby("track_id")["curve_id"].apply(list).items()
+    }
     replaced: dict[int, int] = {}
+    replacements: list[pd.DataFrame] = []
+    points_cache: dict[int, pd.DataFrame] = {}
     for row in tracks[tracks["managed"]].itertuples(index=False):
         au = int(row.au)
         source = by_au.get(au)
         if source is None:
             continue
         target_id = int(source.treated_curve_id if row.treated else source.managed_curve_id)
-        new_points = _points(args.btc_bundle, target_id)
+        new_points = points_cache.get(target_id)
+        if new_points is None:
+            new_points = _points(args.btc_bundle, target_id)
+            points_cache[target_id] = new_points
         if new_points.empty:
             continue
-        # Feature total
-        feature = features[
-            (features["track_id"] == row.track_id)
-            & (features["label"] == "feature.Yield.managed.Total")
-        ]
-        for curve_id in feature["curve_id"].unique():
+        for curve_id in feature_map.get(int(row.track_id), set()) | product_map.get(
+            int(row.track_id), set()
+        ):
             curve_id = int(curve_id)
-            curves = curves[curves["curve_id"] != curve_id]
+            if curve_id in replaced:
+                continue
             replacement = new_points.copy()
             replacement["curve_id"] = curve_id
-            curves = pd.concat([curves, replacement], ignore_index=True)
+            replacements.append(replacement)
             replaced[curve_id] = target_id
-        # Product totals for the CC treatment
-        product = products[
-            (products["track_id"] == row.track_id)
-            & (products["treatment"] == "CC")
-            & (products["label"] == "product.HarvestedVolume.managed.Total.CC")
-        ]
-        for curve_id in product["curve_id"].unique():
-            curve_id = int(curve_id)
-            curves = curves[curves["curve_id"] != curve_id]
-            replacement = new_points.copy()
-            replacement["curve_id"] = curve_id
-            curves = pd.concat([curves, replacement], ignore_index=True)
-            replaced[curve_id] = target_id
+    if replaced:
+        curves = curves[~curves["curve_id"].isin(replaced)]
+        curves = pd.concat([curves, *replacements], ignore_index=True)
 
     target = args.out / "curves.parquet"
     if target.exists():
