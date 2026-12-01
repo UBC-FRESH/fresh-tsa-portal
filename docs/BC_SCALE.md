@@ -64,6 +64,17 @@ needs table parser            15
 The files are in `full-builds/tsa-XX/reference/` and the status is in
 `data/tsr_data_package_status.json`.
 
+`scripts/extract_tsr_existing_managed.py` extracts the common Table 6/33
+layout (`501 201 label ...`). It currently finds:
+
+```text
+TSA 05 Cranbrook    14 existing-managed AUs
+TSA 09 Invermere    14 existing-managed AUs
+TSA 27 Revelstoke   15 existing-managed AUs
+```
+
+The structured definitions are in `data/tsr_existing_managed_aus/`.
+
 ## Readiness
 
 ```text

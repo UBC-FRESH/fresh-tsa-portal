@@ -1,0 +1,90 @@
+{
+  "slug": "tsa-09",
+  "source": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-09/reference/09tsdp15.txt",
+  "existing_managed_aus": [
+    {
+      "existing_au": 501,
+      "future_au": 201,
+      "raw": "FdOthers - Poor 10 <= SI < 15 CC with reserves",
+      "label": "FdOthers - Poor 10 <= SI < 15 CC with reserves"
+    },
+    {
+      "existing_au": 502,
+      "future_au": 202,
+      "raw": "FdOthers - Med 15 <= SI < 20 CC with reserves",
+      "label": "FdOthers - Med 15 <= SI < 20 CC with reserves"
+    },
+    {
+      "existing_au": 503,
+      "future_au": 203,
+      "raw": "FdOthers - Good 20 <= SI CC with reserves",
+      "label": "FdOthers - Good 20 <= SI CC with reserves"
+    },
+    {
+      "existing_au": 504,
+      "future_au": 204,
+      "raw": "SB - Poor 10 <= SI < 15 CC with reserves",
+      "label": "SB - Poor 10 <= SI < 15 CC with reserves"
+    },
+    {
+      "existing_au": 505,
+      "future_au": 205,
+      "raw": "SB - Med 15 <= SI < 20 CC with reserves",
+      "label": "SB - Med 15 <= SI < 20 CC with reserves"
+    },
+    {
+      "existing_au": 506,
+      "future_au": 206,
+      "raw": "SB - Good 20 <= SI CC with reserves",
+      "label": "SB - Good 20 <= SI CC with reserves"
+    },
+    {
+      "existing_au": 507,
+      "future_au": 207,
+      "raw": "CH All CC with reserves",
+      "label": "CH All CC with reserves"
+    },
+    {
+      "existing_au": 508,
+      "future_au": 208,
+      "raw": "Pl - Poor 10 <= SI < 15 CC with reserves",
+      "label": "Pl - Poor 10 <= SI < 15 CC with reserves"
+    },
+    {
+      "existing_au": 509,
+      "future_au": 209,
+      "raw": "Pl - Med 15 <= SI < 20 CC with reserves",
+      "label": "Pl - Med 15 <= SI < 20 CC with reserves"
+    },
+    {
+      "existing_au": 510,
+      "future_au": 210,
+      "raw": "Pl - Good 20 <= SI CC with reserves",
+      "label": "Pl - Good 20 <= SI CC with reserves"
+    },
+    {
+      "existing_au": 511,
+      "future_au": 211,
+      "raw": "Pl - Ext Rotation 0 < SI < 10 PFT\u2019s in AU 508-510",
+      "label": "Pl - Ext Rotation 0 < SI < 10 PFT\u2019s in AU 508-510"
+    },
+    {
+      "existing_au": 512,
+      "future_au": 212,
+      "raw": "Lw - Poor 10 <= SI < 15 CC with reserves",
+      "label": "Lw - Poor 10 <= SI < 15 CC with reserves"
+    },
+    {
+      "existing_au": 513,
+      "future_au": 213,
+      "raw": "Lw - Med 15 <= SI < 20 CC with reserves",
+      "label": "Lw - Med 15 <= SI < 20 CC with reserves"
+    },
+    {
+      "existing_au": 514,
+      "future_au": 214,
+      "raw": "Lw - Good 20 <= SI CC with reserves",
+      "label": "Lw - Good 20 <= SI CC with reserves"
+    }
+  ]
+}
