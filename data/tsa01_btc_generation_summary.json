@@ -1,0 +1,26 @@
+{
+  "slug": "tsa-01",
+  "source_rows": 108,
+  "existing_rows": 51,
+  "future_rows": 51,
+  "existing_output": "full-builds/tsa-01/data/04_output-tsa01_existing.csv",
+  "future_output": "full-builds/tsa-01/data/04_output-tsa01_future.csv",
+  "existing_features": 51,
+  "existing_age100_range": [
+    75.2,
+    536.7
+  ],
+  "existing_age200_range": [
+    258.1,
+    802.2
+  ],
+  "future_features": 51,
+  "future_age100_range": [
+    75.2,
+    522.8
+  ],
+  "future_age200_range": [
+    262.4,
+    763.6
+  ]
+}

@@ -86,6 +86,17 @@ TSAs the correct path is to generate the managed curves from the published
 regeneration inputs with BTC, not to look for a 500-series table that is not
 there.
 
+`scripts/build_tsr_btc_input.py` converts the extracted Table 19/20 rows into
+BTC input. TSA 01 is the first complete run: 51 existing-managed and 51
+future-managed curves generated with the known-good BTC wrapper.
+
+```text
+TSA 01 existing  51 features  age100  75.2 - 536.7 m3/ha  age200 258.1 - 802.2
+TSA 01 future    51 features  age100  75.2 - 522.8 m3/ha  age200 262.4 - 763.6
+```
+
+The summary is `data/tsa01_btc_generation_summary.json`.
+
 ## Readiness
 
 ```text

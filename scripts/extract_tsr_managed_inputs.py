@@ -27,10 +27,17 @@ DENSITY = re.compile(r"(\d{3,5})\s*/\s*(\d{3,5})")
 SI = re.compile(r"(?<![\d.])(\d{1,2}\.\d)(?![\d.])")
 
 
+TABLE_HEADING = re.compile(r"Table\s+(\d+)[\.\s]", re.IGNORECASE)
+
+
 def extract(text: str) -> list[dict[str, object]]:
     lines = text.splitlines()
     rows = []
+    current_table = None
     for line in lines:
+        heading = TABLE_HEADING.search(line)
+        if heading and int(heading.group(1)) in (19, 20, 28, 29):
+            current_table = f"Table {heading.group(1)}"
         compact = " ".join(line.split())
         density = DENSITY.search(compact)
         species = SPECIES.findall(compact)
@@ -41,6 +48,7 @@ def extract(text: str) -> list[dict[str, object]]:
         rows.append(
             {
                 "raw": compact,
+                "table": current_table,
                 "species_composition": species,
                 "site_index": float(si[0]) if si else None,
                 "density_planted": int(density.group(1)),
