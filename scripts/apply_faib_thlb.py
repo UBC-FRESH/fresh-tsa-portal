@@ -216,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
         root / "output" / "patchworks" / "fragments" / "fragments_faib_thlb.parquet"
     )
     out.parent.mkdir(parents=True, exist_ok=True)
+    if "F_AGE" in result.columns:
+        result["F_AGE"] = pd.to_numeric(result["F_AGE"], errors="coerce").fillna(0)
     result.to_parquet(out, index=False)
     summary = {
         "fragments": len(fragments),

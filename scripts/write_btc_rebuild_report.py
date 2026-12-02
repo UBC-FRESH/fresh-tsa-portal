@@ -43,6 +43,8 @@ def main() -> int:
                 "tier": row.quality_tier,
                 "target": base.get("target_m3"),
                 "scheduled": base.get("scheduled_total_m3"),
+                "simulated": base.get("simulated_total_m3"),
+                "sim_feasible": base.get("simulation_feasible"),
                 "feasible": base.get("feasible"),
                 "young": age.get("young_pct"),
                 "residuals": manifest.get("residuals", []),
@@ -59,38 +61,55 @@ def main() -> int:
         "The original objective covered 33 TSAs; TSA 08 was the final bridge "
         "instance and is now included, making 34 BTC-based full instances.",
         "",
-        "| TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Feasible | Young % |",
-        "|---|---|---|---:|---:|---|---:|",
+        "| TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Simulated Mm3 | Seed feasible | Sim feasible | Young % |",
+        "|---|---|---|---:|---:|---:|---|---|---:|",
     ]
     for _, row in frame.iterrows():
+        simulated = (
+            f"{row.simulated / 1e6:,.1f}" if pd.notna(row.simulated) else "n/a"
+        )
+        sim_feasible = (
+            str(bool(row.sim_feasible)) if pd.notna(row.sim_feasible) else "n/a"
+        )
         lines.append(
             f"| {row.tsa} | {row['name']} | {row.tier} | "
             f"{row.target / 1e6:,.1f} | {row.scheduled / 1e6:,.1f} | "
-            f"{row.feasible} | {row.young if row.young is not None else 'n/a'} |"
+            f"{simulated} | {row.feasible} | {sim_feasible} | "
+            f"{row.young if row.young is not None else 'n/a'} |"
         )
     lines += [
         "",
         "## Notes",
         "",
+        "- `Scheduled` is the seed schedule; `Simulated` is the 200-year simulation. "
+        "`Sim feasible` requires every period ratio within 0.95-1.05.",
         "- `btc_young_au`: full-build VRI + BTC curves + age 1-29 cohort; each young "
         "polygon is assigned to the model universe's BEC/species/SI analysis unit. "
         "18 of 291,860 young stands fall back to the prior nearest AU because the "
-        "model universe has no BEC/species match. The base cases are seed schedules; "
-        "the 200-year simulation was not rerun for this corrected assignment.",
+        "model universe has no BEC/species match. `Simulated Mm3` is the 200-year "
+        "base-case simulation; the 3 blocked `btc_young_nearest` builds were not "
+        "simulated on the combined path.",
         "- `btc_calibrated`: BTC curves on the calibrated/partial official landbase "
         "(TSA 12, 15, 25, 43).",
         "- `btc_existing_managed`: BTC natural curves plus the TSR existing-managed "
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "
         "the TSR/VDYP bundle (TSA 08). The landbase is calibrated.",
-        "- `btc_young_nearest`: TSA 22, 23 and 26 remain on the earlier "
-        "nearest-AU dataset. The official block universe's retention does not "
-        "reconcile with the instance landbase (the combined build is 100% young), "
-        "so it was not promoted. TSA 24 is now `btc_young_au` on its spatial grid "
-        "universe. These three are explicitly blocked, not validated.",
         "- The gate still reports 1 validated (TSA 07), 34 review and 2 "
         "screening-only; BTC rebuilds are review, not validated.",
     ]
+    blocked = frame[frame["tier"] == "btc_young_nearest"]
+    if not blocked.empty:
+        lines.append(
+            "- `btc_young_nearest`: TSA "
+            + ", ".join(
+                f"{row.tsa} ({row['name']})" for _, row in blocked.iterrows()
+            )
+            + " remain on the earlier nearest-AU dataset. Their official block "
+            "universe lacks base ages; the reconstructed-block age fill does not "
+            "reconcile, and the combined base case collapses. They are explicitly "
+            "blocked, not validated."
+        )
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(frame[["tsa", "name", "tier", "feasible", "young"]].to_string(index=False))
     print(f"count={len(frame)} feasible={feasible}")

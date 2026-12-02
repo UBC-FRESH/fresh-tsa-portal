@@ -80,7 +80,17 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
                  "--universe", str(official),
                  "--young-checkpoint", str(checkpoint),
                  "--au-table", str(INSTANCES / slug / "provenance/model_input_bundle/au_table.csv"),
-                 "--tsa-code", code, "--out", str(combined)],
+                 "--tsa-code", code, "--out", str(combined)]
+                + (
+                    [
+                        "--age-source",
+                        str(INSTANCES / slug / "ws4/build/compiled-reconstructed/blocks.parquet"),
+                    ]
+                    if (
+                        INSTANCES / slug / "ws4/build/compiled-reconstructed/blocks.parquet"
+                    ).is_file()
+                    else []
+                ),
                 Path(f"/tmp/btc_rebuild_{slug}_combine.log"),
             )
         )

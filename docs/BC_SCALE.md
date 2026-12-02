@@ -6,11 +6,13 @@
 > the corrected BEC/species/SI young AU, 4 BTC on calibrated landbases, 1 BTC
 > natural + TSR existing-managed (TSA 27), and 1 BTC managed/natural (TSA 08;
 > all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). Three young builds (TSA 22,
-> 23, 26) remain `btc_young_nearest` because their official block universe
-> does not reconcile with the instance landbase; they are explicitly blocked.
-> On the corrected area-split curves 6 meet their base case (TSA 02, 04, 25,
-> 30, 38, 43) and 28 are infeasible. Only TSA 07 is `validated`; all BTC
-> rebuilds are `review`. See `data/btc_rebuild_report.md`.
+> 23, 26) remain `btc_young_nearest`: their official block universe lacks base
+> ages and the reconstructed-block age fill does not reconcile, so the combined
+> base case collapses. They are explicitly blocked.
+> The 200-year base-case simulation was rerun for all 31 BTC-based full
+> instances (25 young, 4 calibrated, TSA 27, TSA 08); 6 are simulation-feasible
+> (TSA 02, 04, 25, 30, 38, 43) and 25 are infeasible. Only TSA 07 is
+> `validated`; all BTC rebuilds are `review`. See `data/btc_rebuild_report.md`.
 
 Only TSA 07 is validated. The other 34 full instances are `review`; the two
 Great Bear Rainforest instances (TSA 46/47) are screening-only and excluded
