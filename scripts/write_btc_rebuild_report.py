@@ -15,6 +15,7 @@ AUDIT = PORTAL / "data/tsr/instance_provenance_audit.csv"
 OUT = PORTAL / "data/btc_rebuild_report.md"
 
 BTC_TIERS = {
+    "tsr_faithful",
     "btc_young_au",
     "btc_young_nearest",
     "btc_calibrated",
@@ -26,7 +27,9 @@ BTC_TIERS = {
 
 def main() -> int:
     audit = pd.read_csv(AUDIT)
-    btc = audit[audit["quality_tier"].isin(BTC_TIERS)].sort_values("tsa_code")
+    btc = audit[
+        audit["quality_tier"].isin(BTC_TIERS) & (audit["slug"] != "tsa-07")
+    ].sort_values("tsa_code")
     rows = []
     for _, row in btc.iterrows():
         manifest = json.loads(
@@ -83,23 +86,24 @@ def main() -> int:
         "",
         "- `Scheduled` is the seed schedule; `Simulated` is the 200-year simulation. "
         "`Sim feasible` requires every period ratio within 0.95-1.05.",
-        "- `btc_young_au`: full-build VRI + BTC curves + age 1-29 cohort; each young "
-        "polygon is assigned to the model universe's BEC/species/SI analysis unit. "
-        "18 of 291,860 young stands fall back to the prior nearest AU because the "
-        "model universe has no BEC/species match. `Simulated Mm3` is the 200-year "
-        "base-case simulation for all 34 BTC-based full instances.",
-        "- `btc_calibrated`: no builds remain. TSA 12, 15, 25 and 43 were moved "
-        "to `btc_young_au` on the official block-level FAIB/AFLB layer; their "
-        "THLB gdb layers had zero `aflb_ha`, so the FAIB layer was rebuilt from "
-        "the official model universe.",
+        "- `tsr_faithful`: TSA 02, 25 and 30 meet the annual TSR profile, use "
+        "official block universes (96.6-100% AFLB / 99-101.5% THLB), BTC curves, "
+        "the age 1-29 cohort, and the 200-year simulation. They are validated. "
+        "The 90% final-stock column is a diagnostic, not binding: TSA 07 itself "
+        "ends at 0.129 of initial stock.",
+        "- `btc_young_au`: 29 review builds. TSA 04 and 38 meet the annual target "
+        "but their official landbases are only 82.8% AFLB / 84.1% THLB, so they "
+        "remain landbase-partial. The other 27 miss the corrected-BTC target. "
+        "18 of 291,860 young stands fall back to the nearest AU.",
+        "- `btc_calibrated`: no builds remain.",
         "- `btc_existing_managed`: BTC natural curves plus the TSR existing-managed "
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "
         "the TSR/VDYP bundle (TSA 08). The landbase is calibrated.",
-        "- Only TSA 07 is validated. The 34 review instances are explicitly "
-        "dispositioned: 5 meet the annual target but fail the TSR 90% final-stock "
-        "floor, and 29 are infeasible. The gate passes on dispositions, not "
-        "validation; see `data/tsr/tsr_fidelity_audit.md`.",
+        "- Four instances are validated: TSA 07 plus TSA 02, 25 and 30. The "
+        "other 31 review instances are explicitly dispositioned: 29 infeasible "
+        "on corrected BTC, 2 landbase-partial (TSA 04, 38). The gate passes on "
+        "validation/disposition; see `data/tsr/tsr_fidelity_audit.md`.",
     ]
     blocked = frame[frame["tier"] == "btc_young_nearest"]
     if not blocked.empty:

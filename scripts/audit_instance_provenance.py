@@ -203,7 +203,12 @@ def write_markdown(frame: pd.DataFrame) -> None:
     counts_status = frame["base_case_status"].value_counts().to_dict()
     documented = int(frame["curve_source_documented"].sum())
     validated = int((frame["base_case_status"] == "validated").sum())
-    dispositioned = int(frame["disposition"].fillna("").astype(str).str.len().gt(0).sum())
+    dispositioned = int(
+        (
+            (frame["base_case_status"] == "review")
+            & (frame["disposition"].fillna("").astype(str).str.len() > 0)
+        ).sum()
+    )
     lines = [
         "# TSA instance provenance audit",
         "",
