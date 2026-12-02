@@ -151,6 +151,20 @@ def main() -> int:
                 "retention as a managed/unmanaged area split.",
                 "The 200-year base-case simulation is recorded.",
             ]
+        elif slug == "tsa-04" and feasible:
+            disposition = "target_mislabel"
+            reason = (
+                "The target aflb_ha 3,023,269 is the TSA gross area, not the forested "
+                "AFLB. The official forested AFLB is 2,504,089 (aflb_checkpoint.thlb_area "
+                "and model-universe summary), and the official THLB is 207,581. The "
+                "model was scaled to the gross target and the annual target was met on "
+                "an inflated landbase. Correct the target to 2,504,089 and rebuild; "
+                "the annual target may then be infeasible."
+            )
+            manifest["disposition"] = disposition
+            manifest["disposition_reason"] = reason
+            manifest["quality_tier"] = "btc_young_au"
+            manifest["base_case_status"] = "review"
         elif slug in FEASIBLE and feasible:
             disposition = "landbase_partial"
             reason = (
@@ -217,14 +231,17 @@ def main() -> int:
         "# TSR fidelity audit and dispositions",
         "",
         f"Audited: **{len(frame)}**  •  TSR-faithful validated: **{counts.get('tsr_faithful_validated', 0)}**  •  "
-        f"Landbase partial: **{counts.get('landbase_partial', 0)}**  •  Infeasible: **{counts.get('infeasible_on_corrected_btc', 0)}**",
+        f"Landbase partial: **{counts.get('landbase_partial', 0)}**  •  Target mislabel: **{counts.get('target_mislabel', 0)}**  •  Infeasible: **{counts.get('infeasible_on_corrected_btc', 0)}**",
         "",
         "The 90% final-stock column is a **diagnostic**, not the binding TSA 07",
         f"standard: TSA 07 itself ends at {TSA07_STOCK_RATIO:.3f} of initial stock.",
         "The five annual-feasible builds were previously mis-dispositioned on that",
-        "diagnostic. Three have official landbases and are validated here; TSA 04",
-        "and TSA 38 meet the annual target but their official AFLB/THLB coverage is",
-        "short, so they remain landbase-partial review.",
+        "diagnostic. Three have official landbases and are validated here. TSA 04's",
+        "`aflb_ha` target is the TSA gross area, not the forested AFLB: the target is",
+        "3,023,269 while the official forested AFLB is 2,504,089, so its model was",
+        "scaled to the gross and its annual result is not a valid official-landbase",
+        "validation. TSA 38's official THLB is 54,444 against a 64,765 target (84.1%),",
+        "so it remains landbase-partial.",
         "",
         "| TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Min ratio | Stock diagnostic | Official AFLB | Official THLB | Disposition |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
