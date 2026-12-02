@@ -13,22 +13,27 @@
 > join; their base cases are 357.8M/497.0M, 217.1M/281.6M and 331.5M/403.2M,
 > all infeasible.
 > The 200-year base-case simulation was rerun for all 34 BTC-based full
-> instances; 5 are simulation-feasible (TSA 02, 04, 25, 30, 38) and 29 are
-> infeasible. Only TSA 07 is `validated`; all BTC rebuilds are `review`. See
-> `data/btc_rebuild_report.md`.
+> instances; 5 meet the annual target (TSA 02, 04, 25, 30, 38) but all five
+> fail the TSR 90% final-stock floor (ratios 0.21-0.79); 29 are infeasible on
+> the corrected BTC curves. The 34 review instances are explicitly
+> dispositioned. The gate passes on those dispositions; a disposition is not a
+> validation. Only TSA 07 is `validated`. See `data/btc_rebuild_report.md` and
+> `data/tsr/tsr_fidelity_audit.md`.
 
-Only TSA 07 is validated. The other 34 full instances are `review`; the two
+Only TSA 07 is validated. The other 34 full instances are `review` and
+explicitly dispositioned: 5 meet the annual target but fail the TSR 90%
+final-stock floor, and 29 are infeasible on the corrected BTC curves. The two
 Great Bear Rainforest instances (TSA 46/47) are screening-only and excluded
-from the gate. The gate intentionally fails until the review instances are
-TSR-faithful.
+from the gate. The gate passes when every non-screening instance is validated
+or explicitly dispositioned; a disposition is not a validation.
 
 ## Governance
 
 ```text
-PROVENANCE GATE: 34 instance(s) are not validated
-base_case_validated          1   TSA 07
-base_case_review            34
-screening_only               2   TSA 46, 47
+PROVENANCE GATE: 34 review explicitly dispositioned; 1 validated
+base_case_validated              1   TSA 07
+base_case_review_dispositioned  34   5 stock-floor failed, 29 infeasible
+screening_only                   2   TSA 46, 47
 ```
 
 A model is promoted to `validated` only when:

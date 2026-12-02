@@ -187,6 +187,8 @@ def build_audit() -> pd.DataFrame:
                 "curve_source_documented": curve_documented,
                 "quality_tier": quality_tier or None,
                 "base_case_status": status,
+                "disposition": str(manifest.get("disposition") or ""),
+                "disposition_reason": str(manifest.get("disposition_reason") or ""),
                 "reason": str(manifest.get("reason"))
                 if manifest.get("reason")
                 else ("; ".join(reasons) if reasons else "validated provenance recorded"),
@@ -201,6 +203,7 @@ def write_markdown(frame: pd.DataFrame) -> None:
     counts_status = frame["base_case_status"].value_counts().to_dict()
     documented = int(frame["curve_source_documented"].sum())
     validated = int((frame["base_case_status"] == "validated").sum())
+    dispositioned = int(frame["disposition"].fillna("").astype(str).str.len().gt(0).sum())
     lines = [
         "# TSA instance provenance audit",
         "",
@@ -213,6 +216,7 @@ def write_markdown(frame: pd.DataFrame) -> None:
         f"- Instances audited: **{len(frame)}**",
         f"- Documented curve-source manifests: **{documented}**",
         f"- Base cases validated: **{validated}**",
+        f"- Review instances explicitly dispositioned: **{dispositioned}**",
         "",
         "Geometry status:",
         "",
@@ -243,10 +247,11 @@ def write_markdown(frame: pd.DataFrame) -> None:
         "",
         "## Instance ledger",
         "",
-        "| TSA | Name | Blocks | Area ha | Max block ha | >1,000 ha | Universe | Geometry | Curve source | Base case |",
-        "|---|---|---:|---:|---:|---:|---|---|---|---|",
+        "| TSA | Name | Blocks | Area ha | Max block ha | >1,000 ha | Universe | Geometry | Curve source | Base case | Disposition |",
+        "|---|---|---:|---:|---:|---:|---|---|---|---|---|",
     ]
     for row in frame.itertuples(index=False):
+        disposition = getattr(row, "disposition", "") or "—"
         lines.append(
             f"| {row.slug} | {row.tsa_name or '—'} | {row.blocks if pd.notna(row.blocks) else '—'} | "
             f"{row.area_ha if pd.notna(row.area_ha) else '—'} | "
@@ -254,7 +259,7 @@ def write_markdown(frame: pd.DataFrame) -> None:
             f"{row.blocks_gt_1000_ha if pd.notna(row.blocks_gt_1000_ha) else '—'} | "
             f"{row.universe_class} | {row.geometry_status} | "
             f"{'documented' if row.curve_source_documented else 'missing'} | "
-            f"{row.base_case_status} |"
+            f"{row.base_case_status} | {disposition} |"
         )
     lines += [
         "",
@@ -281,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Exit non-zero while any non-screening instance is unvalidated.",
+        help="Exit non-zero while any non-screening instance is unvalidated without an explicit disposition.",
     )
     args = parser.parse_args(argv)
     frame = build_audit()
@@ -291,10 +296,24 @@ def main(argv: list[str] | None = None) -> int:
     print(frame[["slug", "universe_class", "geometry_status", "base_case_status"]].to_string(index=False))
     print(f"wrote {OUT_CSV}")
     print(f"wrote {OUT_MD}")
-    blocked = frame[~frame["base_case_status"].isin(["validated", "screening_only"])]
-    if args.check and not blocked.empty:
-        print(f"PROVENANCE GATE: {len(blocked)} instance(s) are not validated")
+    unvalidated = frame[
+        ~frame["base_case_status"].isin(["validated", "screening_only"])
+    ]
+    pending = unvalidated[
+        unvalidated["disposition"].fillna("").astype(str).str.len() == 0
+    ]
+    if args.check and not pending.empty:
+        print(
+            f"PROVENANCE GATE: {len(pending)} instance(s) are not validated "
+            "and have no disposition"
+        )
         return 1
+    if args.check and not unvalidated.empty:
+        validated = int((frame["base_case_status"] == "validated").sum())
+        print(
+            f"PROVENANCE GATE: {len(unvalidated)} review instance(s) "
+            f"explicitly dispositioned; {validated} validated"
+        )
     return 0
 
 

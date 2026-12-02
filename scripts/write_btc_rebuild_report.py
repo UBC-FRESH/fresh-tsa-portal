@@ -96,8 +96,10 @@ def main() -> int:
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "
         "the TSR/VDYP bundle (TSA 08). The landbase is calibrated.",
-        "- The gate still reports 1 validated (TSA 07), 34 review and 2 "
-        "screening-only; BTC rebuilds are review, not validated.",
+        "- Only TSA 07 is validated. The 34 review instances are explicitly "
+        "dispositioned: 5 meet the annual target but fail the TSR 90% final-stock "
+        "floor, and 29 are infeasible. The gate passes on dispositions, not "
+        "validation; see `data/tsr/tsr_fidelity_audit.md`.",
     ]
     blocked = frame[frame["tier"] == "btc_young_nearest"]
     if not blocked.empty:

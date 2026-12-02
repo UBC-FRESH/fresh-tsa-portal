@@ -48,4 +48,4 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 - `btc_calibrated`: no builds remain. TSA 12, 15, 25 and 43 were moved to `btc_young_au` on the official block-level FAIB/AFLB layer; their THLB gdb layers had zero `aflb_ha`, so the FAIB layer was rebuilt from the official model universe.
 - `btc_existing_managed`: BTC natural curves plus the TSR existing-managed 500-series AUs (TSA 27).
 - `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use the TSR/VDYP bundle (TSA 08). The landbase is calibrated.
-- The gate still reports 1 validated (TSA 07), 34 review and 2 screening-only; BTC rebuilds are review, not validated.
+- Only TSA 07 is validated. The 34 review instances are explicitly dispositioned: 5 meet the annual target but fail the TSR 90% final-stock floor, and 29 are infeasible. The gate passes on dispositions, not validation; see `data/tsr/tsr_fidelity_audit.md`.
