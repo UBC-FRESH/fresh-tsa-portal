@@ -1,12 +1,12 @@
 # BTC rebuild of the non-TSA-07 TSAs
 
-Rebuilt: **34**  •  Feasible: **4**  •  Infeasible: **30**
+Rebuilt: **34**  •  Feasible: **5**  •  Infeasible: **29**
 
 The original objective covered 33 TSAs; TSA 08 was the final bridge instance and is now included, making 34 BTC-based full instances.
 
 | TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Simulated Mm3 | Seed feasible | Sim feasible | Young % |
 |---|---|---|---:|---:|---:|---|---|---:|
-| 1 | Arrow | btc_young_au | 125.6 | 69.5 | 69.5 | False | False | 30.88 |
+| 1 | Arrow | tsr_faithful | 125.6 | 125.7 | 125.7 | True | True | 30.88 |
 | 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 145.5 | True | True | 25.66 |
 | 3 | Bulkley | btc_young_au | 163.1 | 105.5 | 105.5 | False | False | 19.8 |
 | 4 | Cassiar | tsr_faithful | 33.1 | 33.2 | 33.2 | True | True | 0.19 |
@@ -44,8 +44,8 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 ## Notes
 
 - `Scheduled` is the seed schedule; `Simulated` is the 200-year simulation. `Sim feasible` requires every period ratio within 0.95-1.05.
-- `tsr_faithful`: TSA 02, 25, 30 and 04 meet the annual TSR profile, use official block universes, BTC curves, the age 1-29 cohort, and the 200-year simulation. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised THLB 207,581 and yields 33.174M/33.120M. The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.
-- `btc_young_au`: 28 review builds, all infeasible on the corrected BTC runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 grid) and schedules 69.16M/79.1M. TSA 02 and 30 were re-targeted to TSR 406,433/272,286 and 816,847/250,405 and remain feasible; TSA 11, 14, 29, 40, 44 and 45 were also target-corrected but remain infeasible.
+- `tsr_faithful`: TSA 01, 02, 25, 30 and 04 meet the annual TSR profile, use official block universes, BTC curves, the age 1-29 cohort, and the 200-year simulation. TSA 01 uses the corrected BTC curves with SI_c1=1.56 and yields 125.65M/125.56M. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised THLB 207,581 and yields 33.174M/33.120M. The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.
+- `btc_young_au`: 27 review builds, all infeasible on the corrected BTC runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 grid) and schedules 69.16M/79.1M. TSA 02 and 30 were re-targeted to TSR 406,433/272,286 and 816,847/250,405 and remain feasible; TSA 11, 14, 29, 40, 44 and 45 were also target-corrected but remain infeasible.
 - `btc_calibrated`: no builds remain.
 - `btc_existing_managed`: BTC natural curves plus the TSR existing-managed 500-series AUs (TSA 27).
 - `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use the TSR/VDYP bundle (TSA 08). The landbase is calibrated.

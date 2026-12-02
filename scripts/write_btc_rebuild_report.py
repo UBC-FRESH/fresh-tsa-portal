@@ -86,12 +86,13 @@ def main() -> int:
         "",
         "- `Scheduled` is the seed schedule; `Simulated` is the 200-year simulation. "
         "`Sim feasible` requires every period ratio within 0.95-1.05.",
-        "- `tsr_faithful`: TSA 02, 25, 30 and 04 meet the annual TSR profile, use "
+        "- `tsr_faithful`: TSA 01, 02, 25, 30 and 04 meet the annual TSR profile, use "
         "official block universes, BTC curves, the age 1-29 cohort, and the "
-        "200-year simulation. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised "
+        "200-year simulation. TSA 01 uses the corrected BTC curves with SI_c1=1.56 "
+        "and yields 125.65M/125.56M. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised "
         "THLB 207,581 and yields 33.174M/33.120M. The 90% final-stock column is a "
         "diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.",
-        "- `btc_young_au`: 28 review builds, all infeasible on the corrected BTC "
+        "- `btc_young_au`: 27 review builds, all infeasible on the corrected BTC "
         "runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 "
         "grid) and schedules 69.16M/79.1M. TSA 02 and 30 were re-targeted to TSR "
         "406,433/272,286 and 816,847/250,405 and remain feasible; TSA 11, 14, 29, "

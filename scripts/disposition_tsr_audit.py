@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Audit TSR fidelity and correct the stock-floor disposition error.
+"""Audit TSR fidelity and dispositions from the instance data.
 
-The 90% final-stock column is a diagnostic, not the TSA 07 binding standard:
-TSA 07 itself ends at 0.129 of initial stock. The five annual-feasible builds
-were wrongly dispositioned on that diagnostic. This script validates the three
-with official landbases, marks the two landbase-partial builds, and dispositions
-the genuine target failures.
+Feasibility is read from each instance's seed schedule and 200-year simulation.
+Validation additionally requires official landbase ratios of at least 0.95. The
+90% final-stock column is a diagnostic, not a binding standard: TSA 07 itself
+ends at 0.129 of initial stock.
 """
 
 from __future__ import annotations
@@ -27,7 +26,6 @@ sys.path.insert(0, str(PORTAL / "scripts"))
 from build_profile_schedule import _managed_state  # noqa: E402
 
 TSA07_STOCK_RATIO = 0.129
-FEASIBLE = ("tsa-02", "tsa-04", "tsa-25", "tsa-30", "tsa-38")
 OFFICIAL_TOLERANCE = 0.95
 
 
@@ -35,7 +33,10 @@ def _initial_stock(slug: str) -> float | None:
     dataset = INSTANCES / slug / "ws4/build/compiled-btc"
     if not dataset.is_dir():
         return None
-    state = _managed_state(dataset)
+    try:
+        state = _managed_state(dataset)
+    except Exception:
+        return None
     return float(
         (state["row_area"] * state["lookup"][state["row_track"], state["row_age0"]]).sum()
     )
@@ -82,17 +83,19 @@ def main() -> int:
             if summary_path.is_file()
             else {}
         )
-        feasible = bool(base.get("feasible"))
+        feasible = bool(base.get("feasible")) and bool(
+            base.get("simulation_feasible", base.get("feasible"))
+        )
         final = summary.get("final_managed_standing_m3")
         minimum = summary.get("min_managed_standing_m3")
-        initial = _initial_stock(slug) if slug in FEASIBLE else None
+        initial = _initial_stock(slug) if feasible else None
         ratio = (
             round(float(final) / initial, 4)
             if initial and final is not None
             else None
         )
         floor_met = bool(ratio is not None and ratio >= 0.90)
-        official_aflb, official_thlb = _official_totals(code) if slug in FEASIBLE else (None, None)
+        official_aflb, official_thlb = _official_totals(code) if feasible else (None, None)
         target_aflb = land.get("aflb_ha")
         target_thlb = land.get("thlb_ha")
         aflb_ratio = (
@@ -113,7 +116,7 @@ def main() -> int:
         )
         disposition = ""
         reason = ""
-        if slug in FEASIBLE and feasible and landbase_ok:
+        if feasible and landbase_ok:
             disposition = "tsr_faithful_validated"
             reason = (
                 "Annual TSR profile met, official block universe present, BTC curves, "
@@ -151,7 +154,7 @@ def main() -> int:
                 "retention as a managed/unmanaged area split.",
                 "The 200-year base-case simulation is recorded.",
             ]
-        elif slug in FEASIBLE and feasible:
+        elif feasible:
             disposition = "landbase_partial"
             reason = (
                 f"Annual target met, but the official block universe covers "
@@ -174,7 +177,7 @@ def main() -> int:
             manifest["quality_tier"] = row.quality_tier
             manifest["base_case_status"] = "review"
 
-        if slug in FEASIBLE:
+        if feasible and initial is not None and final is not None:
             manifest["stock_floor"] = {
                 "initial_managed_stock_m3": initial,
                 "final_managed_standing_m3": final,
@@ -221,12 +224,9 @@ def main() -> int:
         "",
         "The 90% final-stock column is a **diagnostic**, not the binding TSA 07",
         f"standard: TSA 07 itself ends at {TSA07_STOCK_RATIO:.3f} of initial stock.",
-        "The five annual-feasible builds were previously mis-dispositioned on that",
-        "diagnostic. Four have official landbases and are validated here (TSA 02, 25,",
-        "30 and 04). TSA 04 was rebuilt on the TSR Table 1 AFLB 2,504,089 ha and the",
-        "2015 revised THLB 207,581 ha, not the FAIB mask sum 3,023,269. TSA 38's",
-        "official THLB is 54,444 against a 64,765 target (84.1%), so it remains",
-        "landbase-partial.",
+        "Feasibility is derived from each instance's seed schedule and 200-year",
+        "simulation. Validation additionally requires official landbase ratios of at",
+        "least 0.95. The stock diagnostic is reported but is not a binding standard.",
         "",
         "| TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Min ratio | Stock diagnostic | Official AFLB | Official THLB | Disposition |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
@@ -249,10 +249,9 @@ def main() -> int:
         lines.append(f"- `{key}`: {value}")
     lines += [
         "",
-        "The 29 infeasible instances are genuine target failures on the corrected",
+        f"The {counts.get('infeasible_on_corrected_btc', 0)} infeasible instances are target failures on the corrected",
         "BTC curves. Resolving those requires a TSR decision on the AAC or yield",
-        "assumptions; the four new validations (TSA 02, 25, 30 and 04) show the",
-        "build/scenario pipeline is not TSA-07-only.",
+        "assumptions. Validation is derived from the instance data, not a hardcoded list.",
     ]
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(frame[["tsa_code", "quality_tier", "base_case_status", "disposition", "official_aflb_ratio", "official_thlb_ratio"]].to_string(index=False))
