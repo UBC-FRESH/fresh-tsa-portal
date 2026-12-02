@@ -1,18 +1,19 @@
 # BC-scale TSA model status
 
-> **BTC rebuild: 25 of 28 young builds on the combined workflow.** The
+> **BTC rebuild: all 28 young builds on the combined workflow.** The
 > v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
-> now BTC-based: 25 `btc_young_au` on the block-level official universe with
+> now BTC-based: 28 `btc_young_au` on the block-level official universe with
 > the corrected BEC/species/SI young AU, 4 BTC on calibrated landbases, 1 BTC
 > natural + TSR existing-managed (TSA 27), and 1 BTC managed/natural (TSA 08;
-> all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). Three young builds (TSA 22,
-> 23, 26) remain `btc_young_nearest`: their official block universe lacks base
-> ages and the reconstructed-block age fill does not reconcile, so the combined
-> base case collapses. They are explicitly blocked.
-> The 200-year base-case simulation was rerun for all 31 BTC-based full
-> instances (25 young, 4 calibrated, TSA 27, TSA 08); 6 are simulation-feasible
-> (TSA 02, 04, 25, 30, 38, 43) and 25 are infeasible. Only TSA 07 is
-> `validated`; all BTC rebuilds are `review`. See `data/btc_rebuild_report.md`.
+> all 9 managed AUs BTC, 36 natural AUs TSR/VDYP). TSA 22/23/26 now take base
+> ages directly from the VRI `SOURCE_FEATURE_ID` → `FEATURE_ID` join; their
+> base cases are 357.8M/497.0M, 217.1M/281.6M and 331.5M/403.2M, all
+> infeasible.
+> The 200-year base-case simulation was rerun for all 34 BTC-based full
+> instances; 6 are simulation-feasible (TSA 02, 04, 25, 30, 38, 43) and 28 are
+> infeasible. The four calibrated builds still use partial/calibrated
+> landbases. Only TSA 07 is `validated`; all BTC rebuilds are `review`. See
+> `data/btc_rebuild_report.md`.
 
 Only TSA 07 is validated. The other 34 full instances are `review`; the two
 Great Bear Rainforest instances (TSA 46/47) are screening-only and excluded

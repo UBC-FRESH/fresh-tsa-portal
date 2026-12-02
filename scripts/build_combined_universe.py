@@ -37,6 +37,12 @@ def main() -> int:
         default=None,
         help="Existing compiled blocks.parquet used to fill base F_AGE by BLOCK/block_id.",
     )
+    parser.add_argument(
+        "--age-vri",
+        type=Path,
+        default=None,
+        help="VRI checkpoint with FEATURE_ID/PROJ_AGE_1 joined via SOURCE_FEATURE_ID.",
+    )
     parser.add_argument("--tsa-code", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -47,18 +53,51 @@ def main() -> int:
     if "au" not in base.columns:
         base["au"] = base["au_id"]
     base["tsa_code"] = args.tsa_code
+    for column, default in (
+        ("IFM", "managed"),
+        ("ORIGIN", "natural"),
+        ("SILV_STATE", "baseline"),
+    ):
+        if column not in base.columns:
+            base[column] = default
+        else:
+            base[column] = base[column].fillna(default)
+    if "F_AGE" not in base.columns:
+        base["F_AGE"] = np.nan
+    if "PROJ_AGE_1" not in base.columns:
+        base["PROJ_AGE_1"] = np.nan
+    base_age = pd.to_numeric(base["F_AGE"], errors="coerce")
+    base_proj_age = pd.to_numeric(base["PROJ_AGE_1"], errors="coerce")
+    if (
+        args.age_vri is not None
+        and args.age_vri.is_file()
+        and "SOURCE_FEATURE_ID" in base.columns
+    ):
+        vri = pd.read_feather(args.age_vri)
+        vri["FEATURE_ID"] = pd.to_numeric(vri["FEATURE_ID"], errors="coerce").astype(
+            "Int64"
+        )
+        vri_age = (
+            vri.dropna(subset=["FEATURE_ID"])
+            .drop_duplicates("FEATURE_ID")
+            .set_index("FEATURE_ID")["PROJ_AGE_1"]
+        )
+        source_id = pd.to_numeric(
+            base["SOURCE_FEATURE_ID"], errors="coerce"
+        ).astype("Int64")
+        mapped_vri = source_id.map(vri_age)
+        base_age = base_age.fillna(mapped_vri)
+        base_proj_age = base_proj_age.fillna(mapped_vri)
     if args.age_source is not None and args.age_source.is_file():
         source = pd.read_parquet(args.age_source)
         age = source.groupby("block_id")["offset"].agg(
             lambda values: values.mode().iloc[0] if len(values.mode()) else np.nan
         )
         mapped = pd.to_numeric(base["BLOCK"], errors="coerce").map(age)
-        if "F_AGE" not in base.columns:
-            base["F_AGE"] = np.nan
-        if "PROJ_AGE_1" not in base.columns:
-            base["PROJ_AGE_1"] = np.nan
-        base["F_AGE"] = pd.to_numeric(base["F_AGE"], errors="coerce").fillna(mapped).fillna(0)
-        base["PROJ_AGE_1"] = pd.to_numeric(base["PROJ_AGE_1"], errors="coerce").fillna(mapped).fillna(0)
+        base_age = base_age.fillna(mapped)
+        base_proj_age = base_proj_age.fillna(mapped)
+    base["F_AGE"] = base_age.fillna(0)
+    base["PROJ_AGE_1"] = base_proj_age.fillna(0)
 
     young = pd.read_feather(args.young_checkpoint)
     if "FEATURE_ID" not in young.columns:

@@ -82,6 +82,11 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
                  "--au-table", str(INSTANCES / slug / "provenance/model_input_bundle/au_table.csv"),
                  "--tsa-code", code, "--out", str(combined)]
                 + (
+                    ["--age-vri", str(data / "vri_vclr1p_checkpoint1.feather")]
+                    if (data / "vri_vclr1p_checkpoint1.feather").is_file()
+                    else []
+                )
+                + (
                     [
                         "--age-source",
                         str(INSTANCES / slug / "ws4/build/compiled-reconstructed/blocks.parquet"),
