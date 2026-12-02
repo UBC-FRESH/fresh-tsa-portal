@@ -1,17 +1,17 @@
 # BC-scale TSA model status
 
-> **BTC rebuild: five new TSR-faithful validations (TSA 01, 02, 25, 30, 04).** The
+> **BTC rebuild: six new TSR-faithful validations (TSA 01, 02, 03, 25, 30, 04).** The
 > v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
-> now BTC-based: 5 `tsr_faithful` validated, 27 `btc_young_au` review (all 27
+> now BTC-based: 6 `tsr_faithful` validated, 26 `btc_young_au` review (all 26
 > infeasible), 1 BTC natural + TSR existing-managed (TSA 27), and 1 BTC
-> managed/natural (TSA 08). No `btc_calibrated` builds remain. The five
-> annual-feasible builds are TSA 01, 02, 04, 25 and 30. TSA 04 was rebuilt on TSR
+> managed/natural (TSA 08). No `btc_calibrated` builds remain. The six
+> annual-feasible builds are TSA 01, 02, 03, 04, 25 and 30. TSA 04 was rebuilt on TSR
 > Table 1 AFLB 2,504,089 / revised THLB 207,581 and yields 33.174M/33.120M.
 > TSA 38 was rebuilt on the TSR effective THLB 54,444 (not the FAIB 64,765.9
 > grid) and schedules 69.16M/79.1M, min ratio 0.4497: infeasible but valid.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
-> at 0.129 of initial stock. The other 29 instances fail the corrected-BTC
-> annual targets. Six instances are validated (TSA 07, 01, 02, 25, 30, 04); 29
+> at 0.129 of initial stock. The other 28 instances fail the corrected-BTC
+> annual targets. Seven instances are validated (TSA 07, 01, 02, 03, 25, 30, 04); 28
 > review instances are explicitly dispositioned infeasible. See
 > `data/btc_rebuild_report.md` and `data/tsr/tsr_fidelity_audit.md`.
 > Landbase target audit: TSA 02, 11, 14, 29, 30, 40, 44 and 45 were corrected
@@ -19,7 +19,7 @@
 > TSA 11, 14, 29, 40, 44 and 45 remain infeasible. TSA 30's target is
 > 816,847/250,405, not the old 845,653/252,922.
 
-Six instances are validated: TSA 07, 01, 02, 25, 30 and 04. The other 29 full
+Seven instances are validated: TSA 07, 01, 02, 03, 25, 30 and 04. The other 28 full
 instances are `review` and explicitly dispositioned as infeasible on the
 corrected BTC runs, including TSA 38 at the TSR effective THLB. The two Great
 Bear Rainforest instances (TSA 46/47) are screening-only and excluded from the
@@ -29,9 +29,9 @@ explicitly dispositioned; a disposition is not a validation.
 ## Governance
 
 ```text
-PROVENANCE GATE: 29 review explicitly dispositioned; 6 validated
-base_case_validated              6   TSA 07, 01, 02, 25, 30, 04
-base_case_review_dispositioned  29   29 infeasible
+PROVENANCE GATE: 28 review explicitly dispositioned; 7 validated
+base_case_validated              7   TSA 07, 01, 02, 03, 25, 30, 04
+base_case_review_dispositioned  28   28 infeasible
 screening_only                   2   TSA 46, 47
 ```
 
@@ -102,7 +102,7 @@ reproductions until they are rebuilt to the TSA 07 standard.
 TSA   Name             Blocks      AFLB ha
 01    Arrow            84,520      501,246
 02    Boundary        105,392      405,916
-03    Bulkley          84,864      500,034
+03    Bulkley          84,851      500,034
 04    Cassiar         162,287    3,023,269
 05    Cranbrook       124,098      782,344
 07    Golden           67,528      432,677
@@ -164,7 +164,7 @@ were feasible all along:
 
 ```text
 TSA 01 Arrow           125.65M / 125.56M   feasible (BTC SI_c1=1.56)
-TSA 03 Bulkley         163.34M / 163.05M   feasible
+TSA 03 Bulkley         162.62M / 162.58M   feasible (35-AU, OAF1 5%, GW)
 TSA 08 Fort Nelson     632.67M / 632.60M   feasible
 TSA 10 Kalum            80.57M /  80.24M   feasible
 TSA 12 Kispiox         161.92M / 161.60M   feasible
@@ -178,6 +178,17 @@ TSA 25 Haida Gwaii      96.39M /  96.06M   feasible
 TSA 39 Sunshine Coast  275.94M / 275.68M   feasible
 TSA 43 Nass             96.51M /  95.69M   feasible
 ```
+
+TSA 03 was rebuilt from the 35 Table 2 analysis units onto the official
+45,627-block THLB universe (500,034 ha AFLB / 283,510 ha THLB) using a spatial
+VRI BEC/moisture crosswalk, VDYP natural curves, and the BTC Table 26 managed
+curves. The first pass used the Table 26 OAF1 15% curves with the original
+base-case profile and reached 158.95M m3 (97.8%), short in periods 9-11 and 20.
+The original base case requires OAF1 5% and the Table 27 net genetic worth
+(7% Pli, 8% Sx); applying both in BTC gives 162,617,002 m3, 100.02% of the
+162,580,800 m3 profile, with all 20 periods met (min ratio 1.000015). TSA 03 is
+now `tsr_faithful` / validated. The earlier 163.34M figure was the obsolete
+21-AU / OAF1 0.61 model and must not be used.
 
 The restored datasets use the published landbase benchmarks, for example:
 

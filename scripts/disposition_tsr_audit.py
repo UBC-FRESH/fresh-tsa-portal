@@ -30,7 +30,17 @@ OFFICIAL_TOLERANCE = 0.95
 
 
 def _initial_stock(slug: str) -> float | None:
-    dataset = INSTANCES / slug / "ws4/build/compiled-btc"
+    dataset_rel = "ws4/build/compiled-btc"
+    instance_path = INSTANCES / slug / "instance.json"
+    if instance_path.is_file():
+        try:
+            instance = json.loads(instance_path.read_text(encoding="utf-8"))
+            dataset_rel = str(
+                instance.get("ws4", {}).get("dataset", dataset_rel)
+            )
+        except (OSError, json.JSONDecodeError):
+            pass
+    dataset = INSTANCES / slug / dataset_rel
     if not dataset.is_dir():
         return None
     try:

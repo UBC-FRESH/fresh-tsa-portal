@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **5**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **29**
+Audited: **34**  •  TSR-faithful validated: **6**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **28**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -12,7 +12,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | Arrow | tsr_faithful | 125.6 | 125.7 | 1.000194 | 0.708 | 100.0% | 100.0% | tsr_faithful_validated |
 | 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 1.0 | 0.807 | 100.0% | 100.0% | tsr_faithful_validated |
-| 3 | Bulkley | btc_young_au | 163.1 | 105.5 | 0.397 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 3 | Bulkley | tsr_faithful | 162.6 | 162.6 | 1.000015 | 0.888 | 100.0% | 100.0% | tsr_faithful_validated |
 | 4 | Cassiar | tsr_faithful | 33.1 | 33.2 | 1.0002 | 0.804 | 100.0% | 100.0% | tsr_faithful_validated |
 | 5 | Cranbrook | btc_young_au | 164.9 | 147.3 | 0.6742 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 8 | Fort Nelson | btc_managed_natural | 632.6 | 550.2 | 0.5215 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -47,9 +47,9 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 
 ## Disposition counts
 
-- `infeasible_on_corrected_btc`: 29
-- `tsr_faithful_validated`: 5
+- `infeasible_on_corrected_btc`: 28
+- `tsr_faithful_validated`: 6
 
-The 29 infeasible instances are target failures on the corrected
+The 28 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
 assumptions. Validation is derived from the instance data, not a hardcoded list.
