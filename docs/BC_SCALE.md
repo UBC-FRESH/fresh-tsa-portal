@@ -2,16 +2,16 @@
 
 > **BTC rebuild: six new TSR-faithful validations (TSA 01, 02, 03, 25, 30, 04).** The
 > v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
-> now BTC-based: 6 `tsr_faithful` validated, 26 `btc_young_au` review (all 26
+> now BTC-based: 8 `tsr_faithful` validated, 24 `btc_young_au` review (all 24
 > infeasible), 1 BTC natural + TSR existing-managed (TSA 27), and 1 BTC
-> managed/natural (TSA 08). No `btc_calibrated` builds remain. The six
-> annual-feasible builds are TSA 01, 02, 03, 04, 25 and 30. TSA 04 was rebuilt on TSR
+> managed/natural (TSA 08). No `btc_calibrated` builds remain. The eight
+> annual-feasible builds are TSA 01, 02, 03, 04, 05, 25, 30 and 39. TSA 04 was rebuilt on TSR
 > Table 1 AFLB 2,504,089 / revised THLB 207,581 and yields 33.174M/33.120M.
 > TSA 38 was rebuilt on the TSR effective THLB 54,444 (not the FAIB 64,765.9
 > grid) and schedules 69.16M/79.1M, min ratio 0.4497: infeasible but valid.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
 > at 0.129 of initial stock. The other 28 instances fail the corrected-BTC
-> annual targets. Seven instances are validated (TSA 07, 01, 02, 03, 25, 30, 04); 28
+> annual targets. Nine instances are validated (TSA 07, 01, 02, 03, 04, 05, 25, 30, 39); 26
 > review instances are explicitly dispositioned infeasible. See
 > `data/btc_rebuild_report.md` and `data/tsr/tsr_fidelity_audit.md`.
 > Landbase target audit: TSA 02, 11, 14, 29, 30, 40, 44 and 45 were corrected
@@ -19,7 +19,7 @@
 > TSA 11, 14, 29, 40, 44 and 45 remain infeasible. TSA 30's target is
 > 816,847/250,405, not the old 845,653/252,922.
 
-Seven instances are validated: TSA 07, 01, 02, 03, 25, 30 and 04. The other 28 full
+Nine instances are validated: TSA 07, 01, 02, 03, 04, 05, 25, 30 and 39. The other 26 full
 instances are `review` and explicitly dispositioned as infeasible on the
 corrected BTC runs, including TSA 38 at the TSR effective THLB. The two Great
 Bear Rainforest instances (TSA 46/47) are screening-only and excluded from the
@@ -29,9 +29,9 @@ explicitly dispositioned; a disposition is not a validation.
 ## Governance
 
 ```text
-PROVENANCE GATE: 28 review explicitly dispositioned; 7 validated
-base_case_validated              7   TSA 07, 01, 02, 03, 25, 30, 04
-base_case_review_dispositioned  28   28 infeasible
+PROVENANCE GATE: 26 review explicitly dispositioned; 9 validated
+base_case_validated              9   TSA 07, 01, 02, 03, 04, 05, 25, 30, 39
+base_case_review_dispositioned  26   26 infeasible
 screening_only                   2   TSA 46, 47
 ```
 
@@ -165,6 +165,8 @@ were feasible all along:
 ```text
 TSA 01 Arrow           125.65M / 125.56M   feasible (BTC SI_c1=1.56)
 TSA 03 Bulkley         162.62M / 162.58M   feasible (35-AU, OAF1 5%, GW)
+TSA 05 Cranbrook       164.95M / 164.94M   feasible (TSR OAF + GW)
+TSA 39 Sunshine Coast  275.76M / 275.68M   feasible (TSR OAF + GW)
 TSA 08 Fort Nelson     632.67M / 632.60M   feasible
 TSA 10 Kalum            80.57M /  80.24M   feasible
 TSA 12 Kispiox         161.92M / 161.60M   feasible

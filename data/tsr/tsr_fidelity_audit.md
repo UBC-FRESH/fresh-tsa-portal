@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **6**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **28**
+Audited: **34**  •  TSR-faithful validated: **8**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **26**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -14,7 +14,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 1.0 | 0.807 | 100.0% | 100.0% | tsr_faithful_validated |
 | 3 | Bulkley | tsr_faithful | 162.6 | 162.6 | 1.000015 | 0.888 | 100.0% | 100.0% | tsr_faithful_validated |
 | 4 | Cassiar | tsr_faithful | 33.1 | 33.2 | 1.0002 | 0.804 | 100.0% | 100.0% | tsr_faithful_validated |
-| 5 | Cranbrook | btc_young_au | 164.9 | 147.3 | 0.6742 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 5 | Cranbrook | tsr_faithful | 164.9 | 165.0 | 1.0 | 0.954 | 100.0% | 100.0% | tsr_faithful_validated |
 | 8 | Fort Nelson | btc_managed_natural | 632.6 | 550.2 | 0.5215 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 9 | Invermere | btc_young_au | 89.4 | 70.2 | 0.4551 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 10 | Kalum | btc_young_au | 80.2 | 68.7 | 0.3445 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -37,7 +37,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 30 | Fraser | tsr_faithful | 252.0 | 252.0 | 1.0 | 0.394 | 100.0% | 100.0% | tsr_faithful_validated |
 | 31 | Soo | btc_young_au | 113.5 | 61.3 | 0.2662 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 38 | Arrowsmith | btc_young_au | 79.1 | 69.2 | 0.4497 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 39 | Sunshine Coast | btc_young_au | 275.7 | 269.2 | 0.7146 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 39 | Sunshine Coast | tsr_faithful | 275.7 | 275.8 | 1.000001 | 0.628 | 100.0% | 100.0% | tsr_faithful_validated |
 | 40 | Fort St. John | btc_young_au | 375.8 | 349.2 | 0.4918 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 41 | Dawson Creek | btc_young_au | 292.6 | 190.2 | 0.2074 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 43 | Nass | btc_young_au | 95.7 | 84.5 | 0.1141 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -47,9 +47,9 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 
 ## Disposition counts
 
-- `infeasible_on_corrected_btc`: 28
-- `tsr_faithful_validated`: 6
+- `infeasible_on_corrected_btc`: 26
+- `tsr_faithful_validated`: 8
 
-The 28 infeasible instances are target failures on the corrected
+The 26 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
 assumptions. Validation is derived from the instance data, not a hardcoded list.
