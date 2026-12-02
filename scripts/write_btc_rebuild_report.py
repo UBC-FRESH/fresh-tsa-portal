@@ -88,8 +88,10 @@ def main() -> int:
         "18 of 291,860 young stands fall back to the prior nearest AU because the "
         "model universe has no BEC/species match. `Simulated Mm3` is the 200-year "
         "base-case simulation for all 34 BTC-based full instances.",
-        "- `btc_calibrated`: BTC curves on the calibrated/partial official landbase "
-        "(TSA 12, 15, 25, 43).",
+        "- `btc_calibrated`: no builds remain. TSA 12, 15, 25 and 43 were moved "
+        "to `btc_young_au` on the official block-level FAIB/AFLB layer; their "
+        "THLB gdb layers had zero `aflb_ha`, so the FAIB layer was rebuilt from "
+        "the official model universe.",
         "- `btc_existing_managed`: BTC natural curves plus the TSR existing-managed "
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "

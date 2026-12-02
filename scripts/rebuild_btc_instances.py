@@ -70,6 +70,13 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
     thlb = float(land.get("thlb_ha") or 0)
     if not aflb or not thlb:
         return {"slug": slug, "status": "missing_landbase_targets"}
+    faib_layer_path = ROOT / "spatial-thlb" / f"tsa{code}" / f"tsa{code}_faib.gpkg"
+    if faib_layer_path.is_file():
+        thlb_source = faib_layer_path
+        thlb_layer = f"tsa{code}_faib"
+    else:
+        thlb_source = ROOT / "spatial-thlb" / f"tsa{code}" / f"tsa{code}_thlb.gdb"
+        thlb_layer = f"tsa{code}_thlb"
 
     steps: list[tuple[str, list[str], Path]] = []
     if official is not None:
@@ -123,8 +130,8 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
         (
             "faib",
             [PY, str(PORTAL / "scripts" / "apply_faib_thlb.py"), "--instance-root", ".",
-             "--thlb", str(ROOT / "spatial-thlb" / f"tsa{code}" / f"tsa{code}_thlb.gdb"),
-             "--thlb-layer", f"tsa{code}_thlb",
+             "--thlb", str(thlb_source),
+             "--thlb-layer", thlb_layer,
              "--fragments",
              str(combined.relative_to(root)) if official is not None
              else "output/patchworks_btc/fragments/fragments.shp",
