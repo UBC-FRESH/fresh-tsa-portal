@@ -91,18 +91,18 @@ def main() -> int:
         "200-year simulation. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised "
         "THLB 207,581 and yields 33.174M/33.120M. The 90% final-stock column is a "
         "diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.",
-        "- `btc_young_au`: 28 review builds. TSA 38's official THLB is 54,444 "
-        "against 64,765 (84.1%), so it is landbase-partial. The other 27 miss the "
-        "corrected-BTC target.",
+        "- `btc_young_au`: 28 review builds, all infeasible on the corrected BTC "
+        "runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 "
+        "grid) and schedules 69.16M/79.1M, min ratio 0.4497.",
         "- `btc_calibrated`: no builds remain.",
         "- `btc_existing_managed`: BTC natural curves plus the TSR existing-managed "
         "500-series AUs (TSA 27).",
         "- `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use "
         "the TSR/VDYP bundle (TSA 08). The landbase is calibrated.",
         "- Five instances are validated: TSA 07 plus TSA 02, 25, 30 and 04. The "
-        "other 30 review instances are explicitly dispositioned: 29 infeasible "
-        "on corrected BTC and 1 landbase-partial (TSA 38). The gate passes on "
-        "validation/disposition; see `data/tsr/tsr_fidelity_audit.md`.",
+        "other 30 review instances are explicitly dispositioned as infeasible on "
+        "the corrected BTC runs, including TSA 38 at the TSR effective THLB. The "
+        "gate passes on validation/disposition; see `data/tsr/tsr_fidelity_audit.md`.",
     ]
     blocked = frame[frame["tier"] == "btc_young_nearest"]
     if not blocked.empty:

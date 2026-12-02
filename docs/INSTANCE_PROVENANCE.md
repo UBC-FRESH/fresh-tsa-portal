@@ -66,7 +66,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-29 | Williams Lake | 294997 | 3237879.3 | 12013.9 | 23 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |
 | tsa-30 | Fraser | 106668 | 845652.6 | 232.6 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-31 | Soo | 41751 | 266517.0 | 818.1 | 0 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |
-| tsa-38 | Arrowsmith | 25028 | 114940.0 | 235.7 | 0 | raw_vri_stands | validated | documented | review | landbase_partial |
+| tsa-38 | Arrowsmith | 25028 | 114940.0 | 235.7 | 0 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |
 | tsa-39 | Sunshine Coast | 45773 | 425863.0 | 218.0 | 0 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |
 | tsa-40 | Fort St. John | 496522 | 2791544.4 | 1087.0 | 1 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |
 | tsa-41 | Dawson Creek | 141572 | 1598262.3 | 1021.2 | 1 | raw_vri_stands | validated | documented | review | infeasible_on_corrected_btc |

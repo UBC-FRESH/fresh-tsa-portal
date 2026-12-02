@@ -1,6 +1,6 @@
 # BTC rebuild of the non-TSA-07 TSAs
 
-Rebuilt: **34**  •  Feasible: **5**  •  Infeasible: **29**
+Rebuilt: **34**  •  Feasible: **4**  •  Infeasible: **30**
 
 The original objective covered 33 TSAs; TSA 08 was the final bridge instance and is now included, making 34 BTC-based full instances.
 
@@ -32,7 +32,7 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 | 29 | Williams Lake | btc_young_au | 524.2 | 388.6 | 388.6 | False | False | 34.5 |
 | 30 | Fraser | tsr_faithful | 252.0 | 252.0 | 252.0 | True | True | 15.66 |
 | 31 | Soo | btc_young_au | 113.5 | 61.3 | 61.3 | False | False | 35.8 |
-| 38 | Arrowsmith | btc_young_au | 79.1 | 79.1 | 79.1 | True | True | 28.07 |
+| 38 | Arrowsmith | btc_young_au | 79.1 | 69.2 | 69.2 | False | False | 28.07 |
 | 39 | Sunshine Coast | btc_young_au | 275.7 | 269.2 | 269.2 | False | False | 17.88 |
 | 40 | Fort St. John | btc_young_au | 375.8 | 363.6 | 363.6 | False | False | 8.43 |
 | 41 | Dawson Creek | btc_young_au | 292.6 | 190.2 | 190.2 | False | False | 35.25 |
@@ -45,8 +45,8 @@ The original objective covered 33 TSAs; TSA 08 was the final bridge instance and
 
 - `Scheduled` is the seed schedule; `Simulated` is the 200-year simulation. `Sim feasible` requires every period ratio within 0.95-1.05.
 - `tsr_faithful`: TSA 02, 25, 30 and 04 meet the annual TSR profile, use official block universes, BTC curves, the age 1-29 cohort, and the 200-year simulation. TSA 04 uses TSR Table 1 AFLB 2,504,089 / revised THLB 207,581 and yields 33.174M/33.120M. The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.
-- `btc_young_au`: 28 review builds. TSA 38's official THLB is 54,444 against 64,765 (84.1%), so it is landbase-partial. The other 27 miss the corrected-BTC target.
+- `btc_young_au`: 28 review builds, all infeasible on the corrected BTC runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 grid) and schedules 69.16M/79.1M, min ratio 0.4497.
 - `btc_calibrated`: no builds remain.
 - `btc_existing_managed`: BTC natural curves plus the TSR existing-managed 500-series AUs (TSA 27).
 - `btc_managed_natural`: all 9 managed AUs on BTC; the 36 natural AUs use the TSR/VDYP bundle (TSA 08). The landbase is calibrated.
-- Five instances are validated: TSA 07 plus TSA 02, 25, 30 and 04. The other 30 review instances are explicitly dispositioned: 29 infeasible on corrected BTC and 1 landbase-partial (TSA 38). The gate passes on validation/disposition; see `data/tsr/tsr_fidelity_audit.md`.
+- Five instances are validated: TSA 07 plus TSA 02, 25, 30 and 04. The other 30 review instances are explicitly dispositioned as infeasible on the corrected BTC runs, including TSA 38 at the TSR effective THLB. The gate passes on validation/disposition; see `data/tsr/tsr_fidelity_audit.md`.
