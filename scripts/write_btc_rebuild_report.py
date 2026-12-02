@@ -93,7 +93,9 @@ def main() -> int:
         "diagnostic, not binding: TSA 07 itself ends at 0.129 of initial stock.",
         "- `btc_young_au`: 28 review builds, all infeasible on the corrected BTC "
         "runs. TSA 38 now uses the TSR effective THLB 54,444 (not the FAIB 64,765.9 "
-        "grid) and schedules 69.16M/79.1M, min ratio 0.4497.",
+        "grid) and schedules 69.16M/79.1M. TSA 02 and 30 were re-targeted to TSR "
+        "406,433/272,286 and 816,847/250,405 and remain feasible; TSA 11, 14, 29, "
+        "40, 44 and 45 were also target-corrected but remain infeasible.",
         "- `btc_calibrated`: no builds remain.",
         "- `btc_existing_managed`: BTC natural curves plus the TSR existing-managed "
         "500-series AUs (TSA 27).",

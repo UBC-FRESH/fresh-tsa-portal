@@ -14,6 +14,10 @@
 > annual targets. Five instances are validated (TSA 07, 02, 25, 30, 04); 30
 > review instances are explicitly dispositioned infeasible. See
 > `data/btc_rebuild_report.md` and `data/tsr/tsr_fidelity_audit.md`.
+> Landbase target audit: TSA 02, 11, 14, 29, 30, 40, 44 and 45 were corrected
+> to their TSR benchmark areas. TSA 02 and 30 remain feasible and validated;
+> TSA 11, 14, 29, 40, 44 and 45 remain infeasible. TSA 30's target is
+> 816,847/250,405, not the old 845,653/252,922.
 
 Five instances are validated: TSA 07, 02, 25, 30 and 04. The other 30 full
 instances are `review` and explicitly dispositioned as infeasible on the

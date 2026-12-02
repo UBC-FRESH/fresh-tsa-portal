@@ -14,17 +14,17 @@ landbase-partial.
 | TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Min ratio | Stock diagnostic | Official AFLB | Official THLB | Disposition |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | Arrow | btc_young_au | 125.6 | 69.5 | 0.1314 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 1.0 | 0.844 | 100.1% | 101.5% | tsr_faithful_validated |
+| 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 1.0 | 0.807 | 100.0% | 100.0% | tsr_faithful_validated |
 | 3 | Bulkley | btc_young_au | 163.1 | 105.5 | 0.397 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 4 | Cassiar | tsr_faithful | 33.1 | 33.2 | 1.0002 | 0.804 | 100.0% | 100.0% | tsr_faithful_validated |
 | 5 | Cranbrook | btc_young_au | 164.9 | 147.3 | 0.6742 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 8 | Fort Nelson | btc_managed_natural | 632.6 | 550.2 | 0.5215 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 9 | Invermere | btc_young_au | 89.4 | 70.2 | 0.4551 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 10 | Kalum | btc_young_au | 80.2 | 68.7 | 0.3445 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 11 | Kamloops | btc_young_au | 408.4 | 346.2 | 0.658 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 11 | Kamloops | btc_young_au | 408.4 | 343.3 | 0.6567 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 12 | Kispiox | btc_young_au | 161.6 | 107.6 | 0.1163 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 13 | Kootenay Lake | btc_young_au | 111.4 | 78.0 | 0.4197 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 14 | Lakes | btc_young_au | 157.8 | 96.5 | 0.1906 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 14 | Lakes | btc_young_au | 157.8 | 96.2 | 0.1928 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 15 | Lillooet | btc_young_au | 97.7 | 37.4 | 0.106 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 16 | Mackenzie | btc_young_au | 585.7 | 467.7 | 0.4725 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 17 | Robson Valley | btc_young_au | 68.3 | 27.3 | 0.0815 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -36,16 +36,16 @@ landbase-partial.
 | 25 | Haida Gwaii | tsr_faithful | 96.1 | 96.1 | 1.0 | 0.497 | 100.0% | 100.0% | tsr_faithful_validated |
 | 26 | Quesnel | btc_young_au | 403.2 | 331.5 | 0.4439 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 27 | Revelstoke | btc_existing_managed | 42.4 | 34.6 | 0.3709 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 29 | Williams Lake | btc_young_au | 524.2 | 388.6 | 0.355 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 30 | Fraser | tsr_faithful | 252.0 | 252.0 | 1.0 | 0.552 | 96.6% | 99.0% | tsr_faithful_validated |
+| 29 | Williams Lake | btc_young_au | 524.2 | 358.6 | 0.347 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 30 | Fraser | tsr_faithful | 252.0 | 252.0 | 1.0 | 0.394 | 100.0% | 100.0% | tsr_faithful_validated |
 | 31 | Soo | btc_young_au | 113.5 | 61.3 | 0.2662 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 38 | Arrowsmith | btc_young_au | 79.1 | 69.2 | 0.4497 | 0.426 | 100.0% | 100.0% | infeasible_on_corrected_btc |
 | 39 | Sunshine Coast | btc_young_au | 275.7 | 269.2 | 0.7146 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 40 | Fort St. John | btc_young_au | 375.8 | 363.6 | 0.596 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 40 | Fort St. John | btc_young_au | 375.8 | 349.2 | 0.4918 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 41 | Dawson Creek | btc_young_au | 292.6 | 190.2 | 0.2074 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 43 | Nass | btc_young_au | 95.7 | 84.5 | 0.1141 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 44 | Pacific | btc_young_au | 123.4 | 109.3 | 0.5342 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 45 | Cascadia | btc_young_au | 60.3 | 44.3 | 0.2793 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 44 | Pacific | btc_young_au | 123.4 | 106.9 | 0.4533 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 45 | Cascadia | btc_young_au | 60.3 | 43.0 | 0.2664 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 48 | North Island | btc_young_au | 237.1 | 184.6 | 0.5201 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 
 ## Disposition counts
