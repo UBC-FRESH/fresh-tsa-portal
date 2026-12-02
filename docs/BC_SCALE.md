@@ -1,36 +1,33 @@
 # BC-scale TSA model status
 
-> **BTC rebuild: three new TSR-faithful validations (TSA 02, 25, 30).** The
+> **BTC rebuild: four new TSR-faithful validations (TSA 02, 25, 30, 04).** The
 > v1/v1.1 bridge releases are withdrawn. The 34 non-TSA-07 full instances are
-> now BTC-based: 3 `tsr_faithful` validated, 29 `btc_young_au` review (1 target
-> mislabel, 1 landbase-partial and 27 infeasible), 1 BTC natural + TSR existing-managed
+> now BTC-based: 4 `tsr_faithful` validated, 28 `btc_young_au` review (1
+> landbase-partial and 27 infeasible), 1 BTC natural + TSR existing-managed
 > (TSA 27), and 1 BTC managed/natural (TSA 08). No `btc_calibrated` builds
-> remain. The five annual-feasible builds are TSA 02, 04, 25, 30 and 38; the
-> first three have official landbases (96.6-100% AFLB / 99-101.5% THLB) and are
-> validated. TSA 04's `aflb_ha` target is the TSA gross area (3,023,269 vs the
-> official forested AFLB 2,504,089), so its model is inflated and its annual
-> result is not a valid official-landbase validation. TSA 38's official THLB is
-> 54,444 against a 64,765 target (84.1%); the FAIB overlay scales the rest.
+> remain. The five annual-feasible builds are TSA 02, 04, 25, 30 and 38. TSA
+> 04 was rebuilt on TSR Table 1 AFLB 2,504,089 / revised THLB 207,581 and
+> yields 33.174M/33.120M; the FAIB mask sum 3,023,269 is not used. TSA 38's
+> official THLB is 54,444 against 64,765 (84.1%), so it remains landbase-partial.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
-> at 0.129 of initial stock, and the five annual-feasible builds range
-> 0.497-0.844. The other 29 instances fail the corrected-BTC annual targets.
-> Four instances are validated (TSA 07, 02, 25, 30); 31 review instances are
-> explicitly dispositioned. See `data/btc_rebuild_report.md` and
-> `data/tsr/tsr_fidelity_audit.md`.
+> at 0.129 of initial stock. The other 29 instances fail the corrected-BTC
+> annual targets. Five instances are validated (TSA 07, 02, 25, 30, 04); 30
+> review instances are explicitly dispositioned. See
+> `data/btc_rebuild_report.md` and `data/tsr/tsr_fidelity_audit.md`.
 
-Four instances are validated: TSA 07, 02, 25 and 30. The other 31 full
+Five instances are validated: TSA 07, 02, 25, 30 and 04. The other 30 full
 instances are `review` and explicitly dispositioned: 29 infeasible on the
-corrected BTC curves, 1 target mislabel and 1 landbase-partial. The two Great Bear Rainforest
-instances (TSA 46/47) are screening-only and excluded from the gate. The gate
-passes when every non-screening instance is validated or explicitly
+corrected BTC curves and 1 landbase-partial (TSA 38). The two Great Bear
+Rainforest instances (TSA 46/47) are screening-only and excluded from the gate.
+The gate passes when every non-screening instance is validated or explicitly
 dispositioned; a disposition is not a validation.
 
 ## Governance
 
 ```text
-PROVENANCE GATE: 31 review explicitly dispositioned; 4 validated
-base_case_validated              4   TSA 07, 02, 25, 30
-base_case_review_dispositioned  31   29 infeasible, 1 target mislabel, 1 landbase-partial
+PROVENANCE GATE: 30 review explicitly dispositioned; 5 validated
+base_case_validated              5   TSA 07, 02, 25, 30, 04
+base_case_review_dispositioned  30   29 infeasible, 1 landbase-partial
 screening_only                   2   TSA 46, 47
 ```
 

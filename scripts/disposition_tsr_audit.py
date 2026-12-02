@@ -151,20 +151,6 @@ def main() -> int:
                 "retention as a managed/unmanaged area split.",
                 "The 200-year base-case simulation is recorded.",
             ]
-        elif slug == "tsa-04" and feasible:
-            disposition = "target_mislabel"
-            reason = (
-                "The target aflb_ha 3,023,269 is the TSA gross area, not the forested "
-                "AFLB. The official forested AFLB is 2,504,089 (aflb_checkpoint.thlb_area "
-                "and model-universe summary), and the official THLB is 207,581. The "
-                "model was scaled to the gross target and the annual target was met on "
-                "an inflated landbase. Correct the target to 2,504,089 and rebuild; "
-                "the annual target may then be infeasible."
-            )
-            manifest["disposition"] = disposition
-            manifest["disposition_reason"] = reason
-            manifest["quality_tier"] = "btc_young_au"
-            manifest["base_case_status"] = "review"
         elif slug in FEASIBLE and feasible:
             disposition = "landbase_partial"
             reason = (
@@ -236,12 +222,11 @@ def main() -> int:
         "The 90% final-stock column is a **diagnostic**, not the binding TSA 07",
         f"standard: TSA 07 itself ends at {TSA07_STOCK_RATIO:.3f} of initial stock.",
         "The five annual-feasible builds were previously mis-dispositioned on that",
-        "diagnostic. Three have official landbases and are validated here. TSA 04's",
-        "`aflb_ha` target is the TSA gross area, not the forested AFLB: the target is",
-        "3,023,269 while the official forested AFLB is 2,504,089, so its model was",
-        "scaled to the gross and its annual result is not a valid official-landbase",
-        "validation. TSA 38's official THLB is 54,444 against a 64,765 target (84.1%),",
-        "so it remains landbase-partial.",
+        "diagnostic. Four have official landbases and are validated here (TSA 02, 25,",
+        "30 and 04). TSA 04 was rebuilt on the TSR Table 1 AFLB 2,504,089 ha and the",
+        "2015 revised THLB 207,581 ha, not the FAIB mask sum 3,023,269. TSA 38's",
+        "official THLB is 54,444 against a 64,765 target (84.1%), so it remains",
+        "landbase-partial.",
         "",
         "| TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Min ratio | Stock diagnostic | Official AFLB | Official THLB | Disposition |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
@@ -266,8 +251,8 @@ def main() -> int:
         "",
         "The 29 infeasible instances are genuine target failures on the corrected",
         "BTC curves. Resolving those requires a TSR decision on the AAC or yield",
-        "assumptions; the three new validations show the build/scenario pipeline is",
-        "not TSA-07-only.",
+        "assumptions; the four new validations (TSA 02, 25, 30 and 04) show the",
+        "build/scenario pipeline is not TSA-07-only.",
     ]
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(frame[["tsa_code", "quality_tier", "base_case_status", "disposition", "official_aflb_ratio", "official_thlb_ratio"]].to_string(index=False))

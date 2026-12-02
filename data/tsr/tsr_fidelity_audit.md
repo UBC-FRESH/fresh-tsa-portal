@@ -1,23 +1,22 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **3**  •  Landbase partial: **1**  •  Target mislabel: **1**  •  Infeasible: **29**
+Audited: **34**  •  TSR-faithful validated: **4**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **29**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
 The five annual-feasible builds were previously mis-dispositioned on that
-diagnostic. Three have official landbases and are validated here. TSA 04's
-`aflb_ha` target is the TSA gross area, not the forested AFLB: the target is
-3,023,269 while the official forested AFLB is 2,504,089, so its model was
-scaled to the gross and its annual result is not a valid official-landbase
-validation. TSA 38's official THLB is 54,444 against a 64,765 target (84.1%),
-so it remains landbase-partial.
+diagnostic. Four have official landbases and are validated here (TSA 02, 25,
+30 and 04). TSA 04 was rebuilt on the TSR Table 1 AFLB 2,504,089 ha and the
+2015 revised THLB 207,581 ha, not the FAIB mask sum 3,023,269. TSA 38's
+official THLB is 54,444 against a 64,765 target (84.1%), so it remains
+landbase-partial.
 
 | TSA | Name | Tier | Target Mm3 | Scheduled Mm3 | Min ratio | Stock diagnostic | Official AFLB | Official THLB | Disposition |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | Arrow | btc_young_au | 125.6 | 69.5 | 0.1314 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 2 | Boundary | tsr_faithful | 145.4 | 145.5 | 1.0 | 0.844 | 100.1% | 101.5% | tsr_faithful_validated |
 | 3 | Bulkley | btc_young_au | 163.1 | 105.5 | 0.397 | n/a | n/a | n/a | infeasible_on_corrected_btc |
-| 4 | Cassiar | btc_young_au | 33.1 | 33.2 | 1.0 | 0.842 | 82.8% | 98.5% | target_mislabel |
+| 4 | Cassiar | tsr_faithful | 33.1 | 33.2 | 1.0002 | 0.804 | 100.0% | 100.0% | tsr_faithful_validated |
 | 5 | Cranbrook | btc_young_au | 164.9 | 147.3 | 0.6742 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 8 | Fort Nelson | btc_managed_natural | 632.6 | 550.2 | 0.5215 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 9 | Invermere | btc_young_au | 89.4 | 70.2 | 0.4551 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -52,11 +51,10 @@ so it remains landbase-partial.
 ## Disposition counts
 
 - `infeasible_on_corrected_btc`: 29
-- `tsr_faithful_validated`: 3
-- `target_mislabel`: 1
+- `tsr_faithful_validated`: 4
 - `landbase_partial`: 1
 
 The 29 infeasible instances are genuine target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
-assumptions; the three new validations show the build/scenario pipeline is
-not TSA-07-only.
+assumptions; the four new validations (TSA 02, 25, 30 and 04) show the
+build/scenario pipeline is not TSA-07-only.
