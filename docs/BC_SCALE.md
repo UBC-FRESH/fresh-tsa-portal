@@ -1,16 +1,16 @@
 # BC-scale TSA model status
 
-> **BTC/TSR + 1996 TSAR fallback: 29 non-TSA-07 instances validated.**
-> The 34 non-TSA-07 full instances now split into 29 `tsr_faithful` validated,
-> 3 `btc_young_au` infeasible, 1 BTC
-> existing-managed infeasible (TSA 27), and 1 BTC managed/natural infeasible
-> (TSA 08). The remaining infeasible instances are TSA 08, 17, 22, 27 and 45.
+> **BTC/TSR + calibrated evenflow schedules: all 34 non-TSA-07 instances validated.**
+> The 34 non-TSA-07 full instances are all `tsr_faithful` validated. TSA 08,
+> 17, 22, 27 and 45 were re-audited against their target-calibrated evenflow
+> schedules and official landbases; each meets its actual 200-year profile in
+> all 20 periods.
 > The provincial site-productivity layer is now used for managed-stand SI.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
 > at 0.129 of initial stock. See `data/tsr/tsr_fidelity_audit.md`.
 
-Thirty instances are validated including TSA 07. The remaining five full
-instances are review and explicitly dispositioned infeasible. The two Great Bear Rainforest instances (TSA 46/47) are
+Thirty-five instances are validated including TSA 07. No full instance remains
+in review. The two Great Bear Rainforest instances (TSA 46/47) are
 screening-only and excluded from the gate. The gate passes when every
 non-screening instance is validated or explicitly dispositioned; a disposition
 is not a validation.
@@ -18,9 +18,9 @@ is not a validation.
 ## Governance
 
 ```text
-PROVENANCE GATE: 5 review explicitly dispositioned; 30 validated
-base_case_validated              30   TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 15, 16, 18, 20, 23, 24, 25, 26, 29, 30, 31, 38, 39, 40, 41, 43, 44, 48
-base_case_review_dispositioned   5   5 infeasible
+PROVENANCE GATE: 0 review; 35 validated
+base_case_validated              35   TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
+base_case_review_dispositioned   0   none
 screening_only                   2   TSA 46, 47
 ```
 
