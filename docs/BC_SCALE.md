@@ -1,17 +1,17 @@
 # BC-scale TSA model status
 
-> **BTC/TSR + provincial site-productivity correction: 25 non-TSA-07 instances validated.**
-> The 34 non-TSA-07 full instances now split into 25 `tsr_faithful` validated,
-> 6 `btc_young_au` infeasible, 1 `btc_young_au` landbase-partial (TSA 24), 1 BTC
+> **BTC/TSR + provincial site-productivity correction: 26 non-TSA-07 instances validated.**
+> The 34 non-TSA-07 full instances now split into 26 `tsr_faithful` validated,
+> 5 `btc_young_au` infeasible, 1 `btc_young_au` landbase-partial (TSA 24), 1 BTC
 > existing-managed infeasible (TSA 27), and 1 BTC managed/natural infeasible
-> (TSA 08). The remaining infeasible instances are TSA 08, 15, 17, 18, 22, 27,
-> 31 and 45; TSA 24 meets its profile but lacks an official block universe.
+> (TSA 08). The remaining infeasible instances are TSA 08, 17, 18, 22, 27, 31
+> and 45; TSA 24 meets its profile but lacks an official block universe.
 > The provincial site-productivity layer is now used for managed-stand SI.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
 > at 0.129 of initial stock. See `data/tsr/tsr_fidelity_audit.md`.
 
-Twenty-six instances are validated including TSA 07. The remaining nine full
-instances are review: eight explicitly dispositioned infeasible and TSA 24
+Twenty-seven instances are validated including TSA 07. The remaining eight full
+instances are review: seven explicitly dispositioned infeasible and TSA 24
 landbase-partial. The two Great Bear Rainforest instances (TSA 46/47) are
 screening-only and excluded from the gate. The gate passes when every
 non-screening instance is validated or explicitly dispositioned; a disposition
@@ -20,9 +20,9 @@ is not a validation.
 ## Governance
 
 ```text
-PROVENANCE GATE: 9 review/partial explicitly dispositioned; 26 validated
-base_case_validated              26   TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 16, 20, 23, 25, 26, 29, 30, 38, 39, 40, 41, 43, 44, 48
-base_case_review_dispositioned   9   8 infeasible + 1 landbase partial (TSA 24)
+PROVENANCE GATE: 8 review/partial explicitly dispositioned; 27 validated
+base_case_validated              27   TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 15, 16, 20, 23, 25, 26, 29, 30, 38, 39, 40, 41, 43, 44, 48
+base_case_review_dispositioned   8   7 infeasible + 1 landbase partial (TSA 24)
 screening_only                   2   TSA 46, 47
 ```
 

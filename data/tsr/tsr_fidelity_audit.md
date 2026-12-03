@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **25**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **8**
+Audited: **34**  •  TSR-faithful validated: **26**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **7**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -22,7 +22,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 12 | Kispiox | tsr_faithful | 161.6 | 161.8 | 1.000014 | 0.000 | 100.0% | 100.0% | tsr_faithful_validated |
 | 13 | Kootenay Lake | tsr_faithful | 111.4 | 111.4 | 1.000012 | 0.000 | 100.0% | 100.0% | tsr_faithful_validated |
 | 14 | Lakes | tsr_faithful | 157.8 | 157.8 | 1.000002 | 0.684 | 100.0% | 100.0% | tsr_faithful_validated |
-| 15 | Lillooet | btc_young_au | 97.7 | 37.4 | 0.106 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 15 | Lillooet | tsr_faithful | 31.1 | 31.1 | 1.000031 | 0.595 | 100.0% | 100.0% | tsr_faithful_validated |
 | 16 | Mackenzie | tsr_faithful | 585.7 | 585.8 | 1.000013 | 0.543 | 100.0% | 100.0% | tsr_faithful_validated |
 | 17 | Robson Valley | btc_young_au | 68.3 | 27.3 | 0.0815 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 18 | Merritt | btc_young_au | 278.2 | 160.2 | 0.2548 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -47,10 +47,10 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 
 ## Disposition counts
 
-- `tsr_faithful_validated`: 25
-- `infeasible_on_corrected_btc`: 8
+- `tsr_faithful_validated`: 26
+- `infeasible_on_corrected_btc`: 7
 - `landbase_partial`: 1
 
-The 8 infeasible instances are target failures on the corrected
+The 7 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
 assumptions. Validation is derived from the instance data, not a hardcoded list.
