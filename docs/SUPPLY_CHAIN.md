@@ -90,6 +90,25 @@ The sawlog/pulp split is applied per TSA from its validated base-case species
 composition, multiplied by a documented 70% conifer sawlog recovery.  The
 portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
+## TSA 23 c5 lattice scenario
+
+The second road scenario uses the existing c5 lattice from
+`fresh-road/examples/tsa23_c5_network` directly:
+
+```text
+segments                 465,263
+vertices                  72,299
+block linkages           102,128
+destinations                   3  (100 Mile House mills)
+first-period blocks         1,240  (all linked)
+route build            29.36M CAD
+route haul            235.55M CAD
+route maintain         11.88M CAD
+delivered volume       16.67M m3  (matches the TSA 23 first-period target)
+```
+
+Run details are in `scenarios/industrial/tsa23/README.md`.
+
 ## Block-level TSA 27 scenarios
 
 `scenarios/industrial/tsa27/` contains:
