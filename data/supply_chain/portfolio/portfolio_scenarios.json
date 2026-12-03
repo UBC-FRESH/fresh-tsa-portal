@@ -1,0 +1,72 @@
+{
+  "schema": "fresh.supply_chain.portfolio_scenarios.v1",
+  "aac_m3_per_year": 44372144.0,
+  "target_fraction": 0.5,
+  "target_m3_per_year": 22186072.0,
+  "scenarios": [
+    {
+      "mode": "min_cost",
+      "solver": "highs",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": 1688673120.399646,
+      "harvest_m3": 22186072.0,
+      "sawlog_m3": 15176244.1,
+      "pulp_m3": 7009827.9,
+      "harvest_cost": 1508652896.0,
+      "road_cost": 76541948.4,
+      "haul_cost": 103478276.0,
+      "total_cost": 1688673120.4,
+      "revenue": 1757185445.8,
+      "net_revenue": 68512325.4,
+      "active_tsas": 27,
+      "active_facilities": 65,
+      "target_m3": 22186072.0
+    },
+    {
+      "mode": "max_profit",
+      "solver": "highs",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -71929958.05575225,
+      "harvest_m3": 19665205.9,
+      "sawlog_m3": 13560671.2,
+      "pulp_m3": 6104534.7,
+      "harvest_cost": 1337234003.2,
+      "road_cost": 67844960.5,
+      "haul_cost": 85958906.7,
+      "total_cost": 1491037870.4,
+      "revenue": 1562967828.5,
+      "net_revenue": 71929958.1,
+      "active_tsas": 24,
+      "active_facilities": 57,
+      "target_m3": null
+    },
+    {
+      "mode": "max_profit_calibrated",
+      "solver": "highs",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -71283758.79388098,
+      "harvest_m3": 22186072.0,
+      "sawlog_m3": 15256342.4,
+      "pulp_m3": 6929729.6,
+      "harvest_cost": 1508652896.0,
+      "road_cost": 76541948.4,
+      "haul_cost": 104711756.4,
+      "total_cost": 1689906600.8,
+      "revenue": 1761190359.6,
+      "net_revenue": 71283758.8,
+      "active_tsas": 25,
+      "active_facilities": 66,
+      "target_m3": 22186072.0
+    }
+  ],
+  "inputs": {
+    "supply": "data/supply_chain/portfolio/tsa_supply.csv",
+    "facilities": "data/supply_chain/facilities/clews_bc_facility_specs.csv",
+    "harvest_cost_per_m3": 68.0,
+    "road_cost_per_m3": 3.45,
+    "haul_cost_per_m3_km": 0.12,
+    "circuity": 1.2,
+    "sawlog_price_per_m3": 95.0,
+    "pulp_price_per_m3": 45.0
+  }
+}

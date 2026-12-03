@@ -1,0 +1,7 @@
+assumption,value,source
+sawlog_price_per_m3,95.0,TSA 27 operational-pilot placeholder
+pulp_price_per_m3,45.0,TSA 27 operational-pilot placeholder
+harvest_variable_per_m3,68.0,TSA 27 operational-pilot placeholder
+harvest_fixed_per_block,9500.0,TSA 27 operational-pilot placeholder
+spur_build_per_km,5000.0,TSA 23 c5 class_1 build coefficient
+spur_maintain_per_km_per_period,2000.0,TSA 23 c5 class_1 maintenance coefficient

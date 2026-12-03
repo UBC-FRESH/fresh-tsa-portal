@@ -1,0 +1,3 @@
+sort_id,product_id,species_group,grade,description,source
+sawlog,sawlog,mixed_conifer,sawlog,"Merchantable conifer sawlog, delivered to a sawmill or plywood/veneer mill.",TSA 27 operational pilot (femic-tsa27-instance)
+pulp,pulp,mixed_conifer,pulp,Pulp log / chip stream delivered to a sawmill or pulp mill.,TSA 27 operational pilot (femic-tsa27-instance)

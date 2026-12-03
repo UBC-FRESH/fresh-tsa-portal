@@ -1,0 +1,8 @@
+product_id,price,unit,vintage,basis,source
+sawlog,95.0,CAD_per_m3,2026,mill-gate log price,TSA 27 operational pilot placeholder
+pulp,45.0,CAD_per_m3,2026,mill-gate log price,TSA 27 operational pilot placeholder
+lumber,210.0,CAD_per_m3,diagnostic,finished product,CLEWs BC-mini market.csv (synthetic diagnostic)
+pulp_product,160.0,CAD_per_odt,diagnostic,finished product,CLEWs BC-mini market.csv (synthetic diagnostic)
+pellets,140.0,CAD_per_odt,diagnostic,finished product,CLEWs BC-mini market.csv (synthetic diagnostic)
+bioenergy,18.0,CAD_per_GJ,diagnostic,finished product,CLEWs BC-mini market.csv (synthetic diagnostic)
+plywood_panel,350.0,CAD_per_m3,placeholder,finished product,Portal placeholder; no public BC panel price was acquired

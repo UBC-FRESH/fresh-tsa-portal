@@ -1,0 +1,18 @@
+{
+  "schema": "fresh.supply_chain.scenario.v1",
+  "tsa": 27,
+  "blocks_in_base_case_first_period": 189,
+  "blocks_with_geometry_and_volume": 40,
+  "pilot_block_cap": 40,
+  "sawlog_m3": 369064.4,
+  "pulp_m3": 75475.2,
+  "facilities": 6,
+  "routes": 200,
+  "transport_arcs": 1980,
+  "periods": 5,
+  "facility_source": "CLEWs national facility archive, BC subset",
+  "road_source": "TSA 27 DRA graph plus per-block potential spurs",
+  "price_source": "TSA 27 operational-pilot placeholders",
+  "demand_fraction": 0.5,
+  "known_limit": "21 first-period blocks have no portal geometry and are omitted; the CLEWs facility coordinates are a class/capacity proxy where the archive does not match a current BC MILL_ID."
+}

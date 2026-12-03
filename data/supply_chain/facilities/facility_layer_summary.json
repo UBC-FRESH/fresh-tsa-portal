@@ -1,0 +1,32 @@
+{
+  "schema": "fresh.supply_chain.facility_layer.v1",
+  "clews_root": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh",
+  "bc_facilities": 179,
+  "bc_processing_lines": 293,
+  "placed": 168,
+  "unplaced": 11,
+  "match_methods": {
+    "class_capacity_rank_proxy": 154,
+    "exact_mill_id": 14,
+    "unplaced": 11
+  },
+  "facility_classes": {
+    "SAW": 121,
+    "PAP": 15,
+    "PLY": 15,
+    "PEL": 13,
+    "BIO": 12,
+    "OSB": 2,
+    "NSP": 1
+  },
+  "capacity_units": {
+    "SAW": "log m3/y",
+    "PAP": "woodchip bdmt/y",
+    "PEL": "residue odt/y",
+    "BIO": "residue odt/y",
+    "PLY": "log m3/y",
+    "OSB": "log m3/y",
+    "NSP": "log m3/y"
+  },
+  "caveat": "CLEWs is a legacy 2013 national archive. The 14 exact MILL_ID matches are direct; the remaining placements are a class/capacity-rank proxy against the current BC facility layer and are not name matches."
+}

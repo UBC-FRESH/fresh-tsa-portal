@@ -1,0 +1,9 @@
+{
+  "schema": "fresh.supply_chain.portfolio_supply.v1",
+  "tsas": 37,
+  "aac_m3_per_year": 44372144.0,
+  "sawlog_m3_per_year": 29568214.9,
+  "pulp_m3_per_year": 14803929.1,
+  "realized_50pct_m3_per_year": 22186072.0,
+  "gbr_note": "TSA 46/47 use the published 803,000 and 830,500 m3/yr benchmarks; legal determinations are not public."
+}

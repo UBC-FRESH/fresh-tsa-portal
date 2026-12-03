@@ -1,0 +1,38 @@
+tsa,slug,name,aac_m3_per_year,thlb_ha,x,y,sawlog_share,pulp_share,share_source,aac_source
+01,tsa-01,Arrow,500000.0,186466.0,1602577.4151713694,545109.6523435038,0.6771861465410044,0.3228138534589956,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+02,tsa-02,Boundary,619746.0,268317.399,1533322.1961867327,514849.22969839355,0.6071143879488676,0.39288561205113237,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+03,tsa-03,Bulkley,833268.0,283510.0,930540.772498118,1115006.906235771,0.7,0.3,default 70/30 (zero species volume),fresh-tsa-portal release bc-scale-v1.1
+04,tsa-04,Cassiar,119791.0,210680.963,734923.4882065017,1535344.116369432,0.6984045423027843,0.30159545769721574,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+05,tsa-05,Cranbrook,808000.0,351764.628,1763509.3035126082,551495.3485471823,0.6224168109294963,0.3775831890705037,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+07,tsa-07,Golden,485000.0,141530.0,1600732.6734854255,772206.2942075619,0.7,0.3,default 70/30 (no product simulation),fresh-tsa-portal release bc-scale-v1.1
+08,tsa-08,Fort Nelson,2582350.0,1432269.0,1216446.6253379323,1571929.5413187216,0.4538936995213883,0.5461063004786118,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+09,tsa-09,Invermere,424800.0,195613.866,1717532.0434043573,645825.0767326469,0.6713314539964196,0.3286685460035804,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+10,tsa-10,Kalum,329024.0,80820.0,830958.2785363587,1060415.2475294832,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+11,tsa-11,Kamloops,2100000.0,931373.805,1415095.9018016781,713781.4727113371,0.6923747181699879,0.30762528183001214,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+12,tsa-12,Kispiox,496000.0,265619.0,882905.1426644761,1169707.8344327016,0.6754849872149611,0.3245150127850389,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+13,tsa-13,Kootenay Lake,550000.0,168500.701,1670038.228112105,550641.4763029291,0.572731530835319,0.427268469164681,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+14,tsa-14,Lakes,970000.0,363190.7,1024319.269580655,1005534.7267111235,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+15,tsa-15,Lillooet,375000.0,163040.0,1279764.3975714375,632445.1041816758,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+16,tsa-16,Mackenzie,2321476.0,1500726.0,1084188.964869961,1255590.0899230686,0.699232673578109,0.30076732642189097,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+17,tsa-17,Robson Valley,337574.0,132497.0,1426716.4035622994,912519.42386054,0.678013586153762,0.32198641384623805,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+18,tsa-18,Merritt,1200000.0,592687.0,1380119.1678760475,541864.7831715924,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+20,tsa-20,Morice,1395081.0,648956.0,957864.3445605724,1046627.5702904636,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+22,tsa-22,Okanagan,2462800.0,760781.5,1474792.6051383659,589833.2095605634,0.6855964916374225,0.31440350836257747,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+23,tsa-23,100 Mile House,967805.0,670372.031,1328770.5555041446,732677.7613377424,0.6629337878046971,0.33706621219530286,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+24,tsa-24,Prince George,6917231.0,3070301.0,1129575.6279075898,1066176.448015234,0.6942369024428716,0.3057630975571284,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+25,tsa-25,Haida Gwaii,272061.0,91091.0,585839.1251348973,952515.600051175,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+26,tsa-26,Quesnel,2537081.0,1020699.411,1191123.1352094733,886995.4788926941,0.6998749012175641,0.3001250987824359,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+27,tsa-27,Revelstoke,225000.0,51454.0,1532063.141793095,740304.9374603406,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+29,tsa-29,Williams Lake,2937509.0,1829873.807,1209713.659480578,797469.3147534714,0.6724927419780923,0.3275072580219077,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+30,tsa-30,Fraser,1220808.0,252921.73,1304369.2221559547,502587.4107376742,0.6937556507130261,0.30624434928697386,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+31,tsa-31,Soo,368276.0,93144.017,1226758.943562079,568122.1753232352,0.695853759413388,0.304146240586612,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+38,tsa-38,Arrowsmith,272911.0,64765.934,1063326.1323299112,457438.88420045236,0.6997401238804731,0.30025987611952687,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+39,tsa-39,Sunshine Coast,1050000.0,222894.0,1121329.3865094294,571704.5306033859,0.689807169915471,0.310192830084529,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+40,tsa-40,Fort St. John,2115000.0,1086286.785,1255149.5935103751,1378943.4626794779,0.5248769088082351,0.4751230911917649,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+41,tsa-41,Dawson Creek,1791846.0,758335.168,1316496.10760176,1167576.298555218,0.6913079678549732,0.30869203214502683,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+43,tsa-43,Nass,865000.0,189174.0,808773.4798844425,1244994.5875597403,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+44,tsa-44,Pacific,845286.0,102177.545,984233.9287460368,615535.5482804389,0.6977591428069719,0.30224085719302807,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+45,tsa-45,Cascadia,346920.0,87284.709,1398368.7914841834,748551.435548029,0.6848897021151306,0.31511029788486944,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1
+46,tsa-46,Great Bear Rainforest North,803000.0,,824148.2736202925,875083.5024655437,0.7,0.3,default 70/30 (GBR product matrix not reduced),femic-tsa46-instance/README.md: B.C. Reg. 328/2016
+47,tsa-47,Great Bear Rainforest South,830500.0,,978429.8789645548,668790.0013331479,0.7,0.3,default 70/30 (GBR product matrix not reduced),femic-tsa47-instance/README.md: B.C. Reg. 328/2016
+48,tsa-48,North Island,1096000.0,172388.299,941587.0434815859,572779.9057544603,0.7,0.30000000000000004,species composition x 70% conifer sawlog recovery,fresh-tsa-portal release bc-scale-v1.1

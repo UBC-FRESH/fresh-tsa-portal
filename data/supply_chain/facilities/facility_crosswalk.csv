@@ -1,0 +1,180 @@
+facility,facility_class,numeric_id,bc_mill_id,bc_company,bc_locality,match_method
+BC-BIO-4007,BIO,4007.0,,,,unplaced
+BC-BIO-4008,BIO,4008.0,,,,unplaced
+BC-BIO-4009,BIO,4009.0,,,,unplaced
+BC-BIO-4010,BIO,4010.0,,,,unplaced
+BC-BIO-4011,BIO,4011.0,117.0,Continental Pole Ltd.,Mount Currie,class_capacity_rank_proxy
+BC-BIO-4015,BIO,4015.0,,,,unplaced
+BC-BIO-4016,BIO,4016.0,,,,unplaced
+BC-BIO-4017,BIO,4017.0,,,,unplaced
+BC-BIO-4018,BIO,4018.0,,,,unplaced
+BC-BIO-4022,BIO,4022.0,,,,unplaced
+BC-BIO-4023,BIO,4023.0,677.0,Pacific Inland Pole & Piling Co. Ltd.,Nakusp,class_capacity_rank_proxy
+BC-BIO-4024,BIO,4024.0,250.0,Nicola Post and Rail Ltd.,Merritt,class_capacity_rank_proxy
+BC-NSP-4048,NSP,4048.0,,,,unplaced
+BC-OSB-2,OSB,2.0,2.0,Kruger Inc.,Kamloops,exact_mill_id
+BC-OSB-382,OSB,382.0,942.0,Peace Valley OSB,Fort St. John,class_capacity_rank_proxy
+BC-PAP-1007,PAP,1007.0,491.0,Kruger Products Inc.,New Westminster,class_capacity_rank_proxy
+BC-PAP-1008,PAP,1008.0,503.0,Canadian Forest Products Ltd.,Prince George,class_capacity_rank_proxy
+BC-PAP-1163,PAP,1163.0,500.0,Canadian Forest Products Ltd. (Prince George Pulp and Paper),Prince George,class_capacity_rank_proxy
+BC-PAP-1319,PAP,1319.0,960.0,Canadian Forest Products Ltd. (Intercontinental Pulp),Prince George,class_capacity_rank_proxy
+BC-PAP-179,PAP,179.0,483.0,Paper Excellence Group,Crofton,class_capacity_rank_proxy
+BC-PAP-511,PAP,511.0,1.0,Canadian Forest Products Ltd.,Skookumchuck,class_capacity_rank_proxy
+BC-PAP-589,PAP,589.0,484.0,Paper Excellence Group,Port Mellon,class_capacity_rank_proxy
+BC-PAP-590,PAP,590.0,,,,unplaced
+BC-PAP-591,PAP,591.0,553.0,West Fraser Mills Ltd. (Quesnel River Pulp Company),Quesnel,class_capacity_rank_proxy
+BC-PAP-679,PAP,679.0,501.0,Mercer (Mercer Celgar Limited Partnership),Castlegar,class_capacity_rank_proxy
+BC-PAP-731,PAP,731.0,488.0,Harmac Pacific (Nanaimo Forest Products),Nanaimo,class_capacity_rank_proxy
+BC-PAP-938,PAP,938.0,487.0,Paper Excellence Group,Port Alberni,class_capacity_rank_proxy
+BC-PAP-957,PAP,957.0,957.0,Gold Island Forest Products Ltd.,Slocan,exact_mill_id
+BC-PAP-963,PAP,963.0,2.0,Kruger Inc.,Kamloops,class_capacity_rank_proxy
+BC-PAP-964,PAP,964.0,497.0,West Fraser and Mercer (Cariboo Pulp & Paper),Quesnel,class_capacity_rank_proxy
+BC-PEL-1141,PEL,1141.0,1074.0,Drax and West Fraser (Smithers Pellet Limited Partnership),Smithers,class_capacity_rank_proxy
+BC-PEL-1650,PEL,1650.0,183.0,Skeena Bioenergy Ltd.,Terrace,class_capacity_rank_proxy
+BC-PEL-1651,PEL,1651.0,929.0,Drax,Armstrong,class_capacity_rank_proxy
+BC-PEL-1652,PEL,1652.0,1049.0,Drax and Tolko (Lavington Pellet Limited Partnership),Coldstream,class_capacity_rank_proxy
+BC-PEL-1653,PEL,1653.0,127.0,Canadian Forest Products Ltd.,Chetwynd,class_capacity_rank_proxy
+BC-PEL-1654,PEL,1654.0,122.0,Canfor and Pacific BioEnergy,Fort St. John,class_capacity_rank_proxy
+BC-PEL-1655,PEL,1655.0,932.0,Sinclar Group (Premium Pellet Ltd.),Vanderhoof,class_capacity_rank_proxy
+BC-PEL-1657,PEL,1657.0,933.0,Drax (Princeton Standard Pellet Corporation),Princeton,class_capacity_rank_proxy
+BC-PEL-1658,PEL,1658.0,947.0,Drax and Canfor (Houston Pellet Limited Partnership),Houston,class_capacity_rank_proxy
+BC-PEL-1659,PEL,1659.0,948.0,Drax,Williams Lake,class_capacity_rank_proxy
+BC-PEL-210,PEL,210.0,976.0,Drax,Prince George,class_capacity_rank_proxy
+BC-PEL-383,PEL,383.0,980.0,Drax,Burns Lake,class_capacity_rank_proxy
+BC-PEL-4100,PEL,4100.0,995.0,Vanderhoof Specialty Wood Products,Vanderhoof,class_capacity_rank_proxy
+BC-PLY-1013,PLY,1013.0,34.0,BC Veneer Products Ltd.,Surrey,class_capacity_rank_proxy
+BC-PLY-1280,PLY,1280.0,508.0,CIPA Lumber Co. Ltd.,Delta,class_capacity_rank_proxy
+BC-PLY-1404,PLY,1404.0,51.0,Atco Wood Products,Fruitvale,class_capacity_rank_proxy
+BC-PLY-1434,PLY,1434.0,68.0,Tolko Industries Ltd.,Armstrong,class_capacity_rank_proxy
+BC-PLY-168,PLY,168.0,115.0,Aspen Planers Ltd.,Lillooet,class_capacity_rank_proxy
+BC-PLY-1690,PLY,1690.0,84.0,Pacific Woodtec,Golden,class_capacity_rank_proxy
+BC-PLY-1693,PLY,1693.0,478.0,Richmond Plywood Corporation,Richmond,class_capacity_rank_proxy
+BC-PLY-24,PLY,24.0,24.0,Suncoast Industries Inc.,Sechelt,exact_mill_id
+BC-PLY-38,PLY,38.0,244.0,Coastland Wood Industries Ltd.,Nanaimo,class_capacity_rank_proxy
+BC-PLY-410,PLY,410.0,105.0,West Fraser Mills Ltd.,Williams Lake,class_capacity_rank_proxy
+BC-PLY-44,PLY,44.0,12.0,Gorman Brothers (Canoe Forest Products Ltd.),Canoe,class_capacity_rank_proxy
+BC-PLY-473,PLY,473.0,35.0,Tolko Industries Ltd.,Lumby,class_capacity_rank_proxy
+BC-PLY-514,PLY,514.0,112.0,West Fraser Mills Ltd.,Quesnel,class_capacity_rank_proxy
+BC-PLY-674,PLY,674.0,394.0,Tolko Industries Ltd.,Kamloops,class_capacity_rank_proxy
+BC-PLY-813,PLY,813.0,109.0,Aspen Planers Ltd.,Savona,class_capacity_rank_proxy
+BC-SAW-1009,SAW,1009.0,107.0,Tolko Industries Ltd.,Williams Lake,class_capacity_rank_proxy
+BC-SAW-1011,SAW,1011.0,989.0,Deacoff Bros. Enterprises Ltd.,Kelowna,class_capacity_rank_proxy
+BC-SAW-1014,SAW,1014.0,213.0,Babine Forest Products Ltd. (Hampton Lumber),Burns Lake,class_capacity_rank_proxy
+BC-SAW-1020,SAW,1020.0,512.0,Jemico Enterprises Ltd.,Chemainus,class_capacity_rank_proxy
+BC-SAW-1021,SAW,1021.0,546.0,Western Forest Products,Nanaimo,class_capacity_rank_proxy
+BC-SAW-1022,SAW,1022.0,1022.0,Stonehouse Woodworks,Golden,exact_mill_id
+BC-SAW-1026,SAW,1026.0,1026.0,A.K. Cedar Products Ltd.,Abbotsford,exact_mill_id
+BC-SAW-1031,SAW,1031.0,361.0,Riverside Forest Products,Surrey,class_capacity_rank_proxy
+BC-SAW-1064,SAW,1064.0,712.0,Long Hoh Enterprises Canada Ltd.,Qualicum Beach,class_capacity_rank_proxy
+BC-SAW-114,SAW,114.0,114.0,West Fraser Mills Ltd.,Williams Lake,exact_mill_id
+BC-SAW-1152,SAW,1152.0,396.0,Terminal Forest Products Ltd.,Vancouver,class_capacity_rank_proxy
+BC-SAW-1153,SAW,1153.0,711.0,Port Hardy Merchandising Ltd.,Port Hardy,class_capacity_rank_proxy
+BC-SAW-1171,SAW,1171.0,122.0,Canfor and Pacific BioEnergy,Fort St. John,class_capacity_rank_proxy
+BC-SAW-1253,SAW,1253.0,113.0,West Fraser Mills Ltd.,Quesnel,class_capacity_rank_proxy
+BC-SAW-1276,SAW,1276.0,377.0,Coulson Manufacturing Ltd.,Port Alberni,class_capacity_rank_proxy
+BC-SAW-1287,SAW,1287.0,30.0,Interfor Corporation,Grand Forks,class_capacity_rank_proxy
+BC-SAW-1288,SAW,1288.0,93.0,Canadian Forest Products Ltd.,Wynndel,class_capacity_rank_proxy
+BC-SAW-1289,SAW,1289.0,1115.0,Richard Thompson,Okanagan Falls,class_capacity_rank_proxy
+BC-SAW-131,SAW,131.0,114.0,West Fraser Mills Ltd.,Williams Lake,class_capacity_rank_proxy
+BC-SAW-1316,SAW,1316.0,5.0,Haida Gwaii Forest Products Joint Venture,Port Clements,class_capacity_rank_proxy
+BC-SAW-132,SAW,132.0,82.0,Canadian Forest Products Ltd.,Elko,class_capacity_rank_proxy
+BC-SAW-1335,SAW,1335.0,14.0,Gorman Bros. Lumber Ltd.,West Kelowna,class_capacity_rank_proxy
+BC-SAW-1377,SAW,1377.0,917.0,Pacific Timber,Burns Lake,class_capacity_rank_proxy
+BC-SAW-1383,SAW,1383.0,62.0,Interfor Corporation,Castlegar,class_capacity_rank_proxy
+BC-SAW-1386,SAW,1386.0,197.0,McDonald Ranch & Lumber Ltd.,Grasmere,class_capacity_rank_proxy
+BC-SAW-1387,SAW,1387.0,158.0,Dunkley Lumber Ltd.,Hixon,class_capacity_rank_proxy
+BC-SAW-1389,SAW,1389.0,100.0,Teal-Jones Group (J.S. Jones),Surrey,class_capacity_rank_proxy
+BC-SAW-1394,SAW,1394.0,454.0,S & R Sawmills Ltd.,Surrey,class_capacity_rank_proxy
+BC-SAW-141,SAW,141.0,90.0,Canadian Forest Products Ltd.,Radium Hot Springs,class_capacity_rank_proxy
+BC-SAW-1437,SAW,1437.0,184.0,Kitwanga Forest Products,Kitwanga,class_capacity_rank_proxy
+BC-SAW-1467,SAW,1467.0,582.0,Forever Wood Ltd.,Quathiaski Cove,class_capacity_rank_proxy
+BC-SAW-1472,SAW,1472.0,137.0,Sinclar Group (Apollo Forest Products Ltd.),Fort St. James,class_capacity_rank_proxy
+BC-SAW-163,SAW,163.0,1095.0,Canadian Timber Frames,Golden,class_capacity_rank_proxy
+BC-SAW-167,SAW,167.0,66.0,Gilbert Smith Forest Product Ltd.,Barriere,class_capacity_rank_proxy
+BC-SAW-1692,SAW,1692.0,1109.0,Black Sheep Timbers,Hagensborg,class_capacity_rank_proxy
+BC-SAW-1695,SAW,1695.0,717.0,Edgegrain,Black Creek,class_capacity_rank_proxy
+BC-SAW-1698,SAW,1698.0,905.0,Rain Forest Sawmill,Black Creek,class_capacity_rank_proxy
+BC-SAW-1699,SAW,1699.0,1106.0,Moroski Mill Site,Burns Lake,class_capacity_rank_proxy
+BC-SAW-1700,SAW,1700.0,1023.0,Take to Heart Specialty Wood Products,Revelstoke,class_capacity_rank_proxy
+BC-SAW-1701,SAW,1701.0,1105.0,Nickolaus Stockklauser,Burns Lake,class_capacity_rank_proxy
+BC-SAW-1703,SAW,1703.0,8.0,Andersen Pacific Forest Products Ltd,Maple Ridge,class_capacity_rank_proxy
+BC-SAW-1704,SAW,1704.0,47.0,Joe Kozek Sawmills Ltd.,Revelstoke,class_capacity_rank_proxy
+BC-SAW-1705,SAW,1705.0,1067.0,Lower North Thompson Community Forest Society,Barriere,class_capacity_rank_proxy
+BC-SAW-1706,SAW,1706.0,654.0,SpikeTop Cedar Ltd.,Port Hardy,class_capacity_rank_proxy
+BC-SAW-1707,SAW,1707.0,618.0,North Enderby Timber Ltd.,Enderby,class_capacity_rank_proxy
+BC-SAW-1708,SAW,1708.0,714.0,Franklin Forest Products Ltd.,Port Alberni,class_capacity_rank_proxy
+BC-SAW-1710,SAW,1710.0,1128.0,Post & Purlin Forest Products,Powell River,class_capacity_rank_proxy
+BC-SAW-1714,SAW,1714.0,1056.0,Eaglecrest Enterprises Ltd.,Port Clements,class_capacity_rank_proxy
+BC-SAW-1725,SAW,1725.0,1085.0,L&Y Forest Products LTD,Duncan,class_capacity_rank_proxy
+BC-SAW-1728,SAW,1728.0,907.0,Saratoga Speedway Mills,Black Creek,class_capacity_rank_proxy
+BC-SAW-1730,SAW,1730.0,1052.0,Ludwig Lumber Ltd.,Black Creek,class_capacity_rank_proxy
+BC-SAW-1731,SAW,1731.0,1010.0,Pacific Timber,Burns Lake,class_capacity_rank_proxy
+BC-SAW-1732,SAW,1732.0,271.0,Rouck Brothers Sawmill Ltd.,Lumby,class_capacity_rank_proxy
+BC-SAW-1735,SAW,1735.0,117.0,Continental Pole Ltd.,Mount Currie,class_capacity_rank_proxy
+BC-SAW-1736,SAW,1736.0,1086.0,Lake Drive Lumber,Terrace,class_capacity_rank_proxy
+BC-SAW-1737,SAW,1737.0,480.0,Schapol Logging Ltd.,Enderby,class_capacity_rank_proxy
+BC-SAW-1740,SAW,1740.0,144.0,Nechako Lumber Co. Ltd.,Vanderhoof,class_capacity_rank_proxy
+BC-SAW-178,SAW,178.0,68.0,Tolko Industries Ltd.,Armstrong,class_capacity_rank_proxy
+BC-SAW-200,SAW,200.0,283.0,Acorn Forest Products Ltd.,Delta,class_capacity_rank_proxy
+BC-SAW-2013,SAW,2013.0,442.0,Western Forest Products,Ladysmith,class_capacity_rank_proxy
+BC-SAW-208,SAW,208.0,140.0,Canadian Forest Products Ltd.,Vanderhoof,class_capacity_rank_proxy
+BC-SAW-210,SAW,210.0,129.0,Conifex Timber Inc.,Mackenzie,class_capacity_rank_proxy
+BC-SAW-23,SAW,23.0,23.0,Shannon Lumber Ltd.,Chilliwack,exact_mill_id
+BC-SAW-242,SAW,242.0,393.0,Western Forest Products,Chemainus,class_capacity_rank_proxy
+BC-SAW-275,SAW,275.0,1005.0,Halo Sawmill Manufacturing LP,Pitt Meadows,class_capacity_rank_proxy
+BC-SAW-281,SAW,281.0,45.0,Gorman Brothers (Downie Timber Ltd.),Revelstoke,class_capacity_rank_proxy
+BC-SAW-2810,SAW,2810.0,70.0,Interfor Corporation,Chase,class_capacity_rank_proxy
+BC-SAW-284,SAW,284.0,537.0,Goldwood Industries Ltd.,Richmond,class_capacity_rank_proxy
+BC-SAW-308,SAW,308.0,1127.0,Powell River Forest Products,Powell River,class_capacity_rank_proxy
+BC-SAW-309,SAW,309.0,29.0,Weyerhaeuser Company Ltd.,Princeton,class_capacity_rank_proxy
+BC-SAW-352,SAW,352.0,191.0,West Fraser Mills Ltd.,Smithers,class_capacity_rank_proxy
+BC-SAW-363,SAW,363.0,23.0,Shannon Lumber Ltd.,Chilliwack,class_capacity_rank_proxy
+BC-SAW-379,SAW,379.0,320.0,Western Forest Products,Cowichan Bay,class_capacity_rank_proxy
+BC-SAW-381,SAW,381.0,160.0,Canadian Forest Products Ltd.,Bear Lake,class_capacity_rank_proxy
+BC-SAW-383,SAW,383.0,552.0,West Fraser Mills Ltd.,Chetwynd,class_capacity_rank_proxy
+BC-SAW-384,SAW,384.0,181.0,Hampton Lumber Mills Canada Ltd.,Burns Lake,class_capacity_rank_proxy
+BC-SAW-389,SAW,389.0,166.0,Canadian Forest Products Ltd.,Prince George,class_capacity_rank_proxy
+BC-SAW-397,SAW,397.0,539.0,Teal-Jones Group (Stag Timber Ltd.),Surrey,class_capacity_rank_proxy
+BC-SAW-418,SAW,418.0,150.0,Carrier Lumber Ltd.,Prince George,class_capacity_rank_proxy
+BC-SAW-456,SAW,456.0,643.0,Bear Lumber Ltd.,Cranbrook,class_capacity_rank_proxy
+BC-SAW-488,SAW,488.0,488.0,Harmac Pacific (Nanaimo Forest Products),Nanaimo,exact_mill_id
+BC-SAW-5,SAW,5.0,5.0,Haida Gwaii Forest Products Joint Venture,Port Clements,exact_mill_id
+BC-SAW-506,SAW,506.0,103.0,Tolko Industries Ltd.,Williams Lake,class_capacity_rank_proxy
+BC-SAW-535,SAW,535.0,498.0,Aspen Planers Ltd.,Merritt,class_capacity_rank_proxy
+BC-SAW-551,SAW,551.0,979.0,Woodco Industries Ltd.,Barriere,class_capacity_rank_proxy
+BC-SAW-609,SAW,609.0,127.0,Canadian Forest Products Ltd.,Chetwynd,class_capacity_rank_proxy
+BC-SAW-611,SAW,611.0,540.0,Terminal Forest Products Ltd.,Richmond,class_capacity_rank_proxy
+BC-SAW-66,SAW,66.0,66.0,Gilbert Smith Forest Product Ltd.,Barriere,exact_mill_id
+BC-SAW-680,SAW,680.0,193.0,Canadian Forest Products Ltd.,Houston,class_capacity_rank_proxy
+BC-SAW-682,SAW,682.0,532.0,West Fraser Mills Ltd.,Fraser Lake,class_capacity_rank_proxy
+BC-SAW-695,SAW,695.0,1000.0,Ledcor Group,Chilliwack,class_capacity_rank_proxy
+BC-SAW-696,SAW,696.0,1126.0,Dave Kopas Sawmill,Hagensborg,class_capacity_rank_proxy
+BC-SAW-697,SAW,697.0,697.0,Calija Log & Timber Homes Ltd.,100 Mile House,exact_mill_id
+BC-SAW-698,SAW,698.0,1076.0,North Pacific Timber Corporation,Daajing Giids,class_capacity_rank_proxy
+BC-SAW-704,SAW,704.0,990.0,Hyde Sawmill Ltd.,Malakwa,class_capacity_rank_proxy
+BC-SAW-708,SAW,708.0,1069.0,Straight Edge Milling Ltd.,Chilliwack,class_capacity_rank_proxy
+BC-SAW-711,SAW,711.0,711.0,Port Hardy Merchandising Ltd.,Port Hardy,exact_mill_id
+BC-SAW-713,SAW,713.0,1063.0,Timberspan Wood Products. Inc,Prince George,class_capacity_rank_proxy
+BC-SAW-716,SAW,716.0,1004.0,Fu So Enterprises Ltd.,Surrey,class_capacity_rank_proxy
+BC-SAW-718,SAW,718.0,9.0,A. J. Forest Products ltd.,Brackendale,class_capacity_rank_proxy
+BC-SAW-730,SAW,730.0,1016.0,Greenslide Cattle Co. Ltd.,Revelstoke,class_capacity_rank_proxy
+BC-SAW-74,SAW,74.0,20.0,Tolko Industries Ltd.,Coldstream,class_capacity_rank_proxy
+BC-SAW-754,SAW,754.0,173.0,Valemount Industrial Park LP,Valemount,class_capacity_rank_proxy
+BC-SAW-762,SAW,762.0,750.0,Sigurdson Forest Products Ltd.,Williams Lake,class_capacity_rank_proxy
+BC-SAW-771,SAW,771.0,96.0,Thomson Bros. Lumber Co. Ltd.,Courtenay,class_capacity_rank_proxy
+BC-SAW-775,SAW,775.0,133.0,Hampton Lumber (Fort St. James Forest Products),Fort St. James,class_capacity_rank_proxy
+BC-SAW-810,SAW,810.0,95.0,West Fraser Mills Ltd.,100 Mile House,class_capacity_rank_proxy
+BC-SAW-904,SAW,904.0,88.0,J. H. Huscroft Ltd.,Creston,class_capacity_rank_proxy
+BC-SAW-905,SAW,905.0,905.0,Rain Forest Sawmill,Black Creek,exact_mill_id
+BC-SAW-915,SAW,915.0,957.0,Gold Island Forest Products Ltd.,Slocan,class_capacity_rank_proxy
+BC-SAW-916,SAW,916.0,149.0,Sinclar Group (Lakeland Mills Ltd.),Prince George,class_capacity_rank_proxy
+BC-SAW-920,SAW,920.0,50.0,Kalesnikoff Lumber Co. Ltd.,Castlegar,class_capacity_rank_proxy
+BC-SAW-935,SAW,935.0,1111.0,VI Timberworks,Courtenay,class_capacity_rank_proxy
+BC-SAW-940,SAW,940.0,626.0,Porcupine Wood Products Ltd.,Salmo,class_capacity_rank_proxy
+BC-SAW-945,SAW,945.0,1006.0,Harrop Procter Forest Products,Harrop,class_capacity_rank_proxy
+BC-SAW-977,SAW,977.0,326.0,Delta Cedar Sawmill LP,Delta,class_capacity_rank_proxy
+BC-SAW-979,SAW,979.0,979.0,Woodco Industries Ltd.,Barriere,exact_mill_id
+BC-SAW-981,SAW,981.0,376.0,Western Forest Products,Ladysmith,class_capacity_rank_proxy
+BC-SAW-987,SAW,987.0,183.0,Skeena Bioenergy Ltd.,Terrace,class_capacity_rank_proxy
+BC-SAW-992,SAW,992.0,24.0,Suncoast Industries Inc.,Sechelt,class_capacity_rank_proxy
+BC-SAW-994,SAW,994.0,32.0,Gibbs Custom Sawmill,McBride,class_capacity_rank_proxy

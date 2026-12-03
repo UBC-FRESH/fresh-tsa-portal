@@ -1,0 +1,11 @@
+{
+  "route_segments": 708204,
+  "spur_segments": 40,
+  "vertices": 706329,
+  "destinations": 6,
+  "linkages": 40,
+  "targets": 50,
+  "pilot_blocks": 40,
+  "pilot_volume_m3": 444539.7,
+  "weighted_price_per_m3": 80.0
+}

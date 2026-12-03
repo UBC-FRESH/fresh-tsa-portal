@@ -1,0 +1,188 @@
+# Supply-chain and industrial-licensee scenarios
+
+This layer adds processing facilities, road access, log sorts/prices, and
+operational constraints to the TSA base-case portal.  It supports two
+industrial-licensee questions:
+
+1. **Minimum delivered cost** — meet mill demand at the lowest harvest, haul,
+   road, and mill-gate cost.
+2. **Maximum net revenue** — choose the harvest and mill allocation that
+   maximises product revenue after those costs.
+
+The block-level pilot is TSA 27 Revelstoke because it has a validated base case,
+a DRA route graph, and a local mill set.  The portfolio calibration covers all
+35 portal TSAs plus the TSA 46/47 Great Bear Rainforest benchmarks.
+
+## Processing facilities
+
+The mill **specifications** come from the national FCM archive in
+`clews-c2070-fresh`:
+
+```text
+BC facilities          179
+BC processing lines    293
+classes                SAW 121, PLY 15, PAP 15, PEL 13, BIO 12, OSB 2, NSP 1
+```
+
+`scripts/build_supply_chain_facilities.py` aggregates the processing lines into
+facility capacities and operating costs, then crosswalks the BC subset to the
+current BC Timber Processing Facilities layer (`GSR_TMBR_PRCSSING_FAC_SV`):
+
+```text
+exact MILL_ID matches        14
+class/capacity-rank proxy   154
+unplaced                     11
+```
+
+The proxy is documented in `data/supply_chain/facilities/facility_layer_summary.json`.
+It preserves the provincial size distribution but is not a name match.  The
+current BC layer supplies coordinates and operating status; the CLEWs archive
+supplies the capacity, product, and operating-cost specification.
+
+## Roads
+
+The TSA 27 pilot uses the existing DRA graph assembled in
+`femic-tsa27-instance` (706,289 vertices, 708,164 segments).  Every pilot block
+gets a **potential spur** to its nearest DRA vertex:
+
+```text
+pilot blocks            40
+potential spur segments 40
+route destinations      6 local CLEWs mills
+linkages                40
+```
+
+Spurs carry the TSA 23 c5 coefficients:
+
+```text
+build      CAD 5,000 / km
+maintain   CAD 2,000 / km / period
+haul       CAD 0.16 / m3 / km
+```
+
+The WS4 route config is `scenarios/industrial/tsa27/ws4_route/route.yaml`.
+`ws4 simulate` with the pilot schedule produces the route ledger:
+
+```text
+route.Total.build       403,111
+route.Total.maintain    161,245
+route.Total.haul      3,181,292
+mill volume             444,539.7 m3  (matches the pilot volume exactly)
+```
+
+The FHOPS scenario carries the same spurs in its `roads` and
+`block_road_access` tables.
+
+## Log sorts and prices
+
+`data/supply_chain/sorts/` carries:
+
+```text
+log_sorts.csv        sawlog, pulp
+sort_recovery.csv    conifer 70/30 sawlog/pulp; hardwood 0/100
+product_prices.csv   sawlog 95, pulp 45 CAD/m3 (TSA 27 placeholders)
+                     lumber 210 CAD/m3, pulp 160 CAD/odt, pellets 140 CAD/odt,
+                     bioenergy 18 CAD/GJ (CLEWs diagnostic markets)
+                     plywood/panel 350 CAD/m3 (portal placeholder)
+```
+
+The sawlog/pulp split is applied per TSA from its validated base-case species
+composition, multiplied by a documented 70% conifer sawlog recovery.  The
+portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
+
+## Block-level TSA 27 scenarios
+
+`scenarios/industrial/tsa27/` contains:
+
+```text
+scenario.yaml                50%-demand scenario, all products
+scenario_min_cost.yaml       sawlog demand only; pulp optional
+scenario_max_profit.yaml     no product minimum; maximise net revenue
+targets_ws4.yaml             50 active targets, shape: non_linear
+ws4_route/                   route tables and WS4 route config
+pilot_schedule.csv           40-block first-period schedule
+```
+
+The FHOPS tactical-operational runs:
+
+| Run | Harvest m3 | Sawlog m3 | Pulp m3 | Total cost CAD | Revenue CAD | Net CAD |
+|---|---:|---:|---:|---:|---:|---:|
+| min cost | 189,630 | 184,532 | 5,098 | 13,184,744 | 15,532,077 | 2,347,333 |
+| max profit | 375,420 | 329,507 | 45,913 | 28,098,519 | 32,355,241 | 4,256,722 |
+
+The min-cost run meets the 50% sawlog demand and leaves pulp optional.  The
+max-profit run harvests 84% of the 40-block supply because the modelled margin
+is positive across most of it.  Both are structural pilots, not calibrated
+operating plans.
+
+The WS4 target file has 50 active targets with `shape: non_linear`, including:
+
+```text
+product.HarvestedVolume.managed.Total.CC   per-period harvest floor
+economic.net                              net-revenue floor
+route.Total.build                         road-build ceiling
+route.Total.maintain                      road-maintenance ceiling
+product.mill_<id>.Yield                   mill-volume floors
+```
+
+`ws4 optimize` on the 40-block subset completed with status `ok`; the target
+report shows the penalties exercised (`report_targets.csv`) and the route cost
+report shows build, haul, and maintenance charges (`route_cost_report.csv`).
+
+## Portfolio calibration
+
+`scripts/build_portfolio_supply.py` and `scripts/run_portfolio_scenarios.py`
+build the provincial transport LP:
+
+```text
+TSAs                          37  (35 portal + TSA 46/47 GBR)
+AAC                           44,372,144 m3/yr
+sawlog / pulp                 29,568,215 / 14,803,929 m3/yr
+50%-of-AAC target             22,186,072 m3/yr
+```
+
+The 50% target is the reported 30M/60M realized-to-AAC ratio applied to the
+44.37M m3/yr sum.  TSA 46/47 use the published 803,000 and 830,500 m3/yr
+benchmarks; the legal GBR determinations are not public.
+
+| Scenario | Harvest m3/yr | % AAC | Net revenue CAD/yr | Active TSAs | Active mills |
+|---|---:|---:|---:|---:|---:|
+| min cost at 50% | 22,186,072 | 50.0% | 68,512,325 | 27 | 65 |
+| max profit, unconstrained | 19,665,206 | 44.3% | 71,929,958 | 24 | 57 |
+| max profit at 50% | 22,186,072 | 50.0% | 71,283,759 | 25 | 66 |
+
+The unconstrained profit-maximising harvest reproduces **44.3% of AAC**, close
+to the observed 30/60 ≈ 50% behaviour.  Forcing the full 50% costs about
+CAD 0.65M/yr of net revenue relative to the unconstrained profit optimum.  The
+remaining gap between 44.3% and 50% is a calibration parameter: harvest cost,
+haul cost, mill-gate prices, or the demand envelope can close it without
+changing the model structure.
+
+## Run order
+
+```bash
+python scripts/build_supply_chain_facilities.py
+python scripts/build_supply_chain_sorts.py
+python scripts/build_tsa27_industrial_scenario.py --demand-fraction 0.5 --max-blocks 40
+python scripts/build_tsa27_ws4_route.py
+python scripts/build_portfolio_supply.py
+python scripts/run_portfolio_scenarios.py
+```
+
+The FHOPS and WS4 run commands are in
+`scenarios/industrial/tsa27/README.md`.
+
+## Limitations
+
+- The CLEWs archive is a legacy 2013 national database; only 14 BC facilities
+  have a direct current `MILL_ID` match.  The remaining placements are a
+  class/capacity proxy.
+- The block-level pilot covers 40 of the 168 first-period TSA 27 blocks with
+  geometry; the full 35,683-block MILP is not tractable in the current solver.
+- The portfolio LP uses TSA centroid-to-mill distance with a 1.2 circuity
+  factor and a flat CAD 3.45/m3 road adder, not a full block-level road
+  network for every TSA.
+- Sawlog and pulp prices are placeholders.  Finished-product prices are CLEWs
+  diagnostic values, not 2026 forecasts.
+- The TSA 46/47 AACs are the published benchmarks, not the confidential legal
+  determinations.

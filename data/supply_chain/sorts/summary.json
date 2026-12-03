@@ -1,0 +1,7 @@
+{
+  "schema": "fresh.supply_chain.sorts.v1",
+  "sorts": 2,
+  "prices": 7,
+  "recovery_rows": 2,
+  "caveat": "Sawlog and pulp prices are placeholders from the TSA 27 pilot. Finished-product prices are CLEWs diagnostic values, not 2026 forecasts."
+}
