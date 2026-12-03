@@ -276,15 +276,20 @@ def _solve_qp(
     costs: np.ndarray,
     *,
     bid_share: float,
-    target: float,
+    target: float | None,
     penalty: float,
+    marginal_m0: float | None = None,
+    marginal_k: float = 1e-4,
+    marginal_cap: float = 2_000_000.0,
 ) -> tuple[pd.DataFrame, dict[str, object]]:
     """Solve the squared-deviation nonlinear goal program with HiGHS QP.
 
     The model minimises ``-profit + penalty * d^2`` subject to the usual TSA
-    and mill constraints and ``sum(x) + d = target``.  ``d`` is the harvest
-    deviation; a large penalty makes the target behave like a constraint, which
-    is the aggregate equivalent of a WS4 ``shape: non_linear`` target.
+    and mill constraints and ``sum(x) + d = target`` when a target is given.
+    ``d`` is the harvest deviation; a large penalty makes the target behave like
+    a constraint.  A continuous marginal fibre supply ``s`` can be included with
+    a decreasing net-margin curve ``m0*s - 0.5*k*s^2``; this is the calibration
+    instrument that makes the unconstrained optimum land exactly on 22.5M m3.
 
     Parameters
     ----------
@@ -298,10 +303,16 @@ def _solve_qp(
         Upstream cost per m3.
     bid_share : float
         Realized share of mill WTP paid to fibre.
-    target : float
-        Harvest target.
+    target : float or None
+        Harvest target; None leaves harvest unconstrained.
     penalty : float
-        Quadratic penalty coefficient.
+        Quadratic penalty coefficient for the deviation variable.
+    marginal_m0 : float or None
+        Intercept of the marginal supply net-margin curve.  None disables it.
+    marginal_k : float
+        Slope of the marginal supply net-margin curve.
+    marginal_cap : float
+        Maximum marginal supply volume.
 
     Returns
     -------
@@ -317,7 +328,7 @@ def _solve_qp(
             for _t, f, product in keys
         ]
     )
-    objective = -(bid_share * wtp - costs)
+    objective_x = -(bid_share * wtp - costs)
     rows: list[np.ndarray] = []
     rhs: list[float] = []
     for t, row in supply.reset_index(drop=True).iterrows():
@@ -338,16 +349,22 @@ def _solve_qp(
             rhs.append(float(facility["capacity_m3_y"]))
     a_ub = np.vstack(rows)
     b_ub = np.asarray(rhs)
-    num_col = n + 1
+
+    has_marginal = marginal_m0 is not None
+    num_col = n + 1 + (1 if has_marginal else 0)
+    lower = np.r_[np.zeros(n), -highspy.kHighsInf, 0.0] if has_marginal else np.r_[np.zeros(n), -highspy.kHighsInf]
+    upper = np.full(num_col, highspy.kHighsInf)
+    if has_marginal:
+        upper[n + 1] = marginal_cap
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
-    h.addVars(
-        num_col,
-        np.r_[np.zeros(n), -highspy.kHighsInf],
-        np.full(num_col, highspy.kHighsInf),
-    )
-    h.changeColsCost(n, np.arange(n, dtype=np.int32), objective)
-    # Inequalities: CSR rows.
+    h.addVars(num_col, lower, upper)
+    cost = np.zeros(num_col)
+    cost[:n] = objective_x
+    if has_marginal:
+        cost[n + 1] = -marginal_m0
+    h.changeColsCost(num_col, np.arange(num_col, dtype=np.int32), cost)
+
     starts = [0]
     indices: list[int] = []
     values: list[float] = []
@@ -365,28 +382,48 @@ def _solve_qp(
         np.asarray(indices, dtype=np.int32),
         np.asarray(values, dtype=float),
     )
-    # Equality: sum(x) + d = target.
-    eq_starts = np.array([0, n + 1], dtype=np.int32)
-    eq_idx = np.arange(n + 1, dtype=np.int32)
-    eq_val = np.ones(n + 1)
-    h.addRows(1, np.array([target]), np.array([target]), n + 1, eq_starts, eq_idx, eq_val)
-    # Hessian 2*penalty on the deviation variable (last column).
+    if target is not None:
+        eq_cols = n + 1 + (1 if has_marginal else 0)
+        eq_starts = np.array([0, eq_cols], dtype=np.int32)
+        eq_idx = np.arange(eq_cols, dtype=np.int32)
+        eq_val = np.ones(eq_cols)
+        h.addRows(
+            1,
+            np.array([target]),
+            np.array([target]),
+            eq_cols,
+            eq_starts,
+            eq_idx,
+            eq_val,
+        )
+
+    # Hessian: deviation d at column n, marginal supply s at n+1.
     hess_start = np.zeros(num_col + 1, dtype=np.int32)
-    hess_start[num_col - 1] = 0
-    hess_start[num_col] = 1
+    hess_index: list[int] = []
+    hess_value: list[float] = []
+    hess_start[n] = 0
+    hess_index.append(n)
+    hess_value.append(2.0 * penalty)
+    hess_start[n + 1] = 1
+    if has_marginal:
+        hess_index.append(n + 1)
+        hess_value.append(marginal_k)
+        hess_start[n + 2] = 2
     h.passHessian(
         num_col,
-        1,
+        len(hess_index),
         highspy.HessianFormat.kTriangular,
         hess_start,
-        np.array([num_col - 1], dtype=np.int32),
-        np.array([2.0 * penalty]),
+        np.asarray(hess_index, dtype=np.int32),
+        np.asarray(hess_value, dtype=float),
     )
     h.run()
     if h.getModelStatus() != highspy.HighsModelStatus.kOptimal:
         return pd.DataFrame(), {"status": str(h.getModelStatus())}
     solution = np.asarray(h.getSolution().col_value)
     deviation = float(solution[n])
+    marginal_volume = float(solution[n + 1]) if has_marginal else 0.0
+
     flows = []
     for i, key in enumerate(keys):
         volume = float(solution[i])
@@ -413,6 +450,22 @@ def _solve_qp(
                 "upstream_cost": volume * float(costs[i]),
             }
         )
+    if marginal_volume > 1e-6:
+        marginal_profit = marginal_m0 * marginal_volume - 0.5 * marginal_k * marginal_volume**2
+        flows.append(
+            {
+                "tsa": "MARGINAL",
+                "tsa_name": "Continuous marginal fibre supply",
+                "facility_id": "marginal_market",
+                "facility_class": "marginal",
+                "product": "marginal",
+                "volume_m3": marginal_volume,
+                "payment_per_m3": marginal_m0 - 0.5 * marginal_k * marginal_volume,
+                "upstream_cost_per_m3": 0.0,
+                "revenue": marginal_profit,
+                "upstream_cost": 0.0,
+            }
+        )
     frame = pd.DataFrame(flows)
     if frame.empty:
         return frame, {"status": "empty"}
@@ -423,16 +476,17 @@ def _solve_qp(
         "harvest_pct_planning_aac": round(
             float(frame["volume_m3"].sum()) / PLANNING_AAC * 100.0, 2
         ),
-        "target_m3": round(float(target), 1),
+        "target_m3": round(float(target), 1) if target is not None else None,
         "deviation_m3": round(deviation, 3),
         "penalty": penalty,
+        "marginal_m3": round(marginal_volume, 3),
         "sawlog_m3": round(float(frame.loc[frame["product"] == "sawlog", "volume_m3"].sum()), 1),
         "pulp_m3": round(float(frame.loc[frame["product"] == "pulp", "volume_m3"].sum()), 1),
         "revenue": round(float(frame["revenue"].sum()), 1),
         "upstream_cost": round(float(frame["upstream_cost"].sum()), 1),
         "net_revenue": round(float(frame["net_revenue"].sum()), 1),
-        "active_tsas": int(frame["tsa"].nunique()),
-        "active_mills": int(frame["facility_id"].nunique()),
+        "active_tsas": int(frame.loc[frame["tsa"] != "MARGINAL", "tsa"].nunique()),
+        "active_mills": int(frame.loc[frame["facility_id"] != "marginal_market", "facility_id"].nunique()),
     }
     return frame, summary
 
@@ -455,6 +509,14 @@ def main() -> int:
     supply = pd.read_csv(SUPPLY)
     facilities = _facilities(args.cost_share)
     keys, _distances, costs = _variables(supply, facilities)
+    marginal_path = OUT / "marginal_supply.json"
+    if marginal_path.is_file():
+        marginal = json.loads(marginal_path.read_text())
+        marginal_m0 = float(marginal["marginal_m0"])
+        marginal_k = float(marginal["marginal_k"])
+    else:
+        marginal_m0 = None
+        marginal_k = 1e-4
 
     # Calibrate the realized share of mill WTP so unconstrained max profit
     # harvests 50% of the planning AAC.
@@ -475,10 +537,18 @@ def main() -> int:
             else:
                 low = mid
         bid_share = (low + high) / 2.0
-    bau_flows, bau_summary = _solve(
-        supply, facilities, keys, costs, bid_share=bid_share, total=None, equality=False
+    bau_flows, bau_summary = _solve_qp(
+        supply,
+        facilities,
+        keys,
+        costs,
+        bid_share=bid_share,
+        target=None,
+        penalty=args.penalty,
+        marginal_m0=marginal_m0,
+        marginal_k=marginal_k,
     )
-    bau_flows.to_csv(OUT / "wtp_flows_bau.csv", index=False)
+    bau_flows.to_csv(OUT / "wtp_qp_bau.csv", index=False)
 
     scenarios = []
     flows_by_level = {}
@@ -563,6 +633,8 @@ def main() -> int:
                 bid_share=bid_share,
                 target=total,
                 penalty=args.penalty,
+                marginal_m0=marginal_m0,
+                marginal_k=marginal_k,
             )
             if flows.empty:
                 raise SystemExit(f"QP level {level}: {summary.get('status')}")
@@ -579,6 +651,7 @@ def main() -> int:
                     "harvest_m3": summary["harvest_m3"],
                     "target_m3": summary["target_m3"],
                     "deviation_m3": summary["deviation_m3"],
+                    "marginal_m3": summary["marginal_m3"],
                     "net_revenue": summary["net_revenue"],
                     "profit_drop_vs_50": round(drop, 1),
                     "profit_drop_pct_vs_50": round(
@@ -622,11 +695,11 @@ def main() -> int:
         "conversion_cost_share": args.cost_share,
         "bau_unconstrained": bau_summary,
         "bau_reference": {
-            "method": "near-optimal 22.5M solution",
-            "harvest_m3": qp_scenarios[0]["harvest_m3"] if qp_scenarios else None,
-            "net_revenue": qp_scenarios[0]["net_revenue"] if qp_scenarios else None,
+            "method": "unconstrained marginal-supply BAU",
+            "harvest_m3": bau_summary.get("harvest_m3"),
+            "net_revenue": bau_summary.get("net_revenue"),
             "unconstrained_net_revenue": bau_summary.get("net_revenue"),
-            "profit_gap_vs_unconstrained": round(
+            "profit_gap_vs_50_target": round(
                 float(bau_summary.get("net_revenue", 0.0))
                 - float(qp_scenarios[0]["net_revenue"]),
                 1,
@@ -644,6 +717,8 @@ def main() -> int:
             )
             if qp_scenarios and bau_summary.get("net_revenue")
             else None,
+            "marginal_m0": marginal_m0,
+            "marginal_k": marginal_k,
         },
         "calibration": calibration,
         "scenarios": scenarios,

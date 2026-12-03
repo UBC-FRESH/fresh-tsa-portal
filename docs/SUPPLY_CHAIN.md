@@ -167,7 +167,7 @@ The realized fibre price is a calibrated share of WTP.  A cost share of 0.38
 and bid share of 0.624 put the unconstrained max-profit at 22.39M m3/yr; a
 22.5M solution on the same near-optimal face has a profit gap of only 0.009%,
 so it is the 50% BAU reference.  Forcing harvest from 50% to 75% lowers industry
-net revenue from 185.5M to -80.2M CAD/yr, a **143.2%** drop under the nonlinear
+net revenue from 186.2M to -68.7M CAD/yr, a **136.9%** drop under the nonlinear
 squared-deviation goal program.  The full method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 

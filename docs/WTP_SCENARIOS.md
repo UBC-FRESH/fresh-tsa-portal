@@ -40,29 +40,26 @@ pulp raw WTP is negative because the processing-line cost is an all-in cost.
 The conversion-cost share is the flexible parameter: it separates conversion
 cost from the fibre-cost component already embedded in the line cost.
 
-## Joint calibration
+## Joint calibration and continuous marginal supply
 
 `scripts/calibrate_wtp.py` scanned a joint grid of conversion-cost share and
-bid share, then refined around the best point:
+bid share; the closest unconstrained vertex was 22,386,339 m3/yr at cost share
+0.38 and bid share 0.624.  A continuous marginal fibre supply was then added to
+close the discrete TSA step:
 
 ```text
-best grid point: cost share 0.38, bid share 0.624
-unconstrained max profit   22,386,339 m3/yr  = 49.75% of 45M AAC
-net revenue                185,520,064 CAD/yr
+marginal net-margin curve   m0*s - 0.5*k*s^2
+m0                          11.3775 CAD/m3
+k                           1e-4
+base harvest                22,386,339 m3/yr
+marginal supply             113,661 m3/yr
+unconstrained BAU harvest   22,500,000 m3/yr = 50.00% of 45M AAC
+unconstrained BAU net       186,161,931 CAD/yr
 ```
 
-A 22.5M m3/yr solution exists on the same near-optimal face:
-
-```text
-BAU reference harvest      22,499,945 m3/yr  = 50.00% of 45M AAC
-BAU reference net revenue  185,503,558 CAD/yr
-unconstrained net revenue  185,520,064 CAD/yr
-profit gap                 16,507 CAD/yr = 0.0089%
-```
-
-The 50% BAU reference is therefore the near-optimal 22.5M solution, not a
-forced target: its profit is within **0.009%** of the unconstrained optimum.
-The remaining 0.25% harvest gap is the discrete TSA-supply step in the LP.
+The marginal supply is a continuous partial-TSA/non-THLB fibre curve, not a
+hard target.  The unconstrained optimum is now exactly 22.5M m3/yr and is used
+as the BAU reference.
 
 ## Nonlinear goal-programming ladder
 
@@ -77,15 +74,15 @@ target.  This is the aggregate equivalent of a WS4 `shape: non_linear` target.
 
 | Level | Harvest m3/yr | Net revenue CAD/yr | Profit drop CAD/yr | Drop vs 50% |
 |---:|---:|---:|---:|---:|
-| 50% | 22,499,945 | 185,503,558 | 0 | 0.00% |
-| 55% | 24,743,665 | 171,933,437 | 13,570,121 | 7.31% |
-| 60% | 26,989,577 | 134,215,984 | 51,287,574 | 27.65% |
-| 65% | 29,234,056 | 74,759,729 | 110,743,829 | 59.70% |
-| 70% | 31,482,936 | -336,866 | 185,840,424 | 100.18% |
-| 75% | 33,731,732 | -80,181,789 | 265,685,346 | 143.22% |
+| 50% | 22,500,000 | 186,161,931 | 0 | 0.00% |
+| 55% | 24,743,737 | 174,813,439 | 11,348,492 | 6.10% |
+| 60% | 26,989,894 | 139,316,979 | 46,844,952 | 25.16% |
+| 65% | 29,234,419 | 83,859,151 | 102,302,780 | 54.95% |
+| 70% | 31,483,052 | 9,980,761 | 176,181,170 | 94.64% |
+| 75% | 33,731,747 | -68,722,847 | 254,884,778 | 136.92% |
 
-Forcing the 75% mandate costs about **265.7M CAD/yr**, or **143.2%** of the 50%
-BAU profit.  At 70% and 75% the industry net revenue is negative under these
+Forcing the 75% mandate costs about **254.9M CAD/yr**, or **136.9%** of the 50%
+BAU profit.  At 75% the industry net revenue is negative under these
 assumptions, so the relative drop exceeds 100%.
 
 ## Local profit drop
@@ -94,7 +91,6 @@ QP local TSA-level drops from 50% to 75%:
 
 | TSA | Net at 50% | Net at 75% | Drop | Drop % |
 |---|---:|---:|---:|---:|
-| Williams Lake | 13.16M | -15.78M | 28.95M | 219.9% |
 | Okanagan | 26.29M | 0.33M | 25.95M | 98.7% |
 | Fort Nelson | 0.00M | -23.64M | 23.64M | n/a at 50% |
 | Kamloops | 17.66M | -3.49M | 21.15M | 119.8% |
