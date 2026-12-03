@@ -1,0 +1,11 @@
+account,period,year,value,minimum,maximum,raw_penalty,penalty,scale,normalization,priority,kind,status
+product.HarvestedVolume.managed.Total.CC,1,1,255935.74813445332,300000.0,,19416582924.703346,64721.943082344485,300000.0,auto,1,level,below
+product.HarvestedVolume.managed.Total.CC,2,2,495446.51547455747,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,3,3,298815.46581506985,300000.0,,14031212.35268129,46.770707842270966,300000.0,auto,1,level,below
+product.HarvestedVolume.managed.Total.CC,4,4,368697.0100309964,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,5,5,323327.80782563036,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,6,6,345388.2846143971,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,7,7,368928.00784378307,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,8,8,357179.17940995324,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,9,9,442450.51648092933,300000.0,,0.0,0.0,300000.0,auto,1,level,met
+product.HarvestedVolume.managed.Total.CC,10,10,676361.6406407844,300000.0,,0.0,0.0,300000.0,auto,1,level,met
