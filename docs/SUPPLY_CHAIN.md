@@ -160,7 +160,7 @@ WTP is derived from CLEWs processing lines and output prices:
 
 ```text
 raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
-50% conversion-cost share: sawmill 71.67  plywood 109.41  OSB 134.25  pulp 10.81
+50% conversion-cost share: sawmill 133.08  plywood 109.41  OSB 134.25  pulp 10.81
 ```
 
 The realized fibre price is a calibrated share of WTP.  A bid share of

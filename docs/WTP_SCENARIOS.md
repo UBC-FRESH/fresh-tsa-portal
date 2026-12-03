@@ -30,7 +30,7 @@ The table keeps each facility's raw line cost and raw WTP.  Medians:
 
 | Class | Own line cost | Raw WTP | WTP at 50% conversion-cost share |
 |---|---:|---:|---:|
-| Sawmill | 33.04 $/m3 (155.85 $/mbf) | 116.56 | 71.67 |
+| Sawmill | 33.04 $/m3 (155.85 $/mbf) | 116.56 | 133.08 |
 | Plywood | 195.18 $/m3 | 11.82 | 109.41 |
 | OSB | 145.49 $/m3 | 61.51 | 134.25 |
 | Pulp | 272.77 cad/admt | -118.14 | 10.81 |
