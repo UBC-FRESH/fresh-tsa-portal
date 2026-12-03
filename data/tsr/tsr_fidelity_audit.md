@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **17**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **16**
+Audited: **34**  •  TSR-faithful validated: **18**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **15**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -41,16 +41,16 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 40 | Fort St. John | tsr_faithful | 375.8 | 375.8 | 1.000017 | 0.249 | 100.0% | 100.0% | tsr_faithful_validated |
 | 41 | Dawson Creek | btc_young_au | 292.6 | 190.2 | 0.2074 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 43 | Nass | tsr_faithful | 95.7 | 96.0 | 1.000267 | 0.000 | 100.0% | 100.0% | tsr_faithful_validated |
-| 44 | Pacific | btc_young_au | 123.4 | 106.9 | 0.4533 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 44 | Pacific | tsr_faithful | 123.4 | 123.4 | 1.000003 | 0.850 | 100.0% | 100.0% | tsr_faithful_validated |
 | 45 | Cascadia | btc_young_au | 60.3 | 43.0 | 0.2664 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 48 | North Island | btc_young_au | 237.1 | 184.6 | 0.5201 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 
 ## Disposition counts
 
-- `tsr_faithful_validated`: 17
-- `infeasible_on_corrected_btc`: 16
+- `tsr_faithful_validated`: 18
+- `infeasible_on_corrected_btc`: 15
 - `landbase_partial`: 1
 
-The 16 infeasible instances are target failures on the corrected
+The 15 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
 assumptions. Validation is derived from the instance data, not a hardcoded list.
