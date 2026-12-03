@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 17,
+  "name": "Robson Valley",
+  "blocks": 19,
+  "aac_m3_per_year": 337574.0,
+  "mills": 9,
+  "segments": 710,
+  "existing_segments": 6,
+  "potential_segments": 704,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 168787.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 3,
+    "harvest_cost": 11477516.0,
+    "haul_cost": 2805207.6,
+    "revenue": 13317409.0,
+    "net": -965314.6
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 51049.2,
+    "harvest_pct_aac": 15.12,
+    "mills": 2,
+    "harvest_cost": 3471347.1,
+    "haul_cost": 167103.4,
+    "revenue": 4027818.3,
+    "net": 389367.8
+  }
+}

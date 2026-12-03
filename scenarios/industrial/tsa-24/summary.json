@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 24,
+  "name": "Prince George",
+  "blocks": 40,
+  "aac_m3_per_year": 6917231.0,
+  "mills": 10,
+  "segments": 3938,
+  "existing_segments": 15,
+  "potential_segments": 3923,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 3458615.5,
+    "harvest_pct_aac": 50.0,
+    "mills": 6,
+    "harvest_cost": 235185854.0,
+    "haul_cost": 27269484.0,
+    "revenue": 275692623.1,
+    "net": 13237285.1
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 4725134.3,
+    "harvest_pct_aac": 68.31,
+    "mills": 6,
+    "harvest_cost": 321309132.1,
+    "haul_cost": 41129241.7,
+    "revenue": 376649173.2,
+    "net": 14210799.3
+  }
+}

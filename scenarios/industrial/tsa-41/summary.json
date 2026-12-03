@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 41,
+  "name": "Dawson Creek",
+  "blocks": 40,
+  "aac_m3_per_year": 1791846.0,
+  "mills": 10,
+  "segments": 732,
+  "existing_segments": 7,
+  "potential_segments": 725,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 895923.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 60922764.0,
+    "haul_cost": 3290870.5,
+    "revenue": 71284470.4,
+    "net": 7070835.9
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1791846.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 3,
+    "harvest_cost": 121845528.0,
+    "haul_cost": 7780772.0,
+    "revenue": 142568940.8,
+    "net": 12942640.9
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 8,
+  "name": "Fort Nelson",
+  "blocks": 40,
+  "aac_m3_per_year": 2582350.0,
+  "mills": 8,
+  "segments": 1875,
+  "existing_segments": 36,
+  "potential_segments": 1839,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1291175.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 87799900.0,
+    "haul_cost": 66016577.8,
+    "revenue": 87405684.9,
+    "net": -66410793.0
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 0.0,
+    "harvest_pct_aac": 0.0,
+    "mills": 0,
+    "harvest_cost": 0.0,
+    "haul_cost": 0.0,
+    "revenue": 0.0,
+    "net": 0.0
+  }
+}

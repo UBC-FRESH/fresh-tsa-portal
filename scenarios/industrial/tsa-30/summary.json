@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 30,
+  "name": "Fraser",
+  "blocks": 40,
+  "aac_m3_per_year": 1220808.0,
+  "mills": 10,
+  "segments": 586,
+  "existing_segments": 4,
+  "potential_segments": 582,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 610404.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 41507472.0,
+    "haul_cost": 1354003.7,
+    "revenue": 48641741.2,
+    "net": 5780265.5
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1155272.4,
+    "harvest_pct_aac": 94.63,
+    "mills": 5,
+    "harvest_cost": 78558521.3,
+    "haul_cost": 3354082.2,
+    "revenue": 92061093.6,
+    "net": 10148490.1
+  }
+}

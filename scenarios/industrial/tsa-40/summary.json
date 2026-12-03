@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 40,
+  "name": "Fort St. John",
+  "blocks": 40,
+  "aac_m3_per_year": 2115000.0,
+  "mills": 10,
+  "segments": 1332,
+  "existing_segments": 20,
+  "potential_segments": 1312,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1057500.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 71910000.0,
+    "haul_cost": 9960796.3,
+    "revenue": 75340366.6,
+    "net": -6530429.8
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 0.0,
+    "harvest_pct_aac": 0.0,
+    "mills": 0,
+    "harvest_cost": 0.0,
+    "haul_cost": 0.0,
+    "revenue": 0.0,
+    "net": 0.0
+  }
+}

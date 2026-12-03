@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 39,
+  "name": "Sunshine Coast",
+  "blocks": 40,
+  "aac_m3_per_year": 1050000.0,
+  "mills": 10,
+  "segments": 716,
+  "existing_segments": 6,
+  "potential_segments": 710,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 525000.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 6,
+    "harvest_cost": 35700000.0,
+    "haul_cost": 4935196.9,
+    "revenue": 41732438.2,
+    "net": 1097241.3
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 925370.7,
+    "harvest_pct_aac": 88.13,
+    "mills": 6,
+    "harvest_cost": 62925209.5,
+    "haul_cost": 9436570.1,
+    "revenue": 73558050.9,
+    "net": 1196271.3
+  }
+}

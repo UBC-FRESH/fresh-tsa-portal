@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 23,
+  "name": "100 Mile House",
+  "blocks": 40,
+  "aac_m3_per_year": 967805.0,
+  "mills": 10,
+  "segments": 383,
+  "existing_segments": 3,
+  "potential_segments": 380,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 483902.5,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 32905370.0,
+    "haul_cost": 1238438.6,
+    "revenue": 37815378.4,
+    "net": 3671569.7
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 967805.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 2,
+    "harvest_cost": 65810740.0,
+    "haul_cost": 3022456.0,
+    "revenue": 75630756.7,
+    "net": 6797560.7
+  }
+}

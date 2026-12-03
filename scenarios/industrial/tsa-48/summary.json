@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 48,
+  "name": "North Island",
+  "blocks": 40,
+  "aac_m3_per_year": 1096000.0,
+  "mills": 10,
+  "segments": 792,
+  "existing_segments": 13,
+  "potential_segments": 779,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 548000.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 6,
+    "harvest_cost": 37264000.0,
+    "haul_cost": 13647636.8,
+    "revenue": 43840000.0,
+    "net": -7071636.8
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 97584.6,
+    "harvest_pct_aac": 8.9,
+    "mills": 5,
+    "harvest_cost": 6635749.9,
+    "haul_cost": 425917.6,
+    "revenue": 7806764.6,
+    "net": 745097.1
+  }
+}

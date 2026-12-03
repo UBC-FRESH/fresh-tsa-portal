@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 1,
+  "name": "Arrow",
+  "blocks": 40,
+  "aac_m3_per_year": 500000.0,
+  "mills": 10,
+  "segments": 462,
+  "existing_segments": 6,
+  "potential_segments": 456,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 250000.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 17000000.0,
+    "haul_cost": 639771.7,
+    "revenue": 19714826.8,
+    "net": 2075055.1
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 500000.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 2,
+    "harvest_cost": 34000000.0,
+    "haul_cost": 1299965.8,
+    "revenue": 39429653.7,
+    "net": 4129687.8
+  }
+}

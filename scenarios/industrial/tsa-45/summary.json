@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 45,
+  "name": "Cascadia",
+  "blocks": 40,
+  "aac_m3_per_year": 346920.0,
+  "mills": 10,
+  "segments": 9259,
+  "existing_segments": 6,
+  "potential_segments": 9253,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 173460.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 1,
+    "harvest_cost": 11795280.0,
+    "haul_cost": 1108226.0,
+    "revenue": 13745748.4,
+    "net": 842242.4
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 346920.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 1,
+    "harvest_cost": 23590560.0,
+    "haul_cost": 2740305.9,
+    "revenue": 27491496.8,
+    "net": 1160630.9
+  }
+}

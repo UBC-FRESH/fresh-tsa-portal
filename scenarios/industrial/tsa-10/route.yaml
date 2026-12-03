@@ -1,0 +1,6 @@
+route:
+  segments: road_network/segments.csv
+  vertices: road_network/vertices.csv
+  destinations: road_network/destinations.csv
+  linkages: road_network/linkages.csv
+  initial_roads: all

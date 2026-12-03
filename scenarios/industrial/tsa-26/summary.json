@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 26,
+  "name": "Quesnel",
+  "blocks": 40,
+  "aac_m3_per_year": 2537081.0,
+  "mills": 8,
+  "segments": 932,
+  "existing_segments": 3,
+  "potential_segments": 929,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1268540.5,
+    "harvest_pct_aac": 50.0,
+    "mills": 3,
+    "harvest_cost": 86260754.0,
+    "haul_cost": 3536697.3,
+    "revenue": 101475305.4,
+    "net": 11677854.0
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 2537081.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 4,
+    "harvest_cost": 172521508.0,
+    "haul_cost": 10052378.8,
+    "revenue": 202950610.7,
+    "net": 20376723.9
+  }
+}

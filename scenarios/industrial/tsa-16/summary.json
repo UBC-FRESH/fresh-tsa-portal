@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 16,
+  "name": "Mackenzie",
+  "blocks": 40,
+  "aac_m3_per_year": 2321476.0,
+  "mills": 10,
+  "segments": 1707,
+  "existing_segments": 17,
+  "potential_segments": 1690,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1160738.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 2,
+    "harvest_cost": 78930184.0,
+    "haul_cost": 9284454.3,
+    "revenue": 92814506.8,
+    "net": 4599868.5
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 753926.3,
+    "harvest_pct_aac": 32.48,
+    "mills": 1,
+    "harvest_cost": 51266990.7,
+    "haul_cost": 4318664.8,
+    "revenue": 60285181.3,
+    "net": 4699525.9
+  }
+}

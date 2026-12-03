@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 14,
+  "name": "Lakes",
+  "blocks": 40,
+  "aac_m3_per_year": 970000.0,
+  "mills": 10,
+  "segments": 537,
+  "existing_segments": 5,
+  "potential_segments": 532,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 485000.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 4,
+    "harvest_cost": 32980000.0,
+    "haul_cost": 2580949.6,
+    "revenue": 38800000.0,
+    "net": 3239050.4
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 952052.9,
+    "harvest_pct_aac": 98.15,
+    "mills": 5,
+    "harvest_cost": 64739597.4,
+    "haul_cost": 6268527.8,
+    "revenue": 76164232.2,
+    "net": 5156107.0
+  }
+}

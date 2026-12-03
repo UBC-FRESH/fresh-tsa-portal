@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 11,
+  "name": "Kamloops",
+  "blocks": 40,
+  "aac_m3_per_year": 2100000.0,
+  "mills": 10,
+  "segments": 1030,
+  "existing_segments": 3,
+  "potential_segments": 1027,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 1050000.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 6,
+    "harvest_cost": 71400000.0,
+    "haul_cost": 4230324.1,
+    "revenue": 83599672.7,
+    "net": 7969348.6
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 2100000.0,
+    "harvest_pct_aac": 100.0,
+    "mills": 6,
+    "harvest_cost": 142800000.0,
+    "haul_cost": 10597820.1,
+    "revenue": 167199345.4,
+    "net": 13801525.3
+  }
+}

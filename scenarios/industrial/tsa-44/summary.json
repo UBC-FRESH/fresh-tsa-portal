@@ -1,0 +1,34 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 44,
+  "name": "Pacific",
+  "blocks": 40,
+  "aac_m3_per_year": 845286.0,
+  "mills": 10,
+  "segments": 4103,
+  "existing_segments": 6,
+  "potential_segments": 4097,
+  "network": "strategic lattice with existing backbone and potential spurs",
+  "min_cost": {
+    "mode": "min_cost",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 422643.0,
+    "harvest_pct_aac": 50.0,
+    "mills": 6,
+    "harvest_cost": 28739724.0,
+    "haul_cost": 6149425.4,
+    "revenue": 33764085.9,
+    "net": -1125063.5
+  },
+  "max_profit": {
+    "mode": "max_profit",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "harvest_m3": 20143.0,
+    "harvest_pct_aac": 2.38,
+    "mills": 2,
+    "harvest_cost": 1369724.3,
+    "haul_cost": 222075.8,
+    "revenue": 1609183.5,
+    "net": 17383.4
+  }
+}
