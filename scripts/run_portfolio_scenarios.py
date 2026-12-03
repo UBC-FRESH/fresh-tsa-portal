@@ -42,6 +42,7 @@ CIRCUITY = 1.20
 SAWLOG_PRICE = 95.0
 PULP_PRICE = 45.0
 TARGET_FRACTION = 0.50
+TARGET_AAC_M3 = 45_000_000.0
 PULP_M3_PER_BDMT = 1.0
 
 
@@ -269,7 +270,7 @@ def main() -> int:
     supply = pd.read_csv(SUPPLY)
     facilities = _facilities()
     keys, distances = _variables(supply, facilities)
-    target = float(supply["aac_m3_per_year"].sum()) * TARGET_FRACTION
+    target = TARGET_AAC_M3 * TARGET_FRACTION
 
     summaries = []
     for mode, target_value in (
@@ -286,6 +287,7 @@ def main() -> int:
     comparison = {
         "schema": "fresh.supply_chain.portfolio_scenarios.v1",
         "aac_m3_per_year": round(float(supply["aac_m3_per_year"].sum()), 1),
+        "planning_aac_m3_per_year": TARGET_AAC_M3,
         "target_fraction": TARGET_FRACTION,
         "target_m3_per_year": round(target, 1),
         "scenarios": summaries,

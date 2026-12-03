@@ -182,6 +182,8 @@ def main() -> int:
         "realized_50pct_m3_per_year": round(
             float(frame["aac_m3_per_year"].sum()) * 0.5, 1
         ),
+        "planning_aac_m3_per_year": 45000000.0,
+        "realized_50pct_planning_m3_per_year": 22500000.0,
         "gbr_note": "TSA 46/47 use the published 803,000 and 830,500 m3/yr benchmarks; legal determinations are not public.",
     }
     (OUT / "tsa_supply_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

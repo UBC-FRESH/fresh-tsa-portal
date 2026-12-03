@@ -137,9 +137,10 @@ build the provincial transport LP:
 
 ```text
 TSAs                          37  (35 portal + TSA 46/47 GBR)
-AAC                           44,372,144 m3/yr
+measured AAC                  44,372,144 m3/yr
+planning AAC                  45,000,000 m3/yr
 sawlog / pulp                 29,568,215 / 14,803,929 m3/yr
-50%-of-AAC target             22,186,072 m3/yr
+50%-of-AAC target             22,500,000 m3/yr
 ```
 
 The 50% target is the reported 30M/60M realized-to-AAC ratio applied to the
@@ -148,11 +149,11 @@ benchmarks; the legal GBR determinations are not public.
 
 | Scenario | Harvest m3/yr | % AAC | Net revenue CAD/yr | Active TSAs | Active mills |
 |---|---:|---:|---:|---:|---:|
-| min cost at 50% | 22,186,072 | 50.0% | 68,512,325 | 27 | 65 |
-| max profit, unconstrained | 19,665,206 | 44.3% | 71,929,958 | 24 | 57 |
-| max profit at 50% | 22,186,072 | 50.0% | 71,283,759 | 25 | 66 |
+| min cost at 50% | 22,500,000 | 50.0% | 68,695,923 | 27 | 65 |
+| max profit, unconstrained | 19,665,206 | 43.7% | 71,929,958 | 24 | 57 |
+| max profit at 50% | 22,500,000 | 50.0% | 71,086,129 | 25 | 66 |
 
-The unconstrained profit-maximising harvest reproduces **44.3% of AAC**, close
+The unconstrained profit-maximising harvest reproduces **43.7% of the 45M planning AAC**, close
 to the observed 30/60 ≈ 50% behaviour.  Forcing the full 50% costs about
 CAD 0.65M/yr of net revenue relative to the unconstrained profit optimum.  The
 remaining gap between 44.3% and 50% is a calibration parameter: harvest cost,
