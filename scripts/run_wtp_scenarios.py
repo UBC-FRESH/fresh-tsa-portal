@@ -15,8 +15,11 @@ forces harvest at 50, 55, 60, 65, 70 and 75% and records the profit drop.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
+
+import highspy
 
 import geopandas as gpd
 import numpy as np
@@ -38,8 +41,15 @@ TARGET = PLANNING_AAC * 0.50
 LEVELS = [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
 
 
-def _facilities() -> pd.DataFrame:
-    """Load WTP mills with EPSG:3005 coordinates.
+def _facilities(cost_share: float) -> pd.DataFrame:
+    """Load WTP mills with EPSG:3005 coordinates and recomputed WTP.
+
+    Parameters
+    ----------
+    cost_share : float
+        Share of the facility's own all-in operating cost treated as conversion
+        cost.  The rest is treated as the fibre-cost component already embedded
+        in the line cost.
 
     Returns
     -------
@@ -47,6 +57,17 @@ def _facilities() -> pd.DataFrame:
         Mills with x/y and WTP columns.
     """
     frame = pd.read_csv(WTP).copy()
+    own_cost = frame["own_operating_cost_per_m3"] * float(cost_share)
+    wtp = (frame["output_revenue_per_m3_fibre"] - own_cost).clip(lower=0.0)
+    frame["sawlog_wtp_per_m3"] = 0.0
+    frame["pulp_wtp_per_m3"] = 0.0
+    saw = frame["facility_class"] == "SAW"
+    panel = frame["facility_class"].isin(["PLY", "OSB"])
+    pulp = frame["facility_class"] == "PAP"
+    frame.loc[saw, "sawlog_wtp_per_m3"] = wtp[saw]
+    frame.loc[saw, "pulp_wtp_per_m3"] = wtp[saw] * 0.50
+    frame.loc[panel, "sawlog_wtp_per_m3"] = wtp[panel]
+    frame.loc[pulp, "pulp_wtp_per_m3"] = wtp[pulp]
     specs = pd.read_csv(
         ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
     ).dropna(subset=["lat", "lon"])
@@ -248,6 +269,174 @@ def _solve(
     return frame, summary
 
 
+def _solve_qp(
+    supply: pd.DataFrame,
+    facilities: pd.DataFrame,
+    keys: list[tuple[int, int, str]],
+    costs: np.ndarray,
+    *,
+    bid_share: float,
+    target: float,
+    penalty: float,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """Solve the squared-deviation nonlinear goal program with HiGHS QP.
+
+    The model minimises ``-profit + penalty * d^2`` subject to the usual TSA
+    and mill constraints and ``sum(x) + d = target``.  ``d`` is the harvest
+    deviation; a large penalty makes the target behave like a constraint, which
+    is the aggregate equivalent of a WS4 ``shape: non_linear`` target.
+
+    Parameters
+    ----------
+    supply : pandas.DataFrame
+        TSA supply rows.
+    facilities : pandas.DataFrame
+        WTP mills.
+    keys : list of tuple
+        Variable keys.
+    costs : numpy.ndarray
+        Upstream cost per m3.
+    bid_share : float
+        Realized share of mill WTP paid to fibre.
+    target : float
+        Harvest target.
+    penalty : float
+        Quadratic penalty coefficient.
+
+    Returns
+    -------
+    tuple of pandas.DataFrame and dict
+        Flow table and summary.
+    """
+    n = len(keys)
+    wtp = np.array(
+        [
+            float(facilities.iloc[f]["sawlog_wtp_per_m3"])
+            if product == "sawlog"
+            else float(facilities.iloc[f]["pulp_wtp_per_m3"])
+            for _t, f, product in keys
+        ]
+    )
+    objective = -(bid_share * wtp - costs)
+    rows: list[np.ndarray] = []
+    rhs: list[float] = []
+    for t, row in supply.reset_index(drop=True).iterrows():
+        for product, share in (("sawlog", row["sawlog_share"]), ("pulp", row["pulp_share"])):
+            mask = np.array([key[0] == t and key[2] == product for key in keys])
+            if mask.any():
+                rows.append(mask.astype(float))
+                rhs.append(float(row["aac_m3_per_year"] * share))
+    for f, facility in facilities.iterrows():
+        if facility["facility_class"] in {"SAW"}:
+            mask = np.array([key[1] == f for key in keys])
+        elif facility["facility_class"] in {"PLY", "OSB"}:
+            mask = np.array([key[1] == f and key[2] == "sawlog" for key in keys])
+        else:
+            mask = np.array([key[1] == f and key[2] == "pulp" for key in keys])
+        if mask.any():
+            rows.append(mask.astype(float))
+            rhs.append(float(facility["capacity_m3_y"]))
+    a_ub = np.vstack(rows)
+    b_ub = np.asarray(rhs)
+    num_col = n + 1
+    h = highspy.Highs()
+    h.setOptionValue("output_flag", False)
+    h.addVars(
+        num_col,
+        np.r_[np.zeros(n), -highspy.kHighsInf],
+        np.full(num_col, highspy.kHighsInf),
+    )
+    h.changeColsCost(n, np.arange(n, dtype=np.int32), objective)
+    # Inequalities: CSR rows.
+    starts = [0]
+    indices: list[int] = []
+    values: list[float] = []
+    for row in a_ub:
+        nz = np.flatnonzero(row)
+        indices.extend(int(i) for i in nz)
+        values.extend(float(row[i]) for i in nz)
+        starts.append(len(indices))
+    h.addRows(
+        len(rows),
+        np.full(len(rows), -highspy.kHighsInf),
+        b_ub,
+        len(indices),
+        np.asarray(starts, dtype=np.int32),
+        np.asarray(indices, dtype=np.int32),
+        np.asarray(values, dtype=float),
+    )
+    # Equality: sum(x) + d = target.
+    eq_starts = np.array([0, n + 1], dtype=np.int32)
+    eq_idx = np.arange(n + 1, dtype=np.int32)
+    eq_val = np.ones(n + 1)
+    h.addRows(1, np.array([target]), np.array([target]), n + 1, eq_starts, eq_idx, eq_val)
+    # Hessian 2*penalty on the deviation variable (last column).
+    hess_start = np.zeros(num_col + 1, dtype=np.int32)
+    hess_start[num_col - 1] = 0
+    hess_start[num_col] = 1
+    h.passHessian(
+        num_col,
+        1,
+        highspy.HessianFormat.kTriangular,
+        hess_start,
+        np.array([num_col - 1], dtype=np.int32),
+        np.array([2.0 * penalty]),
+    )
+    h.run()
+    if h.getModelStatus() != highspy.HighsModelStatus.kOptimal:
+        return pd.DataFrame(), {"status": str(h.getModelStatus())}
+    solution = np.asarray(h.getSolution().col_value)
+    deviation = float(solution[n])
+    flows = []
+    for i, key in enumerate(keys):
+        volume = float(solution[i])
+        if volume <= 1e-6:
+            continue
+        t, f, product = key
+        facility = facilities.iloc[f]
+        payment = bid_share * (
+            float(facility["sawlog_wtp_per_m3"])
+            if product == "sawlog"
+            else float(facility["pulp_wtp_per_m3"])
+        )
+        flows.append(
+            {
+                "tsa": supply.iloc[t]["tsa"],
+                "tsa_name": supply.iloc[t]["name"],
+                "facility_id": facility["facility_id"],
+                "facility_class": facility["facility_class"],
+                "product": product,
+                "volume_m3": volume,
+                "payment_per_m3": payment,
+                "upstream_cost_per_m3": float(costs[i]),
+                "revenue": volume * payment,
+                "upstream_cost": volume * float(costs[i]),
+            }
+        )
+    frame = pd.DataFrame(flows)
+    if frame.empty:
+        return frame, {"status": "empty"}
+    frame["net_revenue"] = frame["revenue"] - frame["upstream_cost"]
+    summary = {
+        "bid_share": round(bid_share, 6),
+        "harvest_m3": round(float(frame["volume_m3"].sum()), 1),
+        "harvest_pct_planning_aac": round(
+            float(frame["volume_m3"].sum()) / PLANNING_AAC * 100.0, 2
+        ),
+        "target_m3": round(float(target), 1),
+        "deviation_m3": round(deviation, 3),
+        "penalty": penalty,
+        "sawlog_m3": round(float(frame.loc[frame["product"] == "sawlog", "volume_m3"].sum()), 1),
+        "pulp_m3": round(float(frame.loc[frame["product"] == "pulp", "volume_m3"].sum()), 1),
+        "revenue": round(float(frame["revenue"].sum()), 1),
+        "upstream_cost": round(float(frame["upstream_cost"].sum()), 1),
+        "net_revenue": round(float(frame["net_revenue"].sum()), 1),
+        "active_tsas": int(frame["tsa"].nunique()),
+        "active_mills": int(frame["facility_id"].nunique()),
+    }
+    return frame, summary
+
+
 def main() -> int:
     """Calibrate bid share, run the 50-75% ladder, and write the profit drop.
 
@@ -256,27 +445,36 @@ def main() -> int:
     int
         Process exit status.
     """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cost-share", type=float, default=0.50)
+    parser.add_argument("--bid-share", type=float, default=None)
+    parser.add_argument("--penalty", type=float, default=1e-3)
+    parser.add_argument("--no-nonlinear", action="store_true")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     supply = pd.read_csv(SUPPLY)
-    facilities = _facilities()
+    facilities = _facilities(args.cost_share)
     keys, _distances, costs = _variables(supply, facilities)
 
     # Calibrate the realized share of mill WTP so unconstrained max profit
     # harvests 50% of the planning AAC.
-    low, high = 0.0, 1.0
     calibration = []
-    for _ in range(16):
-        mid = (low + high) / 2.0
-        _flows, summary = _solve(
-            supply, facilities, keys, costs, bid_share=mid, total=None, equality=False
-        )
-        harvest = float(summary.get("harvest_m3", 0.0))
-        calibration.append({"bid_share": round(mid, 6), "harvest_m3": harvest})
-        if harvest > TARGET:
-            high = mid
-        else:
-            low = mid
-    bid_share = (low + high) / 2.0
+    if args.bid_share is not None:
+        bid_share = float(args.bid_share)
+    else:
+        low, high = 0.0, 1.0
+        for _ in range(16):
+            mid = (low + high) / 2.0
+            _flows, summary = _solve(
+                supply, facilities, keys, costs, bid_share=mid, total=None, equality=False
+            )
+            harvest = float(summary.get("harvest_m3", 0.0))
+            calibration.append({"bid_share": round(mid, 6), "harvest_m3": harvest})
+            if harvest > TARGET:
+                high = mid
+            else:
+                low = mid
+        bid_share = (low + high) / 2.0
     bau_flows, bau_summary = _solve(
         supply, facilities, keys, costs, bid_share=bid_share, total=None, equality=False
     )
@@ -351,15 +549,92 @@ def main() -> int:
         OUT / "wtp_local_profit_drop.csv", index=False
     )
 
+    qp_scenarios = []
+    qp_drop_rows = []
+    qp_flows_by_level = {}
+    if not args.no_nonlinear:
+        for level in LEVELS:
+            total = PLANNING_AAC * level
+            flows, summary = _solve_qp(
+                supply,
+                facilities,
+                keys,
+                costs,
+                bid_share=bid_share,
+                target=total,
+                penalty=args.penalty,
+            )
+            if flows.empty:
+                raise SystemExit(f"QP level {level}: {summary.get('status')}")
+            flows.to_csv(OUT / f"wtp_qp_flows_{int(level * 100)}.csv", index=False)
+            summary["level"] = level
+            qp_scenarios.append(summary)
+            qp_flows_by_level[int(level * 100)] = flows
+        qp_reference = qp_scenarios[0]
+        for summary in qp_scenarios:
+            drop = qp_reference["net_revenue"] - summary["net_revenue"]
+            qp_drop_rows.append(
+                {
+                    "level_pct": int(summary["level"] * 100),
+                    "harvest_m3": summary["harvest_m3"],
+                    "target_m3": summary["target_m3"],
+                    "deviation_m3": summary["deviation_m3"],
+                    "net_revenue": summary["net_revenue"],
+                    "profit_drop_vs_50": round(drop, 1),
+                    "profit_drop_pct_vs_50": round(
+                        drop / qp_reference["net_revenue"] * 100.0, 3
+                    )
+                    if qp_reference["net_revenue"]
+                    else None,
+                }
+            )
+        pd.DataFrame(qp_drop_rows).to_csv(OUT / "wtp_qp_profit_drop.csv", index=False)
+        qp_local = []
+        for level in (50, 75):
+            flows = qp_flows_by_level[level]
+            grouped = (
+                flows.groupby(["tsa", "tsa_name"])[["revenue", "upstream_cost", "net_revenue"]]
+                .sum()
+                .reset_index()
+            )
+            grouped["level"] = level
+            qp_local.append(grouped)
+        qp_local_frame = pd.concat(qp_local, ignore_index=True)
+        qp_pivot = qp_local_frame.pivot_table(
+            index=["tsa", "tsa_name"], columns="level", values="net_revenue", fill_value=0.0
+        ).reset_index()
+        qp_pivot.columns = ["tsa", "tsa_name", "net_50", "net_75"]
+        qp_pivot["drop"] = qp_pivot["net_50"] - qp_pivot["net_75"]
+        qp_pivot["drop_pct"] = np.where(
+            qp_pivot["net_50"] != 0.0,
+            qp_pivot["drop"] / qp_pivot["net_50"] * 100.0,
+            np.nan,
+        )
+        qp_pivot.sort_values("drop", ascending=False).to_csv(
+            OUT / "wtp_qp_local_profit_drop.csv", index=False
+        )
+
     payload = {
         "schema": "fresh.supply_chain.wtp_scenarios.v1",
         "planning_aac_m3": PLANNING_AAC,
         "target_50_m3": TARGET,
         "calibrated_bid_share": round(bid_share, 6),
+        "conversion_cost_share": args.cost_share,
         "bau_unconstrained": bau_summary,
         "calibration": calibration,
         "scenarios": scenarios,
         "profit_drop": drop_rows,
+        "nonlinear_goal_program": {
+            "method": "HiGHS QP with squared harvest-deviation penalty",
+            "penalty": args.penalty,
+            "scenarios": qp_scenarios,
+            "profit_drop": qp_drop_rows,
+            "local_drop_top": pd.read_csv(OUT / "wtp_qp_local_profit_drop.csv")
+            .head(10)
+            .to_dict("records")
+            if (OUT / "wtp_qp_local_profit_drop.csv").exists()
+            else [],
+        },
         "local_drop_top": pivot.sort_values("drop", ascending=False).head(10).to_dict("records"),
         "caveat": (
             "WTP is the mill's maximum fibre payment; bid_share is the flexible "

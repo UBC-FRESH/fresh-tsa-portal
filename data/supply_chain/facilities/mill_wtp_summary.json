@@ -1,15 +1,31 @@
 {
-  "schema": "fresh.supply_chain.mill_wtp.v1",
+  "schema": "fresh.supply_chain.mill_wtp.v2",
   "facilities": 152,
   "wtp_by_class": {
-    "OSB": 176.155,
-    "PAP": 112.2,
-    "PLY": 165.621,
-    "SAW": 116.559
+    "OSB": {
+      "median_raw": 61.506,
+      "min_raw": 61.506,
+      "max_raw": 61.506
+    },
+    "PAP": {
+      "median_raw": -118.136,
+      "min_raw": -169.605,
+      "max_raw": -48.168
+    },
+    "PLY": {
+      "median_raw": 11.817,
+      "min_raw": -16.913,
+      "max_raw": 78.523
+    },
+    "SAW": {
+      "median_raw": 116.559,
+      "min_raw": 116.559,
+      "max_raw": 116.559
+    }
   },
   "capacity_m3_y": 62115060.6,
   "sawmill_revenue_per_m3_log": 149.6,
   "panel_revenue_per_m3_log": 207.0,
   "pulp_revenue_per_m3_chip": 147.2,
-  "caveat": "Pulp conversion cost uses the CLEWs BC-mini technology value; the processing-line cost is treated as an all-in cost."
+  "caveat": "Pulp raw WTP is negative under the all-in processing-line cost; the scenario applies a conversion-cost share as a flexible parameter."
 }

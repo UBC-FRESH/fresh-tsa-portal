@@ -159,14 +159,16 @@ The max-profit accounting now stops at the mill gate.  Per-mill maximum fibre
 WTP is derived from CLEWs processing lines and output prices:
 
 ```text
-sawmill 116.56   plywood 165.62   OSB 176.16   pulp 112.20  CAD/m3
+raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
+50% conversion-cost share: sawmill 71.67  plywood 109.41  OSB 134.25  pulp 10.81
 ```
 
 The realized fibre price is a calibrated share of WTP.  A bid share of
-0.718163 makes the unconstrained max-profit harvest 22.92M m3/yr (50.94% of the
+0.678841 makes the unconstrained max-profit harvest 23.18M m3/yr (51.5% of the
 45M planning AAC).  Forcing harvest from 50% to 75% lowers industry net revenue
-from 304.4M to 212.9M CAD/yr, a **30.1%** drop.  The full method, ladder, and
-local TSA profit drops are in `docs/WTP_SCENARIOS.md`.
+from 280.0M to 51.9M CAD/yr, an **81.5%** drop under the nonlinear squared-
+deviation goal program.  The full method, ladder, and local TSA profit drops
+are in `docs/WTP_SCENARIOS.md`.
 
 ## Per-TSA batch
 
