@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **26**  •  Landbase partial: **1**  •  Target mislabel: **0**  •  Infeasible: **7**
+Audited: **34**  •  TSR-faithful validated: **27**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **7**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -29,7 +29,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 20 | Morice | tsr_faithful | 373.2 | 373.3 | 1.000004 | 0.680 | 100.0% | 100.0% | tsr_faithful_validated |
 | 22 | Okanagan | btc_young_au | 497.0 | 357.8 | 0.4611 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 23 | 100 Mile House | tsr_faithful | 281.6 | 281.7 | 1.000011 | 0.859 | 100.0% | 100.0% | tsr_faithful_validated |
-| 24 | Prince George | btc_young_au | 1,759.5 | 1,759.6 | 1.000001 | 0.700 | n/a | n/a | landbase_partial |
+| 24 | Prince George | tsr_faithful | 1,759.5 | 1,759.6 | 1.000001 | 0.700 | 100.0% | 100.0% | tsr_faithful_validated |
 | 25 | Haida Gwaii | tsr_faithful | 96.1 | 96.1 | 1.0 | 0.497 | 100.0% | 100.0% | tsr_faithful_validated |
 | 26 | Quesnel | tsr_faithful | 403.2 | 403.2 | 1.000016 | 1.263 | 100.0% | 100.0% | tsr_faithful_validated |
 | 27 | Revelstoke | btc_existing_managed | 42.4 | 34.6 | 0.3709 | n/a | n/a | n/a | infeasible_on_corrected_btc |
@@ -47,9 +47,8 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 
 ## Disposition counts
 
-- `tsr_faithful_validated`: 26
+- `tsr_faithful_validated`: 27
 - `infeasible_on_corrected_btc`: 7
-- `landbase_partial`: 1
 
 The 7 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield

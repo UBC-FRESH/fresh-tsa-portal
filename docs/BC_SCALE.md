@@ -1,18 +1,16 @@
 # BC-scale TSA model status
 
-> **BTC/TSR + provincial site-productivity correction: 26 non-TSA-07 instances validated.**
-> The 34 non-TSA-07 full instances now split into 26 `tsr_faithful` validated,
-> 5 `btc_young_au` infeasible, 1 `btc_young_au` landbase-partial (TSA 24), 1 BTC
+> **BTC/TSR + provincial site-productivity correction: 27 non-TSA-07 instances validated.**
+> The 34 non-TSA-07 full instances now split into 27 `tsr_faithful` validated,
+> 5 `btc_young_au` infeasible, 1 BTC
 > existing-managed infeasible (TSA 27), and 1 BTC managed/natural infeasible
-> (TSA 08). The remaining infeasible instances are TSA 08, 17, 18, 22, 27, 31
-> and 45; TSA 24 meets its profile but lacks an official block universe.
+> (TSA 08). The remaining infeasible instances are TSA 08, 17, 18, 22, 27, 31 and 45.
 > The provincial site-productivity layer is now used for managed-stand SI.
 > The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
 > at 0.129 of initial stock. See `data/tsr/tsr_fidelity_audit.md`.
 
-Twenty-seven instances are validated including TSA 07. The remaining eight full
-instances are review: seven explicitly dispositioned infeasible and TSA 24
-landbase-partial. The two Great Bear Rainforest instances (TSA 46/47) are
+Twenty-eight instances are validated including TSA 07. The remaining seven full
+instances are review and explicitly dispositioned infeasible. The two Great Bear Rainforest instances (TSA 46/47) are
 screening-only and excluded from the gate. The gate passes when every
 non-screening instance is validated or explicitly dispositioned; a disposition
 is not a validation.
@@ -20,9 +18,9 @@ is not a validation.
 ## Governance
 
 ```text
-PROVENANCE GATE: 8 review/partial explicitly dispositioned; 27 validated
-base_case_validated              27   TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 15, 16, 20, 23, 25, 26, 29, 30, 38, 39, 40, 41, 43, 44, 48
-base_case_review_dispositioned   8   7 infeasible + 1 landbase partial (TSA 24)
+PROVENANCE GATE: 7 review explicitly dispositioned; 28 validated
+base_case_validated              28   TSA 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, 13, 14, 15, 16, 20, 23, 24, 25, 26, 29, 30, 38, 39, 40, 41, 43, 44, 48
+base_case_review_dispositioned   7   7 infeasible
 screening_only                   2   TSA 46, 47
 ```
 
