@@ -14,11 +14,11 @@
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 1291175.0,
     "harvest_pct_aac": 50.0,
-    "mills": 2,
+    "mills": 3,
     "harvest_cost": 87799900.0,
-    "haul_cost": 66016577.8,
+    "haul_cost": 97914456.0,
     "revenue": 87405684.9,
-    "net": -66410793.0
+    "net": -98308671.2
   },
   "max_profit": {
     "mode": "max_profit",

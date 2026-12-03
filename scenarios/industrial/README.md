@@ -44,7 +44,7 @@ too small.
 ```text
 bundles                         35
 min-cost harvest        21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest      29,788,174 m3/yr  (69.7% of portal AAC, independent TSA view)
+max-profit harvest      17,843,137 m3/yr  (41.7% of portal AAC, independent TSA view)
 ```
 
 The per-TSA max-profit case is higher than the provincial integrated portfolio

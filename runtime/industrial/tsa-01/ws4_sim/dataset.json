@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "sources": [
+    {
+      "path": "forestmodel.xml",
+      "sha256": "1e02d6a4c179d99e9d5f8a54206d3f8758368c7ce0f151854ab183da517c6b5f"
+    },
+    {
+      "path": "tsa01_ws4_fragments_official.parquet",
+      "sha256": "914333c8499c5eb685f4c61e7a1f32cb34a88cf34fb2ad54aedfa4b078989f13"
+    }
+  ],
+  "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3"
+}

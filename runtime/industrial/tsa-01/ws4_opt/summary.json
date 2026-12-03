@@ -1,0 +1,111 @@
+{
+  "incumbent_objective": 2950721900819166.0,
+  "iterations": 200,
+  "patience": 0,
+  "reversion": 0,
+  "seed": 42,
+  "metaheuristic": "sa",
+  "threshold": 1.0,
+  "starts": 1,
+  "initial_schedule_path": null,
+  "blocks_scheduled": 30,
+  "operators": [
+    "toggle",
+    "shift",
+    "swap",
+    "lns",
+    "cluster",
+    "coalesce",
+    "merge",
+    "split"
+  ],
+  "constraint_strategy": "penalize",
+  "constraint_stats": {
+    "strategy": "penalize",
+    "enabled": false,
+    "proposed": 0,
+    "feasible": 0,
+    "rejected": 0,
+    "repaired": 0,
+    "initial_removed": 0,
+    "initial_repairs": 0,
+    "available": true
+  },
+  "constraint_feasible": true,
+  "constraint_report": "constraint_report.json",
+  "run_manifest": "run_manifest.json",
+  "data_quality": {
+    "status": "warn",
+    "metadata_supplied": false,
+    "provenance_supplied": false,
+    "warnings": [
+      "data-quality metadata is not supplied",
+      "dataset provenance is not supplied",
+      "target accounts are absent from the matrix"
+    ],
+    "table_count": 12
+  },
+  "data_quality_report": "data_quality.json",
+  "ending_inventory": {
+    "offset": 9,
+    "accounts": {
+      "feature.Area.managed": 424806.2369361172,
+      "feature.Area.og1.ESSFwc_BL_SE_H": 0.0,
+      "feature.Area.og1.ESSFwc_BL_SE_L": 1978976.1335707305,
+      "feature.Area.og1.ESSFwc_BL_SE_M": 1568054.851924641,
+      "feature.Area.og1.ICHdw_FDI_CW_H": 0.0,
+      "feature.Area.og1.ICHdw_FDI_CW_L": 0.0,
+      "feature.Area.og1.ICHdw_FDI_CW_M": 567325.1239164863,
+      "feature.Area.og1.ICHdw_FDI_PLI_M": 42.46097443703132,
+      "feature.Area.og1.total": 2786135.624180114,
+      "feature.Area.og2.ESSFwc_BL_SE_H": 17228.432890715867,
+      "feature.Area.og2.ESSFwc_BL_SE_L": 5127649.288463528,
+      "feature.Area.og2.ESSFwc_BL_SE_M": 31230.232396251802,
+      "feature.Area.og2.ICHdw_FDI_CW_H": 0.0,
+      "feature.Area.og2.ICHdw_FDI_CW_L": 0.0,
+      "feature.Area.og2.ICHdw_FDI_CW_M": 739885.5473449973,
+      "feature.Area.og2.ICHdw_FDI_PLI_M": 42587.01648746546,
+      "feature.Area.og2.total": 8100406.470719323,
+      "feature.Area.unmanaged": 1340575.6200470114,
+      "feature.SpeciesProp.managed.BL": 376395.1582541217,
+      "feature.SpeciesProp.managed.CW": 117.00417416295828,
+      "feature.SpeciesProp.managed.FD": 7.681432018775645,
+      "feature.SpeciesProp.managed.FDI": 79953.74913938274,
+      "feature.SpeciesProp.managed.PLI": 57496.42663013161,
+      "feature.SpeciesProp.managed.SE": 346367.3071000492,
+      "feature.SpeciesProp.unmanaged.BL": 6861205.858163996,
+      "feature.SpeciesProp.unmanaged.CW": 216.34642324277652,
+      "feature.SpeciesProp.unmanaged.FDI": 567265.4653792403,
+      "feature.SpeciesProp.unmanaged.SE": 2761349.054091514,
+      "feature.Yield.managed.BL": 392615.6767786698,
+      "feature.Yield.managed.CW": 35545.10967090832,
+      "feature.Yield.managed.FD": 0.0,
+      "feature.Yield.managed.FDI": 114468.97484780406,
+      "feature.Yield.managed.PLI": 52159.08963047223,
+      "feature.Yield.managed.SE": 382444.7970427477,
+      "feature.Yield.managed.Total": 570472.3502120776,
+      "feature.Yield.unmanaged.BL": 5749050.553456749,
+      "feature.Yield.unmanaged.CW": 52811.30057894723,
+      "feature.Yield.unmanaged.FDI": 591187.0449058614,
+      "feature.Yield.unmanaged.SE": 1272524.9142765019,
+      "feature.Yield.unmanaged.Total": 11434290.936545532
+    }
+  },
+  "ending_inventory_report": "ending_inventory.csv",
+  "status": "ok",
+  "time_limit_reached": false,
+  "dataset": {
+    "schema_version": "0.1",
+    "sources": [
+      {
+        "path": "forestmodel.xml",
+        "sha256": "1e02d6a4c179d99e9d5f8a54206d3f8758368c7ce0f151854ab183da517c6b5f"
+      },
+      {
+        "path": "tsa01_ws4_fragments_official.parquet",
+        "sha256": "914333c8499c5eb685f4c61e7a1f32cb34a88cf34fb2ad54aedfa4b078989f13"
+      }
+    ],
+    "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3"
+  }
+}

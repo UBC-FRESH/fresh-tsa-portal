@@ -27,3 +27,4 @@ runtime/industrial/tsa27/ws4_opt/telemetry.jsonl
 runtime/industrial/tsa23/ws4_sim/network_table.csv
 runtime/industrial/tsa23/ws4_sim/route_table.*.csv
 runtime/industrial/tsa23/ws4_sim/used_roads.csv
+runtime/industrial/tsa-01/ws4_dataset/

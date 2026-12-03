@@ -16,9 +16,9 @@
     "harvest_pct_aac": 50.0,
     "mills": 3,
     "harvest_cost": 29410000.0,
-    "haul_cost": 7873818.6,
+    "haul_cost": 10922367.3,
     "revenue": 34600000.0,
-    "net": -2683818.6
+    "net": -5732367.3
   },
   "max_profit": {
     "mode": "max_profit",

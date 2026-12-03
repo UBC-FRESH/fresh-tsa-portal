@@ -14,21 +14,21 @@
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 242500.0,
     "harvest_pct_aac": 50.0,
-    "mills": 2,
+    "mills": 3,
     "harvest_cost": 16490000.0,
-    "haul_cost": 656383.9,
+    "haul_cost": 1925813.5,
     "revenue": 19400000.0,
-    "net": 2253616.1
+    "net": 984186.5
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 312864.6,
-    "harvest_pct_aac": 64.51,
+    "harvest_m3": 167697.8,
+    "harvest_pct_aac": 34.58,
     "mills": 3,
-    "harvest_cost": 21274794.8,
-    "haul_cost": 1010337.5,
-    "revenue": 25029170.4,
-    "net": 2744038.0
+    "harvest_cost": 11403449.7,
+    "haul_cost": 1069051.5,
+    "revenue": 13415823.2,
+    "net": 943322.0
   }
 }

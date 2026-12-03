@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "detail": "no dataset data-quality metadata was supplied",
+      "name": "metadata",
+      "status": "unknown"
+    },
+    {
+      "detail": "12 tables have rows",
+      "name": "tables",
+      "status": "ok"
+    },
+    {
+      "detail": "no data_quality sidecar was supplied",
+      "name": "provenance",
+      "status": "unknown"
+    },
+    {
+      "detail": "missing: economic.cost, economic.revenue, product.mill_BC-PAP-679.Yield, product.mill_BC-SAW-915.Yield, product.mill_BC-SAW-920.Yield",
+      "name": "target_coverage",
+      "status": "warn"
+    }
+  ],
+  "dataset": "runtime/industrial/tsa-01/ws4_dataset",
+  "limitations": [
+    "Account values are model outputs; the dataset does not carry a field audit.",
+    "A harvest schedule is not a guarantee of operability, markets, fire, or access.",
+    "No inventory vintage, imputation share, or coverage metadata was supplied."
+  ],
+  "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3",
+  "metadata": {},
+  "provenance": null,
+  "provenance_path": null,
+  "summary": {
+    "metadata_supplied": false,
+    "provenance_supplied": false,
+    "status": "warn",
+    "table_count": 12,
+    "warnings": [
+      "data-quality metadata is not supplied",
+      "dataset provenance is not supplied",
+      "target accounts are absent from the matrix"
+    ]
+  },
+  "tables": {
+    "accounts": 95,
+    "blocks": 52,
+    "curves": 1617,
+    "features": 388,
+    "fragments": 52,
+    "groups": 84520,
+    "messages": 1,
+    "products": 282,
+    "protoaccounts": 95,
+    "strata": 38,
+    "tracks": 38,
+    "treatments": 30
+  },
+  "target_accounts": {
+    "checked": [
+      "economic.cost",
+      "economic.revenue",
+      "product.HarvestedVolume.managed.Total.CC",
+      "product.mill_BC-PAP-679.Yield",
+      "product.mill_BC-SAW-915.Yield",
+      "product.mill_BC-SAW-920.Yield"
+    ],
+    "derived": [
+      "route.Total.build",
+      "route.Total.maintain"
+    ],
+    "missing": [
+      "economic.cost",
+      "economic.revenue",
+      "product.mill_BC-PAP-679.Yield",
+      "product.mill_BC-SAW-915.Yield",
+      "product.mill_BC-SAW-920.Yield"
+    ]
+  }
+}

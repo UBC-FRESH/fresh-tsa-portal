@@ -90,7 +90,7 @@ def _first_period(instance: Path) -> pd.DataFrame:
         geometry = geometry.iloc[keep].copy()
     profile = pd.read_csv(instance / "ws4/targets/base_case_profile.csv")
     total = float(profile["annual_m3"].iloc[:10].sum())
-    geometry["volume_m3"] = total * geometry["area_ha"] / geometry["area_ha"].sum()
+    geometry["volume_m3"] = total * geometry["area_ha"] / geometry["area_ha"].sum() / 10.0
     return geometry.reset_index(drop=True)
 
 
@@ -527,6 +527,53 @@ def main() -> int:
             bundle / "blocks.csv", index=False
         )
         mills.to_csv(bundle / "facilities.csv", index=False)
+        route_accounts = []
+        duplicate_accounts = []
+        for mill in mills.itertuples(index=False):
+            destination = f"destination.mill_{mill.facility}"
+            for kind in ("build", "maintain", "haul"):
+                route_accounts.append(
+                    {
+                        "destination": destination,
+                        "kind": kind,
+                        "account": f"route.mill_{mill.facility}.{kind}",
+                    }
+                )
+                duplicate_accounts.append(
+                    {
+                        "master": f"route.mill_{mill.facility}.{kind}",
+                        "target": f"route.Total.{kind}",
+                    }
+                )
+                duplicate_accounts.append(
+                    {
+                        "master": f"route.mill_{mill.facility}.{kind}",
+                        "target": "economic.cost",
+                        "factor": -1.0,
+                    }
+                )
+            route_accounts.append(
+                {
+                    "destination": destination,
+                    "kind": "volume",
+                    "account": f"product.mill_{mill.facility}.Yield",
+                    "product": "product.HarvestedVolume.managed.Total.CC",
+                }
+            )
+            duplicate_accounts.append(
+                {
+                    "master": f"product.mill_{mill.facility}.Yield",
+                    "target": "economic.revenue",
+                    "factor": 0.70 * SAWLOG_PRICE + 0.30 * PULP_PRICE,
+                }
+            )
+        duplicate_accounts.append(
+            {
+                "master": "product.HarvestedVolume.managed.Total.CC",
+                "target": "economic.cost",
+                "factor": -HARVEST_COST,
+            }
+        )
         (bundle / "route.yaml").write_text(
             yaml.safe_dump(
                 {
@@ -536,7 +583,9 @@ def main() -> int:
                         "destinations": "road_network/destinations.csv",
                         "linkages": "road_network/linkages.csv",
                         "initial_roads": "all",
-                    }
+                    },
+                    "route_accounts": route_accounts,
+                    "duplicate_accounts": duplicate_accounts,
                 },
                 sort_keys=False,
             )
@@ -557,6 +606,94 @@ def main() -> int:
         max_flows, max_summary = _solve_lp(blocks, mills, routes, pd.Series(row._asdict()), "max_profit")
         min_flows.to_csv(bundle / "min_cost_flows.csv", index=False)
         max_flows.to_csv(bundle / "max_profit_flows.csv", index=False)
+        annual_target = float(row.aac_m3_per_year) * TARGET_FRACTION
+        mill_targets = (
+            min_flows.groupby("facility")["volume_m3"].sum().to_dict()
+            if not min_flows.empty
+            else {}
+        )
+        targets = []
+        annual_revenue = float(min_summary.get("revenue") or 0.0)
+        annual_cost = float(min_summary.get("harvest_cost") or 0.0) + float(
+            min_summary.get("haul_cost") or 0.0
+        )
+        for period in range(1, 11):
+            targets.append(
+                {
+                    "account": "product.HarvestedVolume.managed.Total.CC",
+                    "period": period,
+                    "period_width": 1,
+                    "minimum": round(annual_target, 3),
+                    "shape": "non_linear",
+                    "active": True,
+                    "normalization": "auto",
+                    "priority": 1,
+                }
+            )
+            targets.append(
+                {
+                    "account": "route.Total.build",
+                    "period": period,
+                    "period_width": 1,
+                    "maximum": 50000000.0,
+                    "shape": "non_linear",
+                    "active": True,
+                    "normalization": "auto",
+                    "priority": 2,
+                }
+            )
+            targets.append(
+                {
+                    "account": "route.Total.maintain",
+                    "period": period,
+                    "period_width": 1,
+                    "maximum": 10000000.0,
+                    "shape": "non_linear",
+                    "active": True,
+                    "normalization": "auto",
+                    "priority": 2,
+                }
+            )
+            targets.append(
+                {
+                    "account": "economic.revenue",
+                    "period": period,
+                    "period_width": 1,
+                    "minimum": round(annual_revenue, 3),
+                    "shape": "non_linear",
+                    "active": True,
+                    "normalization": "auto",
+                    "priority": 2,
+                }
+            )
+            targets.append(
+                {
+                    "account": "economic.cost",
+                    "period": period,
+                    "period_width": 1,
+                    "minimum": round(-annual_cost, 3),
+                    "shape": "non_linear",
+                    "active": True,
+                    "normalization": "auto",
+                    "priority": 2,
+                }
+            )
+            for facility, volume in mill_targets.items():
+                targets.append(
+                    {
+                        "account": f"product.mill_{facility}.Yield",
+                        "period": period,
+                        "period_width": 1,
+                        "minimum": round(float(volume), 3),
+                        "shape": "non_linear",
+                        "active": True,
+                        "normalization": "auto",
+                        "priority": 1,
+                    }
+                )
+        (bundle / "targets_ws4.yaml").write_text(
+            yaml.safe_dump({"targets": targets}, sort_keys=False)
+        )
         summary["min_cost"] = min_summary
         summary["max_profit"] = max_summary
         (bundle / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

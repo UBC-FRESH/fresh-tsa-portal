@@ -156,7 +156,7 @@ report shows build, haul, and maintenance charges (`route_cost_report.csv`).
 ## Per-TSA batch
 
 `scripts/build_all_tsa_supply_chain.py` creates a bundle for every validated
-portal TSA (35 total).  Each bundle has 40 first-period blocks (or fewer when
+portal TSA (35 total).  Each bundle has 40 first-period blocks and 80 active nonlinear WS4 targets (or fewer when
 the geometry limits it), the CLEWs mill set, block-to-mill routes, a strategic
 lattice with an existing backbone and potential spurs, a WS4 route config, and
 min-cost/max-profit transport-LP results.
@@ -164,12 +164,11 @@ min-cost/max-profit transport-LP results.
 ```text
 bundles                        35
 min-cost harvest       21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest     29,788,174 m3/yr  (69.7% of portal AAC, independent TSA view)
+max-profit harvest     17,843,137 m3/yr  (41.7% of portal AAC, independent TSA view)
 ```
 
-The per-TSA max-profit case is higher than the integrated portfolio because
-each TSA is optimised in isolation without shared mill-demand competition.
-The integrated portfolio remains the calibration case.  Details:
+The per-TSA max-profit case (41.7%) is close to the integrated portfolio
+(43.7%).  The integrated portfolio remains the calibration case.  Details:
 `scenarios/industrial/README.md` and
 `data/supply_chain/portfolio/tsa_batch_summary.csv`.
 
