@@ -205,6 +205,20 @@ def main() -> int:
         * row["operable_area_ha"]
         for row in scenario["planning_units"]
     )
+    block_volume = {
+        int(row["block_id"].removeprefix("B")): (
+            row["product_yields_m3_per_ha"]["sawlog"]
+            + row["product_yields_m3_per_ha"]["pulp"]
+        )
+        * row["operable_area_ha"]
+        for row in scenario["planning_units"]
+    }
+    routes = pd.read_csv(out / "route_costs.csv")
+    accessible = {
+        facility_id: sum(block_volume.get(int(block), 0.0) for block in group["block_id"].unique())
+        for facility_id, group in routes.groupby("facility_id")
+    }
+    accessible_total = sum(accessible.values())
     total_sawlog = sum(
         row["product_yields_m3_per_ha"]["sawlog"] * row["operable_area_ha"]
         for row in scenario["planning_units"]
@@ -226,10 +240,23 @@ def main() -> int:
         )
         targets.append(
             {
-                "account": "economic.net",
+                "account": "economic.revenue",
                 "period": period,
                 "period_width": 2,
-                "minimum": 0.0,
+                "minimum": 7000000.0,
+                "shape": "non_linear",
+                "active": True,
+                "min_weight": 1.0,
+                "normalization": "auto",
+                "priority": 2,
+            }
+        )
+        targets.append(
+            {
+                "account": "economic.cost",
+                "period": period,
+                "period_width": 2,
+                "minimum": -7000000.0,
                 "shape": "non_linear",
                 "active": True,
                 "min_weight": 1.0,
@@ -265,7 +292,14 @@ def main() -> int:
         )
         for facility in destinations["name"]:
             mill = facility.removeprefix("destination.")
-            allocation = total_sawlog / 5.0 / len(destinations)
+            facility_id = mill
+            allocation = (
+                total_volume / 5.0 * accessible.get(facility_id, 0.0) / accessible_total
+                if accessible_total > 0.0
+                else 0.0
+            )
+            if allocation <= 0.0:
+                continue
             targets.append(
                 {
                     "account": f"product.{mill}.Yield",

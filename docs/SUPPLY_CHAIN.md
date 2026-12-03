@@ -98,7 +98,7 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 scenario.yaml                50%-demand scenario, all products
 scenario_min_cost.yaml       sawlog demand only; pulp optional
 scenario_max_profit.yaml     no product minimum; maximise net revenue
-targets_ws4.yaml             50 active targets, shape: non_linear
+targets_ws4.yaml             55 active targets, shape: non_linear
 ws4_route/                   route tables and WS4 route config
 pilot_schedule.csv           40-block first-period schedule
 ```
@@ -115,7 +115,7 @@ max-profit run harvests 84% of the 40-block supply because the modelled margin
 is positive across most of it.  Both are structural pilots, not calibrated
 operating plans.
 
-The WS4 target file has 50 active targets with `shape: non_linear`, including:
+The WS4 target file has 55 active targets with `shape: non_linear`, including:
 
 ```text
 product.HarvestedVolume.managed.Total.CC   per-period harvest floor
@@ -125,8 +125,9 @@ route.Total.maintain                      road-maintenance ceiling
 product.mill_<id>.Yield                   mill-volume floors
 ```
 
-`ws4 optimize` on the 40-block subset completed with status `ok`; the target
-report shows the penalties exercised (`report_targets.csv`) and the route cost
+`ws4 optimize` on the 40-block subset completed with status `ok`; the 300-iteration
+pilot does not fully converge, but the target report shows the nonlinear penalties
+exercised (`report_targets.csv`) and the route cost
 report shows build, haul, and maintenance charges (`route_cost_report.csv`).
 
 ## Portfolio calibration

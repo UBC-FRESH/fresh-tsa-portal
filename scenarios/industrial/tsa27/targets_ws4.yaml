@@ -8,10 +8,19 @@ targets:
   min_weight: 1.0
   normalization: auto
   priority: 1
-- account: economic.net
+- account: economic.revenue
   period: 1
   period_width: 2
-  minimum: 0.0
+  minimum: 7000000.0
+  shape: non_linear
+  active: true
+  min_weight: 1.0
+  normalization: auto
+  priority: 2
+- account: economic.cost
+  period: 1
+  period_width: 2
+  minimum: -7000000.0
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -38,7 +47,7 @@ targets:
 - account: product.mill_BC-SAW-1700.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -47,7 +56,7 @@ targets:
 - account: product.mill_BC-SAW-281.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -56,7 +65,7 @@ targets:
 - account: product.mill_BC-SAW-1704.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -65,7 +74,7 @@ targets:
 - account: product.mill_BC-SAW-730.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 16204.047
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -74,7 +83,7 @@ targets:
 - account: product.mill_BC-SAW-704.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -83,7 +92,7 @@ targets:
 - account: product.mill_BC-PLY-44.Yield
   period: 1
   period_width: 2
-  minimum: 12302.148
+  minimum: 1577.54
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -98,10 +107,19 @@ targets:
   min_weight: 1.0
   normalization: auto
   priority: 1
-- account: economic.net
+- account: economic.revenue
   period: 2
   period_width: 2
-  minimum: 0.0
+  minimum: 7000000.0
+  shape: non_linear
+  active: true
+  min_weight: 1.0
+  normalization: auto
+  priority: 2
+- account: economic.cost
+  period: 2
+  period_width: 2
+  minimum: -7000000.0
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -128,7 +146,7 @@ targets:
 - account: product.mill_BC-SAW-1700.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -137,7 +155,7 @@ targets:
 - account: product.mill_BC-SAW-281.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -146,7 +164,7 @@ targets:
 - account: product.mill_BC-SAW-1704.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -155,7 +173,7 @@ targets:
 - account: product.mill_BC-SAW-730.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 16204.047
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -164,7 +182,7 @@ targets:
 - account: product.mill_BC-SAW-704.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -173,7 +191,7 @@ targets:
 - account: product.mill_BC-PLY-44.Yield
   period: 2
   period_width: 2
-  minimum: 12302.148
+  minimum: 1577.54
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -188,10 +206,19 @@ targets:
   min_weight: 1.0
   normalization: auto
   priority: 1
-- account: economic.net
+- account: economic.revenue
   period: 3
   period_width: 2
-  minimum: 0.0
+  minimum: 7000000.0
+  shape: non_linear
+  active: true
+  min_weight: 1.0
+  normalization: auto
+  priority: 2
+- account: economic.cost
+  period: 3
+  period_width: 2
+  minimum: -7000000.0
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -218,7 +245,7 @@ targets:
 - account: product.mill_BC-SAW-1700.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -227,7 +254,7 @@ targets:
 - account: product.mill_BC-SAW-281.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -236,7 +263,7 @@ targets:
 - account: product.mill_BC-SAW-1704.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -245,7 +272,7 @@ targets:
 - account: product.mill_BC-SAW-730.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 16204.047
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -254,7 +281,7 @@ targets:
 - account: product.mill_BC-SAW-704.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -263,7 +290,7 @@ targets:
 - account: product.mill_BC-PLY-44.Yield
   period: 3
   period_width: 2
-  minimum: 12302.148
+  minimum: 1577.54
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -278,10 +305,19 @@ targets:
   min_weight: 1.0
   normalization: auto
   priority: 1
-- account: economic.net
+- account: economic.revenue
   period: 4
   period_width: 2
-  minimum: 0.0
+  minimum: 7000000.0
+  shape: non_linear
+  active: true
+  min_weight: 1.0
+  normalization: auto
+  priority: 2
+- account: economic.cost
+  period: 4
+  period_width: 2
+  minimum: -7000000.0
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -308,7 +344,7 @@ targets:
 - account: product.mill_BC-SAW-1700.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -317,7 +353,7 @@ targets:
 - account: product.mill_BC-SAW-281.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -326,7 +362,7 @@ targets:
 - account: product.mill_BC-SAW-1704.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -335,7 +371,7 @@ targets:
 - account: product.mill_BC-SAW-730.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 16204.047
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -344,7 +380,7 @@ targets:
 - account: product.mill_BC-SAW-704.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -353,7 +389,7 @@ targets:
 - account: product.mill_BC-PLY-44.Yield
   period: 4
   period_width: 2
-  minimum: 12302.148
+  minimum: 1577.54
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -368,10 +404,19 @@ targets:
   min_weight: 1.0
   normalization: auto
   priority: 1
-- account: economic.net
+- account: economic.revenue
   period: 5
   period_width: 2
-  minimum: 0.0
+  minimum: 7000000.0
+  shape: non_linear
+  active: true
+  min_weight: 1.0
+  normalization: auto
+  priority: 2
+- account: economic.cost
+  period: 5
+  period_width: 2
+  minimum: -7000000.0
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -398,7 +443,7 @@ targets:
 - account: product.mill_BC-SAW-1700.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -407,7 +452,7 @@ targets:
 - account: product.mill_BC-SAW-281.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -416,7 +461,7 @@ targets:
 - account: product.mill_BC-SAW-1704.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -425,7 +470,7 @@ targets:
 - account: product.mill_BC-SAW-730.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 16204.047
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -434,7 +479,7 @@ targets:
 - account: product.mill_BC-SAW-704.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 17781.586
   shape: non_linear
   active: true
   min_weight: 1.0
@@ -443,7 +488,7 @@ targets:
 - account: product.mill_BC-PLY-44.Yield
   period: 5
   period_width: 2
-  minimum: 12302.148
+  minimum: 1577.54
   shape: non_linear
   active: true
   min_weight: 1.0

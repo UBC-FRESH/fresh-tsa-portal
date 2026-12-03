@@ -12,7 +12,7 @@ TSA 27 two-sort assumptions.
 | `scenario.yaml` | 50%-demand scenario with sawlog and pulp demand |
 | `scenario_min_cost.yaml` | Sawlog demand only; pulp optional |
 | `scenario_max_profit.yaml` | No product minimum; maximise net revenue |
-| `targets_ws4.yaml` | 50 active nonlinear WS4 targets |
+| `targets_ws4.yaml` | 55 active nonlinear WS4 targets |
 | `ws4_route/route.yaml` | WS4 route config with six CLEWs mills |
 | `ws4_route/segments.csv`, `vertices.csv`, `destinations.csv`, `linkages.csv` | Route tables |
 | `pilot_schedule.csv` | 40-block first-period WS4 schedule |
