@@ -621,6 +621,30 @@ def main() -> int:
         "calibrated_bid_share": round(bid_share, 6),
         "conversion_cost_share": args.cost_share,
         "bau_unconstrained": bau_summary,
+        "bau_reference": {
+            "method": "near-optimal 22.5M solution",
+            "harvest_m3": qp_scenarios[0]["harvest_m3"] if qp_scenarios else None,
+            "net_revenue": qp_scenarios[0]["net_revenue"] if qp_scenarios else None,
+            "unconstrained_net_revenue": bau_summary.get("net_revenue"),
+            "profit_gap_vs_unconstrained": round(
+                float(bau_summary.get("net_revenue", 0.0))
+                - float(qp_scenarios[0]["net_revenue"]),
+                1,
+            )
+            if qp_scenarios
+            else None,
+            "profit_gap_pct": round(
+                (
+                    float(bau_summary.get("net_revenue", 0.0))
+                    - float(qp_scenarios[0]["net_revenue"])
+                )
+                / float(bau_summary.get("net_revenue", 1.0))
+                * 100.0,
+                6,
+            )
+            if qp_scenarios and bau_summary.get("net_revenue")
+            else None,
+        },
         "calibration": calibration,
         "scenarios": scenarios,
         "profit_drop": drop_rows,

@@ -160,15 +160,16 @@ WTP is derived from CLEWs processing lines and output prices:
 
 ```text
 raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
-50% conversion-cost share: sawmill 133.08  plywood 109.41  OSB 134.25  pulp 10.81
+38% conversion-cost share: sawmill 137.04  plywood 132.83  OSB 151.71  pulp 46.37
 ```
 
-The realized fibre price is a calibrated share of WTP.  A bid share of
-0.678841 makes the unconstrained max-profit harvest 23.18M m3/yr (51.5% of the
-45M planning AAC).  Forcing harvest from 50% to 75% lowers industry net revenue
-from 280.0M to 51.9M CAD/yr, an **81.5%** drop under the nonlinear squared-
-deviation goal program.  The full method, ladder, and local TSA profit drops
-are in `docs/WTP_SCENARIOS.md`.
+The realized fibre price is a calibrated share of WTP.  A cost share of 0.38
+and bid share of 0.624 put the unconstrained max-profit at 22.39M m3/yr; a
+22.5M solution on the same near-optimal face has a profit gap of only 0.009%,
+so it is the 50% BAU reference.  Forcing harvest from 50% to 75% lowers industry
+net revenue from 185.5M to -80.2M CAD/yr, a **143.2%** drop under the nonlinear
+squared-deviation goal program.  The full method, ladder, and local TSA profit
+drops are in `docs/WTP_SCENARIOS.md`.
 
 ## Per-TSA batch
 
