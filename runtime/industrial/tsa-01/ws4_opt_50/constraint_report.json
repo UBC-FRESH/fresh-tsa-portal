@@ -1,0 +1,17 @@
+{
+  "blocks_scheduled": 29,
+  "feasible": true,
+  "stats": {
+    "available": true,
+    "enabled": false,
+    "feasible": 0,
+    "initial_removed": 0,
+    "initial_repairs": 0,
+    "proposed": 0,
+    "rejected": 0,
+    "repaired": 0,
+    "strategy": "penalize"
+  },
+  "strategy": "penalize",
+  "violations": []
+}

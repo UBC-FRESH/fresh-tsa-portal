@@ -121,11 +121,23 @@ The 75% floor was also written as an active WS4 target:
   min_weight: 10.0
 ```
 
-`ws4 optimize` on the expanded TSA 01 pilot met the 75% floor in 9 of 10
-periods; the one shortfall was 369,390 m3 against 375,000 m3 (penalty 839). This
-validates the WS4 encoding of the ladder floor.  The full provincial ladder is
-solved with the squared-deviation QP because a 37-TSA WS4 goal program is not
-tractable in one run.
+`ws4 optimize` on the expanded TSA 01 pilot was run at every 5-point level with
+the harvest floor encoded as an active nonlinear target:
+
+| Level | Periods met (harvest-only floor) |
+|---:|---:|
+| 50% | 9 / 10 |
+| 55% | 9 / 10 |
+| 60% | 8 / 10 |
+| 65% | 9 / 10 |
+| 70% | 6 / 10 |
+| 75% | 4 / 10 |
+
+The 75% equality target (minimum = maximum = 375,000 m3) produced period
+harvests from 293,238 to 410,155 m3.  The WS4 metaheuristic is not fully
+converged at the higher floors; the target encoding is validated, but the
+provincial profit ladder is solved with the squared-deviation QP because a
+37-TSA WS4 goal program is not tractable in one run.
 
 ## Files
 

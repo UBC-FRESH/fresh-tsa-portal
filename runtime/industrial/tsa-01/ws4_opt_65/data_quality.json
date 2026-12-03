@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "detail": "no dataset data-quality metadata was supplied",
+      "name": "metadata",
+      "status": "unknown"
+    },
+    {
+      "detail": "12 tables have rows",
+      "name": "tables",
+      "status": "ok"
+    },
+    {
+      "detail": "no data_quality sidecar was supplied",
+      "name": "provenance",
+      "status": "unknown"
+    },
+    {
+      "detail": "1 matrix accounts checked; 0 derived",
+      "name": "target_coverage",
+      "status": "ok"
+    }
+  ],
+  "dataset": "runtime/industrial/tsa-01/ws4_dataset",
+  "limitations": [
+    "Account values are model outputs; the dataset does not carry a field audit.",
+    "A harvest schedule is not a guarantee of operability, markets, fire, or access.",
+    "No inventory vintage, imputation share, or coverage metadata was supplied."
+  ],
+  "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3",
+  "metadata": {},
+  "provenance": null,
+  "provenance_path": null,
+  "summary": {
+    "metadata_supplied": false,
+    "provenance_supplied": false,
+    "status": "unknown",
+    "table_count": 12,
+    "warnings": [
+      "data-quality metadata is not supplied",
+      "dataset provenance is not supplied"
+    ]
+  },
+  "tables": {
+    "accounts": 95,
+    "blocks": 52,
+    "curves": 1617,
+    "features": 388,
+    "fragments": 52,
+    "groups": 84520,
+    "messages": 1,
+    "products": 282,
+    "protoaccounts": 95,
+    "strata": 38,
+    "tracks": 38,
+    "treatments": 30
+  },
+  "target_accounts": {
+    "checked": [
+      "product.HarvestedVolume.managed.Total.CC"
+    ],
+    "derived": [],
+    "missing": []
+  }
+}

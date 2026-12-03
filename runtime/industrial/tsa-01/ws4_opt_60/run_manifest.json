@@ -1,0 +1,182 @@
+{
+  "code": {
+    "git": {
+      "commit": "0e94806891990a3e939e48e717b22e248e6c05dc",
+      "dirty": true,
+      "root": "/srv/shared-data/gep/ws4/fresh-tsa-portal"
+    },
+    "package_version": "0.0.1"
+  },
+  "configuration": {
+    "allow_spatial_override": false,
+    "block_coordinates_path": "",
+    "carbon_fertilization_path": "",
+    "carbon_package_path": "",
+    "cluster_size": 8,
+    "cluster_weight": 0.0,
+    "coalesce_max_area_ha": 40.0,
+    "coalesce_min_area_ha": 5.0,
+    "coalesce_size": 8,
+    "coalesce_weight": 0.0,
+    "constraint_strategy": "penalize",
+    "control_path": "",
+    "cooling": 0.99,
+    "cooling_mode": "geometric",
+    "cooling_window": 64,
+    "core_buffer_m": null,
+    "edge_elements_path": "",
+    "episodes": 1,
+    "flood_screen_config_path": "",
+    "greedy_seed": true,
+    "initial_schedule_path": "",
+    "islands": 0,
+    "iterations": 200,
+    "lns_destroy": 0.1,
+    "lns_max_destroy": 64,
+    "lns_weight": 0.2,
+    "lp_bound": false,
+    "max_opening_ha": null,
+    "merge_weight": 0.0,
+    "metaheuristic": "sa",
+    "min_core_area_ha": null,
+    "min_green_up_years": null,
+    "mip_bound": false,
+    "patch_accounts_path": "",
+    "patience": 0,
+    "perturbation": 2,
+    "reversion": 0,
+    "route_config_path": "scenarios/industrial/tsa-01/route.yaml",
+    "seed": 42,
+    "seed_account": "",
+    "shift_weight": 1.0,
+    "spatial_weight": 1.0,
+    "split_weight": 0.0,
+    "spread_accounts_path": "",
+    "starts": 1,
+    "swap_weight": 0.5,
+    "targets_path": "scenarios/industrial/tsa-01/targets_ws4_60_harvest_only.yaml",
+    "temperature": 1000.0,
+    "tenure": 10,
+    "threads": 4,
+    "threshold": 1.0,
+    "time_limit": "00:00:55",
+    "toggle_weight": 1.0,
+    "topology_path": "",
+    "warm_cache": false,
+    "warm_start": false,
+    "weights_path": "",
+    "workers": 4,
+    "years": 10
+  },
+  "created_at": "2026-12-03T17:56:24.874142+00:00",
+  "dataset": {
+    "path": "runtime/industrial/tsa-01/ws4_dataset",
+    "reference": {
+      "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3",
+      "schema_version": "0.1",
+      "sources": [
+        {
+          "path": "forestmodel.xml",
+          "sha256": "1e02d6a4c179d99e9d5f8a54206d3f8758368c7ce0f151854ab183da517c6b5f"
+        },
+        {
+          "path": "tsa01_ws4_fragments_official.parquet",
+          "sha256": "914333c8499c5eb685f4c61e7a1f32cb34a88cf34fb2ad54aedfa4b078989f13"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "packages": {
+      "fastapi": "0.150.0",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "pyproj": "3.8.0",
+      "scipy": "1.18.1",
+      "ws4": "0.0.1"
+    },
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "quality": {
+    "checks": [
+      {
+        "detail": "no dataset data-quality metadata was supplied",
+        "name": "metadata",
+        "status": "unknown"
+      },
+      {
+        "detail": "12 tables have rows",
+        "name": "tables",
+        "status": "ok"
+      },
+      {
+        "detail": "no data_quality sidecar was supplied",
+        "name": "provenance",
+        "status": "unknown"
+      },
+      {
+        "detail": "1 matrix accounts checked; 0 derived",
+        "name": "target_coverage",
+        "status": "ok"
+      }
+    ],
+    "dataset": "runtime/industrial/tsa-01/ws4_dataset",
+    "limitations": [
+      "Account values are model outputs; the dataset does not carry a field audit.",
+      "A harvest schedule is not a guarantee of operability, markets, fire, or access.",
+      "No inventory vintage, imputation share, or coverage metadata was supplied."
+    ],
+    "manifest_sha256": "4292afae5e3edc47165ea52ad8779e4e0475d881f0483e8b84f534e479cb6be3",
+    "metadata": {},
+    "provenance": null,
+    "provenance_path": null,
+    "summary": {
+      "metadata_supplied": false,
+      "provenance_supplied": false,
+      "status": "unknown",
+      "table_count": 12,
+      "warnings": [
+        "data-quality metadata is not supplied",
+        "dataset provenance is not supplied"
+      ]
+    },
+    "tables": {
+      "accounts": 95,
+      "blocks": 52,
+      "curves": 1617,
+      "features": 388,
+      "fragments": 52,
+      "groups": 84520,
+      "messages": 1,
+      "products": 282,
+      "protoaccounts": 95,
+      "strata": 38,
+      "tracks": 38,
+      "treatments": 30
+    },
+    "target_accounts": {
+      "checked": [
+        "product.HarvestedVolume.managed.Total.CC"
+      ],
+      "derived": [],
+      "missing": []
+    }
+  },
+  "reproduce": {
+    "command": "ws4 optimize --dataset runtime/industrial/tsa-01/ws4_dataset --out runtime/industrial/tsa-01/ws4_opt_60 --years 10 --iterations 200 --seed 42 --threads 4 --engine sa --targets scenarios/industrial/tsa-01/targets_ws4_60_harvest_only.yaml",
+    "note": "The command repeats the principal settings; the full configuration is above."
+  },
+  "schema_version": 1,
+  "seeds": [
+    42
+  ],
+  "targets": {
+    "active_accounts": [
+      "product.HarvestedVolume.managed.Total.CC"
+    ],
+    "path": "scenarios/industrial/tsa-01/targets_ws4_60_harvest_only.yaml",
+    "sha256": "0f8f87466e98ee2e8e5f98e9af2bd9723f801f699e136805b512d916e648932e"
+  }
+}
