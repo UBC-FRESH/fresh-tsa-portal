@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Run the mill-gate WTP scenarios and the forced-harvest profit ladder.
+
+The model boundary is:
+
+    net revenue = fibre payment at the mill gate
+                  - harvest cost - road cost - haul cost
+
+The per-mill payment is ``bid_share * WTP``.  ``bid_share`` is the flexible
+market-power parameter: WTP is the maximum the mill can pay, while the realized
+fibre price is a negotiated share of it.  The script calibrates ``bid_share`` so
+the unconstrained max-profit harvest equals 50% of the 45M planning AAC, then
+forces harvest at 50, 55, 60, 65, 70 and 75% and records the profit drop.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+from scipy.sparse import lil_matrix
+
+ROOT = Path(__file__).resolve().parents[1]
+SUPPLY = ROOT / "data/supply_chain/portfolio/tsa_supply.csv"
+WTP = ROOT / "data/supply_chain/facilities/mill_wtp.csv"
+OUT = ROOT / "data/supply_chain/portfolio"
+
+HARVEST_COST = 68.0
+ROAD_COST = 3.45
+HAUL_COST = 0.12
+CIRCUITY = 1.20
+PLANNING_AAC = 45_000_000.0
+TARGET = PLANNING_AAC * 0.50
+LEVELS = [0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
+
+
+def _facilities() -> pd.DataFrame:
+    """Load WTP mills with EPSG:3005 coordinates.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Mills with x/y and WTP columns.
+    """
+    frame = pd.read_csv(WTP).copy()
+    specs = pd.read_csv(
+        ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
+    ).dropna(subset=["lat", "lon"])
+    geometry = gpd.GeoDataFrame(
+        specs,
+        geometry=gpd.points_from_xy(specs["lon"], specs["lat"]),
+        crs="EPSG:4326",
+    ).to_crs(3005)
+    coords = pd.DataFrame(
+        {
+            "facility": specs["facility"],
+            "x": geometry.geometry.x,
+            "y": geometry.geometry.y,
+        }
+    )
+    frame = frame.merge(coords, on="facility", how="left")
+    frame = frame.dropna(subset=["x", "y"]).copy()
+    return frame.reset_index(drop=True)
+
+
+def _variables(
+    supply: pd.DataFrame, facilities: pd.DataFrame
+) -> tuple[list[tuple[int, int, str]], np.ndarray, np.ndarray]:
+    """Build product-specific TSA-facility variables and costs.
+
+    Parameters
+    ----------
+    supply : pandas.DataFrame
+        TSA supply rows.
+    facilities : pandas.DataFrame
+        WTP mills.
+
+    Returns
+    -------
+    tuple
+        Variable keys, distances (km), and per-m3 upstream cost.
+    """
+    sx = supply["x"].to_numpy(float)[:, None]
+    sy = supply["y"].to_numpy(float)[:, None]
+    fx = facilities["x"].to_numpy(float)[None, :]
+    fy = facilities["y"].to_numpy(float)[None, :]
+    distances = np.hypot(sx - fx, sy - fy) / 1000.0 * CIRCUITY
+    keys = []
+    values = []
+    costs = []
+    for t in range(len(supply)):
+        for f, facility in facilities.iterrows():
+            if facility["facility_class"] in {"SAW", "PLY", "OSB"}:
+                keys.append((t, f, "sawlog"))
+                values.append(float(distances[t, f]))
+                costs.append(HARVEST_COST + ROAD_COST + float(distances[t, f]) * HAUL_COST)
+            if facility["facility_class"] in {"SAW", "PAP"}:
+                keys.append((t, f, "pulp"))
+                values.append(float(distances[t, f]))
+                costs.append(HARVEST_COST + ROAD_COST + float(distances[t, f]) * HAUL_COST)
+    return keys, np.asarray(values), np.asarray(costs)
+
+
+def _solve(
+    supply: pd.DataFrame,
+    facilities: pd.DataFrame,
+    keys: list[tuple[int, int, str]],
+    costs: np.ndarray,
+    *,
+    bid_share: float,
+    total: float | None,
+    equality: bool,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """Solve one WTP max-profit LP.
+
+    Parameters
+    ----------
+    supply : pandas.DataFrame
+        TSA supply rows.
+    facilities : pandas.DataFrame
+        WTP mills.
+    keys : list of tuple
+        Variable keys.
+    costs : numpy.ndarray
+        Upstream cost per m3.
+    bid_share : float
+        Realized share of mill WTP paid to fibre.
+    total : float or None
+        Total harvest target or floor.
+    equality : bool
+        Whether ``total`` is an equality constraint.
+
+    Returns
+    -------
+    tuple of pandas.DataFrame and dict
+        Flow table and summary.
+    """
+    n = len(keys)
+    wtp = np.array(
+        [
+            float(facilities.iloc[f]["sawlog_wtp_per_m3"])
+            if product == "sawlog"
+            else float(facilities.iloc[f]["pulp_wtp_per_m3"])
+            for _t, f, product in keys
+        ]
+    )
+    objective = -(bid_share * wtp - costs)
+    rows: list[np.ndarray] = []
+    rhs: list[float] = []
+    # TSA product availability.
+    for t, row in supply.reset_index(drop=True).iterrows():
+        for product, share in (("sawlog", row["sawlog_share"]), ("pulp", row["pulp_share"])):
+            mask = np.array([key[0] == t and key[2] == product for key in keys])
+            if mask.any():
+                rows.append(mask.astype(float))
+                rhs.append(float(row["aac_m3_per_year"] * share))
+    # Facility capacity.
+    for f, facility in facilities.iterrows():
+        if facility["facility_class"] in {"SAW"}:
+            mask = np.array([key[1] == f for key in keys])
+        elif facility["facility_class"] in {"PLY", "OSB"}:
+            mask = np.array([key[1] == f and key[2] == "sawlog" for key in keys])
+        else:
+            mask = np.array([key[1] == f and key[2] == "pulp" for key in keys])
+        if mask.any():
+            rows.append(mask.astype(float))
+            rhs.append(float(facility["capacity_m3_y"]))
+    a_ub = np.vstack(rows)
+    b_ub = np.asarray(rhs)
+    a_eq = None
+    b_eq = None
+    if total is not None:
+        row = np.ones((1, n))
+        if equality:
+            a_eq = row
+            b_eq = np.array([total])
+        else:
+            a_ub = np.vstack([a_ub, row])
+            b_ub = np.r_[b_ub, total]
+    result = linprog(
+        objective,
+        A_ub=a_ub,
+        b_ub=b_ub,
+        A_eq=a_eq,
+        b_eq=b_eq,
+        bounds=[(0.0, None)] * n,
+        method="highs",
+    )
+    if not result.success:
+        return pd.DataFrame(), {"status": result.message}
+    flows = []
+    for i, key in enumerate(keys):
+        volume = float(result.x[i])
+        if volume <= 1e-6:
+            continue
+        t, f, product = key
+        facility = facilities.iloc[f]
+        payment = bid_share * (
+            float(facility["sawlog_wtp_per_m3"])
+            if product == "sawlog"
+            else float(facility["pulp_wtp_per_m3"])
+        )
+        flows.append(
+            {
+                "tsa": supply.iloc[t]["tsa"],
+                "tsa_name": supply.iloc[t]["name"],
+                "facility_id": facility["facility_id"],
+                "facility_class": facility["facility_class"],
+                "product": product,
+                "volume_m3": volume,
+                "distance_km": float(
+                    np.hypot(
+                        facility["x"] - supply.iloc[t]["x"],
+                        facility["y"] - supply.iloc[t]["y"],
+                    )
+                    / 1000.0
+                    * CIRCUITY
+                ),
+                "payment_per_m3": payment,
+                "upstream_cost_per_m3": float(costs[i]),
+                "net_per_m3": payment - float(costs[i]),
+                "revenue": volume * payment,
+                "upstream_cost": volume * float(costs[i]),
+            }
+        )
+    frame = pd.DataFrame(flows)
+    if frame.empty:
+        return frame, {"status": "empty"}
+    frame["net_revenue"] = frame["revenue"] - frame["upstream_cost"]
+    summary = {
+        "bid_share": round(bid_share, 6),
+        "harvest_m3": round(float(frame["volume_m3"].sum()), 1),
+        "harvest_pct_planning_aac": round(
+            float(frame["volume_m3"].sum()) / PLANNING_AAC * 100.0, 2
+        ),
+        "sawlog_m3": round(float(frame.loc[frame["product"] == "sawlog", "volume_m3"].sum()), 1),
+        "pulp_m3": round(float(frame.loc[frame["product"] == "pulp", "volume_m3"].sum()), 1),
+        "revenue": round(float(frame["revenue"].sum()), 1),
+        "upstream_cost": round(float(frame["upstream_cost"].sum()), 1),
+        "net_revenue": round(float(frame["net_revenue"].sum()), 1),
+        "active_tsas": int(frame["tsa"].nunique()),
+        "active_mills": int(frame["facility_id"].nunique()),
+    }
+    return frame, summary
+
+
+def main() -> int:
+    """Calibrate bid share, run the 50-75% ladder, and write the profit drop.
+
+    Returns
+    -------
+    int
+        Process exit status.
+    """
+    OUT.mkdir(parents=True, exist_ok=True)
+    supply = pd.read_csv(SUPPLY)
+    facilities = _facilities()
+    keys, _distances, costs = _variables(supply, facilities)
+
+    # Calibrate the realized share of mill WTP so unconstrained max profit
+    # harvests 50% of the planning AAC.
+    low, high = 0.0, 1.0
+    calibration = []
+    for _ in range(16):
+        mid = (low + high) / 2.0
+        _flows, summary = _solve(
+            supply, facilities, keys, costs, bid_share=mid, total=None, equality=False
+        )
+        harvest = float(summary.get("harvest_m3", 0.0))
+        calibration.append({"bid_share": round(mid, 6), "harvest_m3": harvest})
+        if harvest > TARGET:
+            high = mid
+        else:
+            low = mid
+    bid_share = (low + high) / 2.0
+    bau_flows, bau_summary = _solve(
+        supply, facilities, keys, costs, bid_share=bid_share, total=None, equality=False
+    )
+    bau_flows.to_csv(OUT / "wtp_flows_bau.csv", index=False)
+
+    scenarios = []
+    flows_by_level = {}
+    for level in LEVELS:
+        total = PLANNING_AAC * level
+        flows, summary = _solve(
+            supply,
+            facilities,
+            keys,
+            costs,
+            bid_share=bid_share,
+            total=total,
+            equality=True,
+        )
+        if flows.empty:
+            raise SystemExit(f"level {level}: {summary.get('status')}")
+        flows.to_csv(OUT / f"wtp_flows_{int(level * 100)}.csv", index=False)
+        summary["level"] = level
+        scenarios.append(summary)
+        flows_by_level[int(level * 100)] = flows
+
+    reference = scenarios[0]
+    drop_rows = []
+    for summary in scenarios:
+        drop = reference["net_revenue"] - summary["net_revenue"]
+        drop_rows.append(
+            {
+                "level_pct": int(summary["level"] * 100),
+                "harvest_m3": summary["harvest_m3"],
+                "harvest_pct_planning_aac": summary["harvest_pct_planning_aac"],
+                "revenue": summary["revenue"],
+                "upstream_cost": summary["upstream_cost"],
+                "net_revenue": summary["net_revenue"],
+                "profit_drop_vs_50": round(drop, 1),
+                "profit_drop_pct_vs_50": round(
+                    drop / reference["net_revenue"] * 100.0, 3
+                )
+                if reference["net_revenue"]
+                else None,
+                "active_tsas": summary["active_tsas"],
+                "active_mills": summary["active_mills"],
+            }
+        )
+    drop_frame = pd.DataFrame(drop_rows)
+    drop_frame.to_csv(OUT / "wtp_profit_drop.csv", index=False)
+
+    # Local (TSA-level) profit at 50% and 75%.
+    local = []
+    for level in (50, 75):
+        flows = flows_by_level[level]
+        grouped = (
+            flows.groupby(["tsa", "tsa_name"])[["revenue", "upstream_cost", "net_revenue"]]
+            .sum()
+            .reset_index()
+        )
+        grouped["level"] = level
+        local.append(grouped)
+    local_frame = pd.concat(local, ignore_index=True)
+    pivot = local_frame.pivot_table(
+        index=["tsa", "tsa_name"], columns="level", values="net_revenue", fill_value=0.0
+    ).reset_index()
+    pivot.columns = ["tsa", "tsa_name", "net_50", "net_75"]
+    pivot["drop"] = pivot["net_50"] - pivot["net_75"]
+    pivot["drop_pct"] = np.where(
+        pivot["net_50"] != 0.0, pivot["drop"] / pivot["net_50"] * 100.0, np.nan
+    )
+    pivot.sort_values("drop", ascending=False).to_csv(
+        OUT / "wtp_local_profit_drop.csv", index=False
+    )
+
+    payload = {
+        "schema": "fresh.supply_chain.wtp_scenarios.v1",
+        "planning_aac_m3": PLANNING_AAC,
+        "target_50_m3": TARGET,
+        "calibrated_bid_share": round(bid_share, 6),
+        "bau_unconstrained": bau_summary,
+        "calibration": calibration,
+        "scenarios": scenarios,
+        "profit_drop": drop_rows,
+        "local_drop_top": pivot.sort_values("drop", ascending=False).head(10).to_dict("records"),
+        "caveat": (
+            "WTP is the mill's maximum fibre payment; bid_share is the flexible "
+            "realized share calibrated to 50% of planning AAC. Forced levels are "
+            "equality constraints and can only lower or hold profit."
+        ),
+    }
+    (OUT / "wtp_scenarios.json").write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2)[:6000])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

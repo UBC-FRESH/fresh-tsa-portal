@@ -153,6 +153,21 @@ pilot does not fully converge, but the target report shows the nonlinear penalti
 exercised (`report_targets.csv`) and the route cost
 report shows build, haul, and maintenance charges (`route_cost_report.csv`).
 
+## Mill-gate WTP and the 50–75% profit ladder
+
+The max-profit accounting now stops at the mill gate.  Per-mill maximum fibre
+WTP is derived from CLEWs processing lines and output prices:
+
+```text
+sawmill 116.56   plywood 165.62   OSB 176.16   pulp 112.20  CAD/m3
+```
+
+The realized fibre price is a calibrated share of WTP.  A bid share of
+0.718163 makes the unconstrained max-profit harvest 22.92M m3/yr (50.94% of the
+45M planning AAC).  Forcing harvest from 50% to 75% lowers industry net revenue
+from 304.4M to 212.9M CAD/yr, a **30.1%** drop.  The full method, ladder, and
+local TSA profit drops are in `docs/WTP_SCENARIOS.md`.
+
 ## Per-TSA batch
 
 `scripts/build_all_tsa_supply_chain.py` creates a bundle for every validated

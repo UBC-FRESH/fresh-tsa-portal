@@ -1,0 +1,15 @@
+{
+  "schema": "fresh.supply_chain.mill_wtp.v1",
+  "facilities": 152,
+  "wtp_by_class": {
+    "OSB": 176.155,
+    "PAP": 112.2,
+    "PLY": 165.621,
+    "SAW": 116.559
+  },
+  "capacity_m3_y": 62115060.6,
+  "sawmill_revenue_per_m3_log": 149.6,
+  "panel_revenue_per_m3_log": 207.0,
+  "pulp_revenue_per_m3_chip": 147.2,
+  "caveat": "Pulp conversion cost uses the CLEWs BC-mini technology value; the processing-line cost is treated as an all-in cost."
+}
