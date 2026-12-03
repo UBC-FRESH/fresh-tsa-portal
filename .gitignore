@@ -22,3 +22,8 @@ runtime/industrial/tsa27/ws4_opt/network_table.csv
 runtime/industrial/tsa27/ws4_opt/route_table.*.csv
 runtime/industrial/tsa27/ws4_opt/used_roads.csv
 runtime/industrial/tsa27/ws4_opt/telemetry.jsonl
+
+# TSA 23 c5 runtime route tables
+runtime/industrial/tsa23/ws4_sim/network_table.csv
+runtime/industrial/tsa23/ws4_sim/route_table.*.csv
+runtime/industrial/tsa23/ws4_sim/used_roads.csv

@@ -1,0 +1,11 @@
+{
+  "schema": "fresh.supply_chain.tsa23_c5.v1",
+  "network": "/srv/shared-data/gep/ws4/fresh-road/examples/tsa23_c5_network/route_fixture",
+  "segments": 465263,
+  "vertices": 72299,
+  "linkages": 102128,
+  "destinations": 3,
+  "first_period_blocks": 1240,
+  "pilot_blocks": 1240,
+  "note": "All first-period portal TSA 23 blocks are linked in the c5 network."
+}
