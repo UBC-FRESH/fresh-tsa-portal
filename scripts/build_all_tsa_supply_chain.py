@@ -85,11 +85,14 @@ def _first_period(instance: Path) -> pd.DataFrame:
     area = area.groupby("block_id")["area_ha"].sum()
     geometry["area_ha"] = geometry["block_id"].map(area).fillna(0.0)
     geometry = geometry[geometry["area_ha"] > 0.0].copy()
+    all_area = float(geometry["area_ha"].sum())
     if len(geometry) > MAX_BLOCKS:
         keep = np.linspace(0, len(geometry) - 1, MAX_BLOCKS).astype(int)
         geometry = geometry.iloc[keep].copy()
     profile = pd.read_csv(instance / "ws4/targets/base_case_profile.csv")
     total = float(profile["annual_m3"].iloc[:10].sum())
+    # The sampled blocks are a representative sample expanded to the TSA's
+    # first-period volume; the WS4 subset builder applies the same expansion.
     geometry["volume_m3"] = total * geometry["area_ha"] / geometry["area_ha"].sum() / 10.0
     return geometry.reset_index(drop=True)
 
@@ -443,6 +446,7 @@ def _solve_lp(
         mill = mills[mills["facility"] == facility].iloc[0]
         capacity = float(mill["log_infeed_m3_y"]) if mill["facility_class"] != "PAP" else float(mill["chip_infeed_bdmt_y"])
         b_ub.append(max(capacity, 1.0))
+    annual_supply = float(blocks["volume_m3"].sum())
     target = float(supply_row["aac_m3_per_year"]) * TARGET_FRACTION
     a_eq = None
     b_eq = None
