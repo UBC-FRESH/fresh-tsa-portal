@@ -11,7 +11,8 @@ TSA 27 two-sort assumptions.
 |---|---|
 | `scenario.yaml` | 50%-demand scenario with sawlog and pulp demand |
 | `scenario_min_cost.yaml` | Sawlog demand only; pulp optional |
-| `scenario_max_profit.yaml` | No product minimum; maximise net revenue |
+| `scenario_max_profit.yaml` | No product minimum; maximise net revenue at log-gate prices |
+| `scenario_max_profit_mill_margin.yaml` | Same, with CLEWs mill recovery and finished-product prices |
 | `targets_ws4.yaml` | 55 active nonlinear WS4 targets |
 | `ws4_route/route.yaml` | WS4 route config with six CLEWs mills |
 | `ws4_route/spurs.csv` | 40 potential block-access spur segments |
@@ -22,6 +23,7 @@ TSA 27 two-sort assumptions.
 | `facility_demand.csv` | Per-period mill demand allocation |
 | `route_costs.csv` | Block-to-mill DRA and spur costs |
 | `cost_assumptions.csv` | Harvest, road, and price assumptions |
+| `../../data/supply_chain/facilities/mill_economics.csv` | Net mill-gate values per facility |
 
 ## FHOPS runs
 

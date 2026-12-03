@@ -127,12 +127,16 @@ The FHOPS tactical-operational runs:
 | Run | Harvest m3 | Sawlog m3 | Pulp m3 | Total cost CAD | Revenue CAD | Net CAD |
 |---|---:|---:|---:|---:|---:|---:|
 | min cost | 189,630 | 184,532 | 5,098 | 13,184,744 | 15,532,077 | 2,347,333 |
-| max profit | 375,420 | 329,507 | 45,913 | 28,098,519 | 32,355,241 | 4,256,722 |
+| max profit, log gate | 375,420 | 329,507 | 45,913 | 28,098,519 | 32,355,241 | 4,256,722 |
+| max profit, mill margin | 411,220 | 357,504 | 53,716 | 31,875,346 | 44,030,593 | 12,155,247 |
 
 The min-cost run meets the 50% sawlog demand and leaves pulp optional.  The
-max-profit run harvests 84% of the 40-block supply because the modelled margin
-is positive across most of it.  Both are structural pilots, not calibrated
-operating plans.
+log-gate max-profit run harvests 84% of the 40-block supply.  The mill-margin
+variant uses the CLEWs recovery coefficients and finished-product prices:
+sawmill gross revenue CAD 149.60/m3 log, operating cost CAD 33.04/m3 log, net
+CAD 116.56/m3; plywood net CAD 165.62/m3; pulp net CAD 25/m3.  It harvests
+92.5% of the pilot supply and earns CAD 12.16M net.  All are structural pilots,
+not calibrated operating plans.
 
 The WS4 target file has 55 active targets with `shape: non_linear`, including:
 

@@ -1,0 +1,7 @@
+facility_id,facility_class,sawlog_net_value_per_m3,pulp_net_value_per_m3,sawmill_gross_revenue_per_m3_log,sawmill_operating_cost_per_m3_log,source
+mill_BC-SAW-1700,SAW,116.559,25.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs
+mill_BC-SAW-281,SAW,116.559,25.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs
+mill_BC-SAW-1704,SAW,116.559,25.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs
+mill_BC-SAW-730,SAW,116.559,25.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs
+mill_BC-SAW-704,SAW,116.559,25.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs
+mill_BC-PLY-44,PLY,165.621,0.0,149.6,33.041,CLEWs BC-mini technology flows and market prices; TSA 27 facility specs

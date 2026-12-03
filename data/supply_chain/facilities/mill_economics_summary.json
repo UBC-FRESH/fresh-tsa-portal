@@ -1,0 +1,10 @@
+{
+  "schema": "fresh.supply_chain.mill_economics.v1",
+  "facilities": 6,
+  "sawmill_gross_revenue_per_m3_log": 149.6,
+  "sawmill_operating_cost_per_m3_log": 33.041,
+  "sawmill_net_value_per_m3_log": 116.559,
+  "plywood_net_value_per_m3_log": 165.621,
+  "pulp_net_value_per_m3": 25.0,
+  "note": "Net values are planning estimates, not mill-contract prices."
+}

@@ -1,0 +1,2914 @@
+{
+  "objective": 12155247.051659629,
+  "objective_components": {
+    "harvest_fixed_cost": 345230.0,
+    "harvest_variable_cost": 27603240.12982971,
+    "transport_cost": 3130516.0698583424,
+    "purchase_cost": 0.0,
+    "road_cost": 796360.2148,
+    "silviculture_cost": 0.0,
+    "fleet_investment_cost": 0.0,
+    "total_cost": 31875346.41448805,
+    "product_value": 44030593.466147676,
+    "terminal_inventory_value": 0.0,
+    "net_objective": 12155247.051659625
+  },
+  "harvest_decisions": [
+    {
+      "option_id": "B244__ground_fb_skid__2027-2028",
+      "block_id": "B244",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 17.797338,
+      "total_volume_m3": 8491.446649840283,
+      "fixed_cost": 9500.0,
+      "variable_cost": 577418.3721891392,
+      "discounted_cost": 586918.3721891392
+    },
+    {
+      "option_id": "B398__ground_fb_skid__2027-2028",
+      "block_id": "B398",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 32.001869,
+      "total_volume_m3": 20876.44801183023,
+      "fixed_cost": 9500.0,
+      "variable_cost": 1419598.4648044556,
+      "discounted_cost": 1429098.4648044556
+    },
+    {
+      "option_id": "B747__ground_fb_skid__2027-2028",
+      "block_id": "B747",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 18.135236999999996,
+      "total_volume_m3": 12510.83914012848,
+      "fixed_cost": 9500.0,
+      "variable_cost": 850737.0615287367,
+      "discounted_cost": 860237.0615287367
+    },
+    {
+      "option_id": "B1060__ground_fb_skid__2027-2028",
+      "block_id": "B1060",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 13.815498,
+      "total_volume_m3": 8850.87288964125,
+      "fixed_cost": 9500.0,
+      "variable_cost": 601859.3564956051,
+      "discounted_cost": 611359.3564956051
+    },
+    {
+      "option_id": "B1243__ground_fb_skid__2027-2028",
+      "block_id": "B1243",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 21.514697999999996,
+      "total_volume_m3": 10012.924356205895,
+      "fixed_cost": 9500.0,
+      "variable_cost": 680878.8562220008,
+      "discounted_cost": 690378.8562220008
+    },
+    {
+      "option_id": "B1585__ground_fb_skid__2027-2028",
+      "block_id": "B1585",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 16.968239,
+      "total_volume_m3": 8095.867832045403,
+      "fixed_cost": 9500.0,
+      "variable_cost": 550519.0125790874,
+      "discounted_cost": 560019.0125790874
+    },
+    {
+      "option_id": "B1756__ground_fb_skid__2027-2028",
+      "block_id": "B1756",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 12.265315,
+      "total_volume_m3": 7423.344741619158,
+      "fixed_cost": 9500.0,
+      "variable_cost": 504787.4424301028,
+      "discounted_cost": 514287.4424301028
+    },
+    {
+      "option_id": "B2129__ground_fb_skid__2027-2028",
+      "block_id": "B2129",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 14.369292999999999,
+      "total_volume_m3": 10062.211587282884,
+      "fixed_cost": 9500.0,
+      "variable_cost": 684230.3879352361,
+      "discounted_cost": 693730.3879352361
+    },
+    {
+      "option_id": "B2309__ground_fb_skid__2027-2028",
+      "block_id": "B2309",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 30.07825,
+      "total_volume_m3": 11016.79560850475,
+      "fixed_cost": 9500.0,
+      "variable_cost": 749142.101378323,
+      "discounted_cost": 758642.101378323
+    },
+    {
+      "option_id": "B2376__ground_fb_skid__2027-2028",
+      "block_id": "B2376",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 40.54717800000001,
+      "total_volume_m3": 18065.568093703205,
+      "fixed_cost": 9500.0,
+      "variable_cost": 1228458.6303718179,
+      "discounted_cost": 1237958.6303718179
+    },
+    {
+      "option_id": "B2748__ground_fb_skid__2027-2028",
+      "block_id": "B2748",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 33.84268800000001,
+      "total_volume_m3": 19986.385249171974,
+      "fixed_cost": 9500.0,
+      "variable_cost": 1359074.1969436943,
+      "discounted_cost": 1368574.1969436943
+    },
+    {
+      "option_id": "B3015__ground_fb_skid__2027-2028",
+      "block_id": "B3015",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 15.979590999999997,
+      "total_volume_m3": 8758.256939475561,
+      "fixed_cost": 9500.0,
+      "variable_cost": 595561.4718843382,
+      "discounted_cost": 605061.4718843382
+    },
+    {
+      "option_id": "B3255__ground_fb_skid__2027-2028",
+      "block_id": "B3255",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 24.289986,
+      "total_volume_m3": 9067.53861049995,
+      "fixed_cost": 9500.0,
+      "variable_cost": 616592.6255139967,
+      "discounted_cost": 626092.6255139967
+    },
+    {
+      "option_id": "B3540__ground_fb_skid__2027-2028",
+      "block_id": "B3540",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 30.605543,
+      "total_volume_m3": 14247.357590548627,
+      "fixed_cost": 9500.0,
+      "variable_cost": 968820.3161573067,
+      "discounted_cost": 978320.3161573067
+    },
+    {
+      "option_id": "B3931__ground_fb_skid__2027-2028",
+      "block_id": "B3931",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 14.246571999999997,
+      "total_volume_m3": 9588.54837832371,
+      "fixed_cost": 9500.0,
+      "variable_cost": 652021.2897260123,
+      "discounted_cost": 661521.2897260123
+    },
+    {
+      "option_id": "B4218__ground_fb_skid__2027-2028",
+      "block_id": "B4218",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 27.651046000000004,
+      "total_volume_m3": 12417.228986377348,
+      "fixed_cost": 9500.0,
+      "variable_cost": 844371.5710736597,
+      "discounted_cost": 853871.5710736597
+    },
+    {
+      "option_id": "B4258__ground_fb_skid__2027-2028",
+      "block_id": "B4258",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 48.313779999999944,
+      "total_volume_m3": 20225.220100895498,
+      "fixed_cost": 9500.0,
+      "variable_cost": 1375314.9668608939,
+      "discounted_cost": 1384814.9668608939
+    },
+    {
+      "option_id": "B4376__ground_fb_skid__2027-2028",
+      "block_id": "B4376",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 18.830048,
+      "total_volume_m3": 9268.374155092353,
+      "fixed_cost": 9500.0,
+      "variable_cost": 630249.44254628,
+      "discounted_cost": 639749.44254628
+    },
+    {
+      "option_id": "B4511__ground_fb_skid__2027-2028",
+      "block_id": "B4511",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 14.653876999999985,
+      "total_volume_m3": 8710.946304389046,
+      "fixed_cost": 9500.0,
+      "variable_cost": 592344.3486984551,
+      "discounted_cost": 601844.3486984551
+    },
+    {
+      "option_id": "B4788__ground_fb_skid__2027-2028",
+      "block_id": "B4788",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 56.321235,
+      "total_volume_m3": 21993.06761864478,
+      "fixed_cost": 9500.0,
+      "variable_cost": 1495528.5980678452,
+      "discounted_cost": 1505028.5980678452
+    },
+    {
+      "option_id": "B5082__ground_fb_skid__2027-2028",
+      "block_id": "B5082",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 25.567232999999998,
+      "total_volume_m3": 12058.378951012532,
+      "fixed_cost": 9500.0,
+      "variable_cost": 819969.7686688522,
+      "discounted_cost": 829469.7686688522
+    },
+    {
+      "option_id": "B5805__ground_fb_skid__2027-2028",
+      "block_id": "B5805",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 14.527402,
+      "total_volume_m3": 7263.910296280615,
+      "fixed_cost": 9500.0,
+      "variable_cost": 493945.9001470818,
+      "discounted_cost": 503445.9001470818
+    },
+    {
+      "option_id": "B5984__ground_fb_skid__2027-2028",
+      "block_id": "B5984",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 15.063506,
+      "total_volume_m3": 7179.989149268158,
+      "fixed_cost": 9500.0,
+      "variable_cost": 488239.2621502348,
+      "discounted_cost": 497739.2621502348
+    },
+    {
+      "option_id": "B6122__ground_fb_skid__2027-2028",
+      "block_id": "B6122",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 16.731376,
+      "total_volume_m3": 8454.534484356673,
+      "fixed_cost": 9500.0,
+      "variable_cost": 574908.3449362537,
+      "discounted_cost": 584408.3449362537
+    },
+    {
+      "option_id": "B6326__ground_fb_skid__2027-2028",
+      "block_id": "B6326",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 30.879492,
+      "total_volume_m3": 8959.002969893592,
+      "fixed_cost": 9500.0,
+      "variable_cost": 609212.2019527643,
+      "discounted_cost": 618712.2019527643
+    },
+    {
+      "option_id": "B6549__ground_fb_skid__2027-2028",
+      "block_id": "B6549",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 19.001023,
+      "total_volume_m3": 8427.396557343061,
+      "fixed_cost": 9500.0,
+      "variable_cost": 573062.9658993282,
+      "discounted_cost": 582562.9658993282
+    },
+    {
+      "option_id": "B6720__ground_fb_skid__2027-2028",
+      "block_id": "B6720",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 30.106733000000002,
+      "total_volume_m3": 11715.98757831186,
+      "fixed_cost": 9500.0,
+      "variable_cost": 796687.1553252065,
+      "discounted_cost": 806187.1553252065
+    },
+    {
+      "option_id": "B6896__ground_fb_skid__2027-2028",
+      "block_id": "B6896",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 14.62144,
+      "total_volume_m3": 8121.03141731456,
+      "fixed_cost": 9500.0,
+      "variable_cost": 552230.13637739,
+      "discounted_cost": 561730.13637739
+    },
+    {
+      "option_id": "B7036__ground_fb_skid__2027-2028",
+      "block_id": "B7036",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 20.021363,
+      "total_volume_m3": 7093.226605656789,
+      "fixed_cost": 9500.0,
+      "variable_cost": 482339.40918466164,
+      "discounted_cost": 491839.40918466164
+    },
+    {
+      "option_id": "B7366__ground_fb_skid__2027-2028",
+      "block_id": "B7366",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 23.483642,
+      "total_volume_m3": 13149.390908059588,
+      "fixed_cost": 9500.0,
+      "variable_cost": 894158.5817480519,
+      "discounted_cost": 903658.5817480519
+    },
+    {
+      "option_id": "B7604__ground_fb_skid__2027-2028",
+      "block_id": "B7604",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 19.389490000000002,
+      "total_volume_m3": 10301.765481235241,
+      "fixed_cost": 9500.0,
+      "variable_cost": 700520.0527239963,
+      "discounted_cost": 710020.0527239963
+    },
+    {
+      "option_id": "B7725__ground_fb_skid__2027-2028",
+      "block_id": "B7725",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 20.287605,
+      "total_volume_m3": 7528.3171192869895,
+      "fixed_cost": 9500.0,
+      "variable_cost": 511925.5641115153,
+      "discounted_cost": 521425.5641115153
+    },
+    {
+      "option_id": "B7891__ground_fb_skid__2027-2028",
+      "block_id": "B7891",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 23.882931999999997,
+      "total_volume_m3": 14026.091087113411,
+      "fixed_cost": 9500.0,
+      "variable_cost": 953774.193923712,
+      "discounted_cost": 963274.193923712
+    },
+    {
+      "option_id": "B8030__ground_fb_skid__2027-2028",
+      "block_id": "B8030",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "active": 1,
+      "harvested_area_ha": 27.667163,
+      "total_volume_m3": 13226.036884324849,
+      "fixed_cost": 9500.0,
+      "variable_cost": 899370.5081340898,
+      "discounted_cost": 908870.5081340898
+    },
+    {
+      "option_id": "B914__ground_fb_skid__2035-2036",
+      "block_id": "B914",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "active": 1,
+      "harvested_area_ha": 15.375638999999996,
+      "total_volume_m3": 7310.990787031925,
+      "fixed_cost": 7410.0,
+      "variable_cost": 387774.9513441733,
+      "discounted_cost": 395184.9513441733
+    },
+    {
+      "option_id": "B1986__ground_fb_skid__2035-2036",
+      "block_id": "B1986",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "active": 1,
+      "harvested_area_ha": 12.334439000000001,
+      "total_volume_m3": 7184.516047752291,
+      "fixed_cost": 7410.0,
+      "variable_cost": 381066.73117278155,
+      "discounted_cost": 388476.73117278155
+    },
+    {
+      "option_id": "B7424__ground_fb_skid__2035-2036",
+      "block_id": "B7424",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "active": 1,
+      "harvested_area_ha": 19.975307999999973,
+      "total_volume_m3": 9550.26185185956,
+      "fixed_cost": 7410.0,
+      "variable_cost": 506545.888622631,
+      "discounted_cost": 513955.888622631
+    }
+  ],
+  "production": [
+    {
+      "option_id": "B244__ground_fb_skid__2027-2028",
+      "block_id": "B244",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8491.446649840283
+    },
+    {
+      "option_id": "B398__ground_fb_skid__2027-2028",
+      "block_id": "B398",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 20876.44801183023
+    },
+    {
+      "option_id": "B747__ground_fb_skid__2027-2028",
+      "block_id": "B747",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 9289.472802578735
+    },
+    {
+      "option_id": "B747__ground_fb_skid__2027-2028",
+      "block_id": "B747",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 3221.3663375497467
+    },
+    {
+      "option_id": "B1060__ground_fb_skid__2027-2028",
+      "block_id": "B1060",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8850.87288964125
+    },
+    {
+      "option_id": "B1243__ground_fb_skid__2027-2028",
+      "block_id": "B1243",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8410.82606582938
+    },
+    {
+      "option_id": "B1243__ground_fb_skid__2027-2028",
+      "block_id": "B1243",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1602.0982903765134
+    },
+    {
+      "option_id": "B1585__ground_fb_skid__2027-2028",
+      "block_id": "B1585",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8095.867832045402
+    },
+    {
+      "option_id": "B1756__ground_fb_skid__2027-2028",
+      "block_id": "B1756",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 5512.538382590599
+    },
+    {
+      "option_id": "B1756__ground_fb_skid__2027-2028",
+      "block_id": "B1756",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1910.8063590285599
+    },
+    {
+      "option_id": "B2129__ground_fb_skid__2027-2028",
+      "block_id": "B2129",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7471.538185644436
+    },
+    {
+      "option_id": "B2129__ground_fb_skid__2027-2028",
+      "block_id": "B2129",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2590.673401638448
+    },
+    {
+      "option_id": "B2309__ground_fb_skid__2027-2028",
+      "block_id": "B2309",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 11016.79560850475
+    },
+    {
+      "option_id": "B2376__ground_fb_skid__2027-2028",
+      "block_id": "B2376",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 13549.176070277403
+    },
+    {
+      "option_id": "B2376__ground_fb_skid__2027-2028",
+      "block_id": "B2376",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 4516.392023425801
+    },
+    {
+      "option_id": "B2748__ground_fb_skid__2027-2028",
+      "block_id": "B2748",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 14841.788931323907
+    },
+    {
+      "option_id": "B2748__ground_fb_skid__2027-2028",
+      "block_id": "B2748",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 5144.596317848064
+    },
+    {
+      "option_id": "B3015__ground_fb_skid__2027-2028",
+      "block_id": "B3015",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8758.256939475561
+    },
+    {
+      "option_id": "B3255__ground_fb_skid__2027-2028",
+      "block_id": "B3255",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 6734.072015348244
+    },
+    {
+      "option_id": "B3255__ground_fb_skid__2027-2028",
+      "block_id": "B3255",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2333.466595151706
+    },
+    {
+      "option_id": "B3540__ground_fb_skid__2027-2028",
+      "block_id": "B3540",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 10581.009384018285
+    },
+    {
+      "option_id": "B3540__ground_fb_skid__2027-2028",
+      "block_id": "B3540",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 3666.348206530343
+    },
+    {
+      "option_id": "B3931__ground_fb_skid__2027-2028",
+      "block_id": "B3931",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7119.887081345382
+    },
+    {
+      "option_id": "B3931__ground_fb_skid__2027-2028",
+      "block_id": "B3931",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2468.6612969783273
+    },
+    {
+      "option_id": "B4218__ground_fb_skid__2027-2028",
+      "block_id": "B4218",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 12417.228986377348
+    },
+    {
+      "option_id": "B4258__ground_fb_skid__2027-2028",
+      "block_id": "B4258",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 16989.60465613092
+    },
+    {
+      "option_id": "B4258__ground_fb_skid__2027-2028",
+      "block_id": "B4258",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 3235.6154447645763
+    },
+    {
+      "option_id": "B4376__ground_fb_skid__2027-2028",
+      "block_id": "B4376",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 9268.374155092353
+    },
+    {
+      "option_id": "B4511__ground_fb_skid__2027-2028",
+      "block_id": "B4511",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7317.0704473433
+    },
+    {
+      "option_id": "B4511__ground_fb_skid__2027-2028",
+      "block_id": "B4511",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1393.8758570457474
+    },
+    {
+      "option_id": "B4788__ground_fb_skid__2027-2028",
+      "block_id": "B4788",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 21993.06761864478
+    },
+    {
+      "option_id": "B5082__ground_fb_skid__2027-2028",
+      "block_id": "B5082",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 10129.413649921724
+    },
+    {
+      "option_id": "B5082__ground_fb_skid__2027-2028",
+      "block_id": "B5082",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1928.965301090808
+    },
+    {
+      "option_id": "B5805__ground_fb_skid__2027-2028",
+      "block_id": "B5805",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 5394.6961241958825
+    },
+    {
+      "option_id": "B5805__ground_fb_skid__2027-2028",
+      "block_id": "B5805",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1869.2141720847321
+    },
+    {
+      "option_id": "B5984__ground_fb_skid__2027-2028",
+      "block_id": "B5984",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 5384.991858185242
+    },
+    {
+      "option_id": "B5984__ground_fb_skid__2027-2028",
+      "block_id": "B5984",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1794.9972910829158
+    },
+    {
+      "option_id": "B6122__ground_fb_skid__2027-2028",
+      "block_id": "B6122",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7102.43096446272
+    },
+    {
+      "option_id": "B6122__ground_fb_skid__2027-2028",
+      "block_id": "B6122",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1352.103519893952
+    },
+    {
+      "option_id": "B6326__ground_fb_skid__2027-2028",
+      "block_id": "B6326",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 6450.109925573076
+    },
+    {
+      "option_id": "B6326__ground_fb_skid__2027-2028",
+      "block_id": "B6326",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2508.893044320516
+    },
+    {
+      "option_id": "B6549__ground_fb_skid__2027-2028",
+      "block_id": "B6549",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7079.294458595855
+    },
+    {
+      "option_id": "B6549__ground_fb_skid__2027-2028",
+      "block_id": "B6549",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1348.102098747206
+    },
+    {
+      "option_id": "B6720__ground_fb_skid__2027-2028",
+      "block_id": "B6720",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8700.874348076151
+    },
+    {
+      "option_id": "B6720__ground_fb_skid__2027-2028",
+      "block_id": "B6720",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 3015.113230235709
+    },
+    {
+      "option_id": "B6896__ground_fb_skid__2027-2028",
+      "block_id": "B6896",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 8121.03141731456
+    },
+    {
+      "option_id": "B7036__ground_fb_skid__2027-2028",
+      "block_id": "B7036",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 5958.347497990322
+    },
+    {
+      "option_id": "B7036__ground_fb_skid__2027-2028",
+      "block_id": "B7036",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 1134.879107666467
+    },
+    {
+      "option_id": "B7366__ground_fb_skid__2027-2028",
+      "block_id": "B7366",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 13149.390908059588
+    },
+    {
+      "option_id": "B7604__ground_fb_skid__2027-2028",
+      "block_id": "B7604",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 10301.765481235241
+    },
+    {
+      "option_id": "B7725__ground_fb_skid__2027-2028",
+      "block_id": "B7725",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 7528.3171192869895
+    },
+    {
+      "option_id": "B7891__ground_fb_skid__2027-2028",
+      "block_id": "B7891",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 11781.481069050551
+    },
+    {
+      "option_id": "B7891__ground_fb_skid__2027-2028",
+      "block_id": "B7891",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2244.61001806286
+    },
+    {
+      "option_id": "B8030__ground_fb_skid__2027-2028",
+      "block_id": "B8030",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "sawlog",
+      "volume_m3": 11109.858200603569
+    },
+    {
+      "option_id": "B8030__ground_fb_skid__2027-2028",
+      "block_id": "B8030",
+      "system_id": "ground_fb_skid",
+      "period_id": "2027-2028",
+      "product_id": "pulp",
+      "volume_m3": 2116.178683721282
+    },
+    {
+      "option_id": "B914__ground_fb_skid__2035-2036",
+      "block_id": "B914",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "product_id": "sawlog",
+      "volume_m3": 6141.222058447802
+    },
+    {
+      "option_id": "B914__ground_fb_skid__2035-2036",
+      "block_id": "B914",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "product_id": "pulp",
+      "volume_m3": 1169.7687285841228
+    },
+    {
+      "option_id": "B1986__ground_fb_skid__2035-2036",
+      "block_id": "B1986",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "product_id": "sawlog",
+      "volume_m3": 6035.031107551537
+    },
+    {
+      "option_id": "B1986__ground_fb_skid__2035-2036",
+      "block_id": "B1986",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "product_id": "pulp",
+      "volume_m3": 1149.484940200753
+    },
+    {
+      "option_id": "B7424__ground_fb_skid__2035-2036",
+      "block_id": "B7424",
+      "system_id": "ground_fb_skid",
+      "period_id": "2035-2036",
+      "product_id": "sawlog",
+      "volume_m3": 9550.26185185956
+    }
+  ],
+  "flows": [
+    {
+      "arc_id": "B244__mill_BC-SAW-1704__sawlog__2027-2028",
+      "origin_id": "B244",
+      "destination_id": "mill_BC-SAW-1704",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8491.446649840283,
+      "transport_cost": 3160.516443070553
+    },
+    {
+      "arc_id": "B398__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B398",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 20876.44801183023,
+      "transport_cost": 38074.46588397598
+    },
+    {
+      "arc_id": "B747__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B747",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 3221.3663375497467,
+      "transport_cost": 15159.427847875353
+    },
+    {
+      "arc_id": "B747__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B747",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 9289.472802578737,
+      "transport_cost": 43715.33006165527
+    },
+    {
+      "arc_id": "B1060__mill_BC-SAW-1704__sawlog__2027-2028",
+      "origin_id": "B1060",
+      "destination_id": "mill_BC-SAW-1704",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8850.87288964125,
+      "transport_cost": 53291.10566852997
+    },
+    {
+      "arc_id": "B1243__mill_BC-SAW-704__pulp__2027-2028",
+      "origin_id": "B1243",
+      "destination_id": "mill_BC-SAW-704",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1602.0982903765137,
+      "transport_cost": 20308.197928812686
+    },
+    {
+      "arc_id": "B1243__mill_BC-PLY-44__sawlog__2027-2028",
+      "origin_id": "B1243",
+      "destination_id": "mill_BC-PLY-44",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8410.826065829382,
+      "transport_cost": 123321.21394240357
+    },
+    {
+      "arc_id": "B1585__mill_BC-SAW-1704__sawlog__2027-2028",
+      "origin_id": "B1585",
+      "destination_id": "mill_BC-SAW-1704",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8095.867832045402,
+      "transport_cost": 53389.819591989806
+    },
+    {
+      "arc_id": "B1756__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B1756",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1910.8063590285599,
+      "transport_cost": 7344.948563469881
+    },
+    {
+      "arc_id": "B1756__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B1756",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 5512.538382590599,
+      "transport_cost": 21189.646288840006
+    },
+    {
+      "arc_id": "B2129__mill_BC-SAW-1700__pulp__2027-2028",
+      "origin_id": "B2129",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 2590.673401638448,
+      "transport_cost": 2852.0723478637674
+    },
+    {
+      "arc_id": "B2129__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B2129",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 7471.538185644436,
+      "transport_cost": 13981.489406796434
+    },
+    {
+      "arc_id": "B2309__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B2309",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 11016.79560850475,
+      "transport_cost": 17572.890675125927
+    },
+    {
+      "arc_id": "B2376__mill_BC-SAW-730__pulp__2027-2028",
+      "origin_id": "B2376",
+      "destination_id": "mill_BC-SAW-730",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 4516.392023425801,
+      "transport_cost": 20424.028008336158
+    },
+    {
+      "arc_id": "B2376__mill_BC-SAW-730__sawlog__2027-2028",
+      "origin_id": "B2376",
+      "destination_id": "mill_BC-SAW-730",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 9032.338,
+      "transport_cost": 40846.0389036
+    },
+    {
+      "arc_id": "B2376__mill_BC-SAW-1704__sawlog__2027-2028",
+      "origin_id": "B2376",
+      "destination_id": "mill_BC-SAW-1704",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 4516.838070277401,
+      "transport_cost": 26270.38190054039
+    },
+    {
+      "arc_id": "B2748__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B2748",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 5144.596317848064,
+      "transport_cost": 16673.12220651379
+    },
+    {
+      "arc_id": "B2748__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B2748",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 14841.788931323907,
+      "transport_cost": 48100.75374752765
+    },
+    {
+      "arc_id": "B3015__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B3015",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8758.256939475561,
+      "transport_cost": 100740.09879492974
+    },
+    {
+      "arc_id": "B3255__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B3255",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 2333.466595151706,
+      "transport_cost": 26864.26752334353
+    },
+    {
+      "arc_id": "B3255__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B3255",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 6734.072015348244,
+      "transport_cost": 77526.67748389821
+    },
+    {
+      "arc_id": "B3540__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B3540",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 3666.348206530343,
+      "transport_cost": 15455.124229808007
+    },
+    {
+      "arc_id": "B3540__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B3540",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 10581.009384018284,
+      "transport_cost": 44603.18695739067
+    },
+    {
+      "arc_id": "B3931__mill_BC-SAW-704__pulp__2027-2028",
+      "origin_id": "B3931",
+      "destination_id": "mill_BC-SAW-704",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 2468.6612969783278,
+      "transport_cost": 27589.758655029793
+    },
+    {
+      "arc_id": "B3931__mill_BC-PLY-44__sawlog__2027-2028",
+      "origin_id": "B3931",
+      "destination_id": "mill_BC-PLY-44",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 7119.887081345382,
+      "transport_cost": 93712.66575337606
+    },
+    {
+      "arc_id": "B4218__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B4218",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 12417.228986377348,
+      "transport_cost": 147260.88544104353
+    },
+    {
+      "arc_id": "B4258__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B4258",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 3235.615444764577,
+      "transport_cost": 26126.624031840533
+    },
+    {
+      "arc_id": "B4258__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B4258",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 16989.604656130938,
+      "transport_cost": 137185.96071686049
+    },
+    {
+      "arc_id": "B4376__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B4376",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 9268.374155092353,
+      "transport_cost": 112329.9142474728
+    },
+    {
+      "arc_id": "B4511__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B4511",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1393.8758570457474,
+      "transport_cost": 17688.563401081945
+    },
+    {
+      "arc_id": "B4511__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B4511",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 7317.0704473433,
+      "transport_cost": 92855.08739087595
+    },
+    {
+      "arc_id": "B4788__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B4788",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 21993.06761864478,
+      "transport_cost": 317256.5983192366
+    },
+    {
+      "arc_id": "B5082__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B5082",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1928.9653010908082,
+      "transport_cost": 19975.400175445862
+    },
+    {
+      "arc_id": "B5082__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B5082",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 10129.413649921724,
+      "transport_cost": 104895.1430517644
+    },
+    {
+      "arc_id": "B5805__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B5805",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1869.2141720847321,
+      "transport_cost": 1448.0802191140422
+    },
+    {
+      "arc_id": "B5805__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B5805",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 5394.696124195883,
+      "transport_cost": 4179.271087414551
+    },
+    {
+      "arc_id": "B5984__mill_BC-SAW-1700__pulp__2027-2028",
+      "origin_id": "B5984",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1794.9972910829158,
+      "transport_cost": 389.33491243588446
+    },
+    {
+      "arc_id": "B5984__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B5984",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 5384.991858185242,
+      "transport_cost": 4759.255804264117
+    },
+    {
+      "arc_id": "B6122__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B6122",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1352.103519893952,
+      "transport_cost": 3968.6942515927276
+    },
+    {
+      "arc_id": "B6122__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B6122",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 7102.43096446272,
+      "transport_cost": 20847.055366890978
+    },
+    {
+      "arc_id": "B6326__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B6326",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 2508.893044320516,
+      "transport_cost": 4275.1537475221585
+    },
+    {
+      "arc_id": "B6326__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B6326",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 6450.109925573076,
+      "transport_cost": 10990.987313176522
+    },
+    {
+      "arc_id": "B6549__mill_BC-SAW-1700__pulp__2027-2028",
+      "origin_id": "B6549",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1348.102098747206,
+      "transport_cost": 5888.105536698172
+    },
+    {
+      "arc_id": "B6549__mill_BC-SAW-1700__sawlog__2027-2028",
+      "origin_id": "B6549",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 6586.996000000002,
+      "transport_cost": 28770.02242920001
+    },
+    {
+      "arc_id": "B6549__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B6549",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 492.29845859585294,
+      "transport_cost": 2529.527939957212
+    },
+    {
+      "arc_id": "B6720__mill_BC-SAW-704__pulp__2027-2028",
+      "origin_id": "B6720",
+      "destination_id": "mill_BC-SAW-704",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 3015.1132302357087,
+      "transport_cost": 42535.106872904216
+    },
+    {
+      "arc_id": "B6720__mill_BC-PLY-44__sawlog__2027-2028",
+      "origin_id": "B6720",
+      "destination_id": "mill_BC-PLY-44",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8700.874348076151,
+      "transport_cost": 140026.65123332874
+    },
+    {
+      "arc_id": "B6896__mill_BC-PLY-44__sawlog__2027-2028",
+      "origin_id": "B6896",
+      "destination_id": "mill_BC-PLY-44",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 8121.03141731456,
+      "transport_cost": 139896.94771036928
+    },
+    {
+      "arc_id": "B7036__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B7036",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1134.879107666467,
+      "transport_cost": 6698.737420912088
+    },
+    {
+      "arc_id": "B7036__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B7036",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 5958.347497990322,
+      "transport_cost": 35169.74194163767
+    },
+    {
+      "arc_id": "B7366__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B7366",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 13149.390908059588,
+      "transport_cost": 93680.20564628892
+    },
+    {
+      "arc_id": "B7604__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B7604",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 10301.765481235241,
+      "transport_cost": 82228.6920712197
+    },
+    {
+      "arc_id": "B7725__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B7725",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 7528.3171192869895,
+      "transport_cost": 85613.5279439555
+    },
+    {
+      "arc_id": "B7891__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B7891",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 2244.61001806286,
+      "transport_cost": 28703.84844998605
+    },
+    {
+      "arc_id": "B7891__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B7891",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 11781.481069050551,
+      "transport_cost": 150660.40176291156
+    },
+    {
+      "arc_id": "B8030__mill_BC-SAW-1700__pulp__2027-2028",
+      "origin_id": "B8030",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 853.2232085314315,
+      "transport_cost": 7818.340226736066
+    },
+    {
+      "arc_id": "B8030__mill_BC-SAW-281__pulp__2027-2028",
+      "origin_id": "B8030",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 1262.9554751898504,
+      "transport_cost": 11788.047518779507
+    },
+    {
+      "arc_id": "B8030__mill_BC-SAW-281__sawlog__2027-2028",
+      "origin_id": "B8030",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "mode": "truck",
+      "volume_m3": 11109.858200603567,
+      "transport_cost": 103696.08348697351
+    },
+    {
+      "arc_id": "B914__mill_BC-SAW-1700__pulp__2035-2036",
+      "origin_id": "B914",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 1169.768728584123,
+      "transport_cost": 8116.063657750333
+    },
+    {
+      "arc_id": "B914__mill_BC-SAW-281__sawlog__2035-2036",
+      "origin_id": "B914",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 6141.222058447803,
+      "transport_cost": 43424.65486994912
+    },
+    {
+      "arc_id": "B1986__mill_BC-SAW-1700__pulp__2035-2036",
+      "origin_id": "B1986",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 1149.484940200753,
+      "transport_cost": 10821.223639411324
+    },
+    {
+      "arc_id": "B1986__mill_BC-SAW-281__sawlog__2035-2036",
+      "origin_id": "B1986",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 6035.0311075515365,
+      "transport_cost": 57615.76606031047
+    },
+    {
+      "arc_id": "B7424__mill_BC-SAW-1700__sawlog__2035-2036",
+      "origin_id": "B7424",
+      "destination_id": "mill_BC-SAW-1700",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 6586.996,
+      "transport_cost": 45411.975605256
+    },
+    {
+      "arc_id": "B7424__mill_BC-SAW-281__sawlog__2035-2036",
+      "origin_id": "B7424",
+      "destination_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "mode": "truck",
+      "volume_m3": 2963.265851859561,
+      "transport_cost": 20823.159541070618
+    }
+  ],
+  "purchases": [],
+  "inventory": [],
+  "consumption": [
+    {
+      "facility_id": "mill_BC-PLY-44",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "consumption_m3": 32352.618912565475
+    },
+    {
+      "facility_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "consumption_m3": 6586.996
+    },
+    {
+      "facility_id": "mill_BC-SAW-1700",
+      "product_id": "pulp",
+      "period_id": "2035-2036",
+      "consumption_m3": 2319.253668784876
+    },
+    {
+      "facility_id": "mill_BC-SAW-1700",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "consumption_m3": 6586.996
+    },
+    {
+      "facility_id": "mill_BC-SAW-1700",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "consumption_m3": 6586.996
+    },
+    {
+      "facility_id": "mill_BC-SAW-1704",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "consumption_m3": 29955.025441804326
+    },
+    {
+      "facility_id": "mill_BC-SAW-281",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "consumption_m3": 33207.69575622793
+    },
+    {
+      "facility_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "consumption_m3": 257850.3673820643
+    },
+    {
+      "facility_id": "mill_BC-SAW-281",
+      "product_id": "sawlog",
+      "period_id": "2035-2036",
+      "consumption_m3": 15139.5190178589
+    },
+    {
+      "facility_id": "mill_BC-SAW-704",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "consumption_m3": 7085.872817590551
+    },
+    {
+      "facility_id": "mill_BC-SAW-730",
+      "product_id": "pulp",
+      "period_id": "2027-2028",
+      "consumption_m3": 4516.392023425801
+    },
+    {
+      "facility_id": "mill_BC-SAW-730",
+      "product_id": "sawlog",
+      "period_id": "2027-2028",
+      "consumption_m3": 9032.338
+    }
+  ],
+  "roads": [
+    {
+      "road_id": "spur_B244",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 454.34
+    },
+    {
+      "road_id": "spur_B244",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 122.0214
+    },
+    {
+      "road_id": "spur_B244",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 114.2328
+    },
+    {
+      "road_id": "spur_B244",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 107.7423
+    },
+    {
+      "road_id": "spur_B244",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 101.2518
+    },
+    {
+      "road_id": "spur_B398",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 33020.72
+    },
+    {
+      "road_id": "spur_B398",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 8868.4206
+    },
+    {
+      "road_id": "spur_B398",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 8302.3512
+    },
+    {
+      "road_id": "spur_B398",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 7830.6267
+    },
+    {
+      "road_id": "spur_B398",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 7358.9022
+    },
+    {
+      "road_id": "spur_B747",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1611.37
+    },
+    {
+      "road_id": "spur_B747",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 432.7666
+    },
+    {
+      "road_id": "spur_B747",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 405.1432
+    },
+    {
+      "road_id": "spur_B747",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 382.1237
+    },
+    {
+      "road_id": "spur_B747",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 359.1042
+    },
+    {
+      "road_id": "spur_B914",
+      "period_id": "2035-2036",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 68484.6708
+    },
+    {
+      "road_id": "spur_B1060",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 77.56
+    },
+    {
+      "road_id": "spur_B1060",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 20.830399999999997
+    },
+    {
+      "road_id": "spur_B1060",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 19.5008
+    },
+    {
+      "road_id": "spur_B1060",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 18.392799999999998
+    },
+    {
+      "road_id": "spur_B1060",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 17.2848
+    },
+    {
+      "road_id": "spur_B1243",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 80.85
+    },
+    {
+      "road_id": "spur_B1243",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 21.714
+    },
+    {
+      "road_id": "spur_B1243",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 20.328000000000003
+    },
+    {
+      "road_id": "spur_B1243",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 19.173000000000002
+    },
+    {
+      "road_id": "spur_B1243",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 18.018
+    },
+    {
+      "road_id": "spur_B1585",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 6550.54
+    },
+    {
+      "road_id": "spur_B1585",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1759.2851999999998
+    },
+    {
+      "road_id": "spur_B1585",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1646.9904
+    },
+    {
+      "road_id": "spur_B1585",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1553.4114
+    },
+    {
+      "road_id": "spur_B1585",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1459.8324
+    },
+    {
+      "road_id": "spur_B1756",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 865.7
+    },
+    {
+      "road_id": "spur_B1756",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 232.4996
+    },
+    {
+      "road_id": "spur_B1756",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 217.6592
+    },
+    {
+      "road_id": "spur_B1756",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 205.29219999999998
+    },
+    {
+      "road_id": "spur_B1756",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 192.92520000000002
+    },
+    {
+      "road_id": "spur_B1986",
+      "period_id": "2035-2036",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 48060.261600000005
+    },
+    {
+      "road_id": "spur_B2129",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1845.96
+    },
+    {
+      "road_id": "spur_B2129",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 495.7747999999999
+    },
+    {
+      "road_id": "spur_B2129",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 464.1296
+    },
+    {
+      "road_id": "spur_B2129",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 437.75859999999994
+    },
+    {
+      "road_id": "spur_B2129",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 411.38759999999996
+    },
+    {
+      "road_id": "spur_B2309",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1326.0700000000002
+    },
+    {
+      "road_id": "spur_B2309",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 356.1472
+    },
+    {
+      "road_id": "spur_B2309",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 333.4144
+    },
+    {
+      "road_id": "spur_B2309",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 314.4704
+    },
+    {
+      "road_id": "spur_B2309",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 295.5264
+    },
+    {
+      "road_id": "spur_B2376",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 920.96
+    },
+    {
+      "road_id": "spur_B2376",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 247.3422
+    },
+    {
+      "road_id": "spur_B2376",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 231.5544
+    },
+    {
+      "road_id": "spur_B2376",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 218.3979
+    },
+    {
+      "road_id": "spur_B2376",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 205.2414
+    },
+    {
+      "road_id": "spur_B2748",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1022.06
+    },
+    {
+      "road_id": "spur_B2748",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 274.49879999999996
+    },
+    {
+      "road_id": "spur_B2748",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 256.9776
+    },
+    {
+      "road_id": "spur_B2748",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 242.37659999999997
+    },
+    {
+      "road_id": "spur_B2748",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 227.7756
+    },
+    {
+      "road_id": "spur_B3015",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 10823.880000000001
+    },
+    {
+      "road_id": "spur_B3015",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2906.9876
+    },
+    {
+      "road_id": "spur_B3015",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2721.4352
+    },
+    {
+      "road_id": "spur_B3015",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2566.8082
+    },
+    {
+      "road_id": "spur_B3015",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2412.1812
+    },
+    {
+      "road_id": "spur_B3255",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 242.64999999999998
+    },
+    {
+      "road_id": "spur_B3255",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 65.1702
+    },
+    {
+      "road_id": "spur_B3255",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 61.0104
+    },
+    {
+      "road_id": "spur_B3255",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 57.543899999999994
+    },
+    {
+      "road_id": "spur_B3255",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 54.0774
+    },
+    {
+      "road_id": "spur_B3540",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 11184.99
+    },
+    {
+      "road_id": "spur_B3540",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3003.9674
+    },
+    {
+      "road_id": "spur_B3540",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2812.2248
+    },
+    {
+      "road_id": "spur_B3540",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2652.4393
+    },
+    {
+      "road_id": "spur_B3540",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2492.6538
+    },
+    {
+      "road_id": "spur_B3931",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 39065.67
+    },
+    {
+      "road_id": "spur_B3931",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 10491.9228
+    },
+    {
+      "road_id": "spur_B3931",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9822.225600000002
+    },
+    {
+      "road_id": "spur_B3931",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9264.1446
+    },
+    {
+      "road_id": "spur_B3931",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 8706.063600000001
+    },
+    {
+      "road_id": "spur_B4218",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 21640.93
+    },
+    {
+      "road_id": "spur_B4218",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 5812.132799999999
+    },
+    {
+      "road_id": "spur_B4218",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 5441.1456
+    },
+    {
+      "road_id": "spur_B4218",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 5131.9896
+    },
+    {
+      "road_id": "spur_B4218",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 4822.8336
+    },
+    {
+      "road_id": "spur_B4258",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 63953.34
+    },
+    {
+      "road_id": "spur_B4258",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 17176.0372
+    },
+    {
+      "road_id": "spur_B4258",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 16079.6944
+    },
+    {
+      "road_id": "spur_B4258",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 15166.0754
+    },
+    {
+      "road_id": "spur_B4258",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 14252.456400000001
+    },
+    {
+      "road_id": "spur_B4376",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 324.89
+    },
+    {
+      "road_id": "spur_B4376",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 87.2602
+    },
+    {
+      "road_id": "spur_B4376",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 81.6904
+    },
+    {
+      "road_id": "spur_B4376",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 77.04889999999999
+    },
+    {
+      "road_id": "spur_B4376",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 72.4074
+    },
+    {
+      "road_id": "spur_B4511",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 27119.28
+    },
+    {
+      "road_id": "spur_B4511",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 7283.467799999999
+    },
+    {
+      "road_id": "spur_B4511",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 6818.5656
+    },
+    {
+      "road_id": "spur_B4511",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 6431.147099999999
+    },
+    {
+      "road_id": "spur_B4511",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 6043.7286
+    },
+    {
+      "road_id": "spur_B4788",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 37185.22
+    },
+    {
+      "road_id": "spur_B4788",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9986.889
+    },
+    {
+      "road_id": "spur_B4788",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9349.428
+    },
+    {
+      "road_id": "spur_B4788",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 8818.2105
+    },
+    {
+      "road_id": "spur_B4788",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 8286.993
+    },
+    {
+      "road_id": "spur_B5082",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 370.79
+    },
+    {
+      "road_id": "spur_B5082",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 99.58359999999999
+    },
+    {
+      "road_id": "spur_B5082",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 93.2272
+    },
+    {
+      "road_id": "spur_B5082",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 87.9302
+    },
+    {
+      "road_id": "spur_B5082",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 82.6332
+    },
+    {
+      "road_id": "spur_B5805",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 627.31
+    },
+    {
+      "road_id": "spur_B5805",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 168.47619999999998
+    },
+    {
+      "road_id": "spur_B5805",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 157.7224
+    },
+    {
+      "road_id": "spur_B5805",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 148.7609
+    },
+    {
+      "road_id": "spur_B5805",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 139.7994
+    },
+    {
+      "road_id": "spur_B5984",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 41.65
+    },
+    {
+      "road_id": "spur_B5984",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 11.186
+    },
+    {
+      "road_id": "spur_B5984",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 10.472
+    },
+    {
+      "road_id": "spur_B5984",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9.877
+    },
+    {
+      "road_id": "spur_B5984",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 9.282
+    },
+    {
+      "road_id": "spur_B6122",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1337.48
+    },
+    {
+      "road_id": "spur_B6122",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 359.2116
+    },
+    {
+      "road_id": "spur_B6122",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 336.28319999999997
+    },
+    {
+      "road_id": "spur_B6122",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 317.1762
+    },
+    {
+      "road_id": "spur_B6122",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 298.0692
+    },
+    {
+      "road_id": "spur_B6326",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1025.63
+    },
+    {
+      "road_id": "spur_B6326",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 275.4576
+    },
+    {
+      "road_id": "spur_B6326",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 257.8752
+    },
+    {
+      "road_id": "spur_B6326",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 243.2232
+    },
+    {
+      "road_id": "spur_B6326",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 228.57120000000003
+    },
+    {
+      "road_id": "spur_B6549",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 529.09
+    },
+    {
+      "road_id": "spur_B6549",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 142.0998
+    },
+    {
+      "road_id": "spur_B6549",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 133.0296
+    },
+    {
+      "road_id": "spur_B6549",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 125.47109999999998
+    },
+    {
+      "road_id": "spur_B6549",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 117.9126
+    },
+    {
+      "road_id": "spur_B6720",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1146.77
+    },
+    {
+      "road_id": "spur_B6720",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 307.991
+    },
+    {
+      "road_id": "spur_B6720",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 288.332
+    },
+    {
+      "road_id": "spur_B6720",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 271.94949999999994
+    },
+    {
+      "road_id": "spur_B6720",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 255.56699999999998
+    },
+    {
+      "road_id": "spur_B6896",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 17041.56
+    },
+    {
+      "road_id": "spur_B6896",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 4576.8788
+    },
+    {
+      "road_id": "spur_B6896",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 4284.7376
+    },
+    {
+      "road_id": "spur_B6896",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 4041.2866000000004
+    },
+    {
+      "road_id": "spur_B6896",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3797.8356000000003
+    },
+    {
+      "road_id": "spur_B7036",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 8934.87
+    },
+    {
+      "road_id": "spur_B7036",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2399.6508
+    },
+    {
+      "road_id": "spur_B7036",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2246.4816
+    },
+    {
+      "road_id": "spur_B7036",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 2118.8406
+    },
+    {
+      "road_id": "spur_B7036",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1991.1996000000001
+    },
+    {
+      "road_id": "spur_B7366",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 7195.58
+    },
+    {
+      "road_id": "spur_B7366",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1932.5272
+    },
+    {
+      "road_id": "spur_B7366",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1809.1744
+    },
+    {
+      "road_id": "spur_B7366",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1706.3804
+    },
+    {
+      "road_id": "spur_B7366",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 1603.5864000000001
+    },
+    {
+      "road_id": "spur_B7424",
+      "period_id": "2035-2036",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 59229.674399999996
+    },
+    {
+      "road_id": "spur_B7604",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 14080.96
+    },
+    {
+      "road_id": "spur_B7604",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3781.7421999999997
+    },
+    {
+      "road_id": "spur_B7604",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3540.3544
+    },
+    {
+      "road_id": "spur_B7604",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3339.1979
+    },
+    {
+      "road_id": "spur_B7604",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 3138.0414
+    },
+    {
+      "road_id": "spur_B7725",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 290.05
+    },
+    {
+      "road_id": "spur_B7725",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 77.8978
+    },
+    {
+      "road_id": "spur_B7725",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 72.9256
+    },
+    {
+      "road_id": "spur_B7725",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 68.7821
+    },
+    {
+      "road_id": "spur_B7725",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 64.63860000000001
+    },
+    {
+      "road_id": "spur_B7891",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 1391.46
+    },
+    {
+      "road_id": "spur_B7891",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 373.7064
+    },
+    {
+      "road_id": "spur_B7891",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 349.8528
+    },
+    {
+      "road_id": "spur_B7891",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 329.97479999999996
+    },
+    {
+      "road_id": "spur_B7891",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 310.09680000000003
+    },
+    {
+      "road_id": "spur_B8030",
+      "period_id": "2027-2028",
+      "build": 1,
+      "available": 1,
+      "discounted_cost": 96.87
+    },
+    {
+      "road_id": "spur_B8030",
+      "period_id": "2029-2030",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 26.019199999999998
+    },
+    {
+      "road_id": "spur_B8030",
+      "period_id": "2031-2032",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 24.3584
+    },
+    {
+      "road_id": "spur_B8030",
+      "period_id": "2033-2034",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 22.9744
+    },
+    {
+      "road_id": "spur_B8030",
+      "period_id": "2035-2036",
+      "build": 0,
+      "available": 1,
+      "discounted_cost": 21.5904
+    }
+  ],
+  "silviculture": [],
+  "fleet": [],
+  "model_dimensions": {
+    "periods": 5,
+    "products": 2,
+    "planning_units": 40,
+    "harvest_system_options": 200,
+    "fleet_capacity_records": 5,
+    "facilities": 6,
+    "facility_demand_records": 55,
+    "initial_inventory_records": 0,
+    "transport_arcs": 1980,
+    "external_supply_records": 0,
+    "road_projects": 40,
+    "road_dependencies": 0,
+    "block_road_access_records": 40,
+    "silviculture_transitions": 0,
+    "fleet_options": 0
+  },
+  "solver_status": "ok",
+  "termination_condition": "optimal",
+  "runtime_s": 5.0253116639796644,
+  "build_time_s": 0.02902099199127406,
+  "solve_time_s": 4.995676449034363,
+  "model_statistics": {
+    "number_of_variables": 3290,
+    "number_of_constraints": 4035,
+    "number_of_objectives": 1,
+    "number_of_binary_variables": 600,
+    "number_of_integer_variables": 0,
+    "number_of_continuous_variables": 2690
+  },
+  "config": {
+    "harvest_mode": "semi_continuous",
+    "demand_basis": "minimum",
+    "enable_roads": true,
+    "enable_silviculture": false,
+    "enable_fleet_investment": false
+  }
+}
