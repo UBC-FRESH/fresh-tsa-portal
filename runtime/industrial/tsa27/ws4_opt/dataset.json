@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "sources": [
+    {
+      "path": "forestmodel_fixed.xml",
+      "sha256": "d0d16d5113bc88e2897fa668a147b71b43890a18a8b3e47eb6140c6b375f3d2f"
+    },
+    {
+      "path": "fragments_faib_thlb.parquet",
+      "sha256": "d9c5282efc1dea1c2389672dde345d6b677ff77a145432b0dc5eec9bd3ca1f52"
+    }
+  ],
+  "manifest_sha256": "20230aba1b8bac9eb5682261869aec1ec0e7241fd0b20c78a0d9b8d7207c4554"
+}

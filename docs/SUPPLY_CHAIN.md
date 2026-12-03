@@ -208,6 +208,7 @@ The FHOPS and WS4 run commands are in
   factor and a flat CAD 3.45/m3 road adder, not a full block-level road
   network for every TSA.
 - Sawlog and pulp prices are placeholders.  Finished-product prices are CLEWs
-  diagnostic values, not 2026 forecasts.
+  diagnostic values, not 2026 forecasts.  The portfolio LP uses log-gate prices;
+  the TSA 27 mill-margin variant is the finished-product-economics case.
 - The TSA 46/47 AACs are the published benchmarks, not the confidential legal
   determinations.

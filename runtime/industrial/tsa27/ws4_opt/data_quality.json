@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "detail": "no dataset data-quality metadata was supplied",
+      "name": "metadata",
+      "status": "unknown"
+    },
+    {
+      "detail": "12 tables have rows",
+      "name": "tables",
+      "status": "ok"
+    },
+    {
+      "detail": "no data_quality sidecar was supplied",
+      "name": "provenance",
+      "status": "unknown"
+    },
+    {
+      "detail": "missing: economic.cost, economic.revenue, product.mill_BC-PLY-44.Yield, product.mill_BC-SAW-1700.Yield, product.mill_BC-SAW-1704.Yield, product.mill_BC-SAW-281.Yield, product.mill_BC-SAW-704.Yield, product.mill_BC-SAW-730.Yield",
+      "name": "target_coverage",
+      "status": "warn"
+    }
+  ],
+  "dataset": "runtime/industrial/tsa27/ws4_dataset",
+  "limitations": [
+    "Account values are model outputs; the dataset does not carry a field audit.",
+    "A harvest schedule is not a guarantee of operability, markets, fire, or access.",
+    "No inventory vintage, imputation share, or coverage metadata was supplied."
+  ],
+  "manifest_sha256": "20230aba1b8bac9eb5682261869aec1ec0e7241fd0b20c78a0d9b8d7207c4554",
+  "metadata": {},
+  "provenance": null,
+  "provenance_path": null,
+  "summary": {
+    "metadata_supplied": false,
+    "provenance_supplied": false,
+    "status": "warn",
+    "table_count": 12,
+    "warnings": [
+      "data-quality metadata is not supplied",
+      "dataset provenance is not supplied",
+      "target accounts are absent from the matrix"
+    ]
+  },
+  "tables": {
+    "accounts": 122,
+    "blocks": 72,
+    "curves": 3789,
+    "features": 1270,
+    "fragments": 72,
+    "groups": 35683,
+    "messages": 1,
+    "products": 888,
+    "protoaccounts": 122,
+    "strata": 106,
+    "tracks": 106,
+    "treatments": 74
+  },
+  "target_accounts": {
+    "checked": [
+      "economic.cost",
+      "economic.revenue",
+      "product.HarvestedVolume.managed.Total.CC",
+      "product.mill_BC-PLY-44.Yield",
+      "product.mill_BC-SAW-1700.Yield",
+      "product.mill_BC-SAW-1704.Yield",
+      "product.mill_BC-SAW-281.Yield",
+      "product.mill_BC-SAW-704.Yield",
+      "product.mill_BC-SAW-730.Yield"
+    ],
+    "derived": [
+      "route.Total.build",
+      "route.Total.maintain"
+    ],
+    "missing": [
+      "economic.cost",
+      "economic.revenue",
+      "product.mill_BC-PLY-44.Yield",
+      "product.mill_BC-SAW-1700.Yield",
+      "product.mill_BC-SAW-1704.Yield",
+      "product.mill_BC-SAW-281.Yield",
+      "product.mill_BC-SAW-704.Yield",
+      "product.mill_BC-SAW-730.Yield"
+    ]
+  }
+}
