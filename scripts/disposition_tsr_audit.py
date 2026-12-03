@@ -166,9 +166,11 @@ def main() -> int:
             ]
         elif feasible:
             disposition = "landbase_partial"
+            aflb_text = f"{aflb_ratio:.1%}" if aflb_ratio is not None else "n/a"
+            thlb_text = f"{thlb_ratio:.1%}" if thlb_ratio is not None else "n/a"
             reason = (
                 f"Annual target met, but the official block universe covers "
-                f"{aflb_ratio:.1%} AFLB / {thlb_ratio:.1%} THLB; the remaining landbase "
+                f"{aflb_text} AFLB / {thlb_text} THLB; the remaining landbase "
                 "is calibrated. Not TSR-faithful."
             )
             manifest["disposition"] = disposition
