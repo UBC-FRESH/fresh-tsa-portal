@@ -1,6 +1,6 @@
 # TSR fidelity audit and dispositions
 
-Audited: **34**  •  TSR-faithful validated: **28**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **6**
+Audited: **34**  •  TSR-faithful validated: **29**  •  Landbase partial: **0**  •  Target mislabel: **0**  •  Infeasible: **5**
 
 The 90% final-stock column is a **diagnostic**, not the binding TSA 07
 standard: TSA 07 itself ends at 0.129 of initial stock.
@@ -35,7 +35,7 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 | 27 | Revelstoke | btc_existing_managed | 42.4 | 34.6 | 0.3709 | n/a | n/a | n/a | infeasible_on_corrected_btc |
 | 29 | Williams Lake | tsr_faithful | 524.2 | 524.2 | 1.000005 | 0.951 | 100.0% | 100.0% | tsr_faithful_validated |
 | 30 | Fraser | tsr_faithful | 252.0 | 252.0 | 1.0 | 0.394 | 100.0% | 100.0% | tsr_faithful_validated |
-| 31 | Soo | btc_young_au | 113.5 | 61.3 | 0.2662 | n/a | n/a | n/a | infeasible_on_corrected_btc |
+| 31 | Soo | tsr_faithful | 113.5 | 113.6 | 1.00005 | 1.381 | 100.0% | 100.0% | tsr_faithful_validated |
 | 38 | Arrowsmith | tsr_faithful | 79.1 | 79.1 | 1.000009 | 0.550 | 100.0% | 100.0% | tsr_faithful_validated |
 | 39 | Sunshine Coast | tsr_faithful | 275.7 | 275.8 | 1.000001 | 0.628 | 100.0% | 100.0% | tsr_faithful_validated |
 | 40 | Fort St. John | tsr_faithful | 375.8 | 375.8 | 1.000017 | 0.249 | 100.0% | 100.0% | tsr_faithful_validated |
@@ -47,9 +47,9 @@ least 0.95. The stock diagnostic is reported but is not a binding standard.
 
 ## Disposition counts
 
-- `tsr_faithful_validated`: 28
-- `infeasible_on_corrected_btc`: 6
+- `tsr_faithful_validated`: 29
+- `infeasible_on_corrected_btc`: 5
 
-The 6 infeasible instances are target failures on the corrected
+The 5 infeasible instances are target failures on the corrected
 BTC curves. Resolving those requires a TSR decision on the AAC or yield
 assumptions. Validation is derived from the instance data, not a hardcoded list.
