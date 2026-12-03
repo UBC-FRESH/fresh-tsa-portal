@@ -14,6 +14,8 @@ TSA 27 two-sort assumptions.
 | `scenario_max_profit.yaml` | No product minimum; maximise net revenue |
 | `targets_ws4.yaml` | 55 active nonlinear WS4 targets |
 | `ws4_route/route.yaml` | WS4 route config with six CLEWs mills |
+| `ws4_route/spurs.csv` | 40 potential block-access spur segments |
+| `ws4_route/route_manifest.json` | Source and row counts for the route tables |
 | `ws4_route/segments.csv`, `vertices.csv`, `destinations.csv`, `linkages.csv` | Route tables |
 | `pilot_schedule.csv` | 40-block first-period WS4 schedule |
 | `facility_specs.csv` | CLEWs mill capacities and costs used here |
@@ -43,6 +45,10 @@ fhops plan tactical-operational scenario_max_profit.yaml \
 ```
 
 ## WS4 route simulation
+
+Run `python scripts/build_tsa27_ws4_route.py` first; it materializes the large
+`segments.csv` and `vertices.csv` tables from the TSA 27 DRA network.  The
+small route config, spurs, destinations, and linkages are committed.
 
 Use the 40-block subset dataset built from the portal TSA 27 dataset:
 

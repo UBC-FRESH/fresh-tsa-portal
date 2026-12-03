@@ -132,6 +132,24 @@ def main() -> int:
         }
     )
 
+    pd.DataFrame(spur_rows).to_csv(route_dir / "spurs.csv", index=False)
+    (route_dir / "route_manifest.json").write_text(
+        json.dumps(
+            {
+                "existing_network": str(ROUTE.relative_to(ROOT.parent)),
+                "existing_segments": int(len(segments) - len(spur_rows)),
+                "existing_vertices": int(len(vertices) - len(spur_rows)),
+                "potential_spurs": int(len(spur_rows)),
+                "destinations": int(len(destinations)),
+                "note": (
+                    "segments.csv and vertices.csv are generated from the TSA 27 DRA "
+                    "network plus the spurs.csv rows; the large tables are gitignored."
+                ),
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     segments.to_csv(route_dir / "segments.csv", index=False)
     vertices.to_csv(route_dir / "vertices.csv", index=False)
     destinations.to_csv(route_dir / "destinations.csv", index=False)

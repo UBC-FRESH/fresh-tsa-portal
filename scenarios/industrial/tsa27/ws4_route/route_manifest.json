@@ -1,0 +1,8 @@
+{
+  "existing_network": "femic/external/femic-tsa27-instance/runtime/operational_pilot/route_network",
+  "existing_segments": 708164,
+  "existing_vertices": 706289,
+  "potential_spurs": 40,
+  "destinations": 6,
+  "note": "segments.csv and vertices.csv are generated from the TSA 27 DRA network plus the spurs.csv rows; the large tables are gitignored."
+}
