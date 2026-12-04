@@ -163,7 +163,7 @@
       <table>
         <thead><tr><th>District</th><th>Region</th><th class="num">TSAs</th><th class="num">AAC m³/yr</th><th class="num">THLB ha</th><th class="num">BAU net $M</th><th class="num">75% net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead>
         <tbody>
-          {% for d in dashboard.districts %}
+          {% for d in dashboard.districts|sort(attribute="profit_drop", reverse=true) %}
           <tr><td>{{ d.district }}</td><td>{{ d.region }}</td><td class="num">{{ d.tsas }}</td><td class="num">{{ "{:,.0f}".format(d.aac_m3_per_year) }}</td><td class="num">{{ "{:,.0f}".format(d.thlb_ha) }}</td><td class="num">{{ "{:,.1f}".format(d.net_50 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(d.net_75 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(d.profit_drop / 1000000) }}</td><td class="num">{% if d.profit_drop_pct is not none %}{{ "{:.1f}".format(d.profit_drop_pct) }}%{% else %}—{% endif %}</td></tr>
           {% endfor %}
         </tbody>
