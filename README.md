@@ -53,17 +53,18 @@ within 1% of the published $254.88M estimate). See `docs/SCENARIO_LAB.md`.
 
 ## Real-data hardening
 
-All 33 generic industrial bundles now use documented DRA/FTEN road graphs
-rather than the generic strategic lattice. Thirty have a real DRA/FTEN graph
-plus potential spurs; TSA 04 Cassiar, 08 Fort Nelson, and 43 Nass use a
-connected potential-only 10 km lattice because no DRA/FTEN road falls inside
-their 40-block AOI. The dedicated TSA 23 and TSA 27 networks remain the
-reference cases. The generic road networks total 173,723 segments; the
-provincial route layer is 1,347,190 segments. The industrial min-cost/max-profit
-LP now uses block-to-mill distances rebuilt from those graphs. The Scenario Lab
-defaults to the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21
-CAD/m³ weighted net margin) with a 310,000 m³/yr accessible cap; the legacy
-synthetic backstop remains selectable. See `docs/SUPPLY_CHAIN.md` and `docs/SCENARIO_LAB.md`.
+All 33 generic industrial bundles now use documented DRA/FTEN road graphs over
+their TSA boundaries rather than the generic strategic lattice. The 40 blocks
+per bundle are the demand/linkage sample, not the road AOI, and every bundle
+records `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand
+sample"`. The generic road networks total 750,758 segments (721,093 existing
+DRA/FTEN and 29,665 potential); the provincial route layer is 1,924,225
+segments. The industrial min-cost/max-profit LP now uses block-to-mill
+distances rebuilt from those graphs: 12,341 graph routes, 1,165 documented
+potential bridges, and zero Euclidean fallbacks. The Scenario Lab defaults to
+the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³
+weighted net margin) with a 310,000 m³/yr accessible cap; the legacy synthetic
+backstop remains selectable. See `docs/SUPPLY_CHAIN.md` and `docs/SCENARIO_LAB.md`.
 
 ## Requirements
 

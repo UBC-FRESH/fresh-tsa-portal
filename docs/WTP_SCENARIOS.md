@@ -183,6 +183,7 @@ scripts/recalibrate_wtp_real.py
 scripts/run_tranche_ladder.py
 scripts/run_wtp_scenarios.py  (delegates to the tranche ladder unless --legacy-linear)
 scripts/rebuild_real_block_routes.py
+scripts/annotate_road_scope.py
 scenarios/industrial/tsa-01/targets_ws4_75_harvest_only.yaml
 ```
 

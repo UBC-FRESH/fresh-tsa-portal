@@ -99,7 +99,9 @@ def _bundle_stats(code: str) -> dict:
             "potential_segments": payload.get("potential_segments"),
             "block_routes_source": payload.get("block_routes_source"),
             "block_route_pairs": payload.get("block_route_pairs"),
+            "block_route_graph_pairs": payload.get("block_route_graph_pairs"),
             "block_route_real_pairs": payload.get("block_route_real_pairs"),
+            "block_route_bridge_pairs": payload.get("block_route_bridge_pairs"),
             "block_route_fallback_pairs": payload.get("block_route_fallback_pairs"),
         }
     return {
@@ -111,7 +113,9 @@ def _bundle_stats(code: str) -> dict:
         "potential_segments": None,
         "block_routes_source": None,
         "block_route_pairs": None,
+        "block_route_graph_pairs": None,
         "block_route_real_pairs": None,
+        "block_route_bridge_pairs": None,
         "block_route_fallback_pairs": None,
     }
 
@@ -225,7 +229,9 @@ def main() -> int:
             "road_potential": bundle["potential_segments"],
             "block_routes_source": bundle.get("block_routes_source"),
             "block_route_pairs": bundle.get("block_route_pairs"),
+            "block_route_graph_pairs": bundle.get("block_route_graph_pairs"),
             "block_route_real_pairs": bundle.get("block_route_real_pairs"),
+            "block_route_bridge_pairs": bundle.get("block_route_bridge_pairs"),
             "block_route_fallback_pairs": bundle.get("block_route_fallback_pairs"),
             "mills": bundle["mills"],
             "bundle_blocks": bundle["blocks"],
@@ -335,7 +341,12 @@ def main() -> int:
                 .sum()
             ),
             "real_route_pairs": int(
-                df.loc[~df.tsa_code.isin(["23", "27"]), "block_route_real_pairs"]
+                df.loc[~df.tsa_code.isin(["23", "27"]), "block_route_graph_pairs"]
+                .fillna(0)
+                .sum()
+            ),
+            "bridge_route_pairs": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "block_route_bridge_pairs"]
                 .fillna(0)
                 .sum()
             ),

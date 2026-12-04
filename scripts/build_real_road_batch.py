@@ -4,11 +4,12 @@
 For each TSA the pipeline is:
 
 1. cache the BC WFS source layers in ``/tmp/tsaNN_road_source``;
-2. run the fresh-road c5 builder over the bundle's 40 blocks;
-3. attach the real graph, a 10 km potential lattice, and block spurs to the
-   bundle and regenerate the WS4 route accounts;
-4. fall back to a potential-only lattice when the TSA has no DRA/FTEN road
-   inside the block AOI (for example Fort Nelson).
+2. run the fresh-road builder over the TSA boundary, with the 40 blocks as
+   demand/linkage points and no mill filter;
+3. attach the real graph, a 10 km potential lattice, block spurs, and bundle
+   facility destinations to the bundle and regenerate the WS4 route accounts;
+4. fall back to a potential-only lattice when the TSA-wide builder finds no
+   DRA/FTEN road.
 
 Usage:
     python scripts/build_real_road_batch.py --tsas 01,02,03
@@ -62,9 +63,25 @@ def _write_blocks(bundle: Path, path: Path) -> None:
         crs=3005,
     )
     frame["geometry"] = frame.geometry.buffer(200)
-    frame[["block_id", "area_ha", "geometry"]].to_file(
-        path, driver="GPKG", layer="blocks"
+    # The 40 blocks are the demand/linkage sample, not the road AOI.  Add the
+    # TSA boundary as block_id=-1 so the DRA/FTEN fetch and graph cover the
+    # whole TSA; attach_real_tsa_roads only creates spurs for the real blocks.
+    code = bundle.name.split("-")[1]
+    boundary = gpd.read_file(ROOT / "data/catalog/tsa_boundaries.geojson").to_crs(3005)
+    boundary = boundary[
+        boundary["tsa_code"].astype(str).str.zfill(2) == code
+    ].copy()
+    boundary["block_id"] = -1
+    boundary["area_ha"] = boundary.geometry.area / 10000.0
+    combined = pd.concat(
+        [
+            frame[["block_id", "area_ha", "geometry"]],
+            boundary[["block_id", "area_ha", "geometry"]],
+        ],
+        ignore_index=True,
     )
+    combined = gpd.GeoDataFrame(combined, geometry="geometry", crs=3005)
+    combined.to_file(path, driver="GPKG", layer="blocks")
 
 
 def _write_mills(bundle: Path, path: Path) -> None:
@@ -132,9 +149,11 @@ def build_one(tsa: int, force: bool) -> dict:
                 "--out-dir",
                 str(fixture),
                 "--grid-spacing",
-                "5000",
+                "1000000",
                 "--max-mill-distance",
                 "100000",
+                "--skip-mill-connection",
+                "--no-grid",
             ]
         ) and (fixture / "route_fixture" / "segments.csv").is_file()
 
@@ -147,6 +166,7 @@ def build_one(tsa: int, force: bool) -> dict:
                 str(tsa),
                 "--fixture",
                 str(fixture),
+                "--facility-destinations",
             ]
         )
         return {"tsa": tsa, "status": "attached" if attached else "attach failed"}

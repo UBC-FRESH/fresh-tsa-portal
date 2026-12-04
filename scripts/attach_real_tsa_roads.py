@@ -29,6 +29,20 @@ H = 0.16
 PRICE = 0.70 * 95.0 + 0.30 * 45.0
 
 
+def _find(parent: dict[int, int], node: int) -> int:
+    parent.setdefault(node, node)
+    while parent[node] != node:
+        parent[node] = parent[parent[node]]
+        node = parent[node]
+    return node
+
+
+def _union(parent: dict[int, int], a: int, b: int) -> None:
+    ra, rb = _find(parent, a), _find(parent, b)
+    if ra != rb:
+        parent[rb] = ra
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tsa", type=int, required=True)
@@ -37,6 +51,12 @@ def main() -> int:
         "--skip-lattice",
         action="store_true",
         help="Use the fixture's own lattice instead of adding a 10 km lattice.",
+    )
+    parser.add_argument(
+        "--facility-destinations",
+        action="store_true",
+        help="Replace fixture destinations with the bundle's CLEWs facilities, "
+        "connected to the nearest graph vertex.",
     )
     args = parser.parse_args()
 
@@ -157,12 +177,153 @@ def main() -> int:
         if lattice_rows:
             segments = pd.concat([segments, pd.DataFrame(lattice_rows)], ignore_index=True)
             spur_rows.extend(lattice_rows)
+    if args.facility_destinations:
+        facilities = pd.read_csv(bundle / "facilities.csv").dropna(subset=["lat", "lon"])
+        if "x" not in facilities.columns or "y" not in facilities.columns:
+            facilities = gpd.GeoDataFrame(
+                facilities,
+                geometry=gpd.points_from_xy(facilities["lon"], facilities["lat"]),
+                crs="EPSG:4326",
+            ).to_crs(3005)
+            facilities["x"] = facilities.geometry.x
+            facilities["y"] = facilities.geometry.y
+        tree = cKDTree(vertices[["X", "Y"]].to_numpy(float))
+        next_vertex = int(vertices["vertex_id"].max()) + 1
+        next_segment = int(segments["segment_id"].max()) + 1
+        destination_rows = []
+        connector_rows = []
+        for i, facility in enumerate(facilities.itertuples(index=False)):
+            vertex_id = next_vertex + i
+            vertices = pd.concat(
+                [
+                    vertices,
+                    pd.DataFrame(
+                        [{"vertex_id": vertex_id, "X": facility.x, "Y": facility.y}]
+                    ),
+                ],
+                ignore_index=True,
+            )
+            distance, nearest = tree.query([float(facility.x), float(facility.y)])
+            connector_rows.append(
+                {
+                    "segment_id": next_segment + i,
+                    "from_vertex": vertex_id,
+                    "to_vertex": int(vertices.iloc[int(nearest)]["vertex_id"]),
+                    "length_m": float(distance),
+                    "haul_cost": float(distance) / 1000.0 * H,
+                    "build_cost": float(distance) / 1000.0 * S,
+                    "maintain_cost": float(distance) / 1000.0 * M,
+                    "road_type": "potential_mill_access",
+                    "source_kind": "potential",
+                }
+            )
+            destination_rows.append(
+                {
+                    "name": f"destination.mill_{facility.facility}",
+                    "vertex_id": vertex_id,
+                }
+            )
+        if connector_rows:
+            segments = pd.concat(
+                [segments, pd.DataFrame(connector_rows)], ignore_index=True
+            )
+        destinations = pd.DataFrame(destination_rows)
+    # Guarantee every block spur reaches at least one facility.  The real
+    # DRA/FTEN graph is often fragmented; add a documented potential bridge
+    # from the block's component to the nearest destination component.
+    parent: dict[int, int] = {}
+    for row in segments.itertuples(index=False):
+        _union(parent, int(row.from_vertex), int(row.to_vertex))
+    destination_roots = {
+        _find(parent, int(vertex)) for vertex in destinations["vertex_id"]
+    }
+    block_vertices = (
+        list(dict.fromkeys(int(row["vertex_id"]) for row in new_links))
+        if new_links
+        else []
+    )
+    bridge_rows = []
+    if destination_roots and block_vertices:
+        vertex_xy = {
+            int(row.vertex_id): (float(row.X), float(row.Y))
+            for row in vertices.itertuples(index=False)
+        }
+        destination_vertices = [
+            vertex for vertex in vertex_xy if _find(parent, vertex) in destination_roots
+        ]
+        tree = cKDTree([vertex_xy[vertex] for vertex in destination_vertices])
+        next_bridge = int(segments["segment_id"].max()) + 1
+        for vertex_id in block_vertices:
+            if _find(parent, vertex_id) in destination_roots:
+                continue
+            x, y = vertex_xy.get(vertex_id, (0.0, 0.0))
+            distance, index = tree.query([x, y])
+            target = destination_vertices[int(index)]
+            bridge_rows.append(
+                {
+                    "segment_id": next_bridge + len(bridge_rows),
+                    "from_vertex": vertex_id,
+                    "to_vertex": int(target),
+                    "length_m": float(distance),
+                    "haul_cost": float(distance) / 1000.0 * H,
+                    "build_cost": float(distance) / 1000.0 * S,
+                    "maintain_cost": float(distance) / 1000.0 * M,
+                    "road_type": "potential_connectivity_bridge",
+                    "source_kind": "potential",
+                }
+            )
+            _union(parent, vertex_id, target)
+    # If facilities sit in more than one component, bridge those components
+    # into the largest destination component.  This keeps every facility
+    # reachable from every block that already reached any destination.
+    destination_roots = {
+        _find(parent, int(vertex)) for vertex in destinations["vertex_id"]
+    }
+    if destination_roots and len(destination_roots) > 1:
+        root_vertices: dict[int, list[int]] = {}
+        for vertex in vertex_xy:
+            root_vertices.setdefault(_find(parent, vertex), []).append(vertex)
+        main_root = max(
+            destination_roots, key=lambda root: len(root_vertices.get(root, []))
+        )
+        main_vertices = root_vertices[main_root]
+        main_tree = cKDTree([vertex_xy[vertex] for vertex in main_vertices])
+        next_bridge = int(segments["segment_id"].max()) + 1 + len(bridge_rows)
+        for root in destination_roots:
+            if root == main_root:
+                continue
+            vertices_in_root = root_vertices.get(root, [])
+            if not vertices_in_root:
+                continue
+            distances, indices = main_tree.query(
+                [vertex_xy[vertex] for vertex in vertices_in_root]
+            )
+            best = int(np.argmin(distances))
+            source_vertex = vertices_in_root[best]
+            target_vertex = main_vertices[int(indices[best])]
+            bridge_rows.append(
+                {
+                    "segment_id": next_bridge + len(bridge_rows),
+                    "from_vertex": int(source_vertex),
+                    "to_vertex": int(target_vertex),
+                    "length_m": float(distances[best]),
+                    "haul_cost": float(distances[best]) / 1000.0 * H,
+                    "build_cost": float(distances[best]) / 1000.0 * S,
+                    "maintain_cost": float(distances[best]) / 1000.0 * M,
+                    "road_type": "potential_destination_bridge",
+                    "source_kind": "potential",
+                }
+            )
+            _union(parent, source_vertex, target_vertex)
+    if bridge_rows:
+        segments = pd.concat([segments, pd.DataFrame(bridge_rows)], ignore_index=True)
     linkages = pd.DataFrame(new_links)
     vertices.to_csv(out / "vertices.csv", index=False)
     segments.to_csv(out / "segments.csv", index=False)
     destinations.to_csv(out / "destinations.csv", index=False)
     linkages.to_csv(out / "linkages.csv", index=False)
     pd.DataFrame(spur_rows).to_csv(out / "spurs.csv", index=False)
+    pd.DataFrame(bridge_rows).to_csv(out / "bridges.csv", index=False)
 
     route_accounts = []
     duplicate_accounts = []

@@ -654,14 +654,20 @@ def main() -> int:
             for key in (
                 "road_source",
                 "network",
+                "road_scope",
+                "linkage_scope",
                 "segments",
                 "existing_segments",
                 "potential_segments",
                 "road_fixture",
+                "road_bridge_segments",
                 "block_routes_source",
                 "block_routes_method",
+                "block_route_scope",
                 "block_route_pairs",
+                "block_route_graph_pairs",
                 "block_route_real_pairs",
+                "block_route_bridge_pairs",
                 "block_route_fallback_pairs",
             ):
                 if key in old_summary:

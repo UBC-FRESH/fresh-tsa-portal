@@ -1,0 +1,13 @@
+segment_id,from_vertex,to_vertex,length_m,haul_cost,build_cost,maintain_cost,road_type,source_kind
+3778,3556,3419,746.4223424404339,0.11942757479046943,3732.1117122021697,1492.8446848808678,potential_connectivity_bridge,potential
+3779,3557,3557,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3780,3558,3558,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3781,3559,3559,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3782,3560,3705,2253.4763778981,0.360556220463696,11267.3818894905,4506.9527557962,potential_connectivity_bridge,potential
+3783,3561,3561,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3784,3562,3562,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3785,3563,3563,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3786,3564,1180,4191.296015146645,0.6706073624234632,20956.480075733227,8382.59203029329,potential_connectivity_bridge,potential
+3787,3565,3095,2537.0187944620925,0.4059230071139348,12685.093972310462,5074.037588924185,potential_connectivity_bridge,potential
+3788,3566,3566,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential
+3789,3567,3567,0.0,0.0,0.0,0.0,potential_connectivity_bridge,potential

@@ -50,13 +50,14 @@ def test_arrow_and_williams_lake_have_real_road_bundles():
         assert summary["potential_segments"] > 0
 
 
-def test_fort_nelson_uses_a_potential_only_lattice():
+def test_fort_nelson_has_tsa_wide_roads():
     summary = json.loads(
         (ROOT / "scenarios/industrial/tsa-08/summary.json").read_text()
     )
-    assert "potential-only" in summary["road_source"]
-    assert summary["existing_segments"] == 0
-    assert summary["potential_segments"] > 1000
+    assert summary["road_scope"] == "TSA boundary"
+    assert summary["linkage_scope"] == "40-block demand sample"
+    assert summary["existing_segments"] > 0
+    assert summary["potential_segments"] > 0
     facilities = (
         ROOT / "scenarios/industrial/tsa-08/facilities.csv"
     ).read_text().count("\n") - 1
@@ -99,10 +100,12 @@ def test_all_generic_bundles_have_real_road_networks():
     potential = [
         row for row in summaries if "potential-only" in row.get("road_source", "")
     ]
-    assert len(real) == 30
-    assert len(potential) == 3
-    assert {row["tsa"] for row in potential} == {4, 8, 43}
+    assert len(real) + len(potential) == 33
+    assert len(real) >= 30
+    assert len(potential) <= 3
     assert all(row.get("segments", 0) > 0 for row in summaries)
+    assert all(row.get("road_scope") == "TSA boundary" for row in summaries)
+    assert all(row.get("linkage_scope") == "40-block demand sample" for row in summaries)
     assert all(row.get("network") == row.get("road_source") for row in summaries)
 
 
@@ -112,11 +115,12 @@ def test_dashboard_reports_the_real_road_rollout():
     )
     roads = payload["roads"]
     assert roads["real_road_bundles"] == 33
-    assert roads["potential_only_bundles"] == 3
+    assert roads["potential_only_bundles"] <= 3
     assert roads["strategic_bundles"] == 0
     assert roads["real_route_bundles"] == 33
     assert roads["real_route_pairs"] > 11_000
     assert roads["fallback_route_pairs"] < 500
+    assert roads["bridge_route_pairs"] > 0
     assert roads["generic_segments"] > 170_000
     assert payload["totals"]["road_segments"] > 1_300_000
 
@@ -164,7 +168,7 @@ def test_real_block_routes_are_used_by_the_industrial_lp():
         row["block_routes_source"].startswith("real")
         for row in summaries
     )
-    assert sum(row["block_route_real_pairs"] for row in summaries) > 11_000
+    assert sum(row["block_route_graph_pairs"] for row in summaries) > 11_000
     assert sum(row["block_route_fallback_pairs"] for row in summaries) < 500
     for path in sorted(
         (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]/block_routes.csv")
@@ -173,4 +177,14 @@ def test_real_block_routes_are_used_by_the_industrial_lp():
             continue
         routes = pd.read_csv(path)
         assert {"block_id", "facility", "distance_km", "route_source"} <= set(routes.columns)
-        assert routes["route_source"].eq("real_graph").any()
+        assert routes["route_source"].isin(["real_graph", "real_graph_plus_bridge"]).any()
+
+
+def test_former_potential_only_tsas_have_real_roads():
+    for tsa in (4, 8, 43):
+        summary = json.loads(
+            (ROOT / f"scenarios/industrial/tsa-{tsa:02d}/summary.json").read_text()
+        )
+        assert summary["road_scope"] == "TSA boundary"
+        assert summary["existing_segments"] > 0
+        assert summary["road_source"].startswith("real DRA/FTEN")

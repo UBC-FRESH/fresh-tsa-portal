@@ -92,64 +92,77 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
 ## Real-road bundles and real marginal supply
 
-The 33 generic industrial bundles now carry documented DRA/FTEN road graphs
-instead of the generic strategic lattice.  Of these, 30 use the real DRA/FTEN
-graph plus potential spurs and a 10 km lattice; TSA 04 Cassiar, 08 Fort Nelson,
-and 43 Nass have no DRA/FTEN road inside their 40-block AOI and use a connected
-potential-only 10 km lattice.  The dedicated TSA 23 c5 and TSA 27 DRA networks
+The 33 generic industrial bundles carry documented DRA/FTEN road graphs over
+their **TSA boundaries** instead of the generic strategic lattice.  The 40
+blocks per bundle are the demand and linkage sample, not the road AOI; each
+`summary.json` records `road_scope: "TSA boundary"` and
+`linkage_scope: "40-block demand sample"`.  The builder uses real DRA/FTEN where
+available and a connected potential-only 10 km lattice only when the TSA-wide
+search finds no DRA/FTEN road.  The dedicated TSA 23 c5 and TSA 27 DRA networks
 remain the reference cases.
 
-| TSA | Existing DRA/FTEN | Potential spur/lattice | Mills |
-|---|---:|---:|---:|
-| 01 Arrow | 4,640 | 416 | 7 |
-| 02 Boundary | 973 | 254 | 1 |
-| 03 Bulkley | 641 | 298 | 3 |
-| 04 Cassiar | 0 | 2,873 | 7 |
-| 05 Cranbrook | 2,879 | 458 | 7 |
-| 07 Golden | 508 | 419 | 5 |
-| 08 Fort Nelson | 0 | 2,146 | 8 |
-| 09 Invermere | 27 | 377 | 1 |
-| 10 Kalum | 1,255 | 494 | 4 |
-| 11 Kamloops | 4,558 | 759 | 14 |
-| 12 Kispiox | 199 | 419 | 1 |
-| 13 Kootenay Lake | 4,447 | 409 | 11 |
-| 14 Lakes | 930 | 478 | 8 |
-| 15 Lillooet | 506 | 363 | 5 |
-| 16 Mackenzie | 245 | 1,507 | 2 |
-| 17 Robson Valley | 300 | 387 | 2 |
-| 18 Merritt | 1,286 | 381 | 5 |
-| 20 Morice | 907 | 466 | 8 |
-| 22 Okanagan | 13,734 | 732 | 20 |
-| 24 Prince George | 6,969 | 1,929 | 26 |
-| 25 Haida Gwaii | 281 | 989 | 3 |
-| 26 Quesnel | 1,449 | 597 | 8 |
-| 29 Williams Lake | 2,947 | 1,210 | 11 |
-| 30 Fraser | 48,139 | 522 | 26 |
-| 31 Soo | 813 | 352 | 5 |
-| 38 Arrowsmith | 12,233 | 584 | 12 |
-| 39 Sunshine Coast | 5,093 | 550 | 11 |
-| 40 Fort St. John | 1,738 | 1,149 | 3 |
-| 41 Dawson Creek | 1,704 | 789 | 4 |
-| 43 Nass | 0 | 431 | 9 |
-| 44 Pacific | 10,353 | 320 | 21 |
-| 45 Cascadia | 19,248 | 189 | 45 |
-| 48 North Island | 813 | 661 | 5 |
+The TSA-wide graph combines the real DRA/FTEN lines with a 10 km potential
+lattice and facility access connectors.  Where the real graph is fragmented, a
+documented `potential_connectivity_bridge` connects the block component to the
+nearest facility component; these are potential roads, not existing roads.
+`summary.json` records `road_bridge_segments`, and the detailed rows are in
+`road_network/bridges.csv`.  The portal batch invokes the fresh-road builder in
+mill-independent mode (`--skip-mill-connection --no-grid`); the attach step adds
+the TSA-wide 10 km lattice and the bundle facility destinations.
 
-The generic road networks total **173,723 segments** (existing plus potential);
-with the dedicated TSA 23 and TSA 27 networks the provincial route layer is
-**1,347,190 segments**.  `scripts/validate_real_road_bundles.py` checks every
+| TSA | Existing DRA/FTEN | Potential spur/lattice | Bridges | Mills |
+|---|---:|---:|---:|---:|
+| 01 Arrow | 16,401 | 553 | 40 | 10 |
+| 02 Boundary | 12,835 | 330 | 41 | 10 |
+| 03 Bulkley | 4,657 | 374 | 41 | 10 |
+| 04 Cassiar | 1,544 | 3,148 | 0 | 7 |
+| 05 Cranbrook | 18,316 | 603 | 41 | 9 |
+| 07 Golden | 4,573 | 519 | 41 | 10 |
+| 08 Fort Nelson | 2,659 | 2,480 | 0 | 8 |
+| 09 Invermere | 17,072 | 526 | 38 | 9 |
+| 10 Kalum | 5,146 | 610 | 25 | 10 |
+| 11 Kamloops | 35,363 | 973 | 38 | 10 |
+| 12 Kispiox | 2,986 | 498 | 27 | 10 |
+| 13 Kootenay Lake | 8,985 | 514 | 39 | 10 |
+| 14 Lakes | 10,040 | 586 | 40 | 10 |
+| 15 Lillooet | 5,143 | 466 | 36 | 10 |
+| 16 Mackenzie | 18,427 | 1,805 | 33 | 10 |
+| 17 Robson Valley | 3,294 | 495 | 12 | 9 |
+| 18 Merritt | 21,523 | 487 | 43 | 9 |
+| 20 Morice | 12,830 | 588 | 41 | 10 |
+| 22 Okanagan | 75,271 | 923 | 40 | 10 |
+| 24 Prince George | 69,347 | 2,564 | 32 | 10 |
+| 25 Haida Gwaii | 7,176 | 1,068 | 39 | 9 |
+| 26 Quesnel | 26,399 | 796 | 41 | 8 |
+| 29 Williams Lake | 52,038 | 1,591 | 37 | 10 |
+| 30 Fraser | 107,592 | 646 | 40 | 10 |
+| 31 Soo | 9,509 | 469 | 41 | 10 |
+| 38 Arrowsmith | 58,465 | 773 | 41 | 10 |
+| 39 Sunshine Coast | 14,930 | 682 | 38 | 10 |
+| 40 Fort St. John | 10,183 | 1,417 | 40 | 10 |
+| 41 Dawson Creek | 14,603 | 1,036 | 41 | 10 |
+| 43 Nass | 2,370 | 588 | 35 | 9 |
+| 44 Pacific | 3,334 | 435 | 42 | 10 |
+| 45 Cascadia | 1,350 | 271 | 43 | 10 |
+| 48 North Island | 66,732 | 851 | 39 | 10 |
+
+The generic road networks total **750,758 segments** (721,093 existing DRA/FTEN
+and 29,665 potential); with the dedicated TSA 23 and TSA 27 networks the
+provincial route layer is **1,924,225 segments**.  All 33 bundles have real
+DRA/FTEN roads; the potential-only fallback remains available for a future TSA
+with no DRA/FTEN road.  `scripts/validate_real_road_bundles.py` checks every
 block linkage against the reconstructed road graph: **1,284 of 1,284 blocks**
 across the 33 bundles reach a destination.  Each bundle's `summary.json` records
-its `road_source`, segment counts, mill count, route-method counts, and fixture
-path.  Route destinations are the WFS operating-mill layer within 100 km; where
-the WFS layer has no local mill (the potential-only TSAs and some northern
-bundles), the bundle's CLEWs facility set is used.  `summary.json` `mills` now
-counts the bundle facilities used by the LP, while `road_destinations` records
-the WFS route destination count.
+its `road_source`, `road_scope`, `linkage_scope`, segment counts, mill count,
+route-method counts, and fixture path.  Route destinations are the bundle's
+CLEWs facilities, connected to the nearest road vertex, so the road graph and
+the LP demand points stay consistent.  `summary.json` `mills` counts those
+facilities.
 
 `scripts/rebuild_real_block_routes.py` replaces the generic `block_routes.csv`
 with shortest paths over the real graphs: **12,341 block-facility pairs**,
-11,926 real-graph routes and 415 Euclidean fallbacks.  The industrial
+all 12,341 use the real DRA/FTEN graph plus 1,165 documented potential
+connectivity/destination bridges, with **0 Euclidean fallbacks**.  The industrial
 min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
 defaults to the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential,
 31.21 CAD/m³ weighted net margin) with a 310,000 m³/yr accessible cap; the
@@ -250,10 +263,10 @@ lattice.
 ```text
 bundles                        35
 min-cost harvest       21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest     16,448,856 m3/yr  (38.5% of portal AAC, independent TSA view)
+max-profit harvest     14,699,148 m3/yr  (34.4% of portal AAC, independent TSA view)
 ```
 
-The per-TSA max-profit case (38.5%) is below the integrated portfolio (43.7%)
+The per-TSA max-profit case (34.4%) is below the integrated portfolio (43.7%)
 because the real-road distances are longer than the generic lattice.  The
 integrated portfolio remains the calibration case.  Details:
 `scenarios/industrial/README.md` and

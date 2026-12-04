@@ -89,30 +89,64 @@ def rebuild(path: Path) -> dict:
         conn_rows.extend([vertex_id, int(vertices.iloc[int(nearest)]["vertex_id"])])
         conn_cols.extend([int(vertices.iloc[int(nearest)]["vertex_id"]), vertex_id])
         conn_lengths.extend([float(distance), float(distance)])
+    shape = (size + len(facilities), size + len(facilities))
     graph = coo_matrix(
         (
             np.r_[lengths, conn_lengths],
             (np.r_[rows, conn_rows], np.r_[cols, conn_cols]),
         ),
-        shape=(size + len(facilities), size + len(facilities)),
+        shape=shape,
+    ).tocsr()
+    bridge_mask = segments.get(
+        "road_type", pd.Series(index=segments.index, dtype=object)
+    ).eq("potential_connectivity_bridge")
+    real_rows = segments.loc[~bridge_mask]
+    real_graph = coo_matrix(
+        (
+            np.r_[
+                real_rows["from_vertex"].to_numpy(),
+                real_rows["to_vertex"].to_numpy(),
+                conn_lengths,
+            ],
+            (
+                np.r_[
+                    real_rows["from_vertex"].to_numpy(),
+                    real_rows["to_vertex"].to_numpy(),
+                    conn_rows,
+                ],
+                np.r_[
+                    real_rows["to_vertex"].to_numpy(),
+                    real_rows["from_vertex"].to_numpy(),
+                    conn_cols,
+                ],
+            ),
+        ),
+        shape=shape,
     ).tocsr()
     facility_ids = list(facility_vertices.values())
     facility_names = list(facility_vertices)
     distances = dijkstra(graph, indices=facility_ids, directed=False)
+    real_distances = dijkstra(real_graph, indices=facility_ids, directed=False)
 
     links = linkages.set_index("block_id")
     blocks = blocks.set_index("block_id")
     rows_out = []
     real_pairs = 0
+    bridge_pairs = 0
     fallback_pairs = 0
     for block_id, link in links.iterrows():
         vertex_id = int(link["vertex_id"])
         block = blocks.loc[int(block_id)]
         for index, facility in enumerate(facility_names):
             distance_m = float(distances[index, vertex_id])
+            real_m = float(real_distances[index, vertex_id])
             if np.isfinite(distance_m):
-                source = "real_graph"
-                real_pairs += 1
+                if np.isfinite(real_m) and abs(real_m - distance_m) < 1e-6:
+                    source = "real_graph"
+                    real_pairs += 1
+                else:
+                    source = "real_graph_plus_bridge"
+                    bridge_pairs += 1
             else:
                 source = "euclidean_fallback"
                 fallback_pairs += 1
@@ -135,6 +169,7 @@ def rebuild(path: Path) -> dict:
 
     summary_path = path / "summary.json"
     summary = json.loads(summary_path.read_text())
+    summary["block_route_scope"] = "40-block demand sample over the TSA-wide road graph"
     summary["block_routes_source"] = (
         "real DRA/FTEN graph shortest paths"
         if str(summary.get("road_source", "")).startswith("real DRA/FTEN")
@@ -145,7 +180,9 @@ def rebuild(path: Path) -> dict:
         "vertex; Euclidean circuity fallback for unreachable pairs."
     )
     summary["block_route_pairs"] = int(len(routes))
+    summary["block_route_graph_pairs"] = real_pairs + bridge_pairs
     summary["block_route_real_pairs"] = real_pairs
+    summary["block_route_bridge_pairs"] = bridge_pairs
     summary["block_route_fallback_pairs"] = fallback_pairs
     summary_path.write_text(json.dumps(summary, indent=2) + "\n")
     return {
@@ -153,7 +190,9 @@ def rebuild(path: Path) -> dict:
         "blocks": int(routes["block_id"].nunique()),
         "facilities": int(routes["facility"].nunique()),
         "pairs": int(len(routes)),
+        "graph_pairs": real_pairs + bridge_pairs,
         "real_pairs": real_pairs,
+        "bridge_pairs": bridge_pairs,
         "fallback_pairs": fallback_pairs,
     }
 
@@ -178,7 +217,9 @@ def main() -> int:
             {
                 "bundles": len(results),
                 "pairs": sum(row["pairs"] for row in results),
+                "graph_pairs": sum(row["graph_pairs"] for row in results),
                 "real_pairs": sum(row["real_pairs"] for row in results),
+                "bridge_pairs": sum(row["bridge_pairs"] for row in results),
                 "fallback_pairs": sum(row["fallback_pairs"] for row in results),
             },
             indent=2,

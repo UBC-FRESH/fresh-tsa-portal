@@ -80,6 +80,8 @@ def main() -> int:
         results.append(validate_bundle(path))
     payload = {
         "schema": "fresh.supply_chain.road_validation.v1",
+        "road_scope": "TSA boundary",
+        "linkage_scope": "40-block demand sample per bundle",
         "bundles": len(results),
         "blocks_checked": sum(row["blocks_linked"] for row in results),
         "blocks_connected": sum(row["blocks_connected"] for row in results),

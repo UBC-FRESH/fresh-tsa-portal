@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a potential-only 10 km lattice route fixture for one TSA.
 
-This is the fallback for TSAs where the DRA/FTEN layers have no road inside the
-40-block AOI.  It creates a connected 10 km lattice over the TSA boundary, one
+This is the fallback for TSAs where the TSA-wide builder finds no DRA/FTEN
+road.  The 40 blocks are demand/linkage points, not the road AOI.  It creates a connected 10 km lattice over the TSA boundary, one
 potential access segment from each lattice component to the nearest mill, and a
 block linkage table.  ``attach_real_tsa_roads.py --skip-lattice`` then adds the
 block spurs and writes the WS4 route accounts.
