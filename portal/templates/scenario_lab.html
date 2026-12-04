@@ -51,11 +51,11 @@
     <label class="control compact-control">
       <span>Marginal supply source</span>
       <select id="marginal_source">
-        <option value="nthlb">Real NTHLB / partial-TSA curve (recalibrated)</option>
+        <option value="nthlb">Real NTHLB / partial-TSA tranches (37, capped)</option>
         <option value="legacy">Legacy synthetic backstop (comparison)</option>
       </select>
     </label>
-    <label class="check"><input id="marginal_supply" type="checkbox" checked> Include continuous marginal fibre supply</label>
+    <label class="check"><input id="marginal_supply" type="checkbox" checked> Include real NTHLB tranche supply</label>
 
     <fieldset class="control-group">
       <legend>Close mill classes</legend>
@@ -198,12 +198,13 @@ function render(result) {
   $("scenario-title").textContent = `${result.params.harvest_pct}% mandate`;
   $("scenario-eyebrow").textContent = `${result.params.closed_classes.length || result.params.closed_mills.length ? "Constrained scenario" : "Base assumptions"}`;
   $("scenario-runtime").textContent = `${result.runtime_ms} ms · ${result.cached ? "cached" : "fresh solve"}`;
+  const marginalSub = result.params.marginal_source === "legacy" ? "legacy synthetic backstop" : "real NTHLB tranches";
   const kpis = [
     ["BAU net", fmtM(t.net_bau), "50% of AAC, same assumptions"],
     ["Scenario net", fmtM(t.net_scenario), `${result.params.harvest_pct}% of AAC`],
     ["Profit drop", fmtM(t.profit_drop), fmtPct(t.profit_drop_pct) + " of BAU"],
     ["Scenario harvest", fmt0(t.harvest_scenario) + " m³", "m³/yr"],
-    ["Marginal supply", fmt0(t.marginal_scenario) + " m³", "continuous backstop"],
+    ["Marginal supply", fmt0(t.marginal_scenario) + " m³", marginalSub],
     ["Active mills", fmt0(t.active_mills_scenario), "after closures/capacity"],
   ];
   $("scenario-kpis").innerHTML = kpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");

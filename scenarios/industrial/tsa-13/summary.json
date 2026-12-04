@@ -4,33 +4,39 @@
   "name": "Kootenay Lake",
   "blocks": 40,
   "aac_m3_per_year": 550000.0,
-  "mills": 11,
+  "mills": 10,
   "segments": 4856,
   "existing_segments": 4447,
   "potential_segments": 409,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 11,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa13_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 275000.0,
     "harvest_pct_aac": 50.0,
-    "mills": 4,
+    "mills": 3,
     "harvest_cost": 18700000.0,
-    "haul_cost": 1362429.1,
+    "haul_cost": 1088051.4,
     "revenue": 20250058.5,
-    "net": 187629.4
+    "net": 462007.2
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 191434.2,
-    "harvest_pct_aac": 34.81,
-    "mills": 2,
-    "harvest_cost": 13017522.7,
-    "haul_cost": 978293.9,
-    "revenue": 14096556.0,
-    "net": 100739.4
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa13_c5/route_fixture"
+    "harvest_m3": 181569.5,
+    "harvest_pct_aac": 33.01,
+    "mills": 1,
+    "harvest_cost": 12346725.2,
+    "haul_cost": 739914.2,
+    "revenue": 13370155.5,
+    "net": 283516.1
+  }
 }

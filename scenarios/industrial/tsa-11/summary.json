@@ -4,33 +4,39 @@
   "name": "Kamloops",
   "blocks": 40,
   "aac_m3_per_year": 2100000.0,
-  "mills": 14,
+  "mills": 10,
   "segments": 5317,
   "existing_segments": 4558,
   "potential_segments": 759,
   "network": "real DRA/FTEN graph + potential block spurs",
+  "road_destinations": 14,
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa11_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 1050000.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 6,
     "harvest_cost": 71400000.0,
-    "haul_cost": 6820969.7,
+    "haul_cost": 5948039.0,
     "revenue": 83599672.7,
-    "net": 5378703.0
+    "net": 6251633.7
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 2100000.0,
-    "harvest_pct_aac": 100.0,
+    "harvest_m3": 2093120.8,
+    "harvest_pct_aac": 99.67,
     "mills": 6,
-    "harvest_cost": 142800000.0,
-    "haul_cost": 14810816.3,
-    "revenue": 167199345.4,
-    "net": 9588529.1
-  },
-  "road_source": "real DRA/FTEN graph + potential block spurs",
-  "road_fixture": "/tmp/tsa11_c5/route_fixture"
+    "harvest_cost": 142332212.1,
+    "haul_cost": 12691364.3,
+    "revenue": 166651629.5,
+    "net": 11628053.1
+  }
 }

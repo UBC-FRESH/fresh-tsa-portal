@@ -4,21 +4,29 @@
   "name": "Fort St. John",
   "blocks": 40,
   "aac_m3_per_year": 2115000.0,
-  "mills": 3,
+  "mills": 10,
   "segments": 2887,
   "existing_segments": 1738,
   "potential_segments": 1149,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 3,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa40_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 1057500.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 2,
     "harvest_cost": 71910000.0,
-    "haul_cost": 22105636.9,
+    "haul_cost": 14678612.2,
     "revenue": 75340366.6,
-    "net": -18675270.3
+    "net": -11248245.7
   },
   "max_profit": {
     "mode": "max_profit",
@@ -30,7 +38,5 @@
     "haul_cost": 0.0,
     "revenue": 0.0,
     "net": 0.0
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa40_c5/route_fixture"
+  }
 }

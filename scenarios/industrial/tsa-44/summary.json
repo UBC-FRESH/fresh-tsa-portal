@@ -4,11 +4,19 @@
   "name": "Pacific",
   "blocks": 40,
   "aac_m3_per_year": 845286.0,
-  "mills": 21,
+  "mills": 10,
   "segments": 10673,
   "existing_segments": 10353,
   "potential_segments": 320,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 21,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa44_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 240,
+  "block_route_fallback_pairs": 160,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,9 +24,9 @@
     "harvest_pct_aac": 50.0,
     "mills": 6,
     "harvest_cost": 28739724.0,
-    "haul_cost": 9535579.3,
+    "haul_cost": 9520705.9,
     "revenue": 33764085.9,
-    "net": -4511217.4
+    "net": -4496344.0
   },
   "max_profit": {
     "mode": "max_profit",
@@ -30,7 +38,5 @@
     "haul_cost": 0.0,
     "revenue": 0.0,
     "net": 0.0
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa44_c5/route_fixture"
+  }
 }

@@ -34,31 +34,15 @@ targets:
 - account: economic.cost
   period: 1
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 1
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 1
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 1
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -66,15 +50,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 1
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 1
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -114,31 +90,15 @@ targets:
 - account: economic.cost
   period: 2
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 2
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 2
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 2
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -146,15 +106,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 2
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 2
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -194,31 +146,15 @@ targets:
 - account: economic.cost
   period: 3
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 3
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 3
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 3
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -226,15 +162,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 3
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 3
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -274,31 +202,15 @@ targets:
 - account: economic.cost
   period: 4
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 4
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 4
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 4
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -306,15 +218,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 4
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 4
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -354,31 +258,15 @@ targets:
 - account: economic.cost
   period: 5
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 5
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 5
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 5
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -386,15 +274,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 5
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 5
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -434,31 +314,15 @@ targets:
 - account: economic.cost
   period: 6
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 6
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 6
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 6
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -466,15 +330,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 6
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 6
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -514,31 +370,15 @@ targets:
 - account: economic.cost
   period: 7
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 7
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 7
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 7
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -546,15 +386,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 7
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 7
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -594,31 +426,15 @@ targets:
 - account: economic.cost
   period: 8
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 8
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 8
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 8
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -626,15 +442,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 8
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 8
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -674,31 +482,15 @@ targets:
 - account: economic.cost
   period: 9
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 9
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 9
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 9
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -706,15 +498,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 9
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 9
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto
@@ -754,31 +538,15 @@ targets:
 - account: economic.cost
   period: 10
   period_width: 1
-  minimum: -9841932.8
+  minimum: -9827548.4
   shape: non_linear
   active: true
   normalization: auto
   priority: 2
-- account: product.mill_BC-SAW-1064.Yield
-  period: 10
-  period_width: 1
-  minimum: 32737.43
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-1276.Yield
-  period: 10
-  period_width: 1
-  minimum: 32346.368
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
 - account: product.mill_BC-SAW-1708.Yield
   period: 10
   period_width: 1
-  minimum: 41452.514
+  minimum: 82321.421
   shape: non_linear
   active: true
   normalization: auto
@@ -786,15 +554,7 @@ targets:
 - account: product.mill_BC-SAW-488.Yield
   period: 10
   period_width: 1
-  minimum: 19695.724
-  shape: non_linear
-  active: true
-  normalization: auto
-  priority: 1
-- account: product.mill_BC-SAW-771.Yield
-  period: 10
-  period_width: 1
-  minimum: 10223.464
+  minimum: 54134.079
   shape: non_linear
   active: true
   normalization: auto

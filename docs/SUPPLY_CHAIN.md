@@ -140,16 +140,20 @@ with the dedicated TSA 23 and TSA 27 networks the provincial route layer is
 **1,347,190 segments**.  `scripts/validate_real_road_bundles.py` checks every
 block linkage against the reconstructed road graph: **1,284 of 1,284 blocks**
 across the 33 bundles reach a destination.  Each bundle's `summary.json` records
-its `road_source`, segment counts, mill count, and fixture path.  Route
-destinations are the WFS operating-mill layer within 100 km; where the WFS layer
-has no local mill (the potential-only TSAs and some northern bundles), the
-bundle's CLEWs facility set is used.  `summary.json` `mills` therefore counts
-route destinations, which can differ from `facilities.csv`.  The
-min-cost/max-profit transport LP remains the existing screening model; the real
-graph is exercised by the WS4 route model and by `road_validation.json`.  The Scenario Lab now defaults to
-the real NTHLB/partial-TSA marginal-supply layer (1.746M m³ potential,
-31.21 CAD/m³ weighted net margin); the legacy synthetic backstop is retained
-for comparison.
+its `road_source`, segment counts, mill count, route-method counts, and fixture
+path.  Route destinations are the WFS operating-mill layer within 100 km; where
+the WFS layer has no local mill (the potential-only TSAs and some northern
+bundles), the bundle's CLEWs facility set is used.  `summary.json` `mills` now
+counts the bundle facilities used by the LP, while `road_destinations` records
+the WFS route destination count.
+
+`scripts/rebuild_real_block_routes.py` replaces the generic `block_routes.csv`
+with shortest paths over the real graphs: **12,341 block-facility pairs**,
+11,926 real-graph routes and 415 Euclidean fallbacks.  The industrial
+min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
+defaults to the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential,
+31.21 CAD/m³ weighted net margin) with a 310,000 m³/yr accessible cap; the
+legacy synthetic backstop is retained for comparison.
 
 ## TSA 23 c5 lattice scenario
 
@@ -246,11 +250,12 @@ lattice.
 ```text
 bundles                        35
 min-cost harvest       21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest     17,843,137 m3/yr  (41.7% of portal AAC, independent TSA view)
+max-profit harvest     16,448,856 m3/yr  (38.5% of portal AAC, independent TSA view)
 ```
 
-The per-TSA max-profit case (41.7%) is close to the integrated portfolio
-(43.7%).  The integrated portfolio remains the calibration case.  Details:
+The per-TSA max-profit case (38.5%) is below the integrated portfolio (43.7%)
+because the real-road distances are longer than the generic lattice.  The
+integrated portfolio remains the calibration case.  Details:
 `scenarios/industrial/README.md` and
 `data/supply_chain/portfolio/tsa_batch_summary.csv`.
 

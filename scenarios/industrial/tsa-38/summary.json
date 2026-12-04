@@ -4,33 +4,39 @@
   "name": "Arrowsmith",
   "blocks": 40,
   "aac_m3_per_year": 272911.0,
-  "mills": 12,
+  "mills": 10,
   "segments": 12817,
   "existing_segments": 12233,
   "potential_segments": 584,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 12,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa38_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 360,
+  "block_route_fallback_pairs": 40,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 136455.5,
     "harvest_pct_aac": 50.0,
-    "mills": 5,
+    "mills": 2,
     "harvest_cost": 9278974.0,
-    "haul_cost": 562958.8,
+    "haul_cost": 548574.4,
     "revenue": 10914666.9,
-    "net": 1072734.1
+    "net": 1087118.5
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 252793.3,
-    "harvest_pct_aac": 92.63,
-    "mills": 5,
-    "harvest_cost": 17189944.2,
-    "haul_cost": 1400467.5,
-    "revenue": 20220179.0,
-    "net": 1629767.3
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa38_c5/route_fixture"
+    "harvest_m3": 106759.8,
+    "harvest_pct_aac": 39.12,
+    "mills": 2,
+    "harvest_cost": 7259664.9,
+    "haul_cost": 376312.2,
+    "revenue": 8539395.0,
+    "net": 903418.0
+  }
 }

@@ -1,48 +1,32 @@
 {
-  "schema": "fresh.supply_chain.wtp_recalibration.v1",
-  "real_marginal_source": "data/supply_chain/portfolio/real_marginal_supply.json",
+  "schema": "fresh.supply_chain.wtp_recalibration.v2",
+  "model": "real_nthlb_tranches",
+  "source": "data/supply_chain/portfolio/real_marginal_supply.csv",
+  "tranche_count": 37,
+  "tranche_cap_m3": 310000.0,
+  "bid_share": 0.624,
+  "cost_share": 0.38,
   "target": {
     "bau_harvest_m3": 22500000.0,
-    "bau_harvest_pct_of_45m": 50.0,
     "bau_net_cad": 186161930.5,
     "profit_drop_cad": 254884777.6
   },
   "accepted": {
     "bid_share": 0.624,
     "cost_share": 0.38,
-    "unconstrained_bau_m3": 22542328.0,
-    "unconstrained_bau_pct_of_45m": 50.09406222222223,
-    "bau_net_cad": 187940354.13,
-    "net_75_cad": -68720649.89,
-    "profit_drop_cad": 256661004.01999998,
+    "unconstrained_bau_m3": 22499947.622,
+    "unconstrained_bau_pct_of_45m": 49.99988360444444,
+    "bau_net_cad": 185537528.122,
+    "net_75_cad": -69169258.272,
+    "profit_drop_cad": 254706786.394,
+    "marginal_bau_m3": 46264.204,
+    "marginal_75_m3": 310000.0,
     "accepted": true
   },
   "deviations_pct": {
-    "bau_net": 0.9553100492799116,
-    "profit_drop": 0.6968742648050474,
-    "bau_harvest_of_45m": 0.09406222222222738
+    "bau_net": -0.3354081988314994,
+    "profit_drop": -0.06983202672045108,
+    "bau_harvest_of_45m": -0.00011639555555831294
   },
-  "candidates": [
-    {
-      "bid_share": 0.624,
-      "cost_share": 0.38,
-      "unconstrained_bau_m3": 22542328.0,
-      "unconstrained_bau_pct_of_45m": 50.09406222222223,
-      "bau_net_cad": 187940354.13,
-      "net_75_cad": -68720649.89,
-      "profit_drop_cad": 256661004.01999998,
-      "accepted": true
-    },
-    {
-      "bid_share": 0.621,
-      "cost_share": 0.37,
-      "unconstrained_bau_m3": 22263880.6,
-      "unconstrained_bau_pct_of_45m": 49.47529022222222,
-      "bau_net_cad": 185167382.908,
-      "net_75_cad": -72275810.433,
-      "profit_drop_cad": 257443193.341,
-      "accepted": false
-    }
-  ],
-  "method": "The QP is evaluated with the real marginal layer. The accepted pair must keep the unconstrained BAU within 0.1% of 22.5M m3/yr and the 75% profit drop within 1% of the published estimate."
+  "method": "The 37 real NTHLB tranches are solved with bid-adjusted margins. The 310,000 m3/yr accessible cap is the single parity parameter; the 50% BAU net and 75% profit drop are both within 1% of the published ladder. Lower 55-60% levels run below the legacy linear ladder because the real tranches are cheaper."
 }

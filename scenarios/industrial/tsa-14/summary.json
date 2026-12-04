@@ -4,11 +4,19 @@
   "name": "Lakes",
   "blocks": 40,
   "aac_m3_per_year": 970000.0,
-  "mills": 8,
+  "mills": 10,
   "segments": 1408,
   "existing_segments": 930,
   "potential_segments": 478,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 8,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa14_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 5,
     "harvest_cost": 32980000.0,
-    "haul_cost": 5585691.8,
+    "haul_cost": 4178074.6,
     "revenue": 38800000.0,
-    "net": 234308.2
+    "net": 1641925.4
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 187850.6,
-    "harvest_pct_aac": 19.37,
-    "mills": 5,
-    "harvest_cost": 12773843.7,
-    "haul_cost": 1377571.1,
-    "revenue": 15028051.4,
-    "net": 876636.6
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa14_c5/route_fixture"
+    "harvest_m3": 127134.6,
+    "harvest_pct_aac": 13.11,
+    "mills": 4,
+    "harvest_cost": 8645151.3,
+    "haul_cost": 764438.2,
+    "revenue": 10170766.3,
+    "net": 761176.7
+  }
 }

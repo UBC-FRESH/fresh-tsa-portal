@@ -97,6 +97,10 @@ def _bundle_stats(code: str) -> dict:
             "segments": payload.get("segments"),
             "existing_segments": payload.get("existing_segments"),
             "potential_segments": payload.get("potential_segments"),
+            "block_routes_source": payload.get("block_routes_source"),
+            "block_route_pairs": payload.get("block_route_pairs"),
+            "block_route_real_pairs": payload.get("block_route_real_pairs"),
+            "block_route_fallback_pairs": payload.get("block_route_fallback_pairs"),
         }
     return {
         "source": "portfolio only",
@@ -105,6 +109,10 @@ def _bundle_stats(code: str) -> dict:
         "segments": None,
         "existing_segments": None,
         "potential_segments": None,
+        "block_routes_source": None,
+        "block_route_pairs": None,
+        "block_route_real_pairs": None,
+        "block_route_fallback_pairs": None,
     }
 
 
@@ -215,6 +223,10 @@ def main() -> int:
             "road_segments": bundle["segments"],
             "road_existing": bundle["existing_segments"],
             "road_potential": bundle["potential_segments"],
+            "block_routes_source": bundle.get("block_routes_source"),
+            "block_route_pairs": bundle.get("block_route_pairs"),
+            "block_route_real_pairs": bundle.get("block_route_real_pairs"),
+            "block_route_fallback_pairs": bundle.get("block_route_fallback_pairs"),
             "mills": bundle["mills"],
             "bundle_blocks": bundle["blocks"],
         }
@@ -316,9 +328,29 @@ def main() -> int:
                 .str.contains("strategic lattice", regex=True)
                 .sum()
             ),
+            "real_route_bundles": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "block_routes_source"]
+                .fillna("")
+                .str.startswith("real")
+                .sum()
+            ),
+            "real_route_pairs": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "block_route_real_pairs"]
+                .fillna(0)
+                .sum()
+            ),
+            "fallback_route_pairs": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "block_route_fallback_pairs"]
+                .fillna(0)
+                .sum()
+            ),
         },
         "marginal_supply": {
+            "model": marginal.get("model", "linear"),
             "source": marginal.get("source", "calibrated"),
+            "tranche_count": marginal.get("tranche_count"),
+            "tranche_cap_m3": marginal.get("tranche_cap_m3"),
+            "potential_m3": marginal.get("potential_m3"),
             "m0": marginal.get("marginal_m0"),
             "k": marginal.get("marginal_k"),
             "bau_m3": marginal.get("unconstrained_marginal_m3"),
@@ -337,7 +369,7 @@ def main() -> int:
             "region_district_layer": "WHSE_ADMIN_BOUNDARIES.ADM_NR_DISTRICTS_SPG",
         },
         "method_notes": [
-            "The 50% BAU is the squared-deviation WTP QP reference at 22.5M m3/yr using the real NTHLB/partial-TSA marginal supply; the unconstrained optimum is 50.094% of 45M.",
+            "The 50% BAU is the squared-deviation WTP QP reference at 22.5M m3/yr using the 37 real NTHLB/partial-TSA tranches; the tranche cap is 310,000 m3/yr.",
             "The 55-75% levels are squared-deviation nonlinear targets, not hard equality constraints.",
             "The 33 generic industrial bundles use DRA/FTEN graphs plus potential spurs; TSAs 04, 08, and 43 use potential-only lattices.",
             "Region and district assignments are the dominant polygon overlap with the BC natural-resource district layer.",

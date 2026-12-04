@@ -4,33 +4,39 @@
   "name": "Dawson Creek",
   "blocks": 40,
   "aac_m3_per_year": 1791846.0,
-  "mills": 4,
+  "mills": 10,
   "segments": 2493,
   "existing_segments": 1704,
   "potential_segments": 789,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 4,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa41_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 895923.0,
     "harvest_pct_aac": 50.0,
-    "mills": 2,
+    "mills": 3,
     "harvest_cost": 60922764.0,
-    "haul_cost": 6677160.5,
+    "haul_cost": 6094945.4,
     "revenue": 71284470.4,
-    "net": 3684545.9
+    "net": 4266761.0
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 1215110.8,
-    "harvest_pct_aac": 67.81,
-    "mills": 2,
-    "harvest_cost": 82627535.9,
-    "haul_cost": 9867195.5,
-    "revenue": 96680776.7,
-    "net": 4186045.2
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa41_c5/route_fixture"
+    "harvest_m3": 876404.0,
+    "harvest_pct_aac": 48.91,
+    "mills": 3,
+    "harvest_cost": 59595472.9,
+    "haul_cost": 5991552.0,
+    "revenue": 69731434.5,
+    "net": 4144409.5
+  }
 }

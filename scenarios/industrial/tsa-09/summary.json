@@ -4,33 +4,39 @@
   "name": "Invermere",
   "blocks": 40,
   "aac_m3_per_year": 424800.0,
-  "mills": 1,
+  "mills": 9,
   "segments": 404,
   "existing_segments": 27,
   "potential_segments": 377,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 1,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa09_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 360,
+  "block_route_real_pairs": 360,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 212400.0,
     "harvest_pct_aac": 50.0,
-    "mills": 2,
+    "mills": 1,
     "harvest_cost": 14443200.0,
-    "haul_cost": 1016966.4,
+    "haul_cost": 813672.9,
     "revenue": 16687540.0,
-    "net": 1227373.7
+    "net": 1430667.1
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 324629.2,
-    "harvest_pct_aac": 76.42,
-    "mills": 2,
-    "harvest_cost": 22074784.2,
-    "haul_cost": 1977108.2,
-    "revenue": 25505002.1,
-    "net": 1453109.6
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa09_c5/route_fixture"
+    "harvest_m3": 106488.3,
+    "harvest_pct_aac": 25.07,
+    "mills": 1,
+    "harvest_cost": 7241207.3,
+    "haul_cost": 191658.5,
+    "revenue": 8366424.1,
+    "net": 933558.3
+  }
 }

@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -66,14 +68,18 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     payload = json.loads(
         (ROOT / "data/supply_chain/portfolio/marginal_supply.json").read_text()
     )
-    assert payload["source"].endswith("real_marginal_supply.json")
-    assert abs(payload["marginal_m0"] - 31.213448) < 1e-6
-    assert payload["marginal_k"] == 2e-4
-    assert abs(payload["unconstrained_marginal_m3"] - 155_246.9) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 187_940_354.1) < 1
+    assert payload["model"] == "real_nthlb_tranches"
+    assert payload["source"].endswith("real_marginal_supply.csv")
+    assert payload["tranche_count"] == 37
+    assert payload["tranche_cap_m3"] == 310_000.0
+    assert abs(payload["unconstrained_marginal_m3"] - 46_264.2) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 185_537_528.1) < 1
     assert abs(
         payload["unconstrained_net_revenue"] / 186_161_930.5 - 1
     ) < 0.01
+    assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
+    assert payload["calibration"]["bid_share"] == 0.624
+    assert payload["calibration"]["cost_share"] == 0.38
 
 
 def test_all_generic_bundles_have_real_road_networks():
@@ -108,6 +114,9 @@ def test_dashboard_reports_the_real_road_rollout():
     assert roads["real_road_bundles"] == 33
     assert roads["potential_only_bundles"] == 3
     assert roads["strategic_bundles"] == 0
+    assert roads["real_route_bundles"] == 33
+    assert roads["real_route_pairs"] > 11_000
+    assert roads["fallback_route_pairs"] < 500
     assert roads["generic_segments"] > 170_000
     assert payload["totals"]["road_segments"] > 1_300_000
 
@@ -134,7 +143,34 @@ def test_wtp_recalibration_accepts_the_published_pair():
     assert abs(accepted["unconstrained_bau_pct_of_45m"] - 50.0) <= 0.1
     assert abs(payload["deviations_pct"]["profit_drop"]) < 1.0
     assert abs(payload["deviations_pct"]["bau_net"]) < 1.0
-    rejected = [
-        row for row in payload["candidates"] if not row["accepted"]
-    ]
-    assert rejected and rejected[0]["unconstrained_bau_pct_of_45m"] < 49.9
+    assert payload["model"] == "real_nthlb_tranches"
+    assert payload["tranche_count"] == 37
+    assert payload["tranche_cap_m3"] == 310_000.0
+    assert abs(accepted["marginal_75_m3"] - 310_000.0) < 1
+
+
+def test_real_block_routes_are_used_by_the_industrial_lp():
+    summaries = []
+    for path in sorted(
+        (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]/summary.json")
+    ):
+        if path.parent.name in {"tsa-23", "tsa-27"}:
+            continue
+        payload = json.loads(path.read_text())
+        if "block_routes_source" in payload:
+            summaries.append(payload)
+    assert len(summaries) == 33
+    assert all(
+        row["block_routes_source"].startswith("real")
+        for row in summaries
+    )
+    assert sum(row["block_route_real_pairs"] for row in summaries) > 11_000
+    assert sum(row["block_route_fallback_pairs"] for row in summaries) < 500
+    for path in sorted(
+        (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]/block_routes.csv")
+    ):
+        if path.parent.name in {"tsa-23", "tsa-27"}:
+            continue
+        routes = pd.read_csv(path)
+        assert {"block_id", "facility", "distance_km", "route_source"} <= set(routes.columns)
+        assert routes["route_source"].eq("real_graph").any()

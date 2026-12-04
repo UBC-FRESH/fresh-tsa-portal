@@ -4,11 +4,19 @@
   "name": "Sunshine Coast",
   "blocks": 40,
   "aac_m3_per_year": 1050000.0,
-  "mills": 11,
+  "mills": 10,
   "segments": 5643,
   "existing_segments": 5093,
   "potential_segments": 550,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 11,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa39_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 6,
     "harvest_cost": 35700000.0,
-    "haul_cost": 7397576.2,
+    "haul_cost": 6186465.4,
     "revenue": 41732438.2,
-    "net": -1365138.0
+    "net": -154027.2
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 99713.0,
-    "harvest_pct_aac": 9.5,
-    "mills": 6,
-    "harvest_cost": 6780485.6,
-    "haul_cost": 795013.8,
-    "revenue": 7926223.9,
-    "net": 350724.6
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa39_c5/route_fixture"
+    "harvest_m3": 35834.1,
+    "harvest_pct_aac": 3.41,
+    "mills": 3,
+    "harvest_cost": 2436720.2,
+    "haul_cost": 269213.6,
+    "revenue": 2848467.1,
+    "net": 142533.3
+  }
 }

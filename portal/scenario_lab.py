@@ -5,9 +5,9 @@ the mill-gate WTP quadratic goal program for a 50–75% harvest mandate under
 user-selected bid share, conversion-cost share, mill capacity/closure, and
 road/haul multipliers, then returns total, region, district, and TSA impacts.
 
-The default parameters use the real NTHLB/partial-TSA marginal layer and
-reproduce the recalibrated BAU: 22.5M m3/yr and 187.94M CAD net, with the 75%
-case at -68.72M CAD (profit drop 256.66M CAD, within 1% of the published
+The default parameters use the 37 real NTHLB/partial-TSA tranches and
+reproduce the recalibrated BAU: 22.5M m3/yr and 185.54M CAD net, with the 75%
+case at -69.17M CAD (profit drop 254.71M CAD, within 1% of the published
 254.88M CAD ladder).
 """
 
@@ -34,6 +34,7 @@ WTP = ROOT / "data/supply_chain/facilities/mill_wtp.csv"
 SPECS = ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
 MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply.json"
 REAL_MARGINAL = ROOT / "data/supply_chain/portfolio/real_marginal_supply.json"
+REAL_MARGINAL_CSV = ROOT / "data/supply_chain/portfolio/real_marginal_supply.csv"
 LEGACY_MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply_legacy.json"
 SAVED = Path(
     __import__("os").environ.get(
@@ -48,6 +49,7 @@ HAUL_COST = 0.12
 CIRCUITY = 1.20
 PENALTY = 1e-3
 MARGINAL_CAP = 2_000_000.0
+DEFAULT_TRANCHE_CAP = 310_000.0
 
 DEFAULTS = {
     "harvest_pct": 75.0,
@@ -141,32 +143,55 @@ def _load_facilities() -> pd.DataFrame:
     return frame
 
 
-def _marginal(source: str = "nthlb") -> dict[str, float]:
-    """Load the real marginal layer, or the legacy synthetic backstop.
+def _marginal(source: str = "nthlb", bid_share: float = 0.624) -> dict[str, Any]:
+    """Load the real NTHLB tranche curve, or the legacy synthetic backstop.
 
-    ``nthlb`` and ``calibrated`` both resolve to the real layer so older API
-    payloads keep working after the recalibration; ``legacy`` is retained for
-    side-by-side comparison.
+    The real layer is the 37-TSA ``real_marginal_supply.csv`` table.  Each
+    tranche's mill-gate margin is recomputed at the current bid share:
+    ``bid_share * weighted_wtp - upstream_cost``.  This keeps the marginal
+    layer on the same accounting basis as the inframarginal TSA-to-mill flows.
+
+    ``nthlb`` and ``calibrated`` both resolve to the real tranche curve so older
+    API payloads keep working; ``legacy`` is the old linear backstop.
     """
-    if source in {"nthlb", "calibrated"} and REAL_MARGINAL.is_file():
-        payload = json.loads(REAL_MARGINAL.read_text())
-        return {
-            "m0": float(payload.get("m0_anchored", payload["m0_used"])),
-            "k": float(payload.get("k_anchored", payload["k"])),
-        }
+    if source in {"nthlb", "calibrated"} and REAL_MARGINAL_CSV.is_file():
+        frame = pd.read_csv(REAL_MARGINAL_CSV)
+        frame["net_margin_bid"] = (
+            float(bid_share) * frame["weighted_wtp"] - frame["upstream_cost"]
+        )
+        frame = frame.sort_values("net_margin_bid", ascending=False).reset_index(drop=True)
+        tranches = [
+            {
+                "tsa": str(row.tsa).zfill(2),
+                "tsa_name": row.tsa_name,
+                "volume_m3": float(row.marginal_volume_m3),
+                "net_margin": float(row.net_margin_bid),
+            }
+            for row in frame.itertuples(index=False)
+        ]
+        cap = DEFAULT_TRANCHE_CAP
+        if REAL_MARGINAL.is_file():
+            cap = float(
+                json.loads(REAL_MARGINAL.read_text()).get(
+                    "tranche_cap_m3", DEFAULT_TRANCHE_CAP
+                )
+            )
+        return {"kind": "tranches", "tranches": tranches, "cap_m3": cap}
     if source == "legacy" and LEGACY_MARGINAL.is_file():
         payload = json.loads(LEGACY_MARGINAL.read_text())
         return {
+            "kind": "linear",
             "m0": float(payload["marginal_m0"]),
             "k": float(payload["marginal_k"]),
         }
     if MARGINAL.is_file():
         payload = json.loads(MARGINAL.read_text())
         return {
+            "kind": "linear",
             "m0": float(payload["marginal_m0"]),
             "k": float(payload["marginal_k"]),
         }
-    return {"m0": 0.0, "k": 1e-4}
+    return {"kind": "linear", "m0": 0.0, "k": 1e-4}
 
 
 def _active_facilities(params: ScenarioParams) -> pd.DataFrame:
@@ -260,20 +285,29 @@ def _solve_qp(
         ]
     )
     objective_x = -(bid_share * wtp - costs)
-    has_marginal = bool(use_marginal)
-    num_col = n + 1 + (1 if has_marginal else 0)
-    lower = np.r_[np.zeros(n), -highspy.kHighsInf, 0.0] if has_marginal else np.r_[np.zeros(n), -highspy.kHighsInf]
+    marginal_kind = str(marginal.get("kind", "linear")) if use_marginal else "none"
+    tranches = list(marginal.get("tranches") or []) if marginal_kind == "tranches" else []
+    n_marg = len(tranches) if marginal_kind == "tranches" else (1 if marginal_kind == "linear" else 0)
+    has_marginal = n_marg > 0
+    num_col = n + 1 + n_marg
+    lower = np.r_[np.zeros(n), -highspy.kHighsInf, np.zeros(n_marg)]
     upper = np.full(num_col, highspy.kHighsInf)
-    if has_marginal:
+    if marginal_kind == "linear":
         upper[n + 1] = MARGINAL_CAP
+    elif marginal_kind == "tranches":
+        for j, tranche in enumerate(tranches):
+            upper[n + 1 + j] = float(tranche["volume_m3"])
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
     h.setOptionValue("time_limit", 8.0)
     h.addVars(num_col, lower, upper)
     cost = np.zeros(num_col)
     cost[:n] = objective_x
-    if has_marginal:
+    if marginal_kind == "linear":
         cost[n + 1] = -marginal["m0"]
+    elif marginal_kind == "tranches":
+        for j, tranche in enumerate(tranches):
+            cost[n + 1 + j] = -float(tranche["net_margin"])
     h.changeColsCost(num_col, np.arange(num_col, dtype=np.int32), cost)
 
     starts = [0]
@@ -293,27 +327,36 @@ def _solve_qp(
         np.asarray(indices, dtype=np.int32),
         np.asarray(values, dtype=float),
     )
-    eq_cols = n + 1 + (1 if has_marginal else 0)
+    if marginal_kind == "tranches" and marginal.get("cap_m3") is not None:
+        h.addRows(
+            1,
+            np.array([-highspy.kHighsInf]),
+            np.array([float(marginal["cap_m3"])]),
+            n_marg,
+            np.array([0, n_marg], dtype=np.int32),
+            np.arange(n + 1, num_col, dtype=np.int32),
+            np.ones(n_marg),
+        )
     h.addRows(
         1,
         np.array([target]),
         np.array([target]),
-        eq_cols,
-        np.array([0, eq_cols], dtype=np.int32),
-        np.arange(eq_cols, dtype=np.int32),
-        np.ones(eq_cols),
+        num_col,
+        np.array([0, num_col], dtype=np.int32),
+        np.arange(num_col, dtype=np.int32),
+        np.ones(num_col),
     )
     hess_start = np.zeros(num_col + 1, dtype=np.int32)
-    hess_index: list[int] = []
-    hess_value: list[float] = []
+    hess_index: list[int] = [n]
+    hess_value: list[float] = [2.0 * penalty]
     hess_start[n] = 0
-    hess_index.append(n)
-    hess_value.append(2.0 * penalty)
-    hess_start[n + 1] = 1
-    if has_marginal:
+    if marginal_kind == "linear":
         hess_index.append(n + 1)
         hess_value.append(marginal["k"])
+        hess_start[n + 1] = 1
         hess_start[n + 2] = 2
+    else:
+        hess_start[n + 1 :] = 1
     h.passHessian(
         num_col,
         len(hess_index),
@@ -328,7 +371,8 @@ def _solve_qp(
         return pd.DataFrame(), {"status": status, "target": target}
     solution = np.asarray(h.getSolution().col_value)
     deviation = float(solution[n])
-    marginal_volume = float(solution[n + 1]) if has_marginal else 0.0
+    marginal_values = solution[n + 1 : n + 1 + n_marg] if has_marginal else np.array([])
+    marginal_volume = float(marginal_values.sum()) if has_marginal else 0.0
     flows = []
     for i, key in enumerate(keys):
         volume = float(solution[i])
@@ -355,8 +399,11 @@ def _solve_qp(
                 "upstream_cost": volume * float(costs[i]),
             }
         )
-    if marginal_volume > 1e-6:
+    marginal_net = 0.0
+    marginal_rows = []
+    if marginal_kind == "linear" and marginal_volume > 1e-6:
         marginal_profit = marginal["m0"] * marginal_volume - 0.5 * marginal["k"] * marginal_volume**2
+        marginal_net = marginal_profit
         flows.append(
             {
                 "tsa": "MARGINAL",
@@ -371,6 +418,37 @@ def _solve_qp(
                 "upstream_cost": 0.0,
             }
         )
+    elif marginal_kind == "tranches":
+        for tranche, volume in zip(tranches, marginal_values):
+            volume = float(volume)
+            if volume <= 1e-6:
+                continue
+            net = volume * float(tranche["net_margin"])
+            marginal_net += net
+            marginal_rows.append(
+                {
+                    "tsa": tranche["tsa"],
+                    "tsa_name": tranche["tsa_name"],
+                    "volume_m3": volume,
+                    "net_margin": float(tranche["net_margin"]),
+                    "net_revenue": net,
+                }
+            )
+            flows.append(
+                {
+                    "tsa": "MARGINAL",
+                    "tsa_name": f"Marginal tranche {tranche['tsa']} {tranche['tsa_name']}",
+                    "facility_id": "marginal_market",
+                    "facility_class": "marginal",
+                    "product": "marginal",
+                    "tranche_tsa": tranche["tsa"],
+                    "volume_m3": volume,
+                    "payment_per_m3": float(tranche["net_margin"]),
+                    "upstream_cost_per_m3": 0.0,
+                    "revenue": net,
+                    "upstream_cost": 0.0,
+                }
+            )
     frame = pd.DataFrame(flows)
     if frame.empty:
         return frame, {"status": "empty", "target": target}
@@ -381,6 +459,8 @@ def _solve_qp(
         "harvest_m3": round(float(frame["volume_m3"].sum()), 3),
         "deviation_m3": round(deviation, 3),
         "marginal_m3": round(marginal_volume, 3),
+        "marginal_net_revenue": round(marginal_net, 3),
+        "marginal_tranches": marginal_rows,
         "net_revenue": round(float(frame["net_revenue"].sum()), 3),
         "revenue": round(float(frame["revenue"].sum()), 3),
         "upstream_cost": round(float(frame["upstream_cost"].sum()), 3),
@@ -484,7 +564,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         + haul_component * float(params.haul_multiplier)
     )
     a_ub, b_ub = _constraints(supply, facilities, keys)
-    marginal = _marginal(params.marginal_source)
+    marginal = _marginal(params.marginal_source, params.bid_share)
 
     bau_target = PLANNING_AAC * 0.50
     scenario_target = PLANNING_AAC * params.harvest_pct / 100.0

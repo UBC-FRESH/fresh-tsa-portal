@@ -9,6 +9,14 @@
   "existing_segments": 1449,
   "potential_segments": 597,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 8,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa26_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 320,
+  "block_route_real_pairs": 320,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 4,
     "harvest_cost": 86260754.0,
-    "haul_cost": 9084110.3,
+    "haul_cost": 6366194.7,
     "revenue": 101475305.4,
-    "net": 6130441.1
+    "net": 8848356.7
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 1774662.2,
-    "harvest_pct_aac": 69.95,
-    "mills": 4,
-    "harvest_cost": 120677030.7,
-    "haul_cost": 14252117.2,
-    "revenue": 141961876.9,
-    "net": 7032729.0
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa26_c5/route_fixture"
+    "harvest_m3": 2029208.6,
+    "harvest_pct_aac": 79.98,
+    "mills": 5,
+    "harvest_cost": 137986184.1,
+    "haul_cost": 12379660.8,
+    "revenue": 162323994.7,
+    "net": 11958149.7
+  }
 }

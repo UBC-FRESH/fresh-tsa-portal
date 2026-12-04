@@ -16,7 +16,8 @@ The lattice is a strategic screening network, not a DRA reconstruction.  TSA 23
 and TSA 27 retain their dedicated DRA/c5 scenarios; this batch fills the other
 validated TSAs with a consistent block-level network.  If a bundle already has a
 real DRA/FTEN or potential-only road summary, the builder preserves those road
-files and leaves the strategic lattice for bundles that do not yet have one.
+files and uses the existing ``block_routes.csv`` real-graph distances for the
+transport LP.  Bundles without a real-road summary get the strategic lattice.
 """
 
 from __future__ import annotations
@@ -528,6 +529,8 @@ def main() -> int:
             old_summary.get("road_source", "")
         ).startswith("potential-only")
         preserved: dict[Path, bytes] = {}
+        real_routes = None
+        real_linkages = None
         if preserve_roads:
             for name in (
                 "vertices.csv",
@@ -541,9 +544,21 @@ def main() -> int:
                     preserved[path] = path.read_bytes()
             if (bundle / "route.yaml").is_file():
                 preserved[bundle / "route.yaml"] = (bundle / "route.yaml").read_bytes()
+            if (bundle / "block_routes.csv").is_file():
+                preserved[bundle / "block_routes.csv"] = (
+                    bundle / "block_routes.csv"
+                ).read_bytes()
+                real_routes = pd.read_csv(bundle / "block_routes.csv")
+            if (bundle / "road_network" / "linkages.csv").is_file():
+                real_linkages = pd.read_csv(
+                    bundle / "road_network" / "linkages.csv"
+                )
         vertices, segments, destinations, linkages, routes = _grid(blocks, mills)
+        if real_routes is not None:
+            routes = real_routes
         # Add the potential-spur length per block from the linkage table.
-        spur = linkages.set_index("block_id")["spur_km"].to_dict()
+        linkage_source = real_linkages if real_linkages is not None else linkages
+        spur = linkage_source.set_index("block_id")["spur_km"].to_dict()
         blocks["spur_km"] = blocks["block_id"].map(spur).fillna(0.0)
         bundle.mkdir(parents=True, exist_ok=True)
         (bundle / "road_network").mkdir(exist_ok=True)
@@ -635,14 +650,19 @@ def main() -> int:
             "network": "strategic lattice with existing backbone and potential spurs",
         }
         if preserve_roads:
+            summary["road_destinations"] = old_summary.get("mills")
             for key in (
                 "road_source",
                 "network",
                 "segments",
                 "existing_segments",
                 "potential_segments",
-                "mills",
                 "road_fixture",
+                "block_routes_source",
+                "block_routes_method",
+                "block_route_pairs",
+                "block_route_real_pairs",
+                "block_route_fallback_pairs",
             ):
                 if key in old_summary:
                     summary[key] = old_summary[key]

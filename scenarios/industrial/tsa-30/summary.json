@@ -4,11 +4,19 @@
   "name": "Fraser",
   "blocks": 40,
   "aac_m3_per_year": 1220808.0,
-  "mills": 26,
+  "mills": 10,
   "segments": 48661,
   "existing_segments": 48139,
   "potential_segments": 522,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 26,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa30_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 5,
     "harvest_cost": 41507472.0,
-    "haul_cost": 3197643.7,
+    "haul_cost": 2469872.3,
     "revenue": 48641741.2,
-    "net": 3936625.5
+    "net": 4664396.9
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 841587.9,
-    "harvest_pct_aac": 68.94,
+    "harvest_m3": 694897.6,
+    "harvest_pct_aac": 56.92,
     "mills": 5,
-    "harvest_cost": 57227979.5,
-    "haul_cost": 5545411.4,
-    "revenue": 67064276.2,
-    "net": 4290885.4
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa30_c5/route_fixture"
+    "harvest_cost": 47253039.3,
+    "haul_cost": 2955165.2,
+    "revenue": 55374851.8,
+    "net": 5166647.3
+  }
 }

@@ -4,33 +4,39 @@
   "name": "Cascadia",
   "blocks": 40,
   "aac_m3_per_year": 346920.0,
-  "mills": 45,
+  "mills": 10,
   "segments": 19437,
   "existing_segments": 19248,
   "potential_segments": 189,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 45,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa45_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 390,
+  "block_route_fallback_pairs": 10,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 173460.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 2,
     "harvest_cost": 11795280.0,
-    "haul_cost": 4328650.8,
+    "haul_cost": 2402372.2,
     "revenue": 13745748.4,
-    "net": -2378182.5
+    "net": -451903.8
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 28188.0,
-    "harvest_pct_aac": 8.13,
-    "mills": 1,
-    "harvest_cost": 1916786.5,
-    "haul_cost": 205650.7,
-    "revenue": 2233746.5,
-    "net": 111309.3
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa45_c5/route_fixture"
+    "harvest_m3": 0.0,
+    "harvest_pct_aac": 0.0,
+    "mills": 0,
+    "harvest_cost": 0.0,
+    "haul_cost": 0.0,
+    "revenue": 0.0,
+    "net": 0.0
+  }
 }

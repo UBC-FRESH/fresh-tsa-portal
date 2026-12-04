@@ -4,21 +4,29 @@
   "name": "Mackenzie",
   "blocks": 40,
   "aac_m3_per_year": 2321476.0,
-  "mills": 2,
+  "mills": 10,
   "segments": 1752,
   "existing_segments": 245,
   "potential_segments": 1507,
   "network": "real DRA/FTEN graph + potential block spurs",
+  "road_destinations": 2,
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa16_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 1160738.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 4,
     "harvest_cost": 78930184.0,
-    "haul_cost": 12284225.4,
+    "haul_cost": 12022979.6,
     "revenue": 92814506.8,
-    "net": 1600097.3
+    "net": 1861343.1
   },
   "max_profit": {
     "mode": "max_profit",
@@ -27,10 +35,8 @@
     "harvest_pct_aac": 32.48,
     "mills": 1,
     "harvest_cost": 51266990.7,
-    "haul_cost": 5283910.9,
+    "haul_cost": 4367027.2,
     "revenue": 60285181.3,
-    "net": 3734279.7
-  },
-  "road_source": "real DRA/FTEN graph + potential block spurs",
-  "road_fixture": "/tmp/tsa16_c5/route_fixture"
+    "net": 4651163.5
+  }
 }

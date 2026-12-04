@@ -4,11 +4,19 @@
   "name": "Williams Lake",
   "blocks": 40,
   "aac_m3_per_year": 2937509.0,
-  "mills": 11,
+  "mills": 10,
   "segments": 4157,
   "existing_segments": 2947,
   "potential_segments": 1210,
   "network": "real DRA/FTEN graph + potential block spurs",
+  "road_destinations": 11,
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa29_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 5,
     "harvest_cost": 99875306.0,
-    "haul_cost": 18241322.8,
+    "haul_cost": 10567858.1,
     "revenue": 115480289.5,
-    "net": -2636339.2
+    "net": 5037125.5
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 635183.1,
-    "harvest_pct_aac": 21.62,
-    "mills": 2,
-    "harvest_cost": 43192452.7,
-    "haul_cost": 4725112.6,
-    "revenue": 49941043.0,
-    "net": 2023477.7
-  },
-  "road_source": "real DRA/FTEN graph + potential block spurs",
-  "road_fixture": "/tmp/tsa29_c5/route_fixture"
+    "harvest_m3": 838028.6,
+    "harvest_pct_aac": 28.53,
+    "mills": 4,
+    "harvest_cost": 56985943.1,
+    "haul_cost": 4674071.3,
+    "revenue": 65889692.6,
+    "net": 4229678.2
+  }
 }

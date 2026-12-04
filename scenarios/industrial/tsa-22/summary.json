@@ -4,11 +4,19 @@
   "name": "Okanagan",
   "blocks": 40,
   "aac_m3_per_year": 2462800.0,
-  "mills": 20,
+  "mills": 10,
   "segments": 14466,
   "existing_segments": 13734,
   "potential_segments": 732,
   "network": "real DRA/FTEN graph + potential block spurs",
+  "road_destinations": 20,
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa22_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 5,
     "harvest_cost": 83735200.0,
-    "haul_cost": 9865751.7,
+    "haul_cost": 8128175.7,
     "revenue": 97625176.0,
-    "net": 4024224.3
+    "net": 5761800.2
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 1762246.0,
-    "harvest_pct_aac": 71.55,
-    "mills": 6,
-    "harvest_cost": 119832731.3,
-    "haul_cost": 15238237.0,
-    "revenue": 139710557.7,
-    "net": 4639589.3
-  },
-  "road_source": "real DRA/FTEN graph + potential block spurs",
-  "road_fixture": "/tmp/tsa22_c5/route_fixture"
+    "harvest_m3": 1776727.1,
+    "harvest_pct_aac": 72.14,
+    "mills": 5,
+    "harvest_cost": 120817441.1,
+    "haul_cost": 12731710.8,
+    "revenue": 140858610.8,
+    "net": 7309458.9
+  }
 }

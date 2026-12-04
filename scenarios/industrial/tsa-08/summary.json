@@ -9,16 +9,24 @@
   "existing_segments": 0,
   "potential_segments": 2146,
   "network": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+  "road_destinations": 8,
+  "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+  "road_fixture": "/tmp/tsa08_potential/route_fixture",
+  "block_routes_source": "real potential-only graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 320,
+  "block_route_real_pairs": 320,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 1291175.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 2,
     "harvest_cost": 87799900.0,
-    "haul_cost": 97914456.0,
+    "haul_cost": 97501169.9,
     "revenue": 87405684.9,
-    "net": -98308671.2
+    "net": -97895385.1
   },
   "max_profit": {
     "mode": "max_profit",
@@ -30,7 +38,5 @@
     "haul_cost": 0.0,
     "revenue": 0.0,
     "net": 0.0
-  },
-  "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
-  "road_fixture": "/tmp/tsa08_potential/route_fixture"
+  }
 }

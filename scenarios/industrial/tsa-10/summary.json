@@ -4,11 +4,19 @@
   "name": "Kalum",
   "blocks": 25,
   "aac_m3_per_year": 329024.0,
-  "mills": 4,
+  "mills": 10,
   "segments": 1749,
   "existing_segments": 1255,
   "potential_segments": 494,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 4,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa10_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 250,
+  "block_route_real_pairs": 125,
+  "block_route_fallback_pairs": 125,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -16,21 +24,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 2,
     "harvest_cost": 11186816.0,
-    "haul_cost": 554470.5,
+    "haul_cost": 546431.4,
     "revenue": 13160960.0,
-    "net": 1419673.5
+    "net": 1427712.6
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 329024.0,
-    "harvest_pct_aac": 100.0,
-    "mills": 3,
-    "harvest_cost": 22373632.0,
-    "haul_cost": 1896839.6,
-    "revenue": 26321920.0,
-    "net": 2051448.4
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa10_c5/route_fixture"
+    "harvest_m3": 210404.4,
+    "harvest_pct_aac": 63.95,
+    "mills": 2,
+    "harvest_cost": 14307497.9,
+    "haul_cost": 809331.2,
+    "revenue": 16832350.5,
+    "net": 1715521.3
+  }
 }

@@ -505,7 +505,20 @@ def main() -> int:
     parser.add_argument("--bid-share", type=float, default=0.624)
     parser.add_argument("--penalty", type=float, default=1e-3)
     parser.add_argument("--no-nonlinear", action="store_true")
+    parser.add_argument(
+        "--legacy-linear",
+        action="store_true",
+        help="Run the old linear-backstop experiment instead of the tranche ladder.",
+    )
     args = parser.parse_args()
+    marginal_path = OUT / "marginal_supply.json"
+    if marginal_path.is_file() and not args.legacy_linear:
+        payload = json.loads(marginal_path.read_text())
+        if payload.get("model") == "real_nthlb_tranches":
+            from run_tranche_ladder import main as tranche_main
+
+            print("Delegating to scripts/run_tranche_ladder.py for the real tranche ladder.")
+            return tranche_main()
     OUT.mkdir(parents=True, exist_ok=True)
     supply = pd.read_csv(SUPPLY)
     facilities = _facilities(args.cost_share)

@@ -30,10 +30,10 @@ def test_default_scenario_matches_bau_ladder(client):
     payload = response.json()
     totals = payload["totals"]
     assert abs(totals["harvest_bau"] - 22_500_000) < 100
-    assert abs(totals["net_bau"] - 187_940_354.1) < 10
-    assert abs(totals["harvest_scenario"] - 33_731_742.5) < 100
-    assert abs(totals["net_scenario"] - (-68_720_649.9)) < 100
-    assert abs(totals["profit_drop"] - 256_661_004.0) < 200
+    assert abs(totals["net_bau"] - 185_537_528.1) < 10
+    assert abs(totals["harvest_scenario"] - 33_731_741.6) < 100
+    assert abs(totals["net_scenario"] - (-69_169_258.3)) < 100
+    assert abs(totals["profit_drop"] - 254_706_786.4) < 200
     assert len(payload["tsas"]) == 37
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
@@ -136,6 +136,18 @@ def test_recalibrated_default_stays_within_one_percent_of_published_ladder(clien
     assert abs(totals["profit_drop"] - 254_884_777.6) / 254_884_777.6 < 0.01
 
 
+def test_default_uses_the_real_tranche_supply(client):
+    payload = client.post("/api/scenario-lab/solve", json={}).json()
+    bau = payload["bau_summary"]
+    scenario = payload["scenario_summary"]
+    assert bau["marginal_tranches"]
+    assert len(scenario["marginal_tranches"]) >= 2
+    assert abs(sum(row["volume_m3"] for row in bau["marginal_tranches"]) - payload["totals"]["marginal_bau"]) < 1
+    assert abs(sum(row["volume_m3"] for row in scenario["marginal_tranches"]) - payload["totals"]["marginal_scenario"]) < 1
+    assert abs(payload["totals"]["marginal_scenario"] - 310_000.0) < 1
+    assert payload["totals"]["marginal_scenario"] > payload["totals"]["marginal_bau"]
+
+
 def test_legacy_marginal_source_changes_result(client):
     baseline = client.post("/api/scenario-lab/solve", json={}).json()
     legacy = client.post(
@@ -147,6 +159,6 @@ def test_legacy_marginal_source_changes_result(client):
     assert payload["params"]["marginal_source"] == "legacy"
     assert abs(payload["totals"]["harvest_scenario"] - baseline["totals"]["harvest_scenario"]) < 5000
     assert abs(payload["totals"]["net_bau"] - baseline["totals"]["net_bau"]) > 100_000
-    assert payload["totals"]["marginal_bau"] < baseline["totals"]["marginal_bau"]
+    assert payload["totals"]["marginal_bau"] > baseline["totals"]["marginal_bau"]
     assert payload["totals"]["marginal_scenario"] > baseline["totals"]["marginal_scenario"]
     assert len(payload["tsas"]) == 37

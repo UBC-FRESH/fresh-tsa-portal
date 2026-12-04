@@ -4,33 +4,39 @@
   "name": "Lillooet",
   "blocks": 40,
   "aac_m3_per_year": 375000.0,
-  "mills": 5,
+  "mills": 10,
   "segments": 869,
   "existing_segments": 506,
   "potential_segments": 363,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 5,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa15_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 187500.0,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 4,
     "harvest_cost": 12750000.0,
-    "haul_cost": 1383951.4,
+    "haul_cost": 1032769.2,
     "revenue": 15000000.0,
-    "net": 866048.6
+    "net": 1217230.8
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 145778.0,
-    "harvest_pct_aac": 38.87,
-    "mills": 3,
-    "harvest_cost": 9912907.1,
-    "haul_cost": 946437.6,
-    "revenue": 11662243.6,
-    "net": 802898.9
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa15_c5/route_fixture"
+    "harvest_m3": 29701.3,
+    "harvest_pct_aac": 7.92,
+    "mills": 1,
+    "harvest_cost": 2019687.5,
+    "haul_cost": 94313.0,
+    "revenue": 2376102.9,
+    "net": 262102.4
+  }
 }

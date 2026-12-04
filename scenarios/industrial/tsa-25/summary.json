@@ -4,33 +4,39 @@
   "name": "Haida Gwaii",
   "blocks": 40,
   "aac_m3_per_year": 272061.0,
-  "mills": 3,
+  "mills": 9,
   "segments": 1270,
   "existing_segments": 281,
   "potential_segments": 989,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 3,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa25_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 360,
+  "block_route_real_pairs": 360,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 136030.5,
     "harvest_pct_aac": 50.0,
-    "mills": 3,
+    "mills": 4,
     "harvest_cost": 9250074.0,
-    "haul_cost": 589749.9,
+    "haul_cost": 583998.3,
     "revenue": 10882440.0,
-    "net": 1042616.1
+    "net": 1048367.7
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 272061.0,
-    "harvest_pct_aac": 100.0,
-    "mills": 3,
-    "harvest_cost": 18500148.0,
-    "haul_cost": 1868248.8,
-    "revenue": 21764880.0,
-    "net": 1396483.2
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa25_c5/route_fixture"
+    "harvest_m3": 245431.2,
+    "harvest_pct_aac": 90.21,
+    "mills": 4,
+    "harvest_cost": 16689324.4,
+    "haul_cost": 1003681.8,
+    "revenue": 19634499.3,
+    "net": 1941493.1
+  }
 }

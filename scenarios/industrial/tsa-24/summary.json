@@ -4,33 +4,39 @@
   "name": "Prince George",
   "blocks": 40,
   "aac_m3_per_year": 6917231.0,
-  "mills": 26,
+  "mills": 10,
   "segments": 8898,
   "existing_segments": 6969,
   "potential_segments": 1929,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_destinations": 26,
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa24_c5/route_fixture",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_real_pairs": 400,
+  "block_route_fallback_pairs": 0,
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "harvest_m3": 3458615.5,
     "harvest_pct_aac": 50.0,
-    "mills": 7,
+    "mills": 6,
     "harvest_cost": 235185854.0,
-    "haul_cost": 40488369.2,
+    "haul_cost": 35075143.9,
     "revenue": 275692623.1,
-    "net": 18399.9
+    "net": 5431625.2
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 1671775.1,
-    "harvest_pct_aac": 24.17,
+    "harvest_m3": 2012304.1,
+    "harvest_pct_aac": 29.09,
     "mills": 5,
-    "harvest_cost": 113680704.0,
-    "haul_cost": 13277966.1,
-    "revenue": 133260274.6,
-    "net": 6301604.5
-  },
-  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "road_fixture": "/tmp/tsa24_c5/route_fixture"
+    "harvest_cost": 136836678.6,
+    "haul_cost": 14480948.8,
+    "revenue": 160404472.5,
+    "net": 9086845.1
+  }
 }
