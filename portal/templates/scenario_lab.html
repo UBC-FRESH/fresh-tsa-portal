@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% block title %}Mandate & Margin Scenario Lab · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="dash-hero">
+  <p class="eyebrow">Interactive scenario lab · 37 TSAs · mill-gate accounting</p>
+  <h1>Change the mandate.<br><em>See who pays.</em></h1>
+  <p class="lede">
+    Move the harvest mandate from 50% to 75% of AAC, change the realized mill-gate
+    bid, split the processing cost, close mills, or stress road and haul costs.
+    Every run recomputes the 50% BAU reference and the scenario at TSA, district,
+    region, and provincial scale.
+  </p>
+  <div class="hero-actions">
+    <a class="button primary" href="#lab">Run a scenario</a>
+    <a class="button" href="/dashboard">Back to the dashboard</a>
+  </div>
+</section>
+
+<div id="lab" class="scenario-layout">
+  <aside class="panel scenario-controls">
+    <div class="panel-head"><div><p class="eyebrow">Controls</p><h2>Scenario inputs</h2></div></div>
+
+    <label class="control">
+      <span>Harvest mandate <strong id="harvest-value">75%</strong></span>
+      <input id="harvest_pct" type="range" min="50" max="75" step="1" value="75">
+      <small>50% is the calibrated BAU; 75% is the mandate case.</small>
+    </label>
+    <label class="control">
+      <span>Bid share of mill WTP <strong id="bid-value">0.624</strong></span>
+      <input id="bid_share" type="range" min="0.30" max="1.00" step="0.001" value="0.624">
+      <small>Realized share of each mill's maximum fibre willingness-to-pay.</small>
+    </label>
+    <label class="control">
+      <span>Conversion-cost share <strong id="cost-value">0.38</strong></span>
+      <input id="cost_share" type="range" min="0.10" max="0.80" step="0.01" value="0.38">
+      <small>Share of the mill's own all-in line cost treated as conversion cost.</small>
+    </label>
+    <label class="control">
+      <span>Mill capacity multiplier <strong id="cap-value">1.00×</strong></span>
+      <input id="capacity_multiplier" type="range" min="0.50" max="1.50" step="0.05" value="1.00">
+    </label>
+    <label class="control">
+      <span>Haul cost multiplier <strong id="haul-value">1.00×</strong></span>
+      <input id="haul_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
+    </label>
+    <label class="control">
+      <span>Road cost multiplier <strong id="road-value">1.00×</strong></span>
+      <input id="road_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
+    </label>
+
+    <label class="check"><input id="marginal_supply" type="checkbox" checked> Include continuous marginal fibre supply</label>
+
+    <fieldset class="control-group">
+      <legend>Close mill classes</legend>
+      <div class="chips" id="class-chips">
+        {% for cls in meta.classes %}
+        <label class="chip"><input type="checkbox" value="{{ cls }}" class="closed-class"> {{ cls }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <details class="control-group">
+      <summary>Close individual large mills</summary>
+      <div class="mill-list">
+        {% for mill in meta.top_mills %}
+        <label class="check small"><input type="checkbox" value="{{ mill.facility_id }}" class="closed-mill"> {{ mill.facility_id }} <span class="muted">{{ mill.bc_company or "" }}{% if mill.bc_locality %} · {{ mill.bc_locality }}{% endif %}</span></label>
+        {% endfor %}
+      </div>
+    </details>
+
+    <div class="scenario-actions">
+      <button class="button primary" id="run-btn">Run scenario</button>
+      <button class="button" id="reset-btn">Reset</button>
+    </div>
+    <p class="muted" id="run-status">Ready. Default run is the 75% mandate.</p>
+
+    <hr>
+    <label class="control compact-control">
+      <span>Scenario name</span>
+      <input id="scenario-name" type="text" placeholder="e.g. 75% mandate, base assumptions">
+    </label>
+    <div class="scenario-actions">
+      <button class="button" id="save-btn">Save scenario</button>
+      <button class="button" id="export-json">JSON</button>
+      <button class="button" id="export-csv">CSV</button>
+    </div>
+  </aside>
+
+  <section class="scenario-results">
+    <div class="panel">
+      <div class="panel-head">
+        <div><p class="eyebrow" id="scenario-eyebrow">Scenario result</p><h2 id="scenario-title">75% mandate</h2></div>
+        <span class="scope-note" id="scenario-runtime">—</span>
+      </div>
+      <div class="dash-kpis" id="scenario-kpis"></div>
+      <div class="dash-two">
+        <div class="chart-card"><div class="chart-wrap"><canvas id="scenario-summary-chart"></canvas></div></div>
+        <div class="chart-card"><div class="chart-wrap"><canvas id="scenario-tsa-chart"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><p class="eyebrow">Distribution</p><h2>Who pays for the mandate</h2></div></div>
+      <div class="dash-tabs scenario-tabs" role="tablist">
+        <button class="dash-tab active" data-result-view="tsas">TSAs</button>
+        <button class="dash-tab" data-result-view="regions">Regions</button>
+        <button class="dash-tab" data-result-view="districts">Districts</button>
+        <button class="dash-tab" data-result-view="saved">Saved</button>
+      </div>
+      <div id="result-tsas" class="result-view">
+        <div class="table-wrap"><table id="result-tsa-table"><thead><tr><th>TSA</th><th>Region</th><th>District</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th><th class="num">Volume change m³</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div id="result-regions" class="result-view" hidden>
+        <div class="table-wrap"><table id="result-region-table"><thead><tr><th>Region</th><th class="num">TSAs</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div id="result-districts" class="result-view" hidden>
+        <div class="table-wrap"><table id="result-district-table"><thead><tr><th>District</th><th class="num">TSAs</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div id="result-saved" class="result-view" hidden>
+        <p class="muted">Select up to three saved scenarios to compare.</p>
+        <div class="table-wrap"><table id="saved-table"><thead><tr><th>Compare</th><th>Name</th><th>Created</th><th class="num">Harvest</th><th class="num">Net $M</th><th class="num">Drop $M</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div id="saved-compare"></div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const META = {{ meta | tojson }};
+const fmt0 = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 0});
+const fmt1 = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 1});
+const fmtM = n => n == null ? "—" : "$" + (Number(n) / 1e6).toLocaleString(undefined, {maximumFractionDigits: 1}) + "M";
+const fmtPct = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 1}) + "%";
+let current = null;
+let summaryChart, tsaChart;
+let savedSelection = new Set();
+
+const $ = id => document.getElementById(id);
+function syncLabels() {
+  $("harvest-value").textContent = $("harvest_pct").value + "%";
+  $("bid-value").textContent = Number($("bid_share").value).toFixed(3);
+  $("cost-value").textContent = Number($("cost_share").value).toFixed(2);
+  $("cap-value").textContent = Number($("capacity_multiplier").value).toFixed(2) + "×";
+  $("haul-value").textContent = Number($("haul_multiplier").value).toFixed(2) + "×";
+  $("road-value").textContent = Number($("road_multiplier").value).toFixed(2) + "×";
+}
+
+function readParams() {
+  return {
+    harvest_pct: Number($("harvest_pct").value),
+    bid_share: Number($("bid_share").value),
+    cost_share: Number($("cost_share").value),
+    capacity_multiplier: Number($("capacity_multiplier").value),
+    haul_multiplier: Number($("haul_multiplier").value),
+    road_multiplier: Number($("road_multiplier").value),
+    marginal_supply: $("marginal_supply").checked,
+    closed_mills: [...document.querySelectorAll(".closed-mill:checked")].map(x => x.value),
+    closed_classes: [...document.querySelectorAll(".closed-class:checked")].map(x => x.value),
+  };
+}
+
+async function runScenario() {
+  syncLabels();
+  const params = readParams();
+  $("run-status").textContent = "Solving the 50% BAU and the scenario…";
+  $("run-btn").disabled = true;
+  try {
+    const response = await fetch("/api/scenario-lab/solve", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(params),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.detail || "Scenario failed");
+    current = payload;
+    render(payload);
+    $("run-status").textContent = `Solved in ${payload.runtime_ms} ms${payload.cached ? " (cached)" : ""}.`;
+  } catch (error) {
+    $("run-status").textContent = "Scenario infeasible or failed: " + error.message;
+  } finally {
+    $("run-btn").disabled = false;
+  }
+}
+
+function render(result) {
+  const t = result.totals;
+  $("scenario-title").textContent = `${result.params.harvest_pct}% mandate`;
+  $("scenario-eyebrow").textContent = `${result.params.closed_classes.length || result.params.closed_mills.length ? "Constrained scenario" : "Base assumptions"}`;
+  $("scenario-runtime").textContent = `${result.runtime_ms} ms · ${result.cached ? "cached" : "fresh solve"}`;
+  const kpis = [
+    ["BAU net", fmtM(t.net_bau), "50% of AAC, same assumptions"],
+    ["Scenario net", fmtM(t.net_scenario), `${result.params.harvest_pct}% of AAC`],
+    ["Profit drop", fmtM(t.profit_drop), fmtPct(t.profit_drop_pct) + " of BAU"],
+    ["Scenario harvest", fmt0(t.harvest_scenario) + " m³", "m³/yr"],
+    ["Marginal supply", fmt0(t.marginal_scenario) + " m³", "continuous backstop"],
+    ["Active mills", fmt0(t.active_mills_scenario), "after closures/capacity"],
+  ];
+  $("scenario-kpis").innerHTML = kpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");
+  renderTables(result);
+  renderCharts(result);
+}
+
+function renderTables(result) {
+  const tsaBody = document.querySelector("#result-tsa-table tbody");
+  tsaBody.innerHTML = result.tsas.map(row => `<tr><td><strong>${row.tsa}</strong> · ${row.tsa_name}</td><td>${row.region || "—"}</td><td>${row.district || "—"}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td><td class="num">${fmt0(row.volume_scenario - row.volume_bau)}</td></tr>`).join("");
+  document.querySelector("#result-region-table tbody").innerHTML = result.regions.map(row => `<tr><td>${row.region || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
+  document.querySelector("#result-district-table tbody").innerHTML = result.districts.map(row => `<tr><td>${row.district || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
+}
+
+function renderCharts(result) {
+  if (typeof Chart === "undefined") return;
+  const t = result.totals;
+  if (summaryChart) summaryChart.destroy();
+  summaryChart = new Chart($("scenario-summary-chart"), {
+    type: "bar",
+    data: {
+      labels: ["BAU net", "Scenario net", "Profit drop"],
+      datasets: [{label: "CAD", data: [t.net_bau, t.net_scenario, t.profit_drop], backgroundColor: ["#2f6f5e", "#b7791f", "#8b3a2a"], borderRadius: 6}]
+    },
+    options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => "$" + (v / 1e6).toFixed(0) + "M"}}}}
+  });
+  const losers = result.tsas.slice(0, 10);
+  if (tsaChart) tsaChart.destroy();
+  tsaChart = new Chart($("scenario-tsa-chart"), {
+    type: "bar",
+    data: {
+      labels: losers.map(x => `${x.tsa} ${x.tsa_name}`),
+      datasets: [{label: "Profit drop", data: losers.map(x => x.profit_drop), backgroundColor: "#8b3a2a", borderRadius: 4}]
+    },
+    options: {indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: v => "$" + (v / 1e6).toFixed(0) + "M"}}}}
+  });
+}
+
+async function loadSaved() {
+  const response = await fetch("/api/scenario-lab/saved");
+  const payload = await response.json();
+  const records = payload.scenarios || [];
+  const body = document.querySelector("#saved-table tbody");
+  body.innerHTML = records.map(row => `<tr><td><input type="checkbox" class="saved-check" value="${row.id}"></td><td>${row.name}</td><td>${row.created_utc}</td><td class="num">${fmt0(row.totals.harvest_scenario)}</td><td class="num">${fmt1(row.totals.net_scenario / 1e6)}</td><td class="num">${fmt1(row.totals.profit_drop / 1e6)}</td><td><button class="link-btn" data-delete="${row.id}">Delete</button></td></tr>`).join("");
+  body.querySelectorAll(".saved-check").forEach(box => box.addEventListener("change", () => {
+    if (box.checked) {
+      if (savedSelection.size >= 3) { box.checked = false; return; }
+      savedSelection.add(box.value);
+    } else savedSelection.delete(box.value);
+    renderSavedCompare(records);
+  }));
+  body.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", async () => {
+    await fetch("/api/scenario-lab/saved/" + btn.dataset.delete, {method: "DELETE"});
+    loadSaved();
+  }));
+  renderSavedCompare(records);
+}
+
+function renderSavedCompare(records) {
+  const chosen = records.filter(row => savedSelection.has(row.id));
+  const target = $("saved-compare");
+  if (!chosen.length) { target.innerHTML = ""; return; }
+  target.innerHTML = `<h3>Comparison</h3><div class="table-wrap"><table><thead><tr><th>Scenario</th><th class="num">Harvest</th><th class="num">Net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead><tbody>${chosen.map(row => `<tr><td>${row.name}</td><td class="num">${fmt0(row.totals.harvest_scenario)}</td><td class="num">${fmt1(row.totals.net_scenario / 1e6)}</td><td class="num">${fmt1(row.totals.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.totals.profit_drop_pct)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+async function saveScenario() {
+  if (!current) await runScenario();
+  if (!current) return;
+  const name = $("scenario-name").value.trim() || `${current.params.harvest_pct}% mandate`;
+  const response = await fetch("/api/scenario-lab/save", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({name, params: current.params}),
+  });
+  const payload = await response.json();
+  if (!response.ok) { $("run-status").textContent = payload.detail || "Save failed"; return; }
+  $("scenario-name").value = "";
+  $("run-status").textContent = `Saved “${payload.name}”.`;
+  loadSaved();
+}
+
+function exportJSON() {
+  if (!current) return;
+  const blob = new Blob([JSON.stringify(current, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `scenario-${current.params.harvest_pct}pct.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function exportCSV() {
+  if (!current) return;
+  const headers = ["tsa","tsa_name","region","district","volume_bau","volume_scenario","net_bau","net_scenario","profit_drop","profit_drop_pct"];
+  const rows = [headers.join(","), ...current.tsas.map(row => headers.map(h => `"${String(row[h] ?? "").replaceAll('"','""')}"`).join(","))];
+  const blob = new Blob([rows.join("\n")], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `scenario-${current.params.harvest_pct}pct-tsas.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.querySelectorAll(".scenario-controls input[type=range]").forEach(input => input.addEventListener("input", syncLabels));
+$("run-btn").addEventListener("click", runScenario);
+$("save-btn").addEventListener("click", saveScenario);
+$("export-json").addEventListener("click", exportJSON);
+$("export-csv").addEventListener("click", exportCSV);
+$("reset-btn").addEventListener("click", () => {
+  $("harvest_pct").value = 75; $("bid_share").value = 0.624; $("cost_share").value = 0.38;
+  $("capacity_multiplier").value = 1; $("haul_multiplier").value = 1; $("road_multiplier").value = 1;
+  $("marginal_supply").checked = true;
+  document.querySelectorAll(".closed-mill,.closed-class").forEach(x => x.checked = false);
+  syncLabels(); runScenario();
+});
+document.querySelectorAll(".scenario-tabs .dash-tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".scenario-tabs .dash-tab").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".result-view").forEach(v => v.hidden = true);
+  $("result-" + btn.dataset.resultView).hidden = false;
+}));
+syncLabels();
+loadSaved();
+runScenario();
+</script>
+{% endblock %}

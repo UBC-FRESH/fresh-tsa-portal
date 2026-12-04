@@ -25,7 +25,7 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 - Simulated from the seed schedules: **9.295B m³**, mean **46.48M m³/yr**; all 35 schedules are within the 5% even-flow band (max ratio 1.037).
 - Release bundle: `releases/bc-scale-v1.1/` with pinned instances, provincial rollup and `SHA256SUMS`.
 - Portal: FastAPI app with a province map, searchable catalog, per-TSA pages, a release page, and a rich analytics dashboard.
-- Routes: `/`, `/dashboard`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/dashboard`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
+- Routes: `/`, `/dashboard`, `/scenario-lab`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/dashboard`, `/api/scenario-lab/solve`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
 - Maturity: validated 200-year base-case reproductions on published TSR landbases. Not AAC determinations, operational plans, or carbon claims.
 
 ## Analytics dashboard
@@ -40,6 +40,16 @@ payload is `/api/dashboard`; the build script is
 Region and district assignments are the dominant polygon overlap with BC's
 `ADM_NR_DISTRICTS_SPG` layer. Contact links go to the provincial region and
 district contacts page. See `docs/DASHBOARD.md`.
+
+## Scenario Lab
+
+`/scenario-lab` is the interactive Mandate & Margin lab. It recomputes the 50%
+BAU and a user-selected 50–75% mandate under adjustable bid share,
+conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
+are available by TSA, district, region, and province, with save/compare and
+JSON/CSV export. The default run reproduces the dashboard exactly
+(22.5M m3/yr BAU, $186.16M net, -$68.72M at 75%). See
+`docs/SCENARIO_LAB.md`.
 
 ## Requirements
 

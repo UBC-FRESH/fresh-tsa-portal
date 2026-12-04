@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.requests import Request
 
+from . import scenario_lab
 from .provenance import provenance
 from .ws4_ui import mount_ws4_instances
 
@@ -199,6 +200,53 @@ def dashboard(request: Request) -> HTMLResponse:
 @app.get("/api/dashboard")
 def api_dashboard() -> JSONResponse:
     return JSONResponse(_load_dashboard())
+
+
+@app.get("/scenario-lab", response_class=HTMLResponse)
+def scenario_lab_page(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request, "scenario_lab.html", {"request": request, "meta": scenario_lab.meta()}
+    )
+
+
+@app.get("/api/scenario-lab/meta")
+def api_scenario_lab_meta() -> JSONResponse:
+    return JSONResponse(scenario_lab.meta())
+
+
+@app.post("/api/scenario-lab/solve")
+async def api_scenario_lab_solve(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+        params = scenario_lab.format_params(payload or {})
+        result = scenario_lab.solve(params)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:  # pragma: no cover - defensive API boundary
+        raise HTTPException(status_code=500, detail=f"scenario solve failed: {exc}") from exc
+    return JSONResponse(result)
+
+
+@app.post("/api/scenario-lab/save")
+async def api_scenario_lab_save(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+        params = scenario_lab.format_params(payload.get("params") or {})
+        result = scenario_lab.solve(params)
+        record = scenario_lab.save_scenario(str(payload.get("name") or ""), params, result)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return JSONResponse(record)
+
+
+@app.get("/api/scenario-lab/saved")
+def api_scenario_lab_saved() -> JSONResponse:
+    return JSONResponse({"scenarios": scenario_lab.list_saved()})
+
+
+@app.delete("/api/scenario-lab/saved/{scenario_id}")
+def api_scenario_lab_delete(scenario_id: str) -> JSONResponse:
+    return JSONResponse({"removed": scenario_lab.delete_saved(scenario_id)})
 
 
 @app.get("/about", response_class=HTMLResponse)

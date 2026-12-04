@@ -18,6 +18,8 @@ check() {
 check "/api/health" '"full_count":37'
 check "/api/qa" '"optimized":37'
 check "/qa" "Instance metrics"
+check "/dashboard" "Analytics dashboard"
+check "/scenario-lab" "Scenario Lab"
 check "/tsa/tsa-22" "Okanagan"
 check "/" "All 37 TSAs"
 exit "$fail"
