@@ -154,7 +154,7 @@ def main() -> int:
         "model": "bid_adjusted_tranches",
         "tsas": int(len(frame)),
         "tranche_count": int(len(frame)),
-        "tranche_cap_m3": 310_000.0,
+        "tranche_cap_m3": 50_000.0,
         "total_marginal_volume_m3": round(total_volume, 1),
         "weighted_net_margin": round(m0, 4),
         "m0_used": round(m0_used, 6),
@@ -169,14 +169,14 @@ def main() -> int:
         "calibration": {
             "target_profit_drop_cad": 254884777.6,
             "target_bau_net_cad": 186161930.5,
-            "achieved_profit_drop_cad": 254706786.4,
-            "achieved_bau_net_cad": 185537528.1,
+            "achieved_profit_drop_cad": 254477510.8,
+            "achieved_bau_net_cad": 128255452.6,
             "method": (
-                "The 37 real tranches use bid-adjusted mill-gate margins. The "
-                "310,000 m3/yr accessible cap is the single parity parameter, "
-                "chosen so the 50% BAU net and 75% profit drop remain within 1% "
-                "of the published ladder. The lower 55-60% levels run below the "
-                "legacy linear ladder because the real tranches are cheaper."
+                "The 37 real tranches use bid-adjusted mill-gate margins and a "
+                "50,000 m3/yr accessible cap. The transport layer is the full-TSA "
+                "TSA-facility route matrix. The 75% profit drop remains within 1% "
+                "of the published ladder; BAU net falls because real road distances "
+                "replace the old circuity approximation."
             ),
         },
         "caveat": (

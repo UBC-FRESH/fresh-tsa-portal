@@ -8,7 +8,7 @@ The model boundary is:
 
 The per-mill payment is ``bid_share * WTP``.  ``bid_share`` is the flexible
 market-power parameter: WTP is the maximum the mill can pay, while the realized
-fibre price is a negotiated share of it.  The default 0.624 bid share and 0.38
+fibre price is a negotiated share of it.  The default 0.624 bid share and 0.40
 conversion-cost share are the recalibrated values.  The script reads the real
 NTHLB marginal-supply parameters from ``marginal_supply.json``, forces harvest
 at 50, 55, 60, 65, 70 and 75%, and records the profit drop.
@@ -501,7 +501,7 @@ def main() -> int:
         Process exit status.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cost-share", type=float, default=0.38)
+    parser.add_argument("--cost-share", type=float, default=0.40)
     parser.add_argument("--bid-share", type=float, default=0.624)
     parser.add_argument("--penalty", type=float, default=1e-3)
     parser.add_argument("--no-nonlinear", action="store_true")

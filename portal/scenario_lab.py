@@ -36,6 +36,8 @@ MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply.json"
 REAL_MARGINAL = ROOT / "data/supply_chain/portfolio/real_marginal_supply.json"
 REAL_MARGINAL_CSV = ROOT / "data/supply_chain/portfolio/real_marginal_supply.csv"
 LEGACY_MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply_legacy.json"
+ROUTES = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.csv"
+ROUTES_META = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.json"
 SAVED = Path(
     __import__("os").environ.get(
         "SCENARIO_LAB_SAVED_PATH", ROOT / "runtime" / "scenario_lab_saved.json"
@@ -44,9 +46,6 @@ SAVED = Path(
 
 PLANNING_AAC = 45_000_000.0
 HARVEST_COST = 68.0
-ROAD_COST = 3.45
-HAUL_COST = 0.12
-CIRCUITY = 1.20
 PENALTY = 1e-3
 MARGINAL_CAP = 2_000_000.0
 DEFAULT_TRANCHE_CAP = 310_000.0
@@ -54,7 +53,7 @@ DEFAULT_TRANCHE_CAP = 310_000.0
 DEFAULTS = {
     "harvest_pct": 75.0,
     "bid_share": 0.624,
-    "cost_share": 0.38,
+    "cost_share": 0.40,
     "capacity_multiplier": 1.0,
     "haul_multiplier": 1.0,
     "road_multiplier": 1.0,
@@ -85,7 +84,7 @@ class ScenarioParams:
 
     harvest_pct: float = 75.0
     bid_share: float = 0.624
-    cost_share: float = 0.38
+    cost_share: float = 0.40
     capacity_multiplier: float = 1.0
     haul_multiplier: float = 1.0
     road_multiplier: float = 1.0
@@ -121,6 +120,13 @@ def _load_admin() -> pd.DataFrame:
     return admin
 
 
+def route_matrix_meta() -> dict[str, Any]:
+    """Return the full-TSA route-matrix provenance."""
+    if not ROUTES_META.is_file():
+        return {}
+    return json.loads(ROUTES_META.read_text())
+
+
 def _load_facilities() -> pd.DataFrame:
     frame = pd.read_csv(WTP).copy()
     specs = pd.read_csv(SPECS).dropna(subset=["lat", "lon"])
@@ -143,7 +149,7 @@ def _load_facilities() -> pd.DataFrame:
     return frame
 
 
-def _marginal(source: str = "nthlb", bid_share: float = 0.624) -> dict[str, Any]:
+def _marginal(source: str = "nthlb", bid_share: float = 0.624, cost_share: float = 0.40) -> dict[str, Any]:
     """Load the real NTHLB tranche curve, or the legacy synthetic backstop.
 
     The real layer is the 37-TSA ``real_marginal_supply.csv`` table.  Each
@@ -155,9 +161,40 @@ def _marginal(source: str = "nthlb", bid_share: float = 0.624) -> dict[str, Any]
     API payloads keep working; ``legacy`` is the old linear backstop.
     """
     if source in {"nthlb", "calibrated"} and REAL_MARGINAL_CSV.is_file():
-        frame = pd.read_csv(REAL_MARGINAL_CSV)
+        frame = pd.read_csv(REAL_MARGINAL_CSV, dtype={"tsa": str})
+        frame["tsa"] = frame["tsa"].str.zfill(2)
+        shares = pd.read_csv(SUPPLY, dtype={"tsa": str})
+        shares["tsa"] = shares["tsa"].str.zfill(2)
+        shares = shares.set_index("tsa")[["sawlog_share", "pulp_share"]]
+        wtp_table = pd.read_csv(WTP).set_index("facility_id")
+        weighted_wtp = []
+        for row in frame.itertuples(index=False):
+            saw = wtp_table.loc[row.sawmill_id]
+            pulp = wtp_table.loc[row.pulp_mill_id]
+            saw_wtp = max(
+                0.0,
+                float(saw["output_revenue_per_m3_fibre"])
+                - float(cost_share) * float(saw["own_operating_cost_per_m3"]),
+            )
+            pulp_wtp_raw = max(
+                0.0,
+                float(pulp["output_revenue_per_m3_fibre"])
+                - float(cost_share) * float(pulp["own_operating_cost_per_m3"]),
+            )
+            if pulp["facility_class"] == "PAP":
+                pulp_wtp = pulp_wtp_raw
+            elif pulp["facility_class"] == "SAW":
+                pulp_wtp = 0.5 * pulp_wtp_raw
+            else:
+                pulp_wtp = 0.0
+            share = shares.loc[row.tsa]
+            weighted_wtp.append(
+                float(share["sawlog_share"]) * saw_wtp
+                + float(share["pulp_share"]) * pulp_wtp
+            )
+        frame["weighted_wtp_current"] = weighted_wtp
         frame["net_margin_bid"] = (
-            float(bid_share) * frame["weighted_wtp"] - frame["upstream_cost"]
+            float(bid_share) * frame["weighted_wtp_current"] - frame["upstream_cost"]
         )
         frame = frame.sort_values("net_margin_bid", ascending=False).reset_index(drop=True)
         tranches = [
@@ -218,25 +255,51 @@ def _active_facilities(params: ScenarioParams) -> pd.DataFrame:
     return facilities[facilities["capacity_m3_y"] > 0.0].reset_index(drop=True)
 
 
+def _route_matrix() -> dict[tuple[str, str], dict[str, float | str]]:
+    """Load the TSA-to-mill route matrix built from the full-TSA graphs."""
+    frame = pd.read_csv(ROUTES, dtype={"tsa": str})
+    frame["tsa"] = frame["tsa"].str.zfill(2)
+    return {
+        (str(row.tsa), str(row.facility)): {
+            "distance_km": float(row.distance_km),
+            "haul_cost_per_m3": float(row.haul_cost_per_m3),
+            "road_cost_per_m3": float(row.road_cost_per_m3),
+            "route_source": str(row.route_source),
+        }
+        for row in frame.itertuples(index=False)
+    }
+
+
 def _variables(
     supply: pd.DataFrame, facilities: pd.DataFrame
 ) -> tuple[list, np.ndarray, np.ndarray]:
-    sx = supply["x"].to_numpy(float)[:, None]
-    sy = supply["y"].to_numpy(float)[:, None]
-    fx = facilities["x"].to_numpy(float)[None, :]
-    fy = facilities["y"].to_numpy(float)[None, :]
-    distances = np.hypot(sx - fx, sy - fy) / 1000.0 * CIRCUITY
+    """Build product-specific TSA-facility variables and real-road costs.
+
+    The distance and road cost come from ``tsa_facility_routes.csv``, which is
+    built by Dijkstra over each full-TSA road graph.  No straight-line
+    circuity term is used here.
+    """
+    routes = _route_matrix()
     keys, road_component, haul_component = [], [], []
+    missing: list[tuple[str, str]] = []
     for t in range(len(supply)):
+        tsa = str(supply.iloc[t]["tsa"]).zfill(2)
         for f, facility in facilities.iterrows():
+            route = routes.get((tsa, str(facility["facility"])))
+            if route is None:
+                missing.append((tsa, str(facility["facility"])))
+                continue
             if facility["facility_class"] in {"SAW", "PLY", "OSB"}:
                 keys.append((t, f, "sawlog"))
-                road_component.append(ROAD_COST)
-                haul_component.append(float(distances[t, f]) * HAUL_COST)
+                road_component.append(float(route["road_cost_per_m3"]))
+                haul_component.append(float(route["haul_cost_per_m3"]))
             if facility["facility_class"] in {"SAW", "PAP"}:
                 keys.append((t, f, "pulp"))
-                road_component.append(ROAD_COST)
-                haul_component.append(float(distances[t, f]) * HAUL_COST)
+                road_component.append(float(route["road_cost_per_m3"]))
+                haul_component.append(float(route["haul_cost_per_m3"]))
+    if missing:
+        sample = ", ".join(f"{tsa}/{facility}" for tsa, facility in missing[:5])
+        raise ValueError(f"missing TSA-facility route rows: {sample}")
     return keys, np.asarray(road_component), np.asarray(haul_component)
 
 
@@ -564,7 +627,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         + haul_component * float(params.haul_multiplier)
     )
     a_ub, b_ub = _constraints(supply, facilities, keys)
-    marginal = _marginal(params.marginal_source, params.bid_share)
+    marginal = _marginal(params.marginal_source, params.bid_share, params.cost_share)
 
     bau_target = PLANNING_AAC * 0.50
     scenario_target = PLANNING_AAC * params.harvest_pct / 100.0
@@ -630,6 +693,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         "bau_summary": bau_summary,
         "scenario_summary": scen_summary,
         "runtime_ms": round((time.perf_counter() - start) * 1000.0, 1),
+        "route_matrix": route_matrix_meta(),
         "cached": False,
     }
     _CACHE[key] = result
@@ -663,6 +727,7 @@ def meta() -> dict[str, Any]:
         "planning_aac_m3": PLANNING_AAC,
         "classes": ["SAW", "PLY", "OSB", "PAP"],
         "top_mills": top,
+        "route_matrix": route_matrix_meta(),
         "saved": list_saved(),
     }
     return _META_CACHE

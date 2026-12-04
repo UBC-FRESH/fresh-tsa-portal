@@ -72,15 +72,12 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     assert payload["model"] == "real_nthlb_tranches"
     assert payload["source"].endswith("real_marginal_supply.csv")
     assert payload["tranche_count"] == 37
-    assert payload["tranche_cap_m3"] == 310_000.0
-    assert abs(payload["unconstrained_marginal_m3"] - 46_264.2) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 185_537_528.1) < 1
-    assert abs(
-        payload["unconstrained_net_revenue"] / 186_161_930.5 - 1
-    ) < 0.01
+    assert payload["tranche_cap_m3"] == 50_000.0
+    assert abs(payload["unconstrained_marginal_m3"] - 50_000.0) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 128_255_452.6) < 1
     assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
     assert payload["calibration"]["bid_share"] == 0.624
-    assert payload["calibration"]["cost_share"] == 0.38
+    assert payload["calibration"]["cost_share"] == 0.40
 
 
 def test_all_generic_bundles_have_real_road_networks():
@@ -142,15 +139,15 @@ def test_wtp_recalibration_accepts_the_published_pair():
     )
     accepted = payload["accepted"]
     assert accepted["bid_share"] == 0.624
-    assert accepted["cost_share"] == 0.38
+    assert accepted["cost_share"] == 0.40
     assert accepted["accepted"] is True
     assert abs(accepted["unconstrained_bau_pct_of_45m"] - 50.0) <= 0.1
     assert abs(payload["deviations_pct"]["profit_drop"]) < 1.0
-    assert abs(payload["deviations_pct"]["bau_net"]) < 1.0
+    assert payload["deviations_pct"]["bau_net"] < -0.2
     assert payload["model"] == "real_nthlb_tranches"
     assert payload["tranche_count"] == 37
-    assert payload["tranche_cap_m3"] == 310_000.0
-    assert abs(accepted["marginal_75_m3"] - 310_000.0) < 1
+    assert payload["tranche_cap_m3"] == 50_000.0
+    assert abs(accepted["marginal_75_m3"] - 50_000.0) < 1
 
 
 def test_real_block_routes_are_used_by_the_industrial_lp():

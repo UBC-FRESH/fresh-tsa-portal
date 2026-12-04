@@ -34,11 +34,11 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 The default controls reproduce the current model:
 
 ```text
-BAU harvest        22,499,948 m3/yr
-BAU net            185,537,528 CAD/yr
-75% harvest        33,731,742 m3/yr
-75% net            -69,169,258 CAD/yr
-Profit drop        254,706,786 CAD/yr = 137.3%
+BAU harvest        22,498,471 m3/yr
+BAU net            128,255,453 CAD/yr
+75% harvest        33,731,118 m3/yr
+75% net            -126,222,058 CAD/yr
+Profit drop        254,477,511 CAD/yr = 198.4%
 ```
 
 Default solve time is about **3 seconds** for the BAU and scenario QPs. Repeated
@@ -46,12 +46,12 @@ parameter sets are cached.
 
 The default source is the **real NTHLB / partial-TSA tranche table**: 37
 tranches totalling 1.746M m³, built from NTHLB x 5% operable fraction x AAC/THLB
-productivity, with per-TSA mill-distance costs. Each tranche margin is recomputed
-at the current bid share and the accessible volume is capped at 310,000 m³/yr.
-The cap is the single parity parameter; the 50% BAU net and 75% profit drop are
-both within 1% of the published ladder (BAU -0.34%, drop -0.07%). The **legacy
-synthetic backstop** remains selectable for comparison and reproduces the
-original 186.16M BAU and 254.88M drop.
+productivity. Each tranche margin is recomputed at the current bid share and the
+accessible volume is capped at 50,000 m³/yr. Transport is the full-TSA
+TSA-facility route matrix (`tsa_facility_routes.csv`), not straight-line
+circuity. The 75% profit drop is within 1% of the published ladder (-0.16%);
+BAU net reflects the longer real road distances. The **legacy synthetic
+backstop** remains selectable for comparison.
 
 ## API
 
@@ -70,7 +70,7 @@ Example solve payload:
 {
   "harvest_pct": 60,
   "bid_share": 0.624,
-  "cost_share": 0.38,
+  "cost_share": 0.40,
   "capacity_multiplier": 1.0,
   "haul_multiplier": 1.0,
   "road_multiplier": 1.0,
@@ -89,12 +89,14 @@ solver limit.
 `tests/test_scenario_lab.py` covers:
 
 - page render and 12-mill selector
-- default parity with the current BAU ladder
+- default BAU volume and 75% profit-drop parity with the published ladder
 - a 60% parameter change and cache hit
 - save/list/delete
 - three-scenario comparison (50/60/75)
 - mill-class closure (`PAP`) and large individual-mill closure
-- the real tranche supply staying within 1% of the published ladder
+- the real tranche supply and 50,000 m3/yr cap
+- the full-TSA route matrix covering all 37 x 152 TSA-facility pairs
+- no straight-line circuity left in the Scenario Lab transport block
 - the legacy marginal source changing the result
 - infeasible capacity returning 400
 

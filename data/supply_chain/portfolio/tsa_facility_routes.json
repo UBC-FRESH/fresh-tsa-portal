@@ -1,0 +1,19 @@
+{
+  "schema": "fresh.supply_chain.tsa_facility_routes.v1",
+  "tsas": 37,
+  "facilities": 152,
+  "rows": 5624,
+  "real_graph_rows": 4954,
+  "mixed_rows": 0,
+  "euclidean_fallback_rows": 62,
+  "portfolio_fallback_rows": 608,
+  "fallback_rows": 608,
+  "total_fallback_rows": 670,
+  "method": "Dijkstra over each full-TSA road graph from every WTP facility connector to the 40-block demand sample; volume-weighted distance. Road cost is the volume-weighted spur build+maintain cost. TSAs 23/27/46/47 use documented fallbacks.",
+  "fallback_tsas": [
+    "23",
+    "27",
+    "46",
+    "47"
+  ]
+}

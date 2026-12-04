@@ -28,7 +28,7 @@ LEVELS = (50, 55, 60, 65, 70, 75)
 PLANNING_AAC = 45_000_000.0
 TARGET_DROP = 254_884_777.6
 TARGET_BAU_NET = 186_161_930.5
-TRANCHE_CAP = 310_000.0
+TRANCHE_CAP = 50_000.0
 
 
 def _flows(result: dict, level: int) -> pd.DataFrame:
@@ -156,7 +156,7 @@ def main() -> int:
         "planning_aac_m3": PLANNING_AAC,
         "target_50_m3": PLANNING_AAC * 0.50,
         "calibrated_bid_share": 0.624,
-        "conversion_cost_share": 0.38,
+        "conversion_cost_share": 0.40,
         "tranche_cap_m3": TRANCHE_CAP,
         "bau_reference": {
             "method": "50% WTP QP reference with real NTHLB tranches",
@@ -183,7 +183,7 @@ def main() -> int:
         },
         "caveat": (
             "The marginal layer is the 37 real NTHLB/partial-TSA tranches with "
-            "bid-adjusted mill-gate margins and a 310,000 m3/yr economically "
+            "bid-adjusted mill-gate margins and a 50,000 m3/yr economically "
             "accessible cap. The cap is the single parity parameter; the 55-60% "
             "levels run below the legacy linear ladder because the real tranches "
             "are cheaper than the old synthetic backstop."

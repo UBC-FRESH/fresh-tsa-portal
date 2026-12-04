@@ -21,7 +21,7 @@ Every scope uses the same indicators, so a user can move from the province to a 
 | BAU net | 50%-of-AAC mill-gate net revenue from the WTP QP reference with the real marginal supply |
 | 75% net | Net revenue after forcing harvest to 75% with nonlinear targets |
 | Profit drop | 50% BAU net minus 75% net, absolute and percent |
-| Marginal volume | Additional volume at 75% versus 50% |
+| Marginal volume | Real NTHLB tranche supply at the selected mandate |
 | BAU net/m³ | Net revenue per harvested cubic metre |
 | Loss per extra m³ | Profit drop divided by the extra volume |
 | Facilities / roads | CLEWs mills and route segments behind the TSA bundle |
@@ -66,4 +66,4 @@ The district/region layers are cached at
 ## Tests
 
 `tests/test_portal.py` covers the page, the JSON API, the 37/8/23 counts, the
-$185.5M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.
+$128.3M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.

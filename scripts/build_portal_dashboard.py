@@ -37,6 +37,7 @@ BUNDLES = ROOT / "scenarios/industrial"
 FACILITIES = ROOT / "data/supply_chain/facilities/facility_layer_summary.json"
 WTP_SUMMARY = ROOT / "data/supply_chain/facilities/mill_wtp_summary.json"
 MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply.json"
+ROUTES_META = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.json"
 PORTFOLIO = ROOT / "data/supply_chain/portfolio/portfolio_scenarios.json"
 
 REGION_SHORT = {
@@ -139,6 +140,7 @@ def main() -> int:
     batch["tsa"] = batch["tsa"].astype(str).str.zfill(2)
     ladder = pd.read_csv(LADDER)
     marginal = json.loads(MARGINAL.read_text())
+    route_matrix = json.loads(ROUTES_META.read_text()) if ROUTES_META.is_file() else {}
     facilities = json.loads(FACILITIES.read_text())
     wtp_summary = json.loads(WTP_SUMMARY.read_text())
     portfolio = json.loads(PORTFOLIO.read_text())
@@ -356,6 +358,7 @@ def main() -> int:
                 .sum()
             ),
         },
+        "route_matrix": route_matrix,
         "marginal_supply": {
             "model": marginal.get("model", "linear"),
             "source": marginal.get("source", "calibrated"),
@@ -380,7 +383,7 @@ def main() -> int:
             "region_district_layer": "WHSE_ADMIN_BOUNDARIES.ADM_NR_DISTRICTS_SPG",
         },
         "method_notes": [
-            "The 50% BAU is the squared-deviation WTP QP reference at 22.5M m3/yr using the 37 real NTHLB/partial-TSA tranches; the tranche cap is 310,000 m3/yr.",
+            "The 50% BAU is the squared-deviation WTP QP reference at 22.5M m3/yr using the 37 real NTHLB/partial-TSA tranches and the full-TSA TSA-facility route matrix; the tranche cap is 50,000 m3/yr.",
             "The 55-75% levels are squared-deviation nonlinear targets, not hard equality constraints.",
             "The 33 generic industrial bundles use DRA/FTEN graphs plus potential spurs; TSAs 04, 08, and 43 use potential-only lattices.",
             "Region and district assignments are the dominant polygon overlap with the BC natural-resource district layer.",

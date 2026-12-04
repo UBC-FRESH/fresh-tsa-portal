@@ -164,9 +164,12 @@ with shortest paths over the real graphs: **12,341 block-facility pairs**,
 all 12,341 use the real DRA/FTEN graph plus 1,165 documented potential
 connectivity/destination bridges, with **0 Euclidean fallbacks**.  The industrial
 min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
-defaults to the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential,
-31.21 CAD/m³ weighted net margin) with a 310,000 m³/yr accessible cap; the
-legacy synthetic backstop is retained for comparison.
+uses `data/supply_chain/portfolio/tsa_facility_routes.csv`, the TSA-to-mill
+matrix built from the same graphs: 4,954 real-graph rows and 608 documented
+fallback rows for TSAs 23/27/46/47.  It defaults to the 37 real
+NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³ weighted net
+margin) with a 50,000 m³/yr accessible cap; the legacy synthetic backstop is
+retained for comparison.
 
 ## TSA 23 c5 lattice scenario
 
@@ -238,15 +241,15 @@ WTP is derived from CLEWs processing lines and output prices:
 
 ```text
 raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
-38% conversion-cost share: sawmill 137.04  plywood 132.83  OSB 151.71  pulp 46.37
+0.38 reference cost share: sawmill 137.04  plywood 132.83  OSB 151.71  pulp 46.37
 ```
 
-The realized fibre price is a calibrated share of WTP.  A cost share of 0.38
-and bid share of 0.624 put the unconstrained max-profit at 22.39M m3/yr; a
-22.5M solution on the same near-optimal face has a profit gap of only 0.009%,
-so it is the 50% BAU reference.  Forcing harvest from 50% to 75% lowers industry
-net revenue from 186.2M to -68.7M CAD/yr, a **136.9%** drop under the nonlinear
-squared-deviation goal program.  The full method, ladder, and local TSA profit
+The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
+at its 0.40 default cost share.  The realized fibre price is a calibrated share
+of WTP: bid share 0.624 and cost share 0.40, with the full-TSA route matrix and
+the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 128.3M CAD net;
+forcing 75% lowers net to -126.2M CAD/yr, a **254.5M CAD/yr** drop.  The full
+method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 
 ## Per-TSA batch
@@ -323,9 +326,9 @@ The FHOPS and WS4 run commands are in
   class/capacity proxy.
 - The block-level pilot covers 40 of the 168 first-period TSA 27 blocks with
   geometry; the full 35,683-block MILP is not tractable in the current solver.
-- The portfolio LP uses TSA centroid-to-mill distance with a 1.2 circuity
-  factor and a flat CAD 3.45/m3 road adder, not a full block-level road
-  network for every TSA.
+- The Scenario Lab uses the full-TSA TSA-facility route matrix for the 33
+  generic bundles; TSAs 23/27/46/47 use documented fallback rows because they
+  are dedicated reference or portfolio-only cases.
 - Sawlog and pulp prices are placeholders.  Finished-product prices are CLEWs
   diagnostic values, not 2026 forecasts.  The portfolio LP uses log-gate prices;
   the TSA 27 mill-margin variant is the finished-product-economics case.

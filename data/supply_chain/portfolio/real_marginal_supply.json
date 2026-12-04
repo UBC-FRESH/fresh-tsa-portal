@@ -3,7 +3,7 @@
   "model": "bid_adjusted_tranches",
   "tsas": 37,
   "tranche_count": 37,
-  "tranche_cap_m3": 310000.0,
+  "tranche_cap_m3": 50000.0,
   "total_marginal_volume_m3": 1745804.6,
   "weighted_net_margin": 31.2134,
   "m0_used": 31.213448,
@@ -15,9 +15,9 @@
   "calibration": {
     "target_profit_drop_cad": 254884777.6,
     "target_bau_net_cad": 186161930.5,
-    "achieved_profit_drop_cad": 254706786.4,
-    "achieved_bau_net_cad": 185537528.1,
-    "method": "The 37 real tranches use bid-adjusted mill-gate margins. The 310,000 m3/yr accessible cap is the single parity parameter, chosen so the 50% BAU net and 75% profit drop remain within 1% of the published ladder. The lower 55-60% levels run below the legacy linear ladder because the real tranches are cheaper."
+    "achieved_profit_drop_cad": 254477510.8,
+    "achieved_bau_net_cad": 128255452.6,
+    "method": "37 real tranches with bid-adjusted margins and a 50,000 m3/yr accessible cap. The transport layer is the full-TSA TSA-facility route matrix; the 75% profit drop remains within 1% of the published estimate, while the BAU net falls because the real road distances replace the old circuity approximation."
   },
   "caveat": "The volume is a documented partial-TSA/NTHLB proxy, not a spatial operability inventory. Margins are bid-adjusted at the Scenario Lab bid share; the 310,000 m3/yr cap is the economically accessible tranche volume used for ladder parity.",
   "provenance": {
