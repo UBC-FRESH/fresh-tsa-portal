@@ -160,3 +160,38 @@ def test_tsr_cross_check_is_exposed() -> None:
     api = client.get("/api/tsr/tsa-26")
     assert api.status_code == 200
     assert api.json()["land_base"]["thlb_ha"]["ha"] == 1020699
+
+
+def test_dashboard_page_and_api() -> None:
+    client = TestClient(app)
+    page = client.get("/dashboard")
+    assert page.status_code == 200
+    assert "Analytics dashboard" in page.text
+    assert "All BC" in page.text
+    assert "By TSA" in page.text
+    assert "By region" in page.text
+    assert "By district" in page.text
+    assert "Selkirk" in page.text
+    api = client.get("/api/dashboard")
+    assert api.status_code == 200
+    payload = api.json()
+    assert len(payload["tsas"]) == 37
+    assert len(payload["regions"]) == 8
+    assert len(payload["districts"]) == 23
+    assert payload["totals"]["tsas"] == 37
+    assert abs(payload["totals"]["aac_m3_per_year"] - 44372144.0) < 1
+    assert abs(payload["totals"]["net_50"] - 186161930.5) < 1
+    assert payload["ladder"][0]["level_pct"] == 50
+    assert payload["ladder"][-1]["level_pct"] == 75
+
+
+def test_dashboard_tsa_admin_mapping() -> None:
+    client = TestClient(app)
+    payload = client.get("/api/dashboard").json()
+    by_code = {row["tsa_code"]: row for row in payload["tsas"]}
+    assert by_code["01"]["district"] == "Selkirk"
+    assert by_code["01"]["region"] == "Kootenay / Boundary"
+    assert by_code["24"]["district"] == "Stuart Nechako"
+    assert by_code["24"]["district_overlap_share"] < 1.0
+    assert by_code["46"]["district"] == "North Island - Central Coast"
+    assert by_code["46"]["aac_m3_per_year"] == 803000.0

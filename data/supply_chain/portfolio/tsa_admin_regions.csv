@@ -1,0 +1,38 @@
+tsa_code,slug,tsa_name,catalog_region,region,district,district_overlap_share,region_overlap_share,aac_m3
+01,tsa-01,Arrow,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.9994178835032622,0.9994178835032622,500000
+02,tsa-02,Boundary,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.9974304348468428,0.9974304348468428,619746
+03,tsa-03,Bulkley,North,Skeena Natural Resource Region,Skeena Stikine Natural Resource District,0.993018060942025,0.9986218754040358,833268
+04,tsa-04,Cassiar,North,Skeena Natural Resource Region,Skeena Stikine Natural Resource District,0.9607966715162002,0.9609824514520494,119791
+05,tsa-05,Cranbrook,South,Kootenay-Boundary Natural Resource Region,Rocky Mountain Natural Resource District,0.9966693490017366,0.99814569880595,808000
+07,tsa-07,Golden,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.9950102239468162,0.9965624068003544,485000
+08,tsa-08,Fort Nelson,North,Northeast Natural Resource Region,Fort Nelson Natural Resource District,0.9814554542534758,0.9821795389245777,2582350
+09,tsa-09,Invermere,South,Kootenay-Boundary Natural Resource Region,Rocky Mountain Natural Resource District,0.9958838643533771,0.9988379034419126,424800
+10,tsa-10,Kalum,North,Skeena Natural Resource Region,Coast Mountains Natural Resource District,0.9978366031706999,0.9992264269423663,329024
+11,tsa-11,Kamloops,South,Thompson-Okanagan Natural Resource Region,Thompson Rivers Natural Resource District,0.9955587435076944,0.9973359711577203,2100000
+12,tsa-12,Kispiox,North,Skeena Natural Resource Region,Skeena Stikine Natural Resource District,0.9967327737151725,0.9990387581018951,496000
+13,tsa-13,Kootenay Lake,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.9966988298990526,0.9999999826798077,550000
+14,tsa-14,Lakes,North,Skeena Natural Resource Region,Nadina Natural Resource District,0.9958348779161915,0.9958951621785923,970000
+15,tsa-15,Lillooet,South,Thompson-Okanagan Natural Resource Region,Cascades Natural Resource District,0.9935476473997374,0.9945753402993683,375000
+16,tsa-16,Mackenzie,North,Omineca Natural Resource Region,Mackenzie Natural Resource District,0.9960643887317766,0.9973308909098336,2321476
+17,tsa-17,Robson Valley,North,Omineca Natural Resource Region,Prince George Natural Resource District,0.9944443508815778,0.9944443508815778,337574
+18,tsa-18,Merritt,South,Thompson-Okanagan Natural Resource Region,Cascades Natural Resource District,0.9906221057947819,0.9936927827765543,1200000
+20,tsa-20,Morice,North,Skeena Natural Resource Region,Nadina Natural Resource District,0.9970113357587866,0.99938256606406,1395081
+22,tsa-22,Okanagan,South,Thompson-Okanagan Natural Resource Region,Okanagan Shuswap Natural Resource District,0.9957510910026075,0.9981033509836317,2462800
+23,tsa-23,100 Mile House,South,Cariboo Natural Resource Region,100 Mile House Natural Resource District,0.9956367063178365,0.9963046684354682,967805
+24,tsa-24,Prince George,North,Omineca Natural Resource Region,Stuart Nechako Natural Resource District,0.5714229739751774,0.9971652303526993,6917231
+25,tsa-25,Haida Gwaii,Coast,West Coast Natural Resource Region,Haida Gwaii Natural Resource District,0.9990788895692202,0.9990788895692202,272061
+26,tsa-26,Quesnel,South,Cariboo Natural Resource Region,Quesnel Natural Resource District,0.9954461166240486,0.9977294974093017,2537081
+27,tsa-27,Revelstoke,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.9972930046192656,0.9972930046192656,225000
+29,tsa-29,Williams Lake,South,Cariboo Natural Resource Region,Cariboo-Chilcotin Natural Resource District,0.9973164425207249,0.9987099225394296,2937509
+30,tsa-30,Fraser,Coast,South Coast Natural Resource Region,Chilliwack Natural Resource District,0.9704313750768346,0.9726678899164777,1220808
+31,tsa-31,Soo,Coast,South Coast Natural Resource Region,Sea to Sky Natural Resource District,0.9921179216273827,0.9978696471446206,368276
+38,tsa-38,Arrowsmith,Coast,West Coast Natural Resource Region,South Island Natural Resource District,0.9985418291381042,0.9992902370513175,272911
+39,tsa-39,Sunshine Coast,Coast,South Coast Natural Resource Region,Sunshine Coast Natural Resource District,0.9945951757322845,0.9964245706647631,1050000
+40,tsa-40,Fort St. John,North,Northeast Natural Resource Region,Peace Natural Resource District,0.9982253017853873,0.9995484663868474,2115000
+41,tsa-41,Dawson Creek,North,Northeast Natural Resource Region,Peace Natural Resource District,0.9984217243865114,0.9984217243865114,1791846
+43,tsa-43,Nass,North,Skeena Natural Resource Region,Coast Mountains Natural Resource District,0.9959687892982453,0.9988077165864027,865000
+44,tsa-44,Pacific,Coast,Skeena Natural Resource Region,Coast Mountains Natural Resource District,0.612901573538189,0.6138554472796991,845286
+45,tsa-45,Cascadia,South,Kootenay-Boundary Natural Resource Region,Selkirk Natural Resource District,0.5480067988629413,0.5480067988629413,346920
+46,tsa-46,GBR North,Coast,West Coast Natural Resource Region,North Island - Central Coast Natural Resource District,0.5356105755693844,0.5356253503168117,803000
+47,tsa-47,GBR South,Coast,West Coast Natural Resource Region,North Island - Central Coast Natural Resource District,0.8290499345050237,0.9985501500253667,830500
+48,tsa-48,North Island,Coast,West Coast Natural Resource Region,Campbell River Natural Resource District,0.5427250200556706,0.9874912334703742,1096000

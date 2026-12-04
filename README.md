@@ -18,15 +18,28 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 
 - Catalog: **37/37** current TSAs.
 - Province AAC represented: **44,372,144 m³/yr**.
-- **BC-scale status: 1 validated (TSA 07 true BTC), 34 review, 2 GBR screening-only. The v1/v1.1 releases are withdrawn.**
+- **BC-scale status: 35 validated (34 non-TSA-07 + TSA 07), 2 GBR screening-only. The v1/v1.1 releases are withdrawn.**
 - Provenance gate: **passes** (`make check-provenance` exits 0).
 - Validated AAC total: **42,738,644 m³/yr**; validated AFLB **41,797,007 ha**; THLB **18,441,507 ha**.
 - Base-case target (200 years): **9.288B m³**, mean **46.48M m³/yr**.
 - Simulated from the seed schedules: **9.295B m³**, mean **46.48M m³/yr**; all 35 schedules are within the 5% even-flow band (max ratio 1.037).
 - Release bundle: `releases/bc-scale-v1.1/` with pinned instances, provincial rollup and `SHA256SUMS`.
-- Portal: FastAPI app with a province map, searchable catalog, per-TSA pages and a release page.
-- Routes: `/`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
+- Portal: FastAPI app with a province map, searchable catalog, per-TSA pages, a release page, and a rich analytics dashboard.
+- Routes: `/`, `/dashboard`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/dashboard`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
 - Maturity: validated 200-year base-case reproductions on published TSR landbases. Not AAC determinations, operational plans, or carbon claims.
+
+## Analytics dashboard
+
+`/dashboard` is the standard indicator dashboard for all 37 TSAs, all of BC, the
+8 natural-resource regions, and the 23 natural-resource districts. It carries
+AAC, land base, base-case harvest, mill-gate BAU net revenue, the 50–75% forced
+harvest ladder, profit drops, marginal supply, facilities, and roads. The JSON
+payload is `/api/dashboard`; the build script is
+`scripts/build_portal_dashboard.py`.
+
+Region and district assignments are the dominant polygon overlap with BC's
+`ADM_NR_DISTRICTS_SPG` layer. Contact links go to the provincial region and
+district contacts page. See `docs/DASHBOARD.md`.
 
 ## Requirements
 

@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+{% block title %}Analytics dashboard · BC Open Wood Supply Portal{% endblock %}
+{% block content %}
+<section class="dash-hero">
+  <p class="eyebrow">Indicator dashboard · 37 TSAs · 8 natural-resource regions · 23 districts</p>
+  <h1>Wood supply, <em>read as a system.</em></h1>
+  <p class="lede">
+    Toggle between all of BC, a single TSA, a natural-resource region, or a district.
+    The same indicators follow the selection: AAC, land base, base-case harvest,
+    mill-gate BAU profit, the cost of forcing harvest to 75%, and the facilities and
+    roads behind each number.
+  </p>
+  <div class="hero-actions">
+    <a class="button primary" href="#dashboard">Open the dashboard</a>
+    <a class="button" href="{{ dashboard.links.region_district_contacts }}" target="_blank" rel="noopener">BC region &amp; district contacts</a>
+  </div>
+</section>
+
+<section class="stats" aria-label="Province summary">
+  <div><strong>{{ "{:,.0f}".format(dashboard.totals.aac_m3_per_year) }}</strong><span>m³/yr AAC · 37 TSAs</span></div>
+  <div><strong>{{ "{:,.0f}".format(dashboard.totals.thlb_ha) }}</strong><span>ha THLB</span></div>
+  <div><strong>${{ "{:,.0f}".format(dashboard.totals.net_50 / 1000000) }}M</strong><span>50% BAU net revenue</span></div>
+  <div><strong>${{ "{:,.0f}".format(dashboard.totals.net_75 / 1000000) }}M</strong><span>75% forced-harvest net</span></div>
+</section>
+
+<div id="dashboard" class="dash-controls panel">
+  <div class="dash-tabs" role="tablist" aria-label="Dashboard scope">
+    <button class="dash-tab active" data-view="all" role="tab">All BC</button>
+    <button class="dash-tab" data-view="tsa" role="tab">By TSA</button>
+    <button class="dash-tab" data-view="region" role="tab">By region</button>
+    <button class="dash-tab" data-view="district" role="tab">By district</button>
+  </div>
+  <div class="dash-pickers">
+    <label class="search" id="tsa-picker-wrap">
+      <span>TSA</span>
+      <select id="tsa-select">
+        {% for t in dashboard.tsas %}
+        <option value="{{ t.tsa_code }}">{{ t.tsa_code }} · {{ t.tsa_name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="search" id="region-picker-wrap">
+      <span>Region</span>
+      <select id="region-select">
+        {% for r in dashboard.regions %}
+        <option value="{{ r.region }}">{{ r.region }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <span class="scope-note" id="scope-note">Province-wide totals</span>
+  </div>
+</div>
+
+<div id="view-all" class="dash-view">
+  <section class="dash-kpis">
+    <div class="kpi"><span>BAU net revenue</span><strong>${{ "{:,.0f}".format(dashboard.totals.net_50 / 1000000) }}M</strong><small>50% of AAC, mill-gate accounting</small></div>
+    <div class="kpi danger"><span>Net at 75%</span><strong>${{ "{:,.0f}".format(dashboard.totals.net_75 / 1000000) }}M</strong><small>forced-harvest case</small></div>
+    <div class="kpi"><span>Profit drop</span><strong>${{ "{:,.0f}".format(dashboard.totals.profit_drop / 1000000) }}M</strong><small>{{ "{:.1f}".format(dashboard.totals.profit_drop_pct) }}% of BAU</small></div>
+    <div class="kpi"><span>Marginal supply</span><strong>{{ "{:,.0f}".format(dashboard.totals.marginal_supply_bau) }}</strong><small>m³/yr at BAU</small></div>
+    <div class="kpi"><span>Base-case harvest</span><strong>{{ "{:,.0f}".format(dashboard.totals.base_case_m3_per_year / 1000000) }}M</strong><small>m³/yr executed</small></div>
+    <div class="kpi"><span>Facilities / roads</span><strong>{{ "{:,}".format(dashboard.facilities.wtp_mills) }} / {{ "{:,}".format(dashboard.roads.generic_segments + dashboard.roads.tsa23_c5_segments + dashboard.roads.tsa27_dra_segments) }}</strong><small>WTP mills / route segments</small></div>
+  </section>
+
+  <section class="panel insight">
+    <div>
+      <p class="eyebrow">The headline</p>
+      <h2>50% is the industry's revealed appetite. 75% is a ${{ "{:,.0f}".format(dashboard.totals.profit_drop / 1000000) }}M ask.</h2>
+    </div>
+    <p>
+      The calibrated mill-gate BAU harvest is {{ "{:,.0f}".format(dashboard.totals.volume_50) }} m³/yr —
+      50% of the 45M planning AAC — at ${{ "{:,.0f}".format(dashboard.totals.net_50 / 1000000) }}M net.
+      Forcing 75% requires {{ "{:,.0f}".format(dashboard.ladder[-1].marginal_m3) }} m³/yr of marginal
+      fibre and turns industry net revenue to ${{ "{:,.0f}".format(dashboard.totals.net_75 / 1000000) }}M.
+      The loss is not spread evenly: it concentrates in the interior and northern TSAs with the
+      thinnest mill margins and longest hauls.
+    </p>
+  </section>
+
+  <div class="dash-two">
+    <section class="panel chart-card">
+      <div class="panel-head"><div><p class="eyebrow">Harvest ladder</p><h2>Profit vs forced harvest</h2></div></div>
+      <div class="chart-wrap"><canvas id="ladder-chart"></canvas></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th class="num">Harvest m³/yr</th><th class="num">Net revenue $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead>
+          <tbody>
+            {% for row in dashboard.ladder %}
+            <tr><td>{{ row.level_pct }}%</td><td class="num">{{ "{:,.0f}".format(row.harvest_m3) }}</td><td class="num">{{ "{:,.1f}".format(row.net_revenue / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(row.profit_drop_vs_50 / 1000000) }}</td><td class="num">{{ "{:.1f}".format(row.profit_drop_pct_vs_50) }}%</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel chart-card">
+      <div class="panel-head"><div><p class="eyebrow">Regional exposure</p><h2>BAU vs 75% net revenue</h2></div></div>
+      <div class="chart-wrap"><canvas id="region-chart"></canvas></div>
+      <p class="muted">Region totals are the sum of producing-TSA profits. The provincial marginal-supply balance is shown separately.</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">Administrative lens</p><h2>Natural-resource regions</h2></div><a href="{{ dashboard.links.region_district_contacts }}" target="_blank" rel="noopener">Contacts →</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Region</th><th class="num">TSAs</th><th class="num">AAC m³/yr</th><th class="num">THLB ha</th><th class="num">BAU net $M</th><th class="num">75% net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead>
+        <tbody>
+          {% for r in dashboard.regions %}
+          <tr><td><a href="#" data-region-jump="{{ r.region }}">{{ r.region }}</a></td><td class="num">{{ r.tsas }}</td><td class="num">{{ "{:,.0f}".format(r.aac_m3_per_year) }}</td><td class="num">{{ "{:,.0f}".format(r.thlb_ha) }}</td><td class="num">{{ "{:,.1f}".format(r.net_50 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(r.net_75 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(r.profit_drop / 1000000) }}</td><td class="num">{{ "{:.1f}".format(r.profit_drop_pct) }}%</td></tr>
+          {% endfor %}
+          <tr class="marginal-row"><td>Provincial marginal supply</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">{{ "{:,.1f}".format(dashboard.marginal_balance.net_50 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(dashboard.marginal_balance.net_75 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(dashboard.marginal_balance.drop / 1000000) }}</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div id="view-tsa" class="dash-view" hidden>
+  <section class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow" id="tsa-eyebrow">Selected TSA</p><h2 id="tsa-title">—</h2><p class="muted" id="tsa-subtitle">—</p></div>
+      <a class="button" id="tsa-link" href="#">Open full TSA page →</a>
+    </div>
+    <div class="dash-kpis" id="tsa-kpis"></div>
+    <div class="dash-two">
+      <div class="chart-card"><div class="chart-wrap"><canvas id="tsa-chart"></canvas></div></div>
+      <div class="card compact"><h3>Operational read</h3><div class="kv" id="tsa-kv"></div><p class="muted" id="tsa-note"></p></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">All TSAs</p><h2>Indicator league table</h2></div><label class="search"><span>Filter</span><input id="tsa-filter" type="search" placeholder="TSA, district, region…"></label></div>
+    <div class="table-wrap">
+      <table id="tsa-table">
+        <thead><tr><th>TSA</th><th>Region</th><th>District</th><th class="num">AAC m³/yr</th><th class="num">THLB ha</th><th class="num">BAU net $M</th><th class="num">75% net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th><th></th></tr></thead>
+        <tbody>
+          {% for t in dashboard.tsas %}
+          <tr data-code="{{ t.tsa_code }}" data-search="{{ t.tsa_code }} {{ t.tsa_name }} {{ t.region }} {{ t.district }}" class="tsa-row">
+            <td><strong>{{ t.tsa_code }}</strong> · {{ t.tsa_name }}</td><td>{{ t.region }}</td><td>{{ t.district }}</td><td class="num">{{ "{:,.0f}".format(t.aac_m3_per_year) }}</td><td class="num">{{ "{:,.0f}".format(t.thlb_ha) }}</td><td class="num">{{ "{:,.1f}".format(t.net_50 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(t.net_75 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(t.profit_drop / 1000000) }}</td><td class="num">{% if t.profit_drop_pct is not none %}{{ "{:.1f}".format(t.profit_drop_pct) }}%{% else %}—{% endif %}</td><td class="right"><a href="/tsa/{{ t.slug }}">Open →</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div id="view-region" class="dash-view" hidden>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">Region view</p><h2 id="region-title">—</h2><p class="muted" id="region-subtitle">—</p></div></div>
+    <div class="dash-kpis" id="region-kpis"></div>
+    <div class="dash-two">
+      <div class="chart-card"><div class="chart-wrap"><canvas id="region-detail-chart"></canvas></div></div>
+      <div class="card compact"><h3>District composition</h3><div class="table-wrap"><table><thead><tr><th>District</th><th class="num">TSAs</th><th class="num">AAC m³/yr</th><th class="num">Drop $M</th></tr></thead><tbody id="region-district-rows"></tbody></table></div></div>
+    </div>
+  </section>
+</div>
+
+<div id="view-district" class="dash-view" hidden>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">District view</p><h2>All 23 natural-resource districts</h2></div><a href="{{ dashboard.links.region_district_contacts }}" target="_blank" rel="noopener">BC district contacts →</a></div>
+    <div class="chart-wrap district-chart-wrap"><canvas id="district-chart"></canvas></div>
+    <p class="muted">Top 10 districts by absolute profit drop from 50% to 75% harvest.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>District</th><th>Region</th><th class="num">TSAs</th><th class="num">AAC m³/yr</th><th class="num">THLB ha</th><th class="num">BAU net $M</th><th class="num">75% net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead>
+        <tbody>
+          {% for d in dashboard.districts %}
+          <tr><td>{{ d.district }}</td><td>{{ d.region }}</td><td class="num">{{ d.tsas }}</td><td class="num">{{ "{:,.0f}".format(d.aac_m3_per_year) }}</td><td class="num">{{ "{:,.0f}".format(d.thlb_ha) }}</td><td class="num">{{ "{:,.1f}".format(d.net_50 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(d.net_75 / 1000000) }}</td><td class="num">{{ "{:,.1f}".format(d.profit_drop / 1000000) }}</td><td class="num">{% if d.profit_drop_pct is not none %}{{ "{:.1f}".format(d.profit_drop_pct) }}%{% else %}—{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="panel method">
+  <div class="panel-head"><div><p class="eyebrow">Method</p><h2>What the indicators mean</h2></div></div>
+  <div class="two-col">
+    <div>
+      <h3>Base case</h3>
+      <p>The 35 portal TSAs use their validated TSR base cases; TSA 46/47 use the published 803,000 and 830,500 m³/yr GBR benchmarks. AAC and THLB are the planning envelope; base-case harvest is the executed schedule volume.</p>
+      <h3>Mill-gate BAU</h3>
+      <p>Each mill's WTP is output revenue minus its own processing-line conversion cost. The 50% BAU is the unconstrained WTP QP optimum with a continuous marginal fibre supply; the marginal curve is 113,661 m³/yr at BAU.</p>
+    </div>
+    <div>
+      <h3>Forced harvest</h3>
+      <p>55–75% levels are squared-deviation nonlinear targets. The profit drop is relative to the 50% BAU. At 75% the producing-TSA net is negative before the marginal-supply balance, so the relative drop exceeds 100%.</p>
+      <h3>Regions and districts</h3>
+      <p>Assignments are the dominant polygon overlap with BC's <span class="mono">ADM_NR_DISTRICTS_SPG</span> layer. Overlap shares are in the TSA records; multi-district TSAs use the dominant district.</p>
+    </div>
+  </div>
+  <p class="muted">Not an AAC decision, an operating plan, or a forecast. The model is a structural screening system built from public data; see <a href="/about">Methods &amp; limits</a>.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const DATA = {{ dashboard | tojson }};
+const TSA_BY_CODE = Object.fromEntries(DATA.tsas.map(t => [t.tsa_code, t]));
+const fmt0 = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 0});
+const fmt1 = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 1});
+const fmtM = n => n == null ? "—" : "$" + (Number(n) / 1e6).toLocaleString(undefined, {maximumFractionDigits: 1}) + "M";
+const fmtPct = n => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: 1}) + "%";
+
+let ladderChart, regionChart, tsaChart, regionDetailChart, districtChart;
+const state = {view: "all", tsa: DATA.tsas[0].tsa_code, region: DATA.regions[0].region};
+
+function showView(view) {
+  state.view = view;
+  document.querySelectorAll(".dash-tab").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  document.querySelectorAll(".dash-view").forEach(v => v.hidden = true);
+  const target = document.getElementById("view-" + view);
+  if (target) target.hidden = false;
+  document.getElementById("tsa-picker-wrap").style.display = view === "tsa" ? "" : "none";
+  document.getElementById("region-picker-wrap").style.display = view === "region" ? "" : "none";
+  const note = document.getElementById("scope-note");
+  if (view === "all") note.textContent = "Province-wide totals";
+  if (view === "tsa") note.textContent = "One TSA · all indicators";
+  if (view === "region") note.textContent = "Natural-resource region";
+  if (view === "district") note.textContent = "All 23 natural-resource districts";
+  if (view === "tsa") renderTsa(state.tsa);
+  if (view === "region") renderRegion(state.region);
+  if (view === "district") renderDistrictChart();
+}
+
+function renderTsa(code) {
+  const t = TSA_BY_CODE[code];
+  if (!t) return;
+  state.tsa = code;
+  document.getElementById("tsa-select").value = code;
+  document.getElementById("tsa-eyebrow").textContent = `${t.region} · ${t.district}`;
+  document.getElementById("tsa-title").textContent = `${t.tsa_code} · ${t.tsa_name}`;
+  document.getElementById("tsa-subtitle").textContent = `AAC ${fmt0(t.aac_m3_per_year)} m³/yr · THLB ${fmt0(t.thlb_ha)} ha · base-case ${fmt0(t.base_case_m3_per_year)} m³/yr`;
+  document.getElementById("tsa-link").href = `/tsa/${t.slug}`;
+  const kpis = [
+    ["AAC", fmt0(t.aac_m3_per_year) + " m³/yr", "current determination"],
+    ["THLB", fmt0(t.thlb_ha) + " ha", "timber-harvesting land base"],
+    ["BAU net", fmtM(t.net_50), fmtPct(100 * t.net_50 / Math.max(t.aac_m3_per_year, 1)) + " of AAC at 50%"],
+    ["75% net", fmtM(t.net_75), t.net_75 < 0 ? "forced harvest turns negative" : "still positive"],
+    ["Profit drop", fmtM(t.profit_drop), fmtPct(t.profit_drop_pct) + " of BAU"],
+    ["Marginal at 75%", fmt0(t.volume_75 - t.volume_50) + " m³", "extra volume vs 50%"],
+  ];
+  document.getElementById("tsa-kpis").innerHTML = kpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");
+  const kv = [
+    ["Sawlog share", fmtPct(100 * (t.sawlog_share || 0))],
+    ["Mills in bundle", t.mills == null ? "portfolio only" : fmt0(t.mills)],
+    ["Road segments", t.road_segments == null ? "portfolio only" : fmt0(t.road_segments)],
+    ["Road source", t.road_source],
+    ["BAU net per m³", t.net_50_per_m3 == null ? "—" : "$" + fmt1(t.net_50_per_m3)],
+    ["Loss per extra m³", t.loss_per_extra_m3 == null ? "—" : "$" + fmt1(t.loss_per_extra_m3)],
+    ["Log-gate min/max net", (t.min_cost_net == null ? "—" : fmtM(t.min_cost_net)) + " / " + (t.max_profit_net == null ? "—" : fmtM(t.max_profit_net))],
+  ];
+  document.getElementById("tsa-kv").innerHTML = kv.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+  document.getElementById("tsa-note").textContent = t.road_source === "portfolio only"
+    ? "This TSA has a portfolio record but no block-level bundle; its road and mill figures are provincial allocations, not a local network."
+    : `Block-level bundle: ${fmt0(t.bundle_blocks)} blocks, ${fmt0(t.road_segments)} road segments, ${fmt0(t.mills)} CLEWs mills.`;
+  if (tsaChart) tsaChart.destroy();
+  const ctx = document.getElementById("tsa-chart");
+  tsaChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["AAC", "Base case", "Harvest 50%", "Harvest 75%"],
+      datasets: [{label: "m³/yr", data: [t.aac_m3_per_year, t.base_case_m3_per_year, t.volume_50, t.volume_75], backgroundColor: ["#c9d8d0", "#7fa28f", "#2f6f5e", "#b7791f"], borderRadius: 6}]
+    },
+    options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {callback: v => (v/1e6).toFixed(1) + "M"}}}}
+  });
+}
+
+function renderRegion(region) {
+  state.region = region;
+  document.getElementById("region-select").value = region;
+  const r = DATA.regions.find(x => x.region === region);
+  if (!r) return;
+  document.getElementById("region-title").textContent = region;
+  document.getElementById("region-subtitle").textContent = `${r.tsas} TSAs · AAC ${fmt0(r.aac_m3_per_year)} m³/yr · THLB ${fmt0(r.thlb_ha)} ha`;
+  const kpis = [
+    ["BAU net", fmtM(r.net_50), "50% of AAC"],
+    ["Net at 75%", fmtM(r.net_75), "forced harvest"],
+    ["Profit drop", fmtM(r.profit_drop), fmtPct(r.profit_drop_pct) + " of BAU"],
+    ["AAC", fmt0(r.aac_m3_per_year) + " m³/yr", "region total"],
+    ["TSAs", fmt0(r.tsas), "constituent areas"],
+    ["Marginal at 75%", fmtM(DATA.marginal_balance.drop), "provincial balance"],
+  ];
+  document.getElementById("region-kpis").innerHTML = kpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");
+  const districts = DATA.districts.filter(d => d.tsa_codes.some(c => (TSA_BY_CODE[c] || {}).region === region));
+  document.getElementById("region-district-rows").innerHTML = districts.map(d => `<tr><td>${d.district}</td><td class="num">${d.tsas}</td><td class="num">${fmt0(d.aac_m3_per_year)}</td><td class="num">${fmt1(d.profit_drop/1e6)}</td></tr>`).join("");
+  if (regionDetailChart) regionDetailChart.destroy();
+  regionDetailChart = new Chart(document.getElementById("region-detail-chart"), {
+    type: "bar",
+    data: {
+      labels: ["BAU net", "75% net", "Profit drop"],
+      datasets: [{label: "CAD", data: [r.net_50, r.net_75, r.profit_drop], backgroundColor: ["#2f6f5e", "#b7791f", "#8b3a2a"], borderRadius: 6}]
+    },
+    options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => "$" + (v/1e6).toFixed(0) + "M"}}}}
+  });
+}
+
+function renderDistrictChart() {
+  if (typeof Chart === "undefined") return;
+  if (districtChart) districtChart.destroy();
+  const rows = [...DATA.districts].sort((a, b) => b.profit_drop - a.profit_drop).slice(0, 10);
+  districtChart = new Chart(document.getElementById("district-chart"), {
+    type: "bar",
+    data: {
+      labels: rows.map(r => r.district),
+      datasets: [{label: "Profit drop", data: rows.map(r => r.profit_drop), backgroundColor: "#8b3a2a", borderRadius: 4}]
+    },
+    options: {indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: v => "$" + (v/1e6).toFixed(0) + "M"}}}}
+  });
+}
+
+function buildCharts() {
+  if (typeof Chart === "undefined") return;
+  Chart.defaults.font.family = '"Inter","Segoe UI",system-ui,sans-serif';
+  Chart.defaults.color = "#5b6b64";
+  ladderChart = new Chart(document.getElementById("ladder-chart"), {
+    type: "line",
+    data: {
+      labels: DATA.ladder.map(x => x.level_pct + "%"),
+      datasets: [
+        {label: "Net revenue", data: DATA.ladder.map(x => x.net_revenue), borderColor: "#2f6f5e", backgroundColor: "rgba(47,111,94,.12)", fill: true, tension: .25, pointRadius: 4},
+        {label: "Profit drop", data: DATA.ladder.map(x => x.profit_drop_vs_50), borderColor: "#b7791f", backgroundColor: "rgba(183,121,31,.10)", fill: false, tension: .25, pointRadius: 4}
+      ]
+    },
+    options: {responsive: true, maintainAspectRatio: false, scales: {y: {ticks: {callback: v => "$" + (v/1e6).toFixed(0) + "M"}}}}
+  });
+  regionChart = new Chart(document.getElementById("region-chart"), {
+    type: "bar",
+    data: {
+      labels: DATA.regions.map(r => r.region),
+      datasets: [
+        {label: "BAU net", data: DATA.regions.map(r => r.net_50), backgroundColor: "#2f6f5e", borderRadius: 4},
+        {label: "75% net", data: DATA.regions.map(r => r.net_75), backgroundColor: "#b7791f", borderRadius: 4}
+      ]
+    },
+    options: {indexAxis: "y", responsive: true, maintainAspectRatio: false, scales: {x: {ticks: {callback: v => "$" + (v/1e6).toFixed(0) + "M"}}}}
+  });
+  renderTsa(state.tsa);
+  renderRegion(state.region);
+}
+
+document.querySelectorAll(".dash-tab").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.view)));
+document.getElementById("tsa-select").addEventListener("change", e => renderTsa(e.target.value));
+document.getElementById("region-select").addEventListener("change", e => renderRegion(e.target.value));
+document.getElementById("tsa-filter").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll("#tsa-table .tsa-row").forEach(row => {
+    row.style.display = row.dataset.search.toLowerCase().includes(q) ? "" : "none";
+  });
+});
+document.querySelectorAll(".tsa-row").forEach(row => row.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  renderTsa(row.dataset.code);
+  showView("tsa");
+}));
+document.querySelectorAll("[data-region-jump]").forEach(link => link.addEventListener("click", e => {
+  e.preventDefault();
+  renderRegion(link.dataset.regionJump);
+  showView("region");
+}));
+buildCharts();
+showView("all");
+</script>
+{% endblock %}

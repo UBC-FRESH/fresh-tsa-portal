@@ -43,6 +43,13 @@ def _load_catalog() -> dict[str, Any]:
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
 
+def _load_dashboard() -> dict[str, Any]:
+    path = ROOT / "data" / "portal_dashboard.json"
+    if not path.exists():
+        return {"totals": {}, "tsas": [], "regions": [], "districts": [], "ladder": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def _load_instance(slug: str) -> dict[str, Any] | None:
     path = INSTANCES_ROOT / slug / "instance.json"
     if not path.exists():
@@ -180,6 +187,18 @@ def provenance_page(request: Request) -> HTMLResponse:
         "<p><a href='/'>&larr; Portal</a></p><pre style='white-space:pre-wrap'>"
         f"{text}</pre></body></html>"
     )
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard(request: Request) -> HTMLResponse:
+    return TEMPLATES.TemplateResponse(
+        request, "dashboard.html", {"request": request, "dashboard": _load_dashboard()}
+    )
+
+
+@app.get("/api/dashboard")
+def api_dashboard() -> JSONResponse:
+    return JSONResponse(_load_dashboard())
 
 
 @app.get("/about", response_class=HTMLResponse)
