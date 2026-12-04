@@ -4,11 +4,11 @@
   "name": "Cascadia",
   "blocks": 40,
   "aac_m3_per_year": 346920.0,
-  "mills": 10,
-  "segments": 9259,
-  "existing_segments": 6,
-  "potential_segments": 9253,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 45,
+  "segments": 19437,
+  "existing_segments": 19248,
+  "potential_segments": 189,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 205650.7,
     "revenue": 2233746.5,
     "net": 111309.3
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa45_c5/route_fixture"
 }

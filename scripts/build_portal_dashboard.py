@@ -66,22 +66,10 @@ def _clean(value):
 
 def _bundle_stats(code: str) -> dict:
     """Return road/mill stats for one TSA bundle."""
-    slug = f"tsa-{code}"
-    generic = BUNDLES / slug / "summary.json"
-    if generic.is_file():
-        payload = json.loads(generic.read_text())
-        return {
-            "source": payload.get("network", "strategic lattice"),
-            "blocks": payload.get("blocks"),
-            "mills": payload.get("mills"),
-            "segments": payload.get("segments"),
-            "existing_segments": payload.get("existing_segments"),
-            "potential_segments": payload.get("potential_segments"),
-        }
     if code == "23":
         payload = json.loads((BUNDLES / "tsa23/summary.json").read_text())
         return {
-            "source": "c5 lattice / DRA",
+            "source": "TSA 23 c5 lattice / DRA",
             "blocks": payload.get("first_period_blocks"),
             "mills": payload.get("destinations"),
             "segments": payload.get("segments"),
@@ -97,6 +85,18 @@ def _bundle_stats(code: str) -> dict:
             "segments": 708204,
             "existing_segments": 708164,
             "potential_segments": 40,
+        }
+    generic = BUNDLES / f"tsa-{code}" / "summary.json"
+    if generic.is_file():
+        payload = json.loads(generic.read_text())
+        return {
+            "source": payload.get("road_source")
+            or payload.get("network", "strategic lattice"),
+            "blocks": payload.get("blocks"),
+            "mills": payload.get("mills"),
+            "segments": payload.get("segments"),
+            "existing_segments": payload.get("existing_segments"),
+            "potential_segments": payload.get("potential_segments"),
         }
     return {
         "source": "portfolio only",
@@ -295,14 +295,35 @@ def main() -> int:
             "tsa23_c5_segments": 465263,
             "tsa27_dra_segments": 708204,
             "tsa27_potential_spurs": 40,
-            "generic_bundles": int((df.road_source == "strategic lattice with existing backbone and potential spurs").sum()),
-            "generic_segments": int(df.loc[df.road_source == "strategic lattice with existing backbone and potential spurs", "road_segments"].fillna(0).sum()),
+            "generic_bundles": int((~df.tsa_code.isin(["23", "27"])).sum()),
+            "generic_segments": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "road_segments"]
+                .fillna(0)
+                .sum()
+            ),
+            "real_road_bundles": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "road_source"]
+                .str.contains("DRA/FTEN|potential-only", regex=True)
+                .sum()
+            ),
+            "potential_only_bundles": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "road_source"]
+                .str.contains("potential-only", regex=True)
+                .sum()
+            ),
+            "strategic_bundles": int(
+                df.loc[~df.tsa_code.isin(["23", "27"]), "road_source"]
+                .str.contains("strategic lattice", regex=True)
+                .sum()
+            ),
         },
         "marginal_supply": {
+            "source": marginal.get("source", "calibrated"),
             "m0": marginal.get("marginal_m0"),
             "k": marginal.get("marginal_k"),
             "bau_m3": marginal.get("unconstrained_marginal_m3"),
             "bau_net": marginal.get("unconstrained_net_revenue"),
+            "calibration": marginal.get("calibration"),
         },
         "portfolio": portfolio.get("scenarios"),
         "marginal_balance": {
@@ -316,8 +337,9 @@ def main() -> int:
             "region_district_layer": "WHSE_ADMIN_BOUNDARIES.ADM_NR_DISTRICTS_SPG",
         },
         "method_notes": [
-            "The 50% BAU is the unconstrained WTP QP optimum with a continuous marginal fibre supply.",
+            "The 50% BAU is the squared-deviation WTP QP reference at 22.5M m3/yr using the real NTHLB/partial-TSA marginal supply; the unconstrained optimum is 50.094% of 45M.",
             "The 55-75% levels are squared-deviation nonlinear targets, not hard equality constraints.",
+            "The 33 generic industrial bundles use DRA/FTEN graphs plus potential spurs; TSAs 04, 08, and 43 use potential-only lattices.",
             "Region and district assignments are the dominant polygon overlap with the BC natural-resource district layer.",
             "TSA 46/47 use the published GBR AAC benchmarks; their legal AAC determinations are not public.",
             "Per-TSA min-cost/max-profit are log-gate screening results; the WTP ladder is the mill-gate accounting case.",

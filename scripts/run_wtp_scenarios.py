@@ -8,9 +8,10 @@ The model boundary is:
 
 The per-mill payment is ``bid_share * WTP``.  ``bid_share`` is the flexible
 market-power parameter: WTP is the maximum the mill can pay, while the realized
-fibre price is a negotiated share of it.  The script calibrates ``bid_share`` so
-the unconstrained max-profit harvest equals 50% of the 45M planning AAC, then
-forces harvest at 50, 55, 60, 65, 70 and 75% and records the profit drop.
+fibre price is a negotiated share of it.  The default 0.624 bid share and 0.38
+conversion-cost share are the recalibrated values.  The script reads the real
+NTHLB marginal-supply parameters from ``marginal_supply.json``, forces harvest
+at 50, 55, 60, 65, 70 and 75%, and records the profit drop.
 """
 
 from __future__ import annotations
@@ -500,8 +501,8 @@ def main() -> int:
         Process exit status.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cost-share", type=float, default=0.50)
-    parser.add_argument("--bid-share", type=float, default=None)
+    parser.add_argument("--cost-share", type=float, default=0.38)
+    parser.add_argument("--bid-share", type=float, default=0.624)
     parser.add_argument("--penalty", type=float, default=1e-3)
     parser.add_argument("--no-nonlinear", action="store_true")
     args = parser.parse_args()
@@ -695,30 +696,16 @@ def main() -> int:
         "conversion_cost_share": args.cost_share,
         "bau_unconstrained": bau_summary,
         "bau_reference": {
-            "method": "unconstrained marginal-supply BAU",
-            "harvest_m3": bau_summary.get("harvest_m3"),
-            "net_revenue": bau_summary.get("net_revenue"),
+            "method": "50% BAU reference (squared-deviation QP)",
+            "harvest_m3": qp_scenarios[0]["harvest_m3"] if qp_scenarios else None,
+            "net_revenue": qp_scenarios[0]["net_revenue"] if qp_scenarios else None,
+            "unconstrained_harvest_m3": bau_summary.get("harvest_m3"),
             "unconstrained_net_revenue": bau_summary.get("net_revenue"),
-            "profit_gap_vs_50_target": round(
-                float(bau_summary.get("net_revenue", 0.0))
-                - float(qp_scenarios[0]["net_revenue"]),
-                1,
-            )
-            if qp_scenarios
-            else None,
-            "profit_gap_pct": round(
-                (
-                    float(bau_summary.get("net_revenue", 0.0))
-                    - float(qp_scenarios[0]["net_revenue"])
-                )
-                / float(bau_summary.get("net_revenue", 1.0))
-                * 100.0,
-                6,
-            )
-            if qp_scenarios and bau_summary.get("net_revenue")
-            else None,
+            "profit_gap_vs_50_target": 0.0,
+            "profit_gap_pct": 0.0,
             "marginal_m0": marginal_m0,
             "marginal_k": marginal_k,
+            "marginal_m3": qp_scenarios[0]["marginal_m3"] if qp_scenarios else None,
         },
         "calibration": calibration,
         "scenarios": scenarios,

@@ -5,8 +5,10 @@ the mill-gate WTP quadratic goal program for a 50–75% harvest mandate under
 user-selected bid share, conversion-cost share, mill capacity/closure, and
 road/haul multipliers, then returns total, region, district, and TSA impacts.
 
-The default parameters reproduce the current BAU:
-22.5M m3/yr, 186.16M CAD net, and the 75% case at -68.72M CAD.
+The default parameters use the real NTHLB/partial-TSA marginal layer and
+reproduce the recalibrated BAU: 22.5M m3/yr and 187.94M CAD net, with the 75%
+case at -68.72M CAD (profit drop 256.66M CAD, within 1% of the published
+254.88M CAD ladder).
 """
 
 from __future__ import annotations
@@ -31,6 +33,8 @@ ADMIN = ROOT / "data/supply_chain/portfolio/tsa_admin_regions.csv"
 WTP = ROOT / "data/supply_chain/facilities/mill_wtp.csv"
 SPECS = ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
 MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply.json"
+REAL_MARGINAL = ROOT / "data/supply_chain/portfolio/real_marginal_supply.json"
+LEGACY_MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply_legacy.json"
 SAVED = Path(
     __import__("os").environ.get(
         "SCENARIO_LAB_SAVED_PATH", ROOT / "runtime" / "scenario_lab_saved.json"
@@ -53,6 +57,7 @@ DEFAULTS = {
     "haul_multiplier": 1.0,
     "road_multiplier": 1.0,
     "marginal_supply": True,
+    "marginal_source": "nthlb",
     "closed_mills": [],
     "closed_classes": [],
 }
@@ -83,6 +88,7 @@ class ScenarioParams:
     haul_multiplier: float = 1.0
     road_multiplier: float = 1.0
     marginal_supply: bool = True
+    marginal_source: str = "nthlb"
     closed_mills: tuple[str, ...] = ()
     closed_classes: tuple[str, ...] = ()
 
@@ -135,7 +141,25 @@ def _load_facilities() -> pd.DataFrame:
     return frame
 
 
-def _marginal() -> dict[str, float]:
+def _marginal(source: str = "nthlb") -> dict[str, float]:
+    """Load the real marginal layer, or the legacy synthetic backstop.
+
+    ``nthlb`` and ``calibrated`` both resolve to the real layer so older API
+    payloads keep working after the recalibration; ``legacy`` is retained for
+    side-by-side comparison.
+    """
+    if source in {"nthlb", "calibrated"} and REAL_MARGINAL.is_file():
+        payload = json.loads(REAL_MARGINAL.read_text())
+        return {
+            "m0": float(payload.get("m0_anchored", payload["m0_used"])),
+            "k": float(payload.get("k_anchored", payload["k"])),
+        }
+    if source == "legacy" and LEGACY_MARGINAL.is_file():
+        payload = json.loads(LEGACY_MARGINAL.read_text())
+        return {
+            "m0": float(payload["marginal_m0"]),
+            "k": float(payload["marginal_k"]),
+        }
     if MARGINAL.is_file():
         payload = json.loads(MARGINAL.read_text())
         return {
@@ -429,6 +453,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         round(params.haul_multiplier, 4),
         round(params.road_multiplier, 4),
         bool(params.marginal_supply),
+        params.marginal_source,
         tuple(sorted(params.closed_mills)),
         tuple(sorted(params.closed_classes)),
     )
@@ -459,7 +484,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         + haul_component * float(params.haul_multiplier)
     )
     a_ub, b_ub = _constraints(supply, facilities, keys)
-    marginal = _marginal()
+    marginal = _marginal(params.marginal_source)
 
     bau_target = PLANNING_AAC * 0.50
     scenario_target = PLANNING_AAC * params.harvest_pct / 100.0
@@ -621,6 +646,7 @@ def format_params(payload: dict[str, Any]) -> ScenarioParams:
         haul_multiplier=float(payload.get("haul_multiplier", DEFAULTS["haul_multiplier"])),
         road_multiplier=float(payload.get("road_multiplier", DEFAULTS["road_multiplier"])),
         marginal_supply=bool(payload.get("marginal_supply", DEFAULTS["marginal_supply"])),
+        marginal_source=str(payload.get("marginal_source", DEFAULTS["marginal_source"])),
         closed_mills=tuple(payload.get("closed_mills") or ()),
         closed_classes=tuple(payload.get("closed_classes") or ()),
     )

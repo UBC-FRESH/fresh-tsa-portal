@@ -4,11 +4,11 @@
   "name": "Merritt",
   "blocks": 40,
   "aac_m3_per_year": 1200000.0,
-  "mills": 9,
-  "segments": 451,
-  "existing_segments": 5,
-  "potential_segments": 446,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 5,
+  "segments": 1667,
+  "existing_segments": 1286,
+  "potential_segments": 381,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 8378927.1,
     "revenue": 87533493.3,
     "net": 4751096.9
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa18_c5/route_fixture"
 }

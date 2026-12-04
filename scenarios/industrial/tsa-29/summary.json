@@ -4,11 +4,11 @@
   "name": "Williams Lake",
   "blocks": 40,
   "aac_m3_per_year": 2937509.0,
-  "mills": 10,
-  "segments": 1432,
-  "existing_segments": 7,
-  "potential_segments": 1425,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 11,
+  "segments": 4157,
+  "existing_segments": 2947,
+  "potential_segments": 1210,
+  "network": "real DRA/FTEN graph + potential block spurs",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 4725112.6,
     "revenue": 49941043.0,
     "net": 2023477.7
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa29_c5/route_fixture"
 }

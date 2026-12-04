@@ -18,7 +18,7 @@ Every scope uses the same indicators, so a user can move from the province to a 
 | AAC | Current allowable annual cut; TSA 46/47 use the published GBR benchmarks |
 | THLB / AFLB | Timber-harvesting and available forest land base |
 | Base-case harvest | Executed schedule volume from the validated base case |
-| BAU net | 50%-of-AAC mill-gate net revenue from the unconstrained WTP QP |
+| BAU net | 50%-of-AAC mill-gate net revenue from the WTP QP reference with the real marginal supply |
 | 75% net | Net revenue after forcing harvest to 75% with nonlinear targets |
 | Profit drop | 50% BAU net minus 75% net, absolute and percent |
 | Marginal volume | Additional volume at 75% versus 50% |
@@ -66,4 +66,4 @@ The district/region layers are cached at
 ## Tests
 
 `tests/test_portal.py` covers the page, the JSON API, the 37/8/23 counts, the
-$186.2M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.
+$187.9M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.

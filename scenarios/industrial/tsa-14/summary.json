@@ -4,11 +4,11 @@
   "name": "Lakes",
   "blocks": 40,
   "aac_m3_per_year": 970000.0,
-  "mills": 10,
-  "segments": 537,
-  "existing_segments": 5,
-  "potential_segments": 532,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 8,
+  "segments": 1408,
+  "existing_segments": 930,
+  "potential_segments": 478,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1377571.1,
     "revenue": 15028051.4,
     "net": 876636.6
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa14_c5/route_fixture"
 }

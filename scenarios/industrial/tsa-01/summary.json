@@ -4,11 +4,11 @@
   "name": "Arrow",
   "blocks": 40,
   "aac_m3_per_year": 500000.0,
-  "mills": 10,
-  "segments": 462,
-  "existing_segments": 6,
-  "potential_segments": 456,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 7,
+  "segments": 5056,
+  "existing_segments": 4640,
+  "potential_segments": 416,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1658454.3,
     "revenue": 24081598.9,
     "net": 1657698.1
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa01_c5/route_fixture"
 }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Calibrate a continuous marginal fibre supply to land the unconstrained
-max-profit harvest exactly on 22.5M m3/yr.
+"""Legacy synthetic marginal-supply calibration.
 
-The marginal supply has the net-margin curve ``m0*s - 0.5*k*s^2``.  The script
-first solves the base WTP LP without the marginal supply, then bisects ``m0``
-until the QP uses exactly the residual needed for 22.5M m3/yr.  The resulting
-run is the unconstrained BAU reference.
+This script calibrated the old ``m0`` backstop so the unconstrained max-profit
+harvest landed on 22.5M m3/yr.  It now writes ``marginal_supply_legacy.json``
+only; the default real NTHLB layer is built by
+``scripts/build_real_marginal_supply.py`` and must not be overwritten by the
+synthetic calibration.
 """
 
 from __future__ import annotations
@@ -102,8 +102,8 @@ def main() -> int:
         "profit_gap_vs_base": summary["net_revenue"] - base["net_revenue"],
         "history": history,
     }
-    (OUT / "marginal_supply.json").write_text(json.dumps(payload, indent=2) + "\n")
-    flows.to_csv(OUT / "wtp_bau_unconstrained.csv", index=False)
+    (OUT / "marginal_supply_legacy.json").write_text(json.dumps(payload, indent=2) + "\n")
+    flows.to_csv(OUT / "wtp_bau_unconstrained_legacy.csv", index=False)
     print(json.dumps({k: payload[k] for k in (
         "marginal_m0", "base_harvest_m3", "residual_gap_m3",
         "unconstrained_harvest_m3", "unconstrained_marginal_m3",

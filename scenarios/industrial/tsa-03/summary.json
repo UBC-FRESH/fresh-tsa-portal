@@ -4,11 +4,11 @@
   "name": "Bulkley",
   "blocks": 40,
   "aac_m3_per_year": 833268.0,
-  "mills": 10,
-  "segments": 452,
-  "existing_segments": 6,
-  "potential_segments": 446,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 3,
+  "segments": 939,
+  "existing_segments": 641,
+  "potential_segments": 298,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 3301263.4,
     "revenue": 37105567.4,
     "net": 2264571.7
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa03_c5/route_fixture"
 }

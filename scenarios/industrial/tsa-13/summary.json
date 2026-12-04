@@ -4,11 +4,11 @@
   "name": "Kootenay Lake",
   "blocks": 40,
   "aac_m3_per_year": 550000.0,
-  "mills": 10,
-  "segments": 693,
-  "existing_segments": 4,
-  "potential_segments": 689,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 11,
+  "segments": 4856,
+  "existing_segments": 4447,
+  "potential_segments": 409,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 978293.9,
     "revenue": 14096556.0,
     "net": 100739.4
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa13_c5/route_fixture"
 }

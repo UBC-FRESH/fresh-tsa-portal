@@ -4,11 +4,11 @@
   "name": "Lillooet",
   "blocks": 40,
   "aac_m3_per_year": 375000.0,
-  "mills": 10,
-  "segments": 586,
-  "existing_segments": 2,
-  "potential_segments": 584,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 5,
+  "segments": 869,
+  "existing_segments": 506,
+  "potential_segments": 363,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 946437.6,
     "revenue": 11662243.6,
     "net": 802898.9
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa15_c5/route_fixture"
 }

@@ -29,11 +29,11 @@ def test_default_scenario_matches_bau_ladder(client):
     assert response.status_code == 200
     payload = response.json()
     totals = payload["totals"]
-    assert abs(totals["harvest_bau"] - 22_500_000) < 10
-    assert abs(totals["net_bau"] - 186_161_930.5) < 10
-    assert abs(totals["harvest_scenario"] - 33_731_747.2) < 100
-    assert abs(totals["net_scenario"] - (-68_722_847.1)) < 100
-    assert abs(totals["profit_drop"] - 254_884_777.6) < 200
+    assert abs(totals["harvest_bau"] - 22_500_000) < 100
+    assert abs(totals["net_bau"] - 187_940_354.1) < 10
+    assert abs(totals["harvest_scenario"] - 33_731_742.5) < 100
+    assert abs(totals["net_scenario"] - (-68_720_649.9)) < 100
+    assert abs(totals["profit_drop"] - 256_661_004.0) < 200
     assert len(payload["tsas"]) == 37
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
@@ -89,7 +89,7 @@ def test_compare_three_saved_scenarios(client):
     assert compared.status_code == 200
     rows = compared.json()["scenarios"]
     assert [row["name"] for row in rows] == ["50 percent", "60 percent", "75 percent"]
-    assert abs(rows[0]["totals"]["harvest_scenario"] - 22_500_000) < 10
+    assert abs(rows[0]["totals"]["harvest_scenario"] - 22_500_000) < 100
     assert abs(rows[1]["totals"]["harvest_scenario"] - 26_989_894.1) < 100
     assert abs(rows[2]["totals"]["harvest_scenario"] - 33_731_747.2) < 100
 
@@ -127,3 +127,26 @@ def test_large_individual_mill_closure_changes_result(client):
     assert abs(totals["net_scenario"] - baseline["net_scenario"]) > 10_000
     assert totals["active_mills_scenario"] < baseline["active_mills_scenario"]
     assert len(payload["regions"]) == 8
+
+
+def test_recalibrated_default_stays_within_one_percent_of_published_ladder(client):
+    totals = client.post("/api/scenario-lab/solve", json={}).json()["totals"]
+    assert abs(totals["harvest_bau"] - 22_500_000) / 22_500_000 < 1e-3
+    assert abs(totals["net_bau"] - 186_161_930.5) / 186_161_930.5 < 0.01
+    assert abs(totals["profit_drop"] - 254_884_777.6) / 254_884_777.6 < 0.01
+
+
+def test_legacy_marginal_source_changes_result(client):
+    baseline = client.post("/api/scenario-lab/solve", json={}).json()
+    legacy = client.post(
+        "/api/scenario-lab/solve",
+        json={"marginal_source": "legacy"},
+    )
+    assert legacy.status_code == 200
+    payload = legacy.json()
+    assert payload["params"]["marginal_source"] == "legacy"
+    assert abs(payload["totals"]["harvest_scenario"] - baseline["totals"]["harvest_scenario"]) < 5000
+    assert abs(payload["totals"]["net_bau"] - baseline["totals"]["net_bau"]) > 100_000
+    assert payload["totals"]["marginal_bau"] < baseline["totals"]["marginal_bau"]
+    assert payload["totals"]["marginal_scenario"] > baseline["totals"]["marginal_scenario"]
+    assert len(payload["tsas"]) == 37

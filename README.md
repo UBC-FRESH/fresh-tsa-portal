@@ -47,9 +47,22 @@ district contacts page. See `docs/DASHBOARD.md`.
 BAU and a user-selected 50–75% mandate under adjustable bid share,
 conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
 are available by TSA, district, region, and province, with save/compare and
-JSON/CSV export. The default run reproduces the dashboard exactly
-(22.5M m3/yr BAU, $186.16M net, -$68.72M at 75%). See
-`docs/SCENARIO_LAB.md`.
+JSON/CSV export. The default run reproduces the recalibrated dashboard:
+22.5M m3/yr BAU, $187.94M net, and -$68.72M at 75% (a $256.66M profit drop,
+within 1% of the published $254.88M estimate). See `docs/SCENARIO_LAB.md`.
+
+## Real-data hardening
+
+All 33 generic industrial bundles now use documented DRA/FTEN road graphs
+rather than the generic strategic lattice. Thirty have a real DRA/FTEN graph
+plus potential spurs; TSA 04 Cassiar, 08 Fort Nelson, and 43 Nass use a
+connected potential-only 10 km lattice because no DRA/FTEN road falls inside
+their 40-block AOI. The dedicated TSA 23 and TSA 27 networks remain the
+reference cases. The generic road networks total 173,723 segments; the
+provincial route layer is 1,347,190 segments. The Scenario Lab now defaults to
+the real NTHLB/partial-TSA marginal-supply layer (1.746M m³ potential,
+31.21 CAD/m³ weighted net margin); the legacy synthetic backstop remains
+selectable. See `docs/SUPPLY_CHAIN.md` and `docs/SCENARIO_LAB.md`.
 
 ## Requirements
 

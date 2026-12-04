@@ -4,11 +4,11 @@
   "name": "Cranbrook",
   "blocks": 40,
   "aac_m3_per_year": 808000.0,
-  "mills": 9,
-  "segments": 733,
-  "existing_segments": 3,
-  "potential_segments": 730,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 7,
+  "segments": 3337,
+  "existing_segments": 2879,
+  "potential_segments": 458,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 506032.8,
     "revenue": 9478320.2,
     "net": 505147.9
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa05_c5/route_fixture"
 }

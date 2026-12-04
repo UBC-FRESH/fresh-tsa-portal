@@ -4,11 +4,11 @@
   "name": "Arrowsmith",
   "blocks": 40,
   "aac_m3_per_year": 272911.0,
-  "mills": 10,
-  "segments": 731,
-  "existing_segments": 4,
-  "potential_segments": 727,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 12,
+  "segments": 12817,
+  "existing_segments": 12233,
+  "potential_segments": 584,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1400467.5,
     "revenue": 20220179.0,
     "net": 1629767.3
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa38_c5/route_fixture"
 }

@@ -4,11 +4,11 @@
   "name": "Pacific",
   "blocks": 40,
   "aac_m3_per_year": 845286.0,
-  "mills": 10,
-  "segments": 4103,
-  "existing_segments": 6,
-  "potential_segments": 4097,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 21,
+  "segments": 10673,
+  "existing_segments": 10353,
+  "potential_segments": 320,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 0.0,
     "revenue": 0.0,
     "net": 0.0
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa44_c5/route_fixture"
 }

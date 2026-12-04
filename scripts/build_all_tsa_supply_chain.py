@@ -14,7 +14,9 @@ For each TSA the bundle contains:
 
 The lattice is a strategic screening network, not a DRA reconstruction.  TSA 23
 and TSA 27 retain their dedicated DRA/c5 scenarios; this batch fills the other
-validated TSAs with a consistent block-level network.
+validated TSAs with a consistent block-level network.  If a bundle already has a
+real DRA/FTEN or potential-only road summary, the builder preserves those road
+files and leaves the strategic lattice for bundles that do not yet have one.
 """
 
 from __future__ import annotations
@@ -515,11 +517,34 @@ def main() -> int:
             continue
         centre = (float(blocks["x"].mean()), float(blocks["y"].mean()))
         mills = _mills(centre, pd.Series(row._asdict()))
+        bundle = OUT / row.slug
+        old_summary: dict = {}
+        if (bundle / "summary.json").is_file():
+            try:
+                old_summary = json.loads((bundle / "summary.json").read_text())
+            except (OSError, json.JSONDecodeError):
+                old_summary = {}
+        preserve_roads = "DRA/FTEN" in str(old_summary.get("road_source", "")) or str(
+            old_summary.get("road_source", "")
+        ).startswith("potential-only")
+        preserved: dict[Path, bytes] = {}
+        if preserve_roads:
+            for name in (
+                "vertices.csv",
+                "segments.csv",
+                "destinations.csv",
+                "linkages.csv",
+                "spurs.csv",
+            ):
+                path = bundle / "road_network" / name
+                if path.is_file():
+                    preserved[path] = path.read_bytes()
+            if (bundle / "route.yaml").is_file():
+                preserved[bundle / "route.yaml"] = (bundle / "route.yaml").read_bytes()
         vertices, segments, destinations, linkages, routes = _grid(blocks, mills)
         # Add the potential-spur length per block from the linkage table.
         spur = linkages.set_index("block_id")["spur_km"].to_dict()
         blocks["spur_km"] = blocks["block_id"].map(spur).fillna(0.0)
-        bundle = OUT / row.slug
         bundle.mkdir(parents=True, exist_ok=True)
         (bundle / "road_network").mkdir(exist_ok=True)
         vertices.to_csv(bundle / "road_network/vertices.csv", index=False)
@@ -594,6 +619,9 @@ def main() -> int:
                 sort_keys=False,
             )
         )
+        for path, data in preserved.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
         summary = {
             "schema": "fresh.supply_chain.tsa_bundle.v1",
             "tsa": row.tsa,
@@ -606,6 +634,18 @@ def main() -> int:
             "potential_segments": int((segments["source_kind"] == "potential").sum()),
             "network": "strategic lattice with existing backbone and potential spurs",
         }
+        if preserve_roads:
+            for key in (
+                "road_source",
+                "network",
+                "segments",
+                "existing_segments",
+                "potential_segments",
+                "mills",
+                "road_fixture",
+            ):
+                if key in old_summary:
+                    summary[key] = old_summary[key]
         min_flows, min_summary = _solve_lp(blocks, mills, routes, pd.Series(row._asdict()), "min_cost")
         max_flows, max_summary = _solve_lp(blocks, mills, routes, pd.Series(row._asdict()), "max_profit")
         min_flows.to_csv(bundle / "min_cost_flows.csv", index=False)

@@ -4,11 +4,11 @@
   "name": "Golden",
   "blocks": 40,
   "aac_m3_per_year": 485000.0,
-  "mills": 10,
-  "segments": 685,
-  "existing_segments": 3,
-  "potential_segments": 682,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 5,
+  "segments": 927,
+  "existing_segments": 508,
+  "potential_segments": 419,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1069051.5,
     "revenue": 13415823.2,
     "net": 943322.0
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa07_c5/route_fixture"
 }

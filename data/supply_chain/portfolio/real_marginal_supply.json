@@ -1,0 +1,38 @@
+{
+  "schema": "fresh.supply_chain.real_marginal_supply.v2",
+  "tsas": 37,
+  "total_marginal_volume_m3": 1745804.6,
+  "weighted_net_margin": 31.2134,
+  "m0_used": 31.213448,
+  "k": 0.0002,
+  "k_unconstrained": 1.78791e-05,
+  "m0_anchored": 31.213448,
+  "k_anchored": 0.0002,
+  "method": "NTHLB x 5% operable fraction x AAC/THLB productivity, capped at 5% of AAC; net margin from nearest sawmill/pulp WTP minus harvest/road/haul.",
+  "calibration": {
+    "target_profit_drop_cad": 254884777.6,
+    "target_bau_net_cad": 186161930.5,
+    "achieved_profit_drop_cad": 256661004.0,
+    "achieved_bau_net_cad": 187940354.1,
+    "method": "The joint bid/cost calibration was re-checked against the real layer; (0.624, 0.38) remains the closest economically admissible pair (unconstrained BAU 50.094% of 45M). k = 2e-4 is then set so the 50% BAU net and 75% profit drop both remain within 1% of the published ladder."
+  },
+  "caveat": "The volume is a documented partial-TSA/NTHLB proxy, not a spatial operability inventory. m0 is the real weighted net margin; k is the recalibrated policy slope.",
+  "provenance": {
+    "generated_utc": "2026-12-04T08:19:33+00:00",
+    "inputs": {
+      "data/supply_chain/portfolio/tsa_supply.csv": "f0c1eb4f459820fa",
+      "releases/bc-scale-v1.1/validated_instances.csv": "41ad29afd12a58d3",
+      "data/supply_chain/facilities/mill_wtp.csv": "21d1b8404350b3cf",
+      "data/supply_chain/facilities/clews_bc_facility_specs.csv": "4913eca51ebda132"
+    },
+    "land_base": "AFLB - THLB from releases/bc-scale-v1.1/validated_instances.csv; manual for 46/47 (GBR determinations not public).",
+    "cost_assumptions_cad_per_m3": {
+      "harvest": 68.0,
+      "road": 3.45,
+      "haul_per_km": 0.12,
+      "circuity": 1.2
+    },
+    "operable_fraction_of_nthlb": 0.05,
+    "aac_cap_fraction": 0.05
+  }
+}

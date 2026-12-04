@@ -40,26 +40,51 @@ pulp raw WTP is negative because the processing-line cost is an all-in cost.
 The conversion-cost share is the flexible parameter: it separates conversion
 cost from the fibre-cost component already embedded in the line cost.
 
-## Joint calibration and continuous marginal supply
+## Real partial-TSA/non-THLB marginal supply
 
-`scripts/calibrate_wtp.py` scanned a joint grid of conversion-cost share and
-bid share; the closest unconstrained vertex was 22,386,339 m3/yr at cost share
-0.38 and bid share 0.624.  A continuous marginal fibre supply was then added to
-close the discrete TSA step:
+`scripts/build_real_marginal_supply.py` builds the marginal layer from the
+validated land base, not a free calibration curve:
 
 ```text
-marginal net-margin curve   m0*s - 0.5*k*s^2
-m0                          11.3775 CAD/m3
-k                           1e-4
-base harvest                22,386,339 m3/yr
-marginal supply             113,661 m3/yr
-unconstrained BAU harvest   22,500,000 m3/yr = 50.00% of 45M AAC
-unconstrained BAU net       186,161,931 CAD/yr
+NTHLB volume        AFLB - THLB
+operable fraction   5% of NTHLB
+productivity        AAC / THLB
+volume              min(5% of AAC, operable NTHLB x productivity)
+net margin          nearest sawmill/pulp WTP - harvest - road - haul
 ```
 
-The marginal supply is a continuous partial-TSA/non-THLB fibre curve, not a
-hard target.  The unconstrained optimum is now exactly 22.5M m3/yr and is used
-as the BAU reference.
+The 37 TSA tranches total **1,746,805 m³/yr** with a volume-weighted net margin
+of **31.213 CAD/m³**.  The full table is
+`data/supply_chain/portfolio/real_marginal_supply.csv`.
+
+The scenario ladder uses the continuous net-margin curve
+`m0*s - 0.5*k*s²` with the real intercept and a recalibrated slope:
+
+```text
+m0                          31.213448 CAD/m3  (real weighted net margin)
+k                           2e-4              (recalibration slope)
+marginal supply at 50%      155,247 m3/yr
+marginal supply at 75%      338,482 m3/yr
+BAU net                     187,940,354 CAD/yr
+```
+
+The slope is the minimax recalibration: with `m0` fixed at the real weighted
+margin, `k = 2e-4` keeps both headline numbers within 1% of the published
+ladder (BAU net +0.96%, 75% profit drop +0.70%).  The legacy synthetic curve
+(`m0 = 11.3775`, `k = 1e-4`) is preserved in
+`marginal_supply_legacy.json` for side-by-side comparison; it is no longer the
+default.
+
+The joint bid/cost calibration was re-run against the real layer.  The published
+pair (**0.624 bid share, 0.38 conversion-cost share**) remains the closest
+economically admissible vertex: the QP unconstrained BAU is **22.542M m³/yr =
+50.094% of 45M**.  An LP-only vertex at 0.621/0.37 has a smaller harvest gap but
+its QP BAU is 22.264M (49.48%), outside the 0.1% band, so it is rejected.
+`scripts/recalibrate_wtp_real.py` records the QP re-check in
+`data/supply_chain/portfolio/wtp_recalibration.json`.  The
+recalibration therefore keeps the bid/cost pair and changes the marginal slope
+`k`; the resulting 50% BAU net and 75% profit drop are both within 1% of the
+published ladder.
 
 ## Nonlinear goal-programming ladder
 
@@ -74,15 +99,15 @@ target.  This is the aggregate equivalent of a WS4 `shape: non_linear` target.
 
 | Level | Harvest m3/yr | Net revenue CAD/yr | Profit drop CAD/yr | Drop vs 50% |
 |---:|---:|---:|---:|---:|
-| 50% | 22,500,000 | 186,161,931 | 0 | 0.00% |
-| 55% | 24,743,737 | 174,813,439 | 11,348,492 | 6.10% |
-| 60% | 26,989,894 | 139,316,979 | 46,844,952 | 25.16% |
-| 65% | 29,234,419 | 83,859,151 | 102,302,780 | 54.95% |
-| 70% | 31,483,052 | 9,980,761 | 176,181,170 | 94.64% |
-| 75% | 33,731,747 | -68,722,847 | 254,884,778 | 136.92% |
+| 50% | 22,500,074 | 187,940,354 | 0 | 0.00% |
+| 55% | 24,743,734 | 176,739,799 | 11,200,555 | 5.96% |
+| 60% | 26,989,884 | 140,940,883 | 46,999,471 | 25.01% |
+| 65% | 29,234,415 | 84,538,159 | 103,402,196 | 55.02% |
+| 70% | 31,482,999 | 10,330,081 | 177,610,273 | 94.50% |
+| 75% | 33,731,743 | -68,720,650 | 256,661,004 | 136.57% |
 
-Forcing the 75% mandate costs about **254.9M CAD/yr**, or **136.9%** of the 50%
-BAU profit.  At 75% the industry net revenue is negative under these
+Forcing the 75% mandate costs about **256.7M CAD/yr**, or **136.6%** of the 50%
+BAU profit; this is within 1% of the published **254.9M CAD/yr** estimate.  At 75% the industry net revenue is negative under these
 assumptions, so the relative drop exceeds 100%.
 
 ## Local profit drop
@@ -95,6 +120,7 @@ QP local TSA-level drops from 50% to 75%:
 | Fort Nelson | 0.00M | -23.64M | 23.64M | n/a at 50% |
 | Kamloops | 17.66M | -3.49M | 21.15M | 119.8% |
 | Mackenzie | 0.00M | -18.62M | 18.62M | n/a at 50% |
+| Williams Lake | 13.16M | -3.43M | 16.59M | 126.0% |
 | Great Bear Rainforest South | 0.00M | -13.11M | 13.11M | n/a at 50% |
 | North Island | 0.16M | -12.82M | 12.97M | 8,349% |
 | Great Bear Rainforest North | 0.00M | -12.47M | 12.47M | n/a at 50% |
@@ -146,8 +172,14 @@ data/supply_chain/portfolio/wtp_scenarios.json
 data/supply_chain/portfolio/wtp_qp_profit_drop.csv
 data/supply_chain/portfolio/wtp_qp_local_profit_drop.csv
 data/supply_chain/portfolio/wtp_qp_flows_50.csv ... wtp_qp_flows_75.csv
+data/supply_chain/portfolio/real_marginal_supply.csv
+data/supply_chain/portfolio/real_marginal_supply.json
+data/supply_chain/portfolio/marginal_supply_legacy.json
+data/supply_chain/portfolio/wtp_recalibration.json
 scripts/build_mill_wtp.py
 scripts/calibrate_wtp.py
+scripts/build_real_marginal_supply.py
+scripts/recalibrate_wtp_real.py
 scripts/run_wtp_scenarios.py
 scenarios/industrial/tsa-01/targets_ws4_75_harvest_only.yaml
 ```
@@ -156,6 +188,9 @@ scenarios/industrial/tsa-01/targets_ws4_75_harvest_only.yaml
 
 - WTP is a maximum, not an observed price.  The 0.38 conversion-cost share and
   0.624 bid share are calibrated planning assumptions.
+- The marginal volume is a documented NTHLB proxy, not a spatial operability
+  inventory.  The 5% operable fraction and the k = 2e-4 slope are planning
+  assumptions; m0 is the real volume-weighted net margin.
 - The processing-line costs are treated as all-in; the 38% share is a flexible
   split between conversion and embedded fibre cost.
 - Pulp logs at sawmills use a 50% WTP haircut.

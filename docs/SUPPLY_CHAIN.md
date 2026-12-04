@@ -90,6 +90,67 @@ The sawlog/pulp split is applied per TSA from its validated base-case species
 composition, multiplied by a documented 70% conifer sawlog recovery.  The
 portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
+## Real-road bundles and real marginal supply
+
+The 33 generic industrial bundles now carry documented DRA/FTEN road graphs
+instead of the generic strategic lattice.  Of these, 30 use the real DRA/FTEN
+graph plus potential spurs and a 10 km lattice; TSA 04 Cassiar, 08 Fort Nelson,
+and 43 Nass have no DRA/FTEN road inside their 40-block AOI and use a connected
+potential-only 10 km lattice.  The dedicated TSA 23 c5 and TSA 27 DRA networks
+remain the reference cases.
+
+| TSA | Existing DRA/FTEN | Potential spur/lattice | Mills |
+|---|---:|---:|---:|
+| 01 Arrow | 4,640 | 416 | 7 |
+| 02 Boundary | 973 | 254 | 1 |
+| 03 Bulkley | 641 | 298 | 3 |
+| 04 Cassiar | 0 | 2,873 | 7 |
+| 05 Cranbrook | 2,879 | 458 | 7 |
+| 07 Golden | 508 | 419 | 5 |
+| 08 Fort Nelson | 0 | 2,146 | 8 |
+| 09 Invermere | 27 | 377 | 1 |
+| 10 Kalum | 1,255 | 494 | 4 |
+| 11 Kamloops | 4,558 | 759 | 14 |
+| 12 Kispiox | 199 | 419 | 1 |
+| 13 Kootenay Lake | 4,447 | 409 | 11 |
+| 14 Lakes | 930 | 478 | 8 |
+| 15 Lillooet | 506 | 363 | 5 |
+| 16 Mackenzie | 245 | 1,507 | 2 |
+| 17 Robson Valley | 300 | 387 | 2 |
+| 18 Merritt | 1,286 | 381 | 5 |
+| 20 Morice | 907 | 466 | 8 |
+| 22 Okanagan | 13,734 | 732 | 20 |
+| 24 Prince George | 6,969 | 1,929 | 26 |
+| 25 Haida Gwaii | 281 | 989 | 3 |
+| 26 Quesnel | 1,449 | 597 | 8 |
+| 29 Williams Lake | 2,947 | 1,210 | 11 |
+| 30 Fraser | 48,139 | 522 | 26 |
+| 31 Soo | 813 | 352 | 5 |
+| 38 Arrowsmith | 12,233 | 584 | 12 |
+| 39 Sunshine Coast | 5,093 | 550 | 11 |
+| 40 Fort St. John | 1,738 | 1,149 | 3 |
+| 41 Dawson Creek | 1,704 | 789 | 4 |
+| 43 Nass | 0 | 431 | 9 |
+| 44 Pacific | 10,353 | 320 | 21 |
+| 45 Cascadia | 19,248 | 189 | 45 |
+| 48 North Island | 813 | 661 | 5 |
+
+The generic road networks total **173,723 segments** (existing plus potential);
+with the dedicated TSA 23 and TSA 27 networks the provincial route layer is
+**1,347,190 segments**.  `scripts/validate_real_road_bundles.py` checks every
+block linkage against the reconstructed road graph: **1,284 of 1,284 blocks**
+across the 33 bundles reach a destination.  Each bundle's `summary.json` records
+its `road_source`, segment counts, mill count, and fixture path.  Route
+destinations are the WFS operating-mill layer within 100 km; where the WFS layer
+has no local mill (the potential-only TSAs and some northern bundles), the
+bundle's CLEWs facility set is used.  `summary.json` `mills` therefore counts
+route destinations, which can differ from `facilities.csv`.  The
+min-cost/max-profit transport LP remains the existing screening model; the real
+graph is exercised by the WS4 route model and by `road_validation.json`.  The Scenario Lab now defaults to
+the real NTHLB/partial-TSA marginal-supply layer (1.746M m³ potential,
+31.21 CAD/m³ weighted net margin); the legacy synthetic backstop is retained
+for comparison.
+
 ## TSA 23 c5 lattice scenario
 
 The second road scenario uses the existing c5 lattice from
@@ -177,7 +238,10 @@ drops are in `docs/WTP_SCENARIOS.md`.
 portal TSA (35 total).  Each bundle has 40 first-period blocks and 80 active nonlinear WS4 targets (or fewer when
 the geometry limits it), the CLEWs mill set, block-to-mill routes, a strategic
 lattice with an existing backbone and potential spurs, a WS4 route config, and
-min-cost/max-profit transport-LP results.
+min-cost/max-profit transport-LP results.  When a bundle already carries a
+real-road summary (`DRA/FTEN` or `potential-only`), the builder preserves its
+road files and `route.yaml` instead of overwriting them with the generic
+lattice.
 
 ```text
 bundles                        35

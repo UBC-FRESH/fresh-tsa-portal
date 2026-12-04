@@ -12,6 +12,7 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 - Haul-cost multiplier
 - Road-cost multiplier
 - Continuous marginal supply on/off
+- Marginal-supply source: real NTHLB/partial-TSA curve (default) or the legacy synthetic backstop
 - Mill-class closures (SAW, PLY, OSB, PAP)
 - Individual closures from the 12 largest mills
 - Scenario name and save/compare
@@ -34,14 +35,25 @@ The default controls reproduce the current model:
 
 ```text
 BAU harvest        22,500,000 m3/yr
-BAU net            186,161,930 CAD/yr
-75% harvest        33,731,747 m3/yr
-75% net            -68,722,847 CAD/yr
-Profit drop        254,884,778 CAD/yr = 136.9%
+BAU net            187,940,354 CAD/yr
+75% harvest        33,731,743 m3/yr
+75% net            -68,720,650 CAD/yr
+Profit drop        256,661,004 CAD/yr = 136.6%
 ```
 
 Default solve time is about **3 seconds** for the BAU and scenario QPs. Repeated
 parameter sets are cached.
+
+The default source is the **real NTHLB / partial-TSA** layer: a documented
+1.746M m³ marginal volume built from NTHLB x 5% operable fraction x AAC/THLB
+productivity, with per-TSA mill-distance costs. The joint bid/cost calibration
+was re-run against the real layer: 0.624/0.38 remains the closest economically
+admissible pair, with an unconstrained BAU of 22.542M m³/yr (50.094% of 45M).
+The intercept is the real volume-weighted net margin (31.213 CAD/m³); the slope
+(k = 2e-4) is the recalibration parameter that keeps the 50% BAU net and the 75%
+profit drop within 1% of the published ladder (BAU +0.96%, drop +0.70%). The **legacy
+synthetic backstop** remains selectable for comparison and reproduces the
+original 186.16M BAU and 254.88M drop.
 
 ## API
 
@@ -84,6 +96,8 @@ solver limit.
 - save/list/delete
 - three-scenario comparison (50/60/75)
 - mill-class closure (`PAP`) and large individual-mill closure
+- the recalibrated default staying within 1% of the published ladder
+- the legacy marginal source changing the result
 - infeasible capacity returning 400
 
 ## Caveats

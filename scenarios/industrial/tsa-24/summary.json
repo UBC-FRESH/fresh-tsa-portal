@@ -4,11 +4,11 @@
   "name": "Prince George",
   "blocks": 40,
   "aac_m3_per_year": 6917231.0,
-  "mills": 10,
-  "segments": 3938,
-  "existing_segments": 15,
-  "potential_segments": 3923,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 26,
+  "segments": 8898,
+  "existing_segments": 6969,
+  "potential_segments": 1929,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 13277966.1,
     "revenue": 133260274.6,
     "net": 6301604.5
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa24_c5/route_fixture"
 }

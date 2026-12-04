@@ -4,11 +4,11 @@
   "name": "Sunshine Coast",
   "blocks": 40,
   "aac_m3_per_year": 1050000.0,
-  "mills": 10,
-  "segments": 716,
-  "existing_segments": 6,
-  "potential_segments": 710,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 11,
+  "segments": 5643,
+  "existing_segments": 5093,
+  "potential_segments": 550,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 795013.8,
     "revenue": 7926223.9,
     "net": 350724.6
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa39_c5/route_fixture"
 }

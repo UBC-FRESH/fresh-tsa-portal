@@ -4,11 +4,11 @@
   "name": "Invermere",
   "blocks": 40,
   "aac_m3_per_year": 424800.0,
-  "mills": 9,
-  "segments": 248,
-  "existing_segments": 4,
-  "potential_segments": 244,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 1,
+  "segments": 404,
+  "existing_segments": 27,
+  "potential_segments": 377,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1977108.2,
     "revenue": 25505002.1,
     "net": 1453109.6
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa09_c5/route_fixture"
 }

@@ -4,11 +4,11 @@
   "name": "Mackenzie",
   "blocks": 40,
   "aac_m3_per_year": 2321476.0,
-  "mills": 10,
-  "segments": 1707,
-  "existing_segments": 17,
-  "potential_segments": 1690,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 2,
+  "segments": 1752,
+  "existing_segments": 245,
+  "potential_segments": 1507,
+  "network": "real DRA/FTEN graph + potential block spurs",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 5283910.9,
     "revenue": 60285181.3,
     "net": 3734279.7
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa16_c5/route_fixture"
 }

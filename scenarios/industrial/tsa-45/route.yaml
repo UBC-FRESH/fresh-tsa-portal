@@ -5,315 +5,1400 @@ route:
   linkages: road_network/linkages.csv
   initial_roads: all
 route_accounts:
-- destination: destination.mill_BC-SAW-810
+- destination: destination.MILL_166_CHP
   kind: build
-  account: route.mill_BC-SAW-810.build
-- destination: destination.mill_BC-SAW-810
+  account: route.destination.MILL_166_CHP.build
+- destination: destination.MILL_166_CHP
   kind: maintain
-  account: route.mill_BC-SAW-810.maintain
-- destination: destination.mill_BC-SAW-810
+  account: route.destination.MILL_166_CHP.maintain
+- destination: destination.MILL_166_CHP
   kind: haul
-  account: route.mill_BC-SAW-810.haul
-- destination: destination.mill_BC-SAW-810
+  account: route.destination.MILL_166_CHP.haul
+- destination: destination.MILL_166_CHP
   kind: volume
-  account: product.mill_BC-SAW-810.Yield
+  account: product.destination.MILL_166_CHP.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-697
+- destination: destination.MILL_166_LBR
   kind: build
-  account: route.mill_BC-SAW-697.build
-- destination: destination.mill_BC-SAW-697
+  account: route.destination.MILL_166_LBR.build
+- destination: destination.MILL_166_LBR
   kind: maintain
-  account: route.mill_BC-SAW-697.maintain
-- destination: destination.mill_BC-SAW-697
+  account: route.destination.MILL_166_LBR.maintain
+- destination: destination.MILL_166_LBR
   kind: haul
-  account: route.mill_BC-SAW-697.haul
-- destination: destination.mill_BC-SAW-697
+  account: route.destination.MILL_166_LBR.haul
+- destination: destination.MILL_166_LBR
   kind: volume
-  account: product.mill_BC-SAW-697.Yield
+  account: product.destination.MILL_166_LBR.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-506
+- destination: destination.MILL_500_PLP
   kind: build
-  account: route.mill_BC-SAW-506.build
-- destination: destination.mill_BC-SAW-506
+  account: route.destination.MILL_500_PLP.build
+- destination: destination.MILL_500_PLP
   kind: maintain
-  account: route.mill_BC-SAW-506.maintain
-- destination: destination.mill_BC-SAW-506
+  account: route.destination.MILL_500_PLP.maintain
+- destination: destination.MILL_500_PLP
   kind: haul
-  account: route.mill_BC-SAW-506.haul
-- destination: destination.mill_BC-SAW-506
+  account: route.destination.MILL_500_PLP.haul
+- destination: destination.MILL_500_PLP
   kind: volume
-  account: product.mill_BC-SAW-506.Yield
+  account: product.destination.MILL_500_PLP.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-PLY-410
+- destination: destination.MILL_500_PPR
   kind: build
-  account: route.mill_BC-PLY-410.build
-- destination: destination.mill_BC-PLY-410
+  account: route.destination.MILL_500_PPR.build
+- destination: destination.MILL_500_PPR
   kind: maintain
-  account: route.mill_BC-PLY-410.maintain
-- destination: destination.mill_BC-PLY-410
+  account: route.destination.MILL_500_PPR.maintain
+- destination: destination.MILL_500_PPR
   kind: haul
-  account: route.mill_BC-PLY-410.haul
-- destination: destination.mill_BC-PLY-410
+  account: route.destination.MILL_500_PPR.haul
+- destination: destination.MILL_500_PPR
   kind: volume
-  account: product.mill_BC-PLY-410.Yield
+  account: product.destination.MILL_500_PPR.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-1009
+- destination: destination.MILL_68_CHP
   kind: build
-  account: route.mill_BC-SAW-1009.build
-- destination: destination.mill_BC-SAW-1009
+  account: route.destination.MILL_68_CHP.build
+- destination: destination.MILL_68_CHP
   kind: maintain
-  account: route.mill_BC-SAW-1009.maintain
-- destination: destination.mill_BC-SAW-1009
+  account: route.destination.MILL_68_CHP.maintain
+- destination: destination.MILL_68_CHP
   kind: haul
-  account: route.mill_BC-SAW-1009.haul
-- destination: destination.mill_BC-SAW-1009
+  account: route.destination.MILL_68_CHP.haul
+- destination: destination.MILL_68_CHP
   kind: volume
-  account: product.mill_BC-SAW-1009.Yield
+  account: product.destination.MILL_68_CHP.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-1387
+- destination: destination.MILL_68_LBR
   kind: build
-  account: route.mill_BC-SAW-1387.build
-- destination: destination.mill_BC-SAW-1387
+  account: route.destination.MILL_68_LBR.build
+- destination: destination.MILL_68_LBR
   kind: maintain
-  account: route.mill_BC-SAW-1387.maintain
-- destination: destination.mill_BC-SAW-1387
+  account: route.destination.MILL_68_LBR.maintain
+- destination: destination.MILL_68_LBR
   kind: haul
-  account: route.mill_BC-SAW-1387.haul
-- destination: destination.mill_BC-SAW-1387
+  account: route.destination.MILL_68_LBR.haul
+- destination: destination.MILL_68_LBR
   kind: volume
-  account: product.mill_BC-SAW-1387.Yield
+  account: product.destination.MILL_68_LBR.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-1253
+- destination: destination.MILL_68_PLY
   kind: build
-  account: route.mill_BC-SAW-1253.build
-- destination: destination.mill_BC-SAW-1253
+  account: route.destination.MILL_68_PLY.build
+- destination: destination.MILL_68_PLY
   kind: maintain
-  account: route.mill_BC-SAW-1253.maintain
-- destination: destination.mill_BC-SAW-1253
+  account: route.destination.MILL_68_PLY.maintain
+- destination: destination.MILL_68_PLY
   kind: haul
-  account: route.mill_BC-SAW-1253.haul
-- destination: destination.mill_BC-SAW-1253
+  account: route.destination.MILL_68_PLY.haul
+- destination: destination.MILL_68_PLY
   kind: volume
-  account: product.mill_BC-SAW-1253.Yield
+  account: product.destination.MILL_68_PLY.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-SAW-488
+- destination: destination.MILL_113_CHP
   kind: build
-  account: route.mill_BC-SAW-488.build
-- destination: destination.mill_BC-SAW-488
+  account: route.destination.MILL_113_CHP.build
+- destination: destination.MILL_113_CHP
   kind: maintain
-  account: route.mill_BC-SAW-488.maintain
-- destination: destination.mill_BC-SAW-488
+  account: route.destination.MILL_113_CHP.maintain
+- destination: destination.MILL_113_CHP
   kind: haul
-  account: route.mill_BC-SAW-488.haul
-- destination: destination.mill_BC-SAW-488
+  account: route.destination.MILL_113_CHP.haul
+- destination: destination.MILL_113_CHP
   kind: volume
-  account: product.mill_BC-SAW-488.Yield
+  account: product.destination.MILL_113_CHP.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-PAP-511
+- destination: destination.MILL_113_LBR
   kind: build
-  account: route.mill_BC-PAP-511.build
-- destination: destination.mill_BC-PAP-511
+  account: route.destination.MILL_113_LBR.build
+- destination: destination.MILL_113_LBR
   kind: maintain
-  account: route.mill_BC-PAP-511.maintain
-- destination: destination.mill_BC-PAP-511
+  account: route.destination.MILL_113_LBR.maintain
+- destination: destination.MILL_113_LBR
   kind: haul
-  account: route.mill_BC-PAP-511.haul
-- destination: destination.mill_BC-PAP-511
+  account: route.destination.MILL_113_LBR.haul
+- destination: destination.MILL_113_LBR
   kind: volume
-  account: product.mill_BC-PAP-511.Yield
+  account: product.destination.MILL_113_LBR.Yield
   product: product.HarvestedVolume.managed.Total.CC
-- destination: destination.mill_BC-PAP-963
+- destination: destination.MILL_112_PLY
   kind: build
-  account: route.mill_BC-PAP-963.build
-- destination: destination.mill_BC-PAP-963
+  account: route.destination.MILL_112_PLY.build
+- destination: destination.MILL_112_PLY
   kind: maintain
-  account: route.mill_BC-PAP-963.maintain
-- destination: destination.mill_BC-PAP-963
+  account: route.destination.MILL_112_PLY.maintain
+- destination: destination.MILL_112_PLY
   kind: haul
-  account: route.mill_BC-PAP-963.haul
-- destination: destination.mill_BC-PAP-963
+  account: route.destination.MILL_112_PLY.haul
+- destination: destination.MILL_112_PLY
   kind: volume
-  account: product.mill_BC-PAP-963.Yield
+  account: product.destination.MILL_112_PLY.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_112_VNR
+  kind: build
+  account: route.destination.MILL_112_VNR.build
+- destination: destination.MILL_112_VNR
+  kind: maintain
+  account: route.destination.MILL_112_VNR.maintain
+- destination: destination.MILL_112_VNR
+  kind: haul
+  account: route.destination.MILL_112_VNR.haul
+- destination: destination.MILL_112_VNR
+  kind: volume
+  account: product.destination.MILL_112_VNR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_183_LBR
+  kind: build
+  account: route.destination.MILL_183_LBR.build
+- destination: destination.MILL_183_LBR
+  kind: maintain
+  account: route.destination.MILL_183_LBR.maintain
+- destination: destination.MILL_183_LBR
+  kind: haul
+  account: route.destination.MILL_183_LBR.haul
+- destination: destination.MILL_183_LBR
+  kind: volume
+  account: product.destination.MILL_183_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_183_PLT
+  kind: build
+  account: route.destination.MILL_183_PLT.build
+- destination: destination.MILL_183_PLT
+  kind: maintain
+  account: route.destination.MILL_183_PLT.maintain
+- destination: destination.MILL_183_PLT
+  kind: haul
+  account: route.destination.MILL_183_PLT.haul
+- destination: destination.MILL_183_PLT
+  kind: volume
+  account: product.destination.MILL_183_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_12_PLY
+  kind: build
+  account: route.destination.MILL_12_PLY.build
+- destination: destination.MILL_12_PLY
+  kind: maintain
+  account: route.destination.MILL_12_PLY.maintain
+- destination: destination.MILL_12_PLY
+  kind: haul
+  account: route.destination.MILL_12_PLY.haul
+- destination: destination.MILL_12_PLY
+  kind: volume
+  account: product.destination.MILL_12_PLY.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_12_VNR
+  kind: build
+  account: route.destination.MILL_12_VNR.build
+- destination: destination.MILL_12_VNR
+  kind: maintain
+  account: route.destination.MILL_12_VNR.maintain
+- destination: destination.MILL_12_VNR
+  kind: haul
+  account: route.destination.MILL_12_VNR.haul
+- destination: destination.MILL_12_VNR
+  kind: volume
+  account: product.destination.MILL_12_VNR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_20_LBR
+  kind: build
+  account: route.destination.MILL_20_LBR.build
+- destination: destination.MILL_20_LBR
+  kind: maintain
+  account: route.destination.MILL_20_LBR.maintain
+- destination: destination.MILL_20_LBR
+  kind: haul
+  account: route.destination.MILL_20_LBR.haul
+- destination: destination.MILL_20_LBR
+  kind: volume
+  account: product.destination.MILL_20_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_32_LBR
+  kind: build
+  account: route.destination.MILL_32_LBR.build
+- destination: destination.MILL_32_LBR
+  kind: maintain
+  account: route.destination.MILL_32_LBR.maintain
+- destination: destination.MILL_32_LBR
+  kind: haul
+  account: route.destination.MILL_32_LBR.haul
+- destination: destination.MILL_32_LBR
+  kind: volume
+  account: product.destination.MILL_32_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_35_VNR
+  kind: build
+  account: route.destination.MILL_35_VNR.build
+- destination: destination.MILL_35_VNR
+  kind: maintain
+  account: route.destination.MILL_35_VNR.maintain
+- destination: destination.MILL_35_VNR
+  kind: haul
+  account: route.destination.MILL_35_VNR.haul
+- destination: destination.MILL_35_VNR
+  kind: volume
+  account: product.destination.MILL_35_VNR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_40_UTI
+  kind: build
+  account: route.destination.MILL_40_UTI.build
+- destination: destination.MILL_40_UTI
+  kind: maintain
+  account: route.destination.MILL_40_UTI.maintain
+- destination: destination.MILL_40_UTI
+  kind: haul
+  account: route.destination.MILL_40_UTI.haul
+- destination: destination.MILL_40_UTI
+  kind: volume
+  account: product.destination.MILL_40_UTI.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_45_LBR
+  kind: build
+  account: route.destination.MILL_45_LBR.build
+- destination: destination.MILL_45_LBR
+  kind: maintain
+  account: route.destination.MILL_45_LBR.maintain
+- destination: destination.MILL_45_LBR
+  kind: haul
+  account: route.destination.MILL_45_LBR.haul
+- destination: destination.MILL_45_LBR
+  kind: volume
+  account: product.destination.MILL_45_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_47_LBR
+  kind: build
+  account: route.destination.MILL_47_LBR.build
+- destination: destination.MILL_47_LBR
+  kind: maintain
+  account: route.destination.MILL_47_LBR.maintain
+- destination: destination.MILL_47_LBR
+  kind: haul
+  account: route.destination.MILL_47_LBR.haul
+- destination: destination.MILL_47_LBR
+  kind: volume
+  account: product.destination.MILL_47_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_58_LGH
+  kind: build
+  account: route.destination.MILL_58_LGH.build
+- destination: destination.MILL_58_LGH
+  kind: maintain
+  account: route.destination.MILL_58_LGH.maintain
+- destination: destination.MILL_58_LGH
+  kind: haul
+  account: route.destination.MILL_58_LGH.haul
+- destination: destination.MILL_58_LGH
+  kind: volume
+  account: product.destination.MILL_58_LGH.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_69_SS
+  kind: build
+  account: route.destination.MILL_69_SS.build
+- destination: destination.MILL_69_SS
+  kind: maintain
+  account: route.destination.MILL_69_SS.maintain
+- destination: destination.MILL_69_SS
+  kind: haul
+  account: route.destination.MILL_69_SS.haul
+- destination: destination.MILL_69_SS
+  kind: volume
+  account: product.destination.MILL_69_SS.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_113_PNL
+  kind: build
+  account: route.destination.MILL_113_PNL.build
+- destination: destination.MILL_113_PNL
+  kind: maintain
+  account: route.destination.MILL_113_PNL.maintain
+- destination: destination.MILL_113_PNL
+  kind: haul
+  account: route.destination.MILL_113_PNL.haul
+- destination: destination.MILL_113_PNL
+  kind: volume
+  account: product.destination.MILL_113_PNL.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_149_LBR
+  kind: build
+  account: route.destination.MILL_149_LBR.build
+- destination: destination.MILL_149_LBR
+  kind: maintain
+  account: route.destination.MILL_149_LBR.maintain
+- destination: destination.MILL_149_LBR
+  kind: haul
+  account: route.destination.MILL_149_LBR.haul
+- destination: destination.MILL_149_LBR
+  kind: volume
+  account: product.destination.MILL_149_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_150_LBR
+  kind: build
+  account: route.destination.MILL_150_LBR.build
+- destination: destination.MILL_150_LBR
+  kind: maintain
+  account: route.destination.MILL_150_LBR.maintain
+- destination: destination.MILL_150_LBR
+  kind: haul
+  account: route.destination.MILL_150_LBR.haul
+- destination: destination.MILL_150_LBR
+  kind: volume
+  account: product.destination.MILL_150_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_158_LBR
+  kind: build
+  account: route.destination.MILL_158_LBR.build
+- destination: destination.MILL_158_LBR
+  kind: maintain
+  account: route.destination.MILL_158_LBR.maintain
+- destination: destination.MILL_158_LBR
+  kind: haul
+  account: route.destination.MILL_158_LBR.haul
+- destination: destination.MILL_158_LBR
+  kind: volume
+  account: product.destination.MILL_158_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_191_CHP
+  kind: build
+  account: route.destination.MILL_191_CHP.build
+- destination: destination.MILL_191_CHP
+  kind: maintain
+  account: route.destination.MILL_191_CHP.maintain
+- destination: destination.MILL_191_CHP
+  kind: haul
+  account: route.destination.MILL_191_CHP.haul
+- destination: destination.MILL_191_CHP
+  kind: volume
+  account: product.destination.MILL_191_CHP.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_191_LBR
+  kind: build
+  account: route.destination.MILL_191_LBR.build
+- destination: destination.MILL_191_LBR
+  kind: maintain
+  account: route.destination.MILL_191_LBR.maintain
+- destination: destination.MILL_191_LBR
+  kind: haul
+  account: route.destination.MILL_191_LBR.haul
+- destination: destination.MILL_191_LBR
+  kind: volume
+  account: product.destination.MILL_191_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_193_LBR
+  kind: build
+  account: route.destination.MILL_193_LBR.build
+- destination: destination.MILL_193_LBR
+  kind: maintain
+  account: route.destination.MILL_193_LBR.maintain
+- destination: destination.MILL_193_LBR
+  kind: haul
+  account: route.destination.MILL_193_LBR.haul
+- destination: destination.MILL_193_LBR
+  kind: volume
+  account: product.destination.MILL_193_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_271_LBR
+  kind: build
+  account: route.destination.MILL_271_LBR.build
+- destination: destination.MILL_271_LBR
+  kind: maintain
+  account: route.destination.MILL_271_LBR.maintain
+- destination: destination.MILL_271_LBR
+  kind: haul
+  account: route.destination.MILL_271_LBR.haul
+- destination: destination.MILL_271_LBR
+  kind: volume
+  account: product.destination.MILL_271_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_390_PST
+  kind: build
+  account: route.destination.MILL_390_PST.build
+- destination: destination.MILL_390_PST
+  kind: maintain
+  account: route.destination.MILL_390_PST.maintain
+- destination: destination.MILL_390_PST
+  kind: haul
+  account: route.destination.MILL_390_PST.haul
+- destination: destination.MILL_390_PST
+  kind: volume
+  account: product.destination.MILL_390_PST.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_480_LBR
+  kind: build
+  account: route.destination.MILL_480_LBR.build
+- destination: destination.MILL_480_LBR
+  kind: maintain
+  account: route.destination.MILL_480_LBR.maintain
+- destination: destination.MILL_480_LBR
+  kind: haul
+  account: route.destination.MILL_480_LBR.haul
+- destination: destination.MILL_480_LBR
+  kind: volume
+  account: product.destination.MILL_480_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_497_PLP
+  kind: build
+  account: route.destination.MILL_497_PLP.build
+- destination: destination.MILL_497_PLP
+  kind: maintain
+  account: route.destination.MILL_497_PLP.maintain
+- destination: destination.MILL_497_PLP
+  kind: haul
+  account: route.destination.MILL_497_PLP.haul
+- destination: destination.MILL_497_PLP
+  kind: volume
+  account: product.destination.MILL_497_PLP.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_503_PLP
+  kind: build
+  account: route.destination.MILL_503_PLP.build
+- destination: destination.MILL_503_PLP
+  kind: maintain
+  account: route.destination.MILL_503_PLP.maintain
+- destination: destination.MILL_503_PLP
+  kind: haul
+  account: route.destination.MILL_503_PLP.haul
+- destination: destination.MILL_503_PLP
+  kind: volume
+  account: product.destination.MILL_503_PLP.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_553_PLP
+  kind: build
+  account: route.destination.MILL_553_PLP.build
+- destination: destination.MILL_553_PLP
+  kind: maintain
+  account: route.destination.MILL_553_PLP.maintain
+- destination: destination.MILL_553_PLP
+  kind: haul
+  account: route.destination.MILL_553_PLP.haul
+- destination: destination.MILL_553_PLP
+  kind: volume
+  account: product.destination.MILL_553_PLP.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_618_LBR
+  kind: build
+  account: route.destination.MILL_618_LBR.build
+- destination: destination.MILL_618_LBR
+  kind: maintain
+  account: route.destination.MILL_618_LBR.maintain
+- destination: destination.MILL_618_LBR
+  kind: haul
+  account: route.destination.MILL_618_LBR.haul
+- destination: destination.MILL_618_LBR
+  kind: volume
+  account: product.destination.MILL_618_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_929_PLT
+  kind: build
+  account: route.destination.MILL_929_PLT.build
+- destination: destination.MILL_929_PLT
+  kind: maintain
+  account: route.destination.MILL_929_PLT.maintain
+- destination: destination.MILL_929_PLT
+  kind: haul
+  account: route.destination.MILL_929_PLT.haul
+- destination: destination.MILL_929_PLT
+  kind: volume
+  account: product.destination.MILL_929_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_947_PLT
+  kind: build
+  account: route.destination.MILL_947_PLT.build
+- destination: destination.MILL_947_PLT
+  kind: maintain
+  account: route.destination.MILL_947_PLT.maintain
+- destination: destination.MILL_947_PLT
+  kind: haul
+  account: route.destination.MILL_947_PLT.haul
+- destination: destination.MILL_947_PLT
+  kind: volume
+  account: product.destination.MILL_947_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_960_PLP
+  kind: build
+  account: route.destination.MILL_960_PLP.build
+- destination: destination.MILL_960_PLP
+  kind: maintain
+  account: route.destination.MILL_960_PLP.maintain
+- destination: destination.MILL_960_PLP
+  kind: haul
+  account: route.destination.MILL_960_PLP.haul
+- destination: destination.MILL_960_PLP
+  kind: volume
+  account: product.destination.MILL_960_PLP.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_976_PLT
+  kind: build
+  account: route.destination.MILL_976_PLT.build
+- destination: destination.MILL_976_PLT
+  kind: maintain
+  account: route.destination.MILL_976_PLT.maintain
+- destination: destination.MILL_976_PLT
+  kind: haul
+  account: route.destination.MILL_976_PLT.haul
+- destination: destination.MILL_976_PLT
+  kind: volume
+  account: product.destination.MILL_976_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_1049_PLT
+  kind: build
+  account: route.destination.MILL_1049_PLT.build
+- destination: destination.MILL_1049_PLT
+  kind: maintain
+  account: route.destination.MILL_1049_PLT.maintain
+- destination: destination.MILL_1049_PLT
+  kind: haul
+  account: route.destination.MILL_1049_PLT.haul
+- destination: destination.MILL_1049_PLT
+  kind: volume
+  account: product.destination.MILL_1049_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_1074_PLT
+  kind: build
+  account: route.destination.MILL_1074_PLT.build
+- destination: destination.MILL_1074_PLT
+  kind: maintain
+  account: route.destination.MILL_1074_PLT.maintain
+- destination: destination.MILL_1074_PLT
+  kind: haul
+  account: route.destination.MILL_1074_PLT.haul
+- destination: destination.MILL_1074_PLT
+  kind: volume
+  account: product.destination.MILL_1074_PLT.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_1086_LBR
+  kind: build
+  account: route.destination.MILL_1086_LBR.build
+- destination: destination.MILL_1086_LBR
+  kind: maintain
+  account: route.destination.MILL_1086_LBR.maintain
+- destination: destination.MILL_1086_LBR
+  kind: haul
+  account: route.destination.MILL_1086_LBR.haul
+- destination: destination.MILL_1086_LBR
+  kind: volume
+  account: product.destination.MILL_1086_LBR.Yield
+  product: product.HarvestedVolume.managed.Total.CC
+- destination: destination.MILL_1117_LGH
+  kind: build
+  account: route.destination.MILL_1117_LGH.build
+- destination: destination.MILL_1117_LGH
+  kind: maintain
+  account: route.destination.MILL_1117_LGH.maintain
+- destination: destination.MILL_1117_LGH
+  kind: haul
+  account: route.destination.MILL_1117_LGH.haul
+- destination: destination.MILL_1117_LGH
+  kind: volume
+  account: product.destination.MILL_1117_LGH.Yield
   product: product.HarvestedVolume.managed.Total.CC
 duplicate_accounts:
-- master: route.mill_BC-SAW-810.build
+- master: route.destination.MILL_166_CHP.build
   target: route.Total.build
-- master: route.mill_BC-SAW-810.build
+- master: route.destination.MILL_166_CHP.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-810.maintain
+- master: route.destination.MILL_166_CHP.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-810.maintain
+- master: route.destination.MILL_166_CHP.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-810.haul
+- master: route.destination.MILL_166_CHP.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-810.haul
+- master: route.destination.MILL_166_CHP.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-810.Yield
+- master: product.destination.MILL_166_CHP.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-697.build
+- master: route.destination.MILL_166_LBR.build
   target: route.Total.build
-- master: route.mill_BC-SAW-697.build
+- master: route.destination.MILL_166_LBR.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-697.maintain
+- master: route.destination.MILL_166_LBR.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-697.maintain
+- master: route.destination.MILL_166_LBR.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-697.haul
+- master: route.destination.MILL_166_LBR.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-697.haul
+- master: route.destination.MILL_166_LBR.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-697.Yield
+- master: product.destination.MILL_166_LBR.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-506.build
+- master: route.destination.MILL_500_PLP.build
   target: route.Total.build
-- master: route.mill_BC-SAW-506.build
+- master: route.destination.MILL_500_PLP.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-506.maintain
+- master: route.destination.MILL_500_PLP.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-506.maintain
+- master: route.destination.MILL_500_PLP.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-506.haul
+- master: route.destination.MILL_500_PLP.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-506.haul
+- master: route.destination.MILL_500_PLP.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-506.Yield
+- master: product.destination.MILL_500_PLP.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-PLY-410.build
+- master: route.destination.MILL_500_PPR.build
   target: route.Total.build
-- master: route.mill_BC-PLY-410.build
+- master: route.destination.MILL_500_PPR.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PLY-410.maintain
+- master: route.destination.MILL_500_PPR.maintain
   target: route.Total.maintain
-- master: route.mill_BC-PLY-410.maintain
+- master: route.destination.MILL_500_PPR.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PLY-410.haul
+- master: route.destination.MILL_500_PPR.haul
   target: route.Total.haul
-- master: route.mill_BC-PLY-410.haul
+- master: route.destination.MILL_500_PPR.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-PLY-410.Yield
+- master: product.destination.MILL_500_PPR.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-1009.build
+- master: route.destination.MILL_68_CHP.build
   target: route.Total.build
-- master: route.mill_BC-SAW-1009.build
+- master: route.destination.MILL_68_CHP.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1009.maintain
+- master: route.destination.MILL_68_CHP.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-1009.maintain
+- master: route.destination.MILL_68_CHP.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1009.haul
+- master: route.destination.MILL_68_CHP.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-1009.haul
+- master: route.destination.MILL_68_CHP.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-1009.Yield
+- master: product.destination.MILL_68_CHP.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-1387.build
+- master: route.destination.MILL_68_LBR.build
   target: route.Total.build
-- master: route.mill_BC-SAW-1387.build
+- master: route.destination.MILL_68_LBR.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1387.maintain
+- master: route.destination.MILL_68_LBR.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-1387.maintain
+- master: route.destination.MILL_68_LBR.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1387.haul
+- master: route.destination.MILL_68_LBR.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-1387.haul
+- master: route.destination.MILL_68_LBR.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-1387.Yield
+- master: product.destination.MILL_68_LBR.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-1253.build
+- master: route.destination.MILL_68_PLY.build
   target: route.Total.build
-- master: route.mill_BC-SAW-1253.build
+- master: route.destination.MILL_68_PLY.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1253.maintain
+- master: route.destination.MILL_68_PLY.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-1253.maintain
+- master: route.destination.MILL_68_PLY.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-1253.haul
+- master: route.destination.MILL_68_PLY.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-1253.haul
+- master: route.destination.MILL_68_PLY.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-1253.Yield
+- master: product.destination.MILL_68_PLY.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-SAW-488.build
+- master: route.destination.MILL_113_CHP.build
   target: route.Total.build
-- master: route.mill_BC-SAW-488.build
+- master: route.destination.MILL_113_CHP.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-488.maintain
+- master: route.destination.MILL_113_CHP.maintain
   target: route.Total.maintain
-- master: route.mill_BC-SAW-488.maintain
+- master: route.destination.MILL_113_CHP.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-SAW-488.haul
+- master: route.destination.MILL_113_CHP.haul
   target: route.Total.haul
-- master: route.mill_BC-SAW-488.haul
+- master: route.destination.MILL_113_CHP.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-SAW-488.Yield
+- master: product.destination.MILL_113_CHP.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-PAP-511.build
+- master: route.destination.MILL_113_LBR.build
   target: route.Total.build
-- master: route.mill_BC-PAP-511.build
+- master: route.destination.MILL_113_LBR.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PAP-511.maintain
+- master: route.destination.MILL_113_LBR.maintain
   target: route.Total.maintain
-- master: route.mill_BC-PAP-511.maintain
+- master: route.destination.MILL_113_LBR.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PAP-511.haul
+- master: route.destination.MILL_113_LBR.haul
   target: route.Total.haul
-- master: route.mill_BC-PAP-511.haul
+- master: route.destination.MILL_113_LBR.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-PAP-511.Yield
+- master: product.destination.MILL_113_LBR.Yield
   target: economic.revenue
   factor: 80.0
-- master: route.mill_BC-PAP-963.build
+- master: route.destination.MILL_112_PLY.build
   target: route.Total.build
-- master: route.mill_BC-PAP-963.build
+- master: route.destination.MILL_112_PLY.build
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PAP-963.maintain
+- master: route.destination.MILL_112_PLY.maintain
   target: route.Total.maintain
-- master: route.mill_BC-PAP-963.maintain
+- master: route.destination.MILL_112_PLY.maintain
   target: economic.cost
   factor: -1.0
-- master: route.mill_BC-PAP-963.haul
+- master: route.destination.MILL_112_PLY.haul
   target: route.Total.haul
-- master: route.mill_BC-PAP-963.haul
+- master: route.destination.MILL_112_PLY.haul
   target: economic.cost
   factor: -1.0
-- master: product.mill_BC-PAP-963.Yield
+- master: product.destination.MILL_112_PLY.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_112_VNR.build
+  target: route.Total.build
+- master: route.destination.MILL_112_VNR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_112_VNR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_112_VNR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_112_VNR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_112_VNR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_112_VNR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_183_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_183_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_183_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_183_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_183_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_183_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_183_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_183_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_183_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_183_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_183_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_183_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_183_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_183_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_12_PLY.build
+  target: route.Total.build
+- master: route.destination.MILL_12_PLY.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_12_PLY.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_12_PLY.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_12_PLY.haul
+  target: route.Total.haul
+- master: route.destination.MILL_12_PLY.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_12_PLY.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_12_VNR.build
+  target: route.Total.build
+- master: route.destination.MILL_12_VNR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_12_VNR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_12_VNR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_12_VNR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_12_VNR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_12_VNR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_20_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_20_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_20_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_20_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_20_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_20_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_20_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_32_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_32_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_32_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_32_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_32_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_32_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_32_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_35_VNR.build
+  target: route.Total.build
+- master: route.destination.MILL_35_VNR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_35_VNR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_35_VNR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_35_VNR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_35_VNR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_35_VNR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_40_UTI.build
+  target: route.Total.build
+- master: route.destination.MILL_40_UTI.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_40_UTI.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_40_UTI.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_40_UTI.haul
+  target: route.Total.haul
+- master: route.destination.MILL_40_UTI.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_40_UTI.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_45_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_45_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_45_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_45_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_45_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_45_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_45_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_47_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_47_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_47_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_47_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_47_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_47_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_47_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_58_LGH.build
+  target: route.Total.build
+- master: route.destination.MILL_58_LGH.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_58_LGH.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_58_LGH.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_58_LGH.haul
+  target: route.Total.haul
+- master: route.destination.MILL_58_LGH.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_58_LGH.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_69_SS.build
+  target: route.Total.build
+- master: route.destination.MILL_69_SS.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_69_SS.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_69_SS.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_69_SS.haul
+  target: route.Total.haul
+- master: route.destination.MILL_69_SS.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_69_SS.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_113_PNL.build
+  target: route.Total.build
+- master: route.destination.MILL_113_PNL.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_113_PNL.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_113_PNL.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_113_PNL.haul
+  target: route.Total.haul
+- master: route.destination.MILL_113_PNL.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_113_PNL.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_149_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_149_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_149_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_149_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_149_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_149_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_149_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_150_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_150_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_150_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_150_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_150_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_150_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_150_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_158_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_158_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_158_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_158_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_158_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_158_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_158_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_191_CHP.build
+  target: route.Total.build
+- master: route.destination.MILL_191_CHP.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_191_CHP.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_191_CHP.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_191_CHP.haul
+  target: route.Total.haul
+- master: route.destination.MILL_191_CHP.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_191_CHP.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_191_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_191_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_191_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_191_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_191_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_191_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_191_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_193_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_193_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_193_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_193_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_193_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_193_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_193_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_271_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_271_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_271_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_271_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_271_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_271_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_271_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_390_PST.build
+  target: route.Total.build
+- master: route.destination.MILL_390_PST.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_390_PST.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_390_PST.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_390_PST.haul
+  target: route.Total.haul
+- master: route.destination.MILL_390_PST.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_390_PST.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_480_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_480_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_480_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_480_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_480_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_480_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_480_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_497_PLP.build
+  target: route.Total.build
+- master: route.destination.MILL_497_PLP.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_497_PLP.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_497_PLP.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_497_PLP.haul
+  target: route.Total.haul
+- master: route.destination.MILL_497_PLP.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_497_PLP.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_503_PLP.build
+  target: route.Total.build
+- master: route.destination.MILL_503_PLP.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_503_PLP.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_503_PLP.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_503_PLP.haul
+  target: route.Total.haul
+- master: route.destination.MILL_503_PLP.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_503_PLP.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_553_PLP.build
+  target: route.Total.build
+- master: route.destination.MILL_553_PLP.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_553_PLP.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_553_PLP.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_553_PLP.haul
+  target: route.Total.haul
+- master: route.destination.MILL_553_PLP.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_553_PLP.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_618_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_618_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_618_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_618_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_618_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_618_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_618_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_929_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_929_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_929_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_929_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_929_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_929_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_929_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_947_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_947_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_947_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_947_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_947_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_947_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_947_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_960_PLP.build
+  target: route.Total.build
+- master: route.destination.MILL_960_PLP.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_960_PLP.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_960_PLP.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_960_PLP.haul
+  target: route.Total.haul
+- master: route.destination.MILL_960_PLP.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_960_PLP.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_976_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_976_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_976_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_976_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_976_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_976_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_976_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_1049_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_1049_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1049_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_1049_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1049_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_1049_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_1049_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_1074_PLT.build
+  target: route.Total.build
+- master: route.destination.MILL_1074_PLT.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1074_PLT.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_1074_PLT.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1074_PLT.haul
+  target: route.Total.haul
+- master: route.destination.MILL_1074_PLT.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_1074_PLT.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_1086_LBR.build
+  target: route.Total.build
+- master: route.destination.MILL_1086_LBR.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1086_LBR.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_1086_LBR.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1086_LBR.haul
+  target: route.Total.haul
+- master: route.destination.MILL_1086_LBR.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_1086_LBR.Yield
+  target: economic.revenue
+  factor: 80.0
+- master: route.destination.MILL_1117_LGH.build
+  target: route.Total.build
+- master: route.destination.MILL_1117_LGH.build
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1117_LGH.maintain
+  target: route.Total.maintain
+- master: route.destination.MILL_1117_LGH.maintain
+  target: economic.cost
+  factor: -1.0
+- master: route.destination.MILL_1117_LGH.haul
+  target: route.Total.haul
+- master: route.destination.MILL_1117_LGH.haul
+  target: economic.cost
+  factor: -1.0
+- master: product.destination.MILL_1117_LGH.Yield
   target: economic.revenue
   factor: 80.0
 - master: product.HarvestedVolume.managed.Total.CC

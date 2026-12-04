@@ -4,11 +4,11 @@
   "name": "Okanagan",
   "blocks": 40,
   "aac_m3_per_year": 2462800.0,
-  "mills": 10,
-  "segments": 876,
-  "existing_segments": 4,
-  "potential_segments": 872,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 20,
+  "segments": 14466,
+  "existing_segments": 13734,
+  "potential_segments": 732,
+  "network": "real DRA/FTEN graph + potential block spurs",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 15238237.0,
     "revenue": 139710557.7,
     "net": 4639589.3
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential block spurs",
+  "road_fixture": "/tmp/tsa22_c5/route_fixture"
 }

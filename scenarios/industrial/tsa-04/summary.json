@@ -5,10 +5,10 @@
   "blocks": 40,
   "aac_m3_per_year": 119791.0,
   "mills": 7,
-  "segments": 4785,
-  "existing_segments": 40,
-  "potential_segments": 4745,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "segments": 2873,
+  "existing_segments": 0,
+  "potential_segments": 2873,
+  "network": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 0.0,
     "revenue": 0.0,
     "net": 0.0
-  }
+  },
+  "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+  "road_fixture": "/tmp/tsa04_potential/route_fixture"
 }

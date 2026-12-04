@@ -4,11 +4,11 @@
   "name": "Morice",
   "blocks": 40,
   "aac_m3_per_year": 1395081.0,
-  "mills": 10,
-  "segments": 630,
-  "existing_segments": 3,
-  "potential_segments": 627,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 8,
+  "segments": 1373,
+  "existing_segments": 907,
+  "potential_segments": 466,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 10540391.1,
     "revenue": 102389137.5,
     "net": 4817979.5
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa20_c5/route_fixture"
 }

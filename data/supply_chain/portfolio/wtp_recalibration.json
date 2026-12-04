@@ -1,0 +1,48 @@
+{
+  "schema": "fresh.supply_chain.wtp_recalibration.v1",
+  "real_marginal_source": "data/supply_chain/portfolio/real_marginal_supply.json",
+  "target": {
+    "bau_harvest_m3": 22500000.0,
+    "bau_harvest_pct_of_45m": 50.0,
+    "bau_net_cad": 186161930.5,
+    "profit_drop_cad": 254884777.6
+  },
+  "accepted": {
+    "bid_share": 0.624,
+    "cost_share": 0.38,
+    "unconstrained_bau_m3": 22542328.0,
+    "unconstrained_bau_pct_of_45m": 50.09406222222223,
+    "bau_net_cad": 187940354.13,
+    "net_75_cad": -68720649.89,
+    "profit_drop_cad": 256661004.01999998,
+    "accepted": true
+  },
+  "deviations_pct": {
+    "bau_net": 0.9553100492799116,
+    "profit_drop": 0.6968742648050474,
+    "bau_harvest_of_45m": 0.09406222222222738
+  },
+  "candidates": [
+    {
+      "bid_share": 0.624,
+      "cost_share": 0.38,
+      "unconstrained_bau_m3": 22542328.0,
+      "unconstrained_bau_pct_of_45m": 50.09406222222223,
+      "bau_net_cad": 187940354.13,
+      "net_75_cad": -68720649.89,
+      "profit_drop_cad": 256661004.01999998,
+      "accepted": true
+    },
+    {
+      "bid_share": 0.621,
+      "cost_share": 0.37,
+      "unconstrained_bau_m3": 22263880.6,
+      "unconstrained_bau_pct_of_45m": 49.47529022222222,
+      "bau_net_cad": 185167382.908,
+      "net_75_cad": -72275810.433,
+      "profit_drop_cad": 257443193.341,
+      "accepted": false
+    }
+  ],
+  "method": "The QP is evaluated with the real marginal layer. The accepted pair must keep the unconstrained BAU within 0.1% of 22.5M m3/yr and the 75% profit drop within 1% of the published estimate."
+}

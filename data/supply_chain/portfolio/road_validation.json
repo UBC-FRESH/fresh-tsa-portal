@@ -1,0 +1,340 @@
+{
+  "schema": "fresh.supply_chain.road_validation.v1",
+  "bundles": 33,
+  "blocks_checked": 1284,
+  "blocks_connected": 1284,
+  "all_connected": true,
+  "failures": [],
+  "results": [
+    {
+      "tsa": 1,
+      "name": "Arrow",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 5056,
+      "destinations": 7,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 2,
+      "name": "Boundary",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1227,
+      "destinations": 1,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 3,
+      "name": "Bulkley",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 939,
+      "destinations": 3,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 4,
+      "name": "Cassiar",
+      "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+      "segments": 2873,
+      "destinations": 7,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 5,
+      "name": "Cranbrook",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 3337,
+      "destinations": 7,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 7,
+      "name": "Golden",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 927,
+      "destinations": 5,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 8,
+      "name": "Fort Nelson",
+      "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+      "segments": 2146,
+      "destinations": 8,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 9,
+      "name": "Invermere",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 404,
+      "destinations": 1,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 10,
+      "name": "Kalum",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1749,
+      "destinations": 4,
+      "blocks_linked": 25,
+      "blocks_connected": 25,
+      "connected": true
+    },
+    {
+      "tsa": 11,
+      "name": "Kamloops",
+      "road_source": "real DRA/FTEN graph + potential block spurs",
+      "segments": 5317,
+      "destinations": 14,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 12,
+      "name": "Kispiox",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 618,
+      "destinations": 1,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 13,
+      "name": "Kootenay Lake",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 4856,
+      "destinations": 11,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 14,
+      "name": "Lakes",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1408,
+      "destinations": 8,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 15,
+      "name": "Lillooet",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 869,
+      "destinations": 5,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 16,
+      "name": "Mackenzie",
+      "road_source": "real DRA/FTEN graph + potential block spurs",
+      "segments": 1752,
+      "destinations": 2,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 17,
+      "name": "Robson Valley",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 687,
+      "destinations": 2,
+      "blocks_linked": 19,
+      "blocks_connected": 19,
+      "connected": true
+    },
+    {
+      "tsa": 18,
+      "name": "Merritt",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1667,
+      "destinations": 5,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 20,
+      "name": "Morice",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1373,
+      "destinations": 8,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 22,
+      "name": "Okanagan",
+      "road_source": "real DRA/FTEN graph + potential block spurs",
+      "segments": 14466,
+      "destinations": 20,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 24,
+      "name": "Prince George",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 8898,
+      "destinations": 26,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 25,
+      "name": "Haida Gwaii",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1270,
+      "destinations": 3,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 26,
+      "name": "Quesnel",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 2046,
+      "destinations": 8,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 29,
+      "name": "Williams Lake",
+      "road_source": "real DRA/FTEN graph + potential block spurs",
+      "segments": 4157,
+      "destinations": 11,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 30,
+      "name": "Fraser",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 48661,
+      "destinations": 26,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 31,
+      "name": "Soo",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1165,
+      "destinations": 5,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 38,
+      "name": "Arrowsmith",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 12817,
+      "destinations": 12,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 39,
+      "name": "Sunshine Coast",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 5643,
+      "destinations": 11,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 40,
+      "name": "Fort St. John",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 2887,
+      "destinations": 3,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 41,
+      "name": "Dawson Creek",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 2493,
+      "destinations": 4,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 43,
+      "name": "Nass",
+      "road_source": "potential-only lattice (no DRA/FTEN inside the TSA AOI)",
+      "segments": 431,
+      "destinations": 9,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 44,
+      "name": "Pacific",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 10673,
+      "destinations": 21,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 45,
+      "name": "Cascadia",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 19437,
+      "destinations": 45,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 48,
+      "name": "North Island",
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 1474,
+      "destinations": 5,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    }
+  ]
+}

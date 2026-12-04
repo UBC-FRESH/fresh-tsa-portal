@@ -1,11 +1,6 @@
 name,vertex_id
-destination.mill_BC-SAW-718,221
-destination.mill_BC-SAW-1735,223
-destination.mill_BC-PAP-589,226
-destination.mill_BC-PLY-24,230
-destination.mill_BC-SAW-992,235
-destination.mill_BC-SAW-1387,241
-destination.mill_BC-SAW-1253,248
-destination.mill_BC-SAW-488,256
-destination.mill_BC-PAP-511,265
-destination.mill_BC-PAP-963,275
+destination.MILL_117_LBR,662
+destination.MILL_117_UTI,662
+destination.MILL_117_LGH,662
+destination.MILL_117_PLE,662
+destination.MILL_9_LBR,142

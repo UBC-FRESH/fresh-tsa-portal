@@ -4,11 +4,11 @@
   "name": "North Island",
   "blocks": 40,
   "aac_m3_per_year": 1096000.0,
-  "mills": 10,
-  "segments": 792,
-  "existing_segments": 13,
-  "potential_segments": 779,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 5,
+  "segments": 1474,
+  "existing_segments": 813,
+  "potential_segments": 661,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 468417.6,
     "revenue": 7806764.6,
     "net": 702597.1
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa48_c5/route_fixture"
 }

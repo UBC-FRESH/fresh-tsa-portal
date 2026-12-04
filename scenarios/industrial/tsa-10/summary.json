@@ -4,11 +4,11 @@
   "name": "Kalum",
   "blocks": 25,
   "aac_m3_per_year": 329024.0,
-  "mills": 10,
-  "segments": 460,
-  "existing_segments": 2,
-  "potential_segments": 458,
-  "network": "strategic lattice with existing backbone and potential spurs",
+  "mills": 4,
+  "segments": 1749,
+  "existing_segments": 1255,
+  "potential_segments": 494,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
   "min_cost": {
     "mode": "min_cost",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
@@ -30,5 +30,7 @@
     "haul_cost": 1896839.6,
     "revenue": 26321920.0,
     "net": 2051448.4
-  }
+  },
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_fixture": "/tmp/tsa10_c5/route_fixture"
 }
