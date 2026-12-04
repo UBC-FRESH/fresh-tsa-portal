@@ -92,3 +92,38 @@ def test_compare_three_saved_scenarios(client):
     assert abs(rows[0]["totals"]["harvest_scenario"] - 22_500_000) < 10
     assert abs(rows[1]["totals"]["harvest_scenario"] - 26_989_894.1) < 100
     assert abs(rows[2]["totals"]["harvest_scenario"] - 33_731_747.2) < 100
+
+
+def test_mill_class_closure_changes_result(client):
+    baseline = client.post("/api/scenario-lab/solve", json={}).json()["totals"]
+    closed = client.post(
+        "/api/scenario-lab/solve",
+        json={"closed_classes": ["PAP"]},
+    )
+    assert closed.status_code == 200
+    payload = closed.json()
+    totals = payload["totals"]
+    assert payload["params"]["closed_classes"] == ["PAP"]
+    assert abs(totals["harvest_scenario"] - baseline["harvest_scenario"]) < 5000
+    assert abs(totals["net_scenario"] - baseline["net_scenario"]) > 100_000
+    assert abs(totals["profit_drop"] - baseline["profit_drop"]) > 100_000
+    assert totals["active_mills_scenario"] < baseline["active_mills_scenario"]
+    assert len(payload["tsas"]) == 37
+
+
+def test_large_individual_mill_closure_changes_result(client):
+    meta = client.get("/api/scenario-lab/meta").json()
+    mill = meta["top_mills"][0]["facility_id"]
+    baseline = client.post("/api/scenario-lab/solve", json={}).json()["totals"]
+    closed = client.post(
+        "/api/scenario-lab/solve",
+        json={"closed_mills": [mill]},
+    )
+    assert closed.status_code == 200
+    payload = closed.json()
+    totals = payload["totals"]
+    assert payload["params"]["closed_mills"] == [mill]
+    assert abs(totals["harvest_scenario"] - baseline["harvest_scenario"]) < 5000
+    assert abs(totals["net_scenario"] - baseline["net_scenario"]) > 10_000
+    assert totals["active_mills_scenario"] < baseline["active_mills_scenario"]
+    assert len(payload["regions"]) == 8

@@ -83,6 +83,7 @@ solver limit.
 - a 60% parameter change and cache hit
 - save/list/delete
 - three-scenario comparison (50/60/75)
+- mill-class closure (`PAP`) and large individual-mill closure
 - infeasible capacity returning 400
 
 ## Caveats
