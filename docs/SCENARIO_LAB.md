@@ -50,6 +50,7 @@ GET  /api/scenario-lab/meta
 POST /api/scenario-lab/solve
 POST /api/scenario-lab/save
 GET  /api/scenario-lab/saved
+POST /api/scenario-lab/compare
 DELETE /api/scenario-lab/saved/{id}
 ```
 
@@ -81,6 +82,7 @@ solver limit.
 - default parity with the current BAU ladder
 - a 60% parameter change and cache hit
 - save/list/delete
+- three-scenario comparison (50/60/75)
 - infeasible capacity returning 400
 
 ## Caveats

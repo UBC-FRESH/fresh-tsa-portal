@@ -594,6 +594,14 @@ def save_scenario(name: str, params: ScenarioParams, result: dict[str, Any]) -> 
     return record
 
 
+def compare_saved(scenario_ids: list[str]) -> list[dict[str, Any]]:
+    """Return saved scenarios in the requested order, up to three."""
+    if len(scenario_ids) > 3:
+        raise ValueError("compare at most three saved scenarios")
+    records = {item.get("id"): item for item in list_saved()}
+    return [records[item] for item in scenario_ids if item in records]
+
+
 def delete_saved(scenario_id: str) -> bool:
     existing = list_saved()
     records = [item for item in existing if item.get("id") != scenario_id]

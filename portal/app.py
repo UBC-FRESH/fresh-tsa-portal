@@ -244,6 +244,17 @@ def api_scenario_lab_saved() -> JSONResponse:
     return JSONResponse({"scenarios": scenario_lab.list_saved()})
 
 
+@app.post("/api/scenario-lab/compare")
+async def api_scenario_lab_compare(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+        ids = [str(item) for item in (payload.get("ids") or [])]
+        scenarios = scenario_lab.compare_saved(ids)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return JSONResponse({"scenarios": scenarios})
+
+
 @app.delete("/api/scenario-lab/saved/{scenario_id}")
 def api_scenario_lab_delete(scenario_id: str) -> JSONResponse:
     return JSONResponse({"removed": scenario_lab.delete_saved(scenario_id)})

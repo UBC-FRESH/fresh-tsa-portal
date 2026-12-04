@@ -72,3 +72,23 @@ def test_infeasible_capacity_returns_400(client):
     )
     assert response.status_code == 400
     assert "infeasible" in response.json()["detail"].lower()
+
+
+def test_compare_three_saved_scenarios(client):
+    ids = []
+    for pct, name in ((50, "50 percent"), (60, "60 percent"), (75, "75 percent")):
+        response = client.post(
+            "/api/scenario-lab/save",
+            json={"name": name, "params": {"harvest_pct": pct}},
+        )
+        assert response.status_code == 200
+        ids.append(response.json()["id"])
+    saved = client.get("/api/scenario-lab/saved").json()["scenarios"]
+    assert len(saved) == 3
+    compared = client.post("/api/scenario-lab/compare", json={"ids": ids})
+    assert compared.status_code == 200
+    rows = compared.json()["scenarios"]
+    assert [row["name"] for row in rows] == ["50 percent", "60 percent", "75 percent"]
+    assert abs(rows[0]["totals"]["harvest_scenario"] - 22_500_000) < 10
+    assert abs(rows[1]["totals"]["harvest_scenario"] - 26_989_894.1) < 100
+    assert abs(rows[2]["totals"]["harvest_scenario"] - 33_731_747.2) < 100
