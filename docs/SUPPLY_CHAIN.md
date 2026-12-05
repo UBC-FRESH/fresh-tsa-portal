@@ -193,6 +193,35 @@ NTHLB/partial-TSA tranches (1.746M m³ potential, route-cost-adjusted margins)
 with a 50,000 m³/yr accessible cap; the legacy synthetic backstop is retained
 for comparison.
 
+## WS4 route accounts and LP reconciliation
+
+Every industrial bundle now writes
+`road_network/route_cost_allocation.csv`, the fixed build and maintain cost per
+block-facility route plus its haul rate.  The bundle `route.yaml` points at that
+table with `cost_allocation`, and its build, maintain, and haul accounts use the
+`allocated_build`, `allocated_maintain`, and `allocated_haul` kinds.  WS4's
+`route.Total.build`, `route.Total.maintain`, and `route.Total.haul` therefore
+price the same allocation as the industrial LP; the physical
+`route_cost_report.csv` remains the segment-level road report.
+
+`scripts/reconcile_ws4_route_costs.py` checks a WS4 run against the bundle.
+For the TSA 01 50% and 75% pilots:
+
+```text
+level   pairs   build residual      maintain residual   haul residual
+50%        29   < 1.5e-11 CAD       < 7.3e-12 CAD       0
+75%        30   < 1.5e-11 CAD       < 7.3e-12 CAD       0
+```
+
+Every routed block-facility pair matches `block_routes.csv`: build and maintain
+totals are fixed block allocations, and haul is compared per m3.  WS4
+`route.Total.build` is 1.33M CAD at 50% and 1.35M at 75%, far below the raw
+potential-segment total of 23.80M CAD, so shared road costs are not repeated.
+The 50% and 75% pilot harvests are unchanged at 3,634,437.87 and 3,646,853.34
+m3.  The reconciliation record is
+`data/supply_chain/portfolio/ws4_route_reconciliation.json` and its row-level
+table is `ws4_route_reconciliation.csv`.
+
 ## TSA 23 c5 lattice scenario
 
 The second road scenario uses the existing c5 lattice from

@@ -1,0 +1,77 @@
+{
+  "schema": "fresh.supply_chain.ws4_route_reconciliation.v1",
+  "bundle": "scenarios/industrial/tsa-01",
+  "method": "WS4 route accounts use route_cost_allocation.csv from block_routes.csv; allocated_build is charged once per block and destination and allocated_maintain is charged on each routed year. Physical segment costs remain in route_cost_report.csv for the road report only.",
+  "levels": [
+    {
+      "level_pct": 50,
+      "run": "runtime/industrial/tsa-01/ws4_route_recon_50",
+      "pairs": 29,
+      "rates": {
+        "build_cost_cad": {
+          "max_abs": 1.4551915228366852e-11,
+          "mean_abs": 3.151869569937217e-12
+        },
+        "maintain_cost_cad": {
+          "max_abs": 7.275957614183426e-12,
+          "mean_abs": 6.938817336802082e-13
+        },
+        "haul_cost_per_m3": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      },
+      "allocated_build_cad": 1327036.751254631,
+      "allocated_maintain_cad": 530814.7005018524,
+      "allocated_haul_cad": 162590775.3510225,
+      "route_total_build_cad": 1327036.7512546312,
+      "route_total_maintain_cad": 530814.7005018524,
+      "route_total_haul_cad": 162590775.3510225,
+      "build_account_residual_cad": 2.3283064365386963e-10,
+      "maintain_account_residual_cad": 0.0,
+      "haul_account_residual_cad": 0.0,
+      "duplicate_block_destination_rows": 0,
+      "physical_report_build_cad": 1325889.9627116637,
+      "physical_report_maintain_cad": 2673677.1463256404,
+      "raw_potential_build_cad": 23804308.039361633,
+      "raw_potential_maintain_cad": 54183280.751218036
+    },
+    {
+      "level_pct": 75,
+      "run": "runtime/industrial/tsa-01/ws4_route_recon_75",
+      "pairs": 30,
+      "rates": {
+        "build_cost_cad": {
+          "max_abs": 1.4551915228366852e-11,
+          "mean_abs": 3.259022681352993e-12
+        },
+        "maintain_cost_cad": {
+          "max_abs": 7.275957614183426e-12,
+          "mean_abs": 6.78331465072309e-13
+        },
+        "haul_cost_per_m3": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      },
+      "allocated_build_cad": 1354064.2062328076,
+      "allocated_maintain_cad": 541625.6824931232,
+      "allocated_haul_cad": 155370820.4706928,
+      "route_total_build_cad": 1354064.2062328078,
+      "route_total_maintain_cad": 541625.6824931231,
+      "route_total_haul_cad": 155370820.4706928,
+      "build_account_residual_cad": 2.3283064365386963e-10,
+      "maintain_account_residual_cad": -1.1641532182693481e-10,
+      "haul_account_residual_cad": 0.0,
+      "duplicate_block_destination_rows": 0,
+      "physical_report_build_cad": 1405793.8014254102,
+      "physical_report_maintain_cad": 2488100.223448411,
+      "raw_potential_build_cad": 23804308.039361633,
+      "raw_potential_maintain_cad": 54183280.751218036
+    }
+  ],
+  "all_rates_match": true,
+  "all_accounts_match": true,
+  "no_duplicate_allocations": true,
+  "allocated_costs_not_physical_segment_repeats": true
+}

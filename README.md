@@ -64,7 +64,9 @@ haul, potential build, and potential maintain costs rebuilt from those graphs:
 13,941 graph routes, 899 documented potential bridges, and zero block-route
 fallbacks.  Potential road costs are shared by the blocks that use each segment
 on their route to the same facility, and the bundle reconciliation has zero
-residual. The normalized road rule includes resource/unclassified DRA roads as well as
+residual.  WS4 route accounts read the same allocation through
+`road_network/route_cost_allocation.csv`; the TSA 01 50%/75% pilot route totals
+match `block_routes.csv` with sub-nanocent residuals. The normalized road rule includes resource/unclassified DRA roads as well as
 public paved roads and active FTEN roads; the coverage audit is
 `data/supply_chain/portfolio/road_coverage_audit.csv`. The Scenario Lab TSA-mill
 matrix has 5,624 real-graph rows for all 37 TSAs and 0 fallback rows. The Scenario Lab defaults to

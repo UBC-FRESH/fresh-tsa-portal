@@ -572,8 +572,6 @@ def main() -> int:
                 path = bundle / "road_network" / name
                 if path.is_file():
                     preserved[path] = path.read_bytes()
-            if (bundle / "route.yaml").is_file():
-                preserved[bundle / "route.yaml"] = (bundle / "route.yaml").read_bytes()
             if (bundle / "block_routes.csv").is_file():
                 preserved[bundle / "block_routes.csv"] = (
                     bundle / "block_routes.csv"
@@ -601,15 +599,59 @@ def main() -> int:
             bundle / "blocks.csv", index=False
         )
         mills.to_csv(bundle / "facilities.csv", index=False)
+        has_route_costs = {
+            "build_cost_per_m3",
+            "maintain_cost_per_m3",
+            "haul_cost_per_m3",
+        } <= set(routes.columns)
+        allocation_path = bundle / "road_network/route_cost_allocation.csv"
+        if has_route_costs:
+            volume_by_block = blocks.set_index("block_id")["volume_m3"].to_dict()
+            allocation = routes[
+                [
+                    "block_id",
+                    "facility",
+                    "build_cost_per_m3",
+                    "maintain_cost_per_m3",
+                    "haul_cost_per_m3",
+                ]
+            ].copy()
+            allocation["destination"] = "destination.mill_" + allocation["facility"].astype(str)
+            allocation["volume_m3"] = allocation["block_id"].map(volume_by_block)
+            allocation["build_cost_cad"] = (
+                allocation["build_cost_per_m3"] * allocation["volume_m3"]
+            )
+            allocation["maintain_cost_cad"] = (
+                allocation["maintain_cost_per_m3"] * allocation["volume_m3"]
+            )
+            allocation = allocation[
+                [
+                    "block_id",
+                    "destination",
+                    "volume_m3",
+                    "build_cost_cad",
+                    "maintain_cost_cad",
+                    "haul_cost_per_m3",
+                ]
+            ]
+            allocation.to_csv(allocation_path, index=False)
         route_accounts = []
         duplicate_accounts = []
+        build_kind = "allocated_build" if has_route_costs else "build"
+        maintain_kind = "allocated_maintain" if has_route_costs else "maintain"
+        haul_kind = "allocated_haul" if has_route_costs else "haul"
+        kind_map = {
+            "build": build_kind,
+            "maintain": maintain_kind,
+            "haul": haul_kind,
+        }
         for mill in mills.itertuples(index=False):
             destination = f"destination.mill_{mill.facility}"
             for kind in ("build", "maintain", "haul"):
                 route_accounts.append(
                     {
                         "destination": destination,
-                        "kind": kind,
+                        "kind": kind_map[kind],
                         "account": f"route.mill_{mill.facility}.{kind}",
                     }
                 )
@@ -657,6 +699,11 @@ def main() -> int:
                         "destinations": "road_network/destinations.csv",
                         "linkages": "road_network/linkages.csv",
                         "initial_roads": "all",
+                        **(
+                            {"cost_allocation": "road_network/route_cost_allocation.csv"}
+                            if has_route_costs
+                            else {}
+                        ),
                     },
                     "route_accounts": route_accounts,
                     "duplicate_accounts": duplicate_accounts,
@@ -678,6 +725,10 @@ def main() -> int:
             "existing_segments": int((segments["source_kind"] == "existing").sum()),
             "potential_segments": int((segments["source_kind"] == "potential").sum()),
             "network": "strategic lattice with existing backbone and potential spurs",
+            "ws4_route_cost_allocation": (
+                "road_network/route_cost_allocation.csv" if has_route_costs else None
+            ),
+            "ws4_route_cost_pairs": int(len(routes)) if has_route_costs else 0,
         }
         if preserve_roads:
             summary["road_destinations"] = old_summary.get("mills")

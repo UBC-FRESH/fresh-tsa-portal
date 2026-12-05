@@ -318,3 +318,86 @@ def test_industrial_lp_summaries_use_route_costs():
             ) < 0.11
         summaries += 1
     assert summaries >= 35
+
+
+def test_ws4_route_cost_allocation_matches_block_routes():
+    checked = 0
+    for bundle in sorted(
+        (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]")
+    ):
+        routes_path = bundle / "block_routes.csv"
+        allocation_path = bundle / "road_network/route_cost_allocation.csv"
+        summary_path = bundle / "summary.json"
+        if not routes_path.is_file() or not summary_path.is_file():
+            continue
+        summary = json.loads(summary_path.read_text())
+        if summary.get("ws4_route_cost_allocation") is None:
+            continue
+        assert allocation_path.is_file(), bundle
+        routes = pd.read_csv(routes_path)
+        allocation = pd.read_csv(allocation_path)
+        assert {
+            "block_id",
+            "destination",
+            "build_cost_cad",
+            "maintain_cost_cad",
+            "haul_cost_per_m3",
+            "volume_m3",
+        } <= set(allocation.columns)
+        allocation["facility"] = allocation["destination"].str.removeprefix(
+            "destination.mill_"
+        )
+        merged = allocation.merge(
+            routes[
+                [
+                    "block_id",
+                    "facility",
+                    "build_cost_per_m3",
+                    "maintain_cost_per_m3",
+                    "haul_cost_per_m3",
+                ]
+            ].rename(
+                columns={
+                    "build_cost_per_m3": "build_cost_per_m3_lp",
+                    "maintain_cost_per_m3": "maintain_cost_per_m3_lp",
+                    "haul_cost_per_m3": "haul_cost_per_m3_lp",
+                }
+            ),
+            on=["block_id", "facility"],
+            validate="one_to_one",
+        )
+        assert len(merged) == len(routes)
+        assert (
+            merged["build_cost_cad"]
+            - merged["build_cost_per_m3_lp"] * merged["volume_m3"]
+        ).abs().max() < 1e-6
+        assert (
+            merged["maintain_cost_cad"]
+            - merged["maintain_cost_per_m3_lp"] * merged["volume_m3"]
+        ).abs().max() < 1e-6
+        assert (
+            merged["haul_cost_per_m3"] - merged["haul_cost_per_m3_lp"]
+        ).abs().max() < 1e-9
+        checked += 1
+    assert checked == 35
+
+
+def test_ws4_route_reconciliation_is_exact():
+    payload = json.loads(
+        (
+            ROOT
+            / "data/supply_chain/portfolio/ws4_route_reconciliation.json"
+        ).read_text()
+    )
+    assert payload["schema"] == "fresh.supply_chain.ws4_route_reconciliation.v1"
+    assert payload["all_rates_match"] is True
+    assert payload["all_accounts_match"] is True
+    assert payload["no_duplicate_allocations"] is True
+    assert {row["level_pct"] for row in payload["levels"]} == {50, 75}
+    for row in payload["levels"]:
+        assert row["pairs"] >= 29
+        for name in ("build_cost_cad", "maintain_cost_cad", "haul_cost_per_m3"):
+            assert row["rates"][name]["max_abs"] < 1e-9
+        assert abs(row["build_account_residual_cad"]) < 1e-6
+        assert abs(row["maintain_account_residual_cad"]) < 1e-6
+        assert abs(row["haul_account_residual_cad"]) < 1e-6

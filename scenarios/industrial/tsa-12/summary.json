@@ -9,6 +9,8 @@
   "existing_segments": 76147,
   "potential_segments": 490,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "ws4_route_cost_allocation": "road_network/route_cost_allocation.csv",
+  "ws4_route_cost_pairs": 400,
   "road_destinations": 10,
   "road_source": "real DRA/FTEN graph + potential spurs/lattice",
   "road_scope": "TSA boundary",
