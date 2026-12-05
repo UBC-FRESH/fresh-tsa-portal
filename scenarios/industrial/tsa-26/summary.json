@@ -5,9 +5,9 @@
   "blocks": 40,
   "aac_m3_per_year": 2537081.0,
   "mills": 8,
-  "segments": 27195,
-  "existing_segments": 26399,
-  "potential_segments": 796,
+  "segments": 432614,
+  "existing_segments": 431810,
+  "potential_segments": 804,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
   "road_destinations": 8,
   "road_source": "real DRA/FTEN graph + potential spurs/lattice",
@@ -30,19 +30,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 5,
     "harvest_cost": 86260754.0,
-    "haul_cost": 9416685.4,
+    "haul_cost": 8426155.9,
     "revenue": 101475305.4,
-    "net": 5797866.0
+    "net": 6788395.5
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 1524951.0,
-    "harvest_pct_aac": 60.11,
+    "harvest_m3": 1737680.3,
+    "harvest_pct_aac": 68.49,
     "mills": 5,
-    "harvest_cost": 103696667.9,
-    "haul_cost": 12271609.7,
-    "revenue": 121986541.4,
-    "net": 6018263.8
+    "harvest_cost": 118162261.8,
+    "haul_cost": 13420535.5,
+    "revenue": 139003556.5,
+    "net": 7420759.2
   }
 }

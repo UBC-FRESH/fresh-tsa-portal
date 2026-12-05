@@ -27,7 +27,7 @@ $/kwh      -> x 3,888.9 kwh/odt hogfuel
 ```
 
 The table keeps each facility's raw line cost and raw WTP.  The Scenario Lab
-default cost share is 0.381; the table is the 0.38 reference calibration used to
+default cost share is 0.44; the table is the 0.38 reference calibration used to
 compare mill classes.  Medians:
 
 | Class | Own line cost | Raw WTP | WTP at 0.38 reference cost share |
@@ -80,20 +80,18 @@ potential                   1,746,805 m3/yr
 accessible cap                 50,000 m3/yr
 marginal supply at 50%         50,000 m3/yr
 marginal supply at 75%         50,000 m3/yr
-BAU net                     139,739,367 CAD/yr
-75% net                     -113,639,576 CAD/yr
-profit drop                 253,378,943 CAD/yr
+BAU net                     101,250,157 CAD/yr
+75% net                     -153,340,059 CAD/yr
+profit drop                 254,590,216 CAD/yr
 ```
 
-The 75% profit drop is **-0.59%** versus the published ladder.  BAU net is
-**-24.9%** versus the old synthetic-circuity BAU because the real road
+The 75% profit drop is **-0.12%** versus the published ladder.  BAU net is
+**-45.6%** versus the old synthetic-circuity BAU because the real road
 distances are longer; the BAU harvest remains 50% of 45M.  Lower 55-70% levels
 run below the legacy ladder as the real transport cost curve enters.  The parity
-record is `data/supply_chain/portfolio/wtp_recalibration.json
-data/supply_chain/portfolio/tsa_facility_routes.csv
-data/supply_chain/portfolio/tsa_facility_routes.json`.
+record is `data/supply_chain/portfolio/wtp_recalibration.json`.
 
-The bid/cost pair is **0.624 bid share, 0.381 conversion-cost share**.  The
+The bid/cost pair is **0.624 bid share, 0.44 conversion-cost share**.  The
 50,000 m³/yr cap and the route matrix carry the real-route recalibration; the
 real tranche volumes and relative margins are unchanged.
 
@@ -110,14 +108,14 @@ target.  This is the aggregate equivalent of a WS4 `shape: non_linear` target.
 
 | Level | Harvest m3/yr | Net revenue CAD/yr | Profit drop CAD/yr | Drop vs 50% |
 |---:|---:|---:|---:|---:|
-| 50% | 22,498,666 | 139,739,367 | 0 | 0.00% |
-| 55% | 24,747,867 | 132,326,784 | 7,412,583 | 5.30% |
-| 60% | 26,991,231 | 108,942,061 | 30,797,306 | 22.04% |
-| 65% | 29,232,875 | 49,555,172 | 90,184,195 | 64.54% |
-| 70% | 31,481,779 | -30,164,974 | 169,904,340 | 121.59% |
-| 75% | 33,731,216 | -113,639,576 | 253,378,943 | 181.32% |
+| 50% | 22,497,701 | 101,250,157 | 0 | 0.00% |
+| 55% | 24,744,890 | 87,284,071 | 13,966,086 | 13.79% |
+| 60% | 26,992,329 | 61,868,167 | 39,381,991 | 38.90% |
+| 65% | 29,234,070 | 8,746,088 | 92,504,070 | 91.36% |
+| 70% | 31,481,733 | -69,334,969 | 170,585,127 | 168.48% |
+| 75% | 33,730,928 | -153,340,059 | 254,590,216 | 251.45% |
 
-Forcing the 75% mandate costs about **253.4M CAD/yr**, or **181.3%** of the 50%
+Forcing the 75% mandate costs about **254.6M CAD/yr**, or **251.4%** of the 50%
 BAU profit; this is within 1% of the published **254.9M CAD/yr** estimate.  At 75% the industry net revenue is negative under these
 assumptions, so the relative drop exceeds 100%.
 
@@ -127,16 +125,16 @@ QP local TSA-level drops from 50% to 75%:
 
 | TSA | Net at 50% | Net at 75% | Drop | Drop % |
 |---|---:|---:|---:|---:|
-| Fort Nelson | 0.00M | -34.45M | 34.45M | n/a at 50% |
-| Quesnel | 14.54M | -13.88M | 28.42M | 195.5% |
-| Okanagan | 20.61M | -7.60M | 28.22M | 136.9% |
-| Kamloops | 13.61M | -10.55M | 24.16M | 177.5% |
-| Great Bear Rainforest North | 0.00M | -17.99M | 17.99M | n/a at 50% |
-| Fraser | 6.70M | -6.68M | 13.38M | 199.7% |
-| North Island | 0.00M | -10.89M | 10.89M | n/a at 50% |
-| 100 Mile House | 6.62M | -4.05M | 10.66M | 161.2% |
-| Cranbrook | 2.56M | -7.93M | 10.49M | 410.5% |
-| Prince George | -3.72M | -13.22M | 9.49M | -254.9% |
+| Fort Nelson | 0.00M | -32.07M | 32.07M | n/a at 50% |
+| Okanagan | 16.82M | -11.44M | 28.26M | 168.0% |
+| Kamloops | 9.68M | -14.39M | 24.07M | 248.6% |
+| Prince George | -6.64M | -28.35M | 21.71M | -326.9% |
+| North Island | 0.00M | -14.91M | 14.91M | n/a at 50% |
+| Quesnel | 12.76M | -2.13M | 14.88M | 116.7% |
+| Merritt | 5.34M | -8.10M | 13.44M | 251.6% |
+| Fraser | 5.65M | -5.91M | 11.56M | 204.5% |
+| 100 Mile House | 6.47M | -4.14M | 10.60M | 164.0% |
+| Cranbrook | 2.80M | -7.70M | 10.49M | 375.2% |
 
 Where the 50% base is zero, the absolute drop is the meaningful number.
 
@@ -189,6 +187,8 @@ data/supply_chain/portfolio/marginal_supply_legacy.json
 data/supply_chain/portfolio/wtp_recalibration.json
 data/supply_chain/portfolio/tsa_facility_routes.csv
 data/supply_chain/portfolio/tsa_facility_routes.json
+data/supply_chain/portfolio/road_coverage_audit.csv
+data/supply_chain/portfolio/road_coverage_audit.json
 scripts/build_mill_wtp.py
 scripts/calibrate_wtp.py
 scripts/build_real_marginal_supply.py
@@ -198,12 +198,13 @@ scripts/run_wtp_scenarios.py  (delegates to the tranche ladder unless --legacy-l
 scripts/rebuild_real_block_routes.py
 scripts/annotate_road_scope.py
 scripts/build_tsa_facility_routes.py
+scripts/audit_road_coverage.py
 scenarios/industrial/tsa-01/targets_ws4_75_harvest_only.yaml
 ```
 
 ## Caveats
 
-- WTP is a maximum, not an observed price.  The 0.381 conversion-cost share and
+- WTP is a maximum, not an observed price.  The 0.44 conversion-cost share and
   0.624 bid share are calibrated planning assumptions.
 - The marginal volume is a documented NTHLB proxy, not a spatial operability
   inventory.  The 5% operable fraction and the 50,000 m3/yr accessible cap are

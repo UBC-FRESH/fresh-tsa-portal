@@ -93,13 +93,19 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 ## Real-road bundles and real marginal supply
 
 All 37 route bundles — the 33 generic industrial bundles, TSA 46/47 GBR
-route-only bundles, and TSA 23/27 — now use the same TSA-boundary DRA/FTEN
+route-only bundles, and TSA 23/27 — use the same TSA-boundary DRA/FTEN
 compilation pipeline.  The dedicated c5 and femic-tsa27 networks remain
-separate reference scenarios, not the industrial-bundle road source.  The 40 blocks per bundle are the demand and
-linkage sample, not the road AOI; each `summary.json` records
-`road_scope: "TSA boundary"` and `linkage_scope: "40-block demand sample"`.
-The dedicated c5 and femic-tsa27 graphs remain reference scenarios.  The dedicated TSA 23 c5 and TSA 27 DRA networks
-remain the reference cases.
+separate reference scenarios, not the industrial-bundle road source.  The 40
+blocks per bundle are the demand and linkage sample, not the road AOI; each
+`summary.json` records `road_scope: "TSA boundary"` and
+`linkage_scope: "40-block demand sample"`.
+
+The normalized inclusion rule keeps all DRA `FEATURE_TYPE=road` features in
+highway/arterial/collector/local/service/yield/resource/unclassified/restricted/
+recreation classes, excluding decommissioned and boat surfaces, plus active
+FTEN Forest Service Road / Road Permit features.  The coverage audit is
+`scripts/audit_road_coverage.py` and
+`data/supply_chain/portfolio/road_coverage_audit.csv`.
 
 The TSA-wide graph combines the real DRA/FTEN lines with a 10 km potential
 lattice and facility access connectors.  Where the real graph is fragmented, a
@@ -112,48 +118,48 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 
 | TSA | Existing DRA/FTEN | Potential spur/lattice | Bridges | Mills |
 |---|---:|---:|---:|---:|
-| 01 Arrow | 16,401 | 553 | 40 | 10 |
-| 02 Boundary | 12,835 | 330 | 41 | 10 |
-| 03 Bulkley | 4,657 | 374 | 41 | 10 |
-| 04 Cassiar | 1,544 | 3,148 | 0 | 7 |
-| 05 Cranbrook | 18,316 | 603 | 41 | 9 |
-| 07 Golden | 4,573 | 519 | 41 | 10 |
-| 08 Fort Nelson | 2,659 | 2,480 | 0 | 8 |
-| 09 Invermere | 17,072 | 526 | 38 | 9 |
-| 10 Kalum | 5,146 | 610 | 25 | 10 |
-| 11 Kamloops | 35,363 | 973 | 38 | 10 |
-| 12 Kispiox | 2,986 | 498 | 27 | 10 |
-| 13 Kootenay Lake | 8,985 | 514 | 39 | 10 |
-| 14 Lakes | 10,040 | 586 | 40 | 10 |
-| 15 Lillooet | 5,143 | 466 | 36 | 10 |
-| 16 Mackenzie | 18,427 | 1,805 | 33 | 10 |
-| 17 Robson Valley | 3,294 | 495 | 12 | 9 |
-| 18 Merritt | 21,523 | 487 | 43 | 9 |
-| 20 Morice | 12,830 | 588 | 41 | 10 |
-| 22 Okanagan | 75,271 | 923 | 40 | 10 |
-| 23 100 Mile House | 16,214 | 502 | 0 | 10 |
-| 24 Prince George | 69,347 | 2,564 | 32 | 10 |
-| 25 Haida Gwaii | 7,176 | 1,068 | 39 | 9 |
-| 26 Quesnel | 26,399 | 796 | 41 | 8 |
-| 27 Revelstoke | 3,611 | 359 | 0 | 10 |
-| 29 Williams Lake | 52,038 | 1,591 | 37 | 10 |
-| 30 Fraser | 107,592 | 646 | 40 | 10 |
-| 31 Soo | 9,509 | 469 | 41 | 10 |
-| 38 Arrowsmith | 58,465 | 773 | 41 | 10 |
-| 39 Sunshine Coast | 14,930 | 682 | 38 | 10 |
-| 40 Fort St. John | 10,183 | 1,417 | 40 | 10 |
-| 41 Dawson Creek | 14,603 | 1,036 | 41 | 10 |
-| 43 Nass | 2,370 | 588 | 35 | 9 |
-| 44 Pacific | 3,334 | 435 | 42 | 10 |
-| 45 Cascadia | 1,350 | 271 | 43 | 10 |
-| 46 Great Bear Rainforest North | 4,848 | 2,216 | 1 | 10 |
-| 47 Great Bear Rainforest South | 12,661 | 673 | 40 | 10 |
-| 48 North Island | 66,732 | 851 | 39 | 10 |
+| 01 Arrow | 323,537 | 537 | 22 | 10 |
+| 02 Boundary | 231,058 | 326 | 37 | 10 |
+| 03 Bulkley | 83,350 | 372 | 35 | 10 |
+| 04 Cassiar | 15,826 | 3,431 | 0 | 7 |
+| 05 Cranbrook | 464,129 | 578 | 13 | 9 |
+| 07 Golden | 124,808 | 527 | 36 | 10 |
+| 08 Fort Nelson | 78,164 | 2,945 | 0 | 8 |
+| 09 Invermere | 392,144 | 537 | 39 | 9 |
+| 10 Kalum | 80,839 | 605 | 6 | 10 |
+| 11 Kamloops | 641,762 | 955 | 9 | 10 |
+| 12 Kispiox | 76,147 | 490 | 15 | 10 |
+| 13 Kootenay Lake | 227,626 | 527 | 39 | 10 |
+| 14 Lakes | 199,897 | 580 | 8 | 10 |
+| 15 Lillooet | 149,820 | 469 | 34 | 10 |
+| 16 Mackenzie | 402,574 | 1,871 | 27 | 10 |
+| 17 Robson Valley | 55,198 | 502 | 6 | 9 |
+| 18 Merritt | 241,326 | 486 | 41 | 9 |
+| 20 Morice | 206,802 | 602 | 37 | 10 |
+| 22 Okanagan | 818,032 | 921 | 37 | 10 |
+| 23 100 Mile House | 264,686 | 503 | 37 | 10 |
+| 24 Prince George | 1,195,868 | 2,630 | 33 | 10 |
+| 25 Haida Gwaii | 118,355 | 1,087 | 31 | 9 |
+| 26 Quesnel | 431,810 | 804 | 41 | 8 |
+| 27 Revelstoke | 115,661 | 353 | 30 | 10 |
+| 29 Williams Lake | 612,909 | 1,633 | 39 | 10 |
+| 30 Fraser | 329,241 | 616 | 1 | 10 |
+| 31 Soo | 127,779 | 450 | 19 | 10 |
+| 38 Arrowsmith | 253,747 | 784 | 33 | 10 |
+| 39 Sunshine Coast | 121,209 | 709 | 40 | 10 |
+| 40 Fort St. John | 177,917 | 1,569 | 34 | 10 |
+| 41 Dawson Creek | 247,345 | 1,057 | 37 | 10 |
+| 43 Nass | 41,230 | 581 | 15 | 9 |
+| 44 Pacific | 46,480 | 443 | 37 | 10 |
+| 45 Cascadia | 45,276 | 256 | 25 | 10 |
+| 46 Great Bear Rainforest North | 57,306 | 2,377 | 0 | 10 |
+| 47 Great Bear Rainforest South | 131,867 | 695 | 38 | 10 |
+| 48 North Island | 572,113 | 871 | 35 | 10 |
 
-The route bundles total **791,842 segments** (758,427 existing DRA/FTEN and
-33,415 potential), all compiled with the same TSA-boundary pipeline.
-The potential-only fallback remains available for a future TSA with no
-DRA/FTEN road.
+The route bundles total **9,738,517 segments** (9,703,838 existing DRA/FTEN
+and 34,679 potential), all compiled with the same TSA-boundary pipeline and
+normalized inclusion rule.  The potential-only fallback remains available for a
+future TSA with no DRA/FTEN road.
 `scripts/validate_real_road_bundles.py` checks every block linkage against the
 reconstructed road graph: **1,444 of 1,444 blocks** across the 37 bundles reach
 a destination.  Each bundle's `summary.json` records
@@ -165,7 +171,7 @@ facilities.
 
 `scripts/rebuild_real_block_routes.py` replaces the generic `block_routes.csv`
 with shortest paths over the real graphs: **12,341 block-facility pairs**,
-all 12,341 use the real DRA/FTEN graph plus 1,206 documented potential
+all 13,941 use the real DRA/FTEN graph plus 899 documented potential
 connectivity/destination bridges, with **0 Euclidean fallbacks**.  The industrial
 min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
 uses `data/supply_chain/portfolio/tsa_facility_routes.csv`, the 37-TSA-to-mill
@@ -248,10 +254,10 @@ raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
 ```
 
 The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
-at its 0.381 default cost share.  The realized fibre price is a calibrated share
-of WTP: bid share 0.624 and cost share 0.381, with the full-TSA route matrix and
-the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 139.7M CAD net;
-forcing 75% lowers net to -113.6M CAD/yr, a **253.4M CAD/yr** drop.  The full
+at its 0.44 default cost share.  The realized fibre price is a calibrated share
+of WTP: bid share 0.624 and cost share 0.44, with the full-TSA route matrix and
+the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 101.3M CAD net;
+forcing 75% lowers net to -153.3M CAD/yr, a **254.6M CAD/yr** drop.  The full
 method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 
@@ -269,10 +275,10 @@ lattice.
 ```text
 bundles                        35
 min-cost harvest       21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest     14,699,148 m3/yr  (34.4% of portal AAC, independent TSA view)
+max-profit harvest     17,193,070 m3/yr  (40.2% of portal AAC, independent TSA view)
 ```
 
-The per-TSA max-profit case (34.4%) is below the integrated portfolio (43.7%)
+The per-TSA max-profit case (40.2%) is below the integrated portfolio (43.7%)
 because the real-road distances are longer than the generic lattice.  The
 integrated portfolio remains the calibration case.  Details:
 `scenarios/industrial/README.md` and

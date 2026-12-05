@@ -15,8 +15,8 @@
   "calibration": {
     "target_profit_drop_cad": 254884777.6,
     "target_bau_net_cad": 186161930.5,
-    "achieved_profit_drop_cad": 253378942.8,
-    "achieved_bau_net_cad": 139739366.6,
+    "achieved_profit_drop_cad": 254590216.1,
+    "achieved_bau_net_cad": 101250157.4,
     "method": "37 real tranches with bid-adjusted margins and a 50,000 m3/yr accessible cap. The transport layer is the full-TSA TSA-facility route matrix; the 75% profit drop remains within 1% of the published estimate, while the BAU net falls because the real road distances replace the old circuity approximation."
   },
   "caveat": "The volume is a documented partial-TSA/NTHLB proxy, not a spatial operability inventory. Margins are bid-adjusted at the Scenario Lab bid share; the 310,000 m3/yr cap is the economically accessible tranche volume used for ladder parity.",

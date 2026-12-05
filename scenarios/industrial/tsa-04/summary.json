@@ -5,9 +5,9 @@
   "blocks": 40,
   "aac_m3_per_year": 119791.0,
   "mills": 7,
-  "segments": 4692,
-  "existing_segments": 1544,
-  "potential_segments": 3148,
+  "segments": 19257,
+  "existing_segments": 15826,
+  "potential_segments": 3431,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
   "road_destinations": 7,
   "road_source": "real DRA/FTEN graph + potential spurs/lattice",
@@ -30,9 +30,9 @@
     "harvest_pct_aac": 50.0,
     "mills": 1,
     "harvest_cost": 4072894.0,
-    "haul_cost": 3034583.7,
+    "haul_cost": 2904443.9,
     "revenue": 4786862.0,
-    "net": -2320615.7
+    "net": -2190475.9
   },
   "max_profit": {
     "mode": "max_profit",

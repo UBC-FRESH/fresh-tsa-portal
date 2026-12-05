@@ -5,16 +5,16 @@
   "blocks": 40,
   "aac_m3_per_year": 1220808.0,
   "mills": 10,
-  "segments": 108238,
-  "existing_segments": 107592,
-  "potential_segments": 646,
+  "segments": 329857,
+  "existing_segments": 329241,
+  "potential_segments": 616,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
   "road_destinations": 10,
   "road_source": "real DRA/FTEN graph + potential spurs/lattice",
   "road_scope": "TSA boundary",
   "linkage_scope": "40-block demand sample",
   "road_fixture": "/tmp/tsa30_c5/route_fixture",
-  "road_bridge_segments": 40,
+  "road_bridge_segments": 1,
   "block_routes_source": "real DRA/FTEN graph shortest paths",
   "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
   "block_route_scope": "40-block demand sample over the TSA-wide road graph",
@@ -30,19 +30,19 @@
     "harvest_pct_aac": 50.0,
     "mills": 3,
     "harvest_cost": 41507472.0,
-    "haul_cost": 4952253.9,
+    "haul_cost": 4714649.9,
     "revenue": 48641741.2,
-    "net": 2182015.3
+    "net": 2419619.3
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 685243.3,
-    "harvest_pct_aac": 56.13,
+    "harvest_m3": 548192.7,
+    "harvest_pct_aac": 44.9,
     "mills": 3,
-    "harvest_cost": 46596547.3,
-    "haul_cost": 5779531.5,
-    "revenue": 54605522.4,
-    "net": 2229443.7
+    "harvest_cost": 37277105.2,
+    "haul_cost": 3967604.8,
+    "revenue": 43684262.6,
+    "net": 2439552.5
   }
 }

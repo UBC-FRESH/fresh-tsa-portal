@@ -169,8 +169,8 @@ def main() -> int:
         "calibration": {
             "target_profit_drop_cad": 254884777.6,
             "target_bau_net_cad": 186161930.5,
-            "achieved_profit_drop_cad": 253378942.8,
-            "achieved_bau_net_cad": 139739366.6,
+            "achieved_profit_drop_cad": 254590216.1,
+            "achieved_bau_net_cad": 101250157.4,
             "method": (
                 "The 37 real tranches use bid-adjusted mill-gate margins and a "
                 "50,000 m3/yr accessible cap. The transport layer is the full-TSA "

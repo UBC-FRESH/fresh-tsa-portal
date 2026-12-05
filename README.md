@@ -48,7 +48,7 @@ BAU and a user-selected 50–75% mandate under adjustable bid share,
 conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
 are available by TSA, district, region, and province, with save/compare and
 JSON/CSV export. The default run reproduces the recalibrated dashboard:
-22.5M m3/yr BAU, $139.74M net, and -$113.64M at 75% (a $253.38M profit drop,
+22.5M m3/yr BAU, $101.25M net, and -$153.34M at 75% (a $254.59M profit drop,
 within 1% of the published $254.88M estimate). See `docs/SCENARIO_LAB.md`.
 
 ## Real-data hardening
@@ -58,10 +58,12 @@ All 37 route bundles — the 33 generic industrial bundles, TSA 23/27, and TSA
 pipeline rather than dedicated or generic lattices. The 40 blocks
 per bundle are the demand/linkage sample, not the road AOI, and every bundle
 records `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand
-sample"`. The route bundles total 791,842 segments (758,427 existing DRA/FTEN and 33,415
-potential). The industrial min-cost/max-profit LP now uses block-to-mill
-distances rebuilt from those graphs: 12,341 graph routes, 1,165 documented
-potential bridges, and zero block-route fallbacks. The Scenario Lab TSA-mill
+sample"`. The route bundles total 9,738,517 segments (9,703,838 existing DRA/FTEN and
+34,679 potential). The industrial min-cost/max-profit LP now uses block-to-mill
+distances rebuilt from those graphs: 13,941 graph routes, 899 documented
+potential bridges, and zero block-route fallbacks. The normalized road rule includes resource/unclassified DRA roads as well as
+public paved roads and active FTEN roads; the coverage audit is
+`data/supply_chain/portfolio/road_coverage_audit.csv`. The Scenario Lab TSA-mill
 matrix has 5,624 real-graph rows for all 37 TSAs and 0 fallback rows. The Scenario Lab defaults to
 the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³
 weighted net margin) with a 50,000 m³/yr accessible cap and the full-TSA

@@ -74,10 +74,10 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     assert payload["tranche_count"] == 37
     assert payload["tranche_cap_m3"] == 50_000.0
     assert abs(payload["unconstrained_marginal_m3"] - 50_000.0) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 139_739_366.6) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 101_250_157.4) < 1
     assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
     assert payload["calibration"]["bid_share"] == 0.624
-    assert payload["calibration"]["cost_share"] == 0.381
+    assert payload["calibration"]["cost_share"] == 0.44
 
 
 def test_all_generic_bundles_have_real_road_networks():
@@ -139,7 +139,7 @@ def test_wtp_recalibration_accepts_the_published_pair():
     )
     accepted = payload["accepted"]
     assert accepted["bid_share"] == 0.624
-    assert accepted["cost_share"] == 0.381
+    assert accepted["cost_share"] == 0.44
     assert accepted["accepted"] is True
     assert abs(accepted["unconstrained_bau_pct_of_45m"] - 50.0) <= 0.1
     assert abs(payload["deviations_pct"]["profit_drop"]) < 1.0
@@ -160,7 +160,7 @@ def test_real_block_routes_are_used_by_the_industrial_lp():
         payload = json.loads(path.read_text())
         if "block_routes_source" in payload:
             summaries.append(payload)
-    assert len(summaries) == 33
+    assert len(summaries) == 35
     assert all(
         row["block_routes_source"].startswith("real")
         for row in summaries
@@ -198,3 +198,24 @@ def test_former_potential_only_tsas_have_real_roads():
         assert summary["road_scope"] == "TSA boundary"
         assert summary["existing_segments"] > 0
         assert summary["road_source"].startswith("real DRA/FTEN")
+
+
+def test_road_coverage_audit_covers_all_tsas():
+    import pandas as pd
+
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads(
+        (root / "data/supply_chain/portfolio/road_coverage_audit.json").read_text()
+    )
+    assert payload["tsas"] == 37
+    assert payload["total_dra_km"] > 700_000
+    assert payload["included_dra_km"] > 600_000
+    assert payload["bundle_existing_km"] > 900_000
+    assert "resource" in payload["rule"]
+    frame = pd.read_csv(
+        root / "data/supply_chain/portfolio/road_coverage_audit.csv",
+        dtype={"tsa": str},
+    )
+    assert len(frame) == 37
+    assert (frame["retention_pct"] > 90).all()
+    assert (frame["dra_excluded_class_km"] >= 0).all()

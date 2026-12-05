@@ -1,0 +1,10 @@
+{
+  "schema": "fresh.supply_chain.road_coverage_audit.v1",
+  "tsas": 37,
+  "total_dra_km": 754679.6,
+  "included_dra_km": 699885.6,
+  "total_ften_km": 361323.3,
+  "included_ften_km": 265767.4,
+  "bundle_existing_km": 945995.8,
+  "rule": "DRA FEATURE_TYPE=road and ROAD_CLASS in highway/arterial/collector/local/service/yield/resource/unclassified/restricted/recreation, excluding decommissioned/boat surfaces; FTEN LIFE_CYCLE_STATUS_CODE in ACTIVE/PENDING and FILE_TYPE_DESCRIPTION in Forest Service Road/Road Permit."
+}

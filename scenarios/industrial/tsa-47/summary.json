@@ -7,11 +7,19 @@
   "mills": 10,
   "network": "real DRA/FTEN graph + potential spurs/lattice",
   "road_source": "real DRA/FTEN graph + potential spurs/lattice",
-  "segments": 13334,
-  "existing_segments": 12661,
-  "potential_segments": 673,
+  "segments": 132562,
+  "existing_segments": 131867,
+  "potential_segments": 695,
   "road_fixture": "/tmp/tsa47_c5/route_fixture",
   "road_scope": "TSA boundary",
   "linkage_scope": "40-block demand sample",
-  "road_bridge_segments": 40
+  "road_bridge_segments": 38,
+  "block_route_scope": "40-block demand sample over the TSA-wide road graph",
+  "block_routes_source": "real DRA/FTEN graph shortest paths",
+  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_route_pairs": 400,
+  "block_route_graph_pairs": 400,
+  "block_route_real_pairs": 0,
+  "block_route_bridge_pairs": 400,
+  "block_route_fallback_pairs": 0
 }

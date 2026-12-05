@@ -34,11 +34,11 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 The default controls reproduce the current model:
 
 ```text
-BAU harvest        22,498,666 m3/yr
-BAU net            139,739,367 CAD/yr
+BAU harvest        22,497,701 m3/yr
+BAU net            101,250,157 CAD/yr
 75% harvest        33,730,783 m3/yr
-75% net            -113,639,576 CAD/yr
-Profit drop        253,378,943 CAD/yr = 181.3%
+75% net            -153,340,059 CAD/yr
+Profit drop        254,590,216 CAD/yr = 251.4%
 ```
 
 Default solve time is about **3 seconds** for the BAU and scenario QPs. Repeated
@@ -49,7 +49,7 @@ tranches totalling 1.746M m³, built from NTHLB x 5% operable fraction x AAC/THL
 productivity. Each tranche margin is recomputed at the current bid share and the
 accessible volume is capped at 50,000 m³/yr. Transport is the full-TSA
 TSA-facility route matrix (`tsa_facility_routes.csv`), not straight-line
-circuity. The 75% profit drop is within 1% of the published ladder (-0.59%);
+circuity. The 75% profit drop is within 1% of the published ladder (-0.12%);
 BAU net reflects the longer real road distances. The **legacy synthetic
 backstop** remains selectable for comparison.
 
@@ -70,7 +70,7 @@ Example solve payload:
 {
   "harvest_pct": 60,
   "bid_share": 0.624,
-  "cost_share": 0.381,
+  "cost_share": 0.44,
   "capacity_multiplier": 1.0,
   "haul_multiplier": 1.0,
   "road_multiplier": 1.0,

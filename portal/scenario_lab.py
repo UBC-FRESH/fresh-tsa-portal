@@ -53,7 +53,7 @@ DEFAULT_TRANCHE_CAP = 310_000.0
 DEFAULTS = {
     "harvest_pct": 75.0,
     "bid_share": 0.624,
-    "cost_share": 0.381,
+    "cost_share": 0.44,
     "capacity_multiplier": 1.0,
     "haul_multiplier": 1.0,
     "road_multiplier": 1.0,
@@ -84,7 +84,7 @@ class ScenarioParams:
 
     harvest_pct: float = 75.0
     bid_share: float = 0.624
-    cost_share: float = 0.381
+    cost_share: float = 0.44
     capacity_multiplier: float = 1.0
     haul_multiplier: float = 1.0
     road_multiplier: float = 1.0
@@ -149,7 +149,7 @@ def _load_facilities() -> pd.DataFrame:
     return frame
 
 
-def _marginal(source: str = "nthlb", bid_share: float = 0.624, cost_share: float = 0.381) -> dict[str, Any]:
+def _marginal(source: str = "nthlb", bid_share: float = 0.624, cost_share: float = 0.44) -> dict[str, Any]:
     """Load the real NTHLB tranche curve, or the legacy synthetic backstop.
 
     The real layer is the 37-TSA ``real_marginal_supply.csv`` table.  Each
