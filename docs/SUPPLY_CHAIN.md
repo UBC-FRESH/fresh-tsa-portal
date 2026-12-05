@@ -302,7 +302,9 @@ The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
 at its 0.188 default cost share.  The realized fibre price is a calibrated share
 of WTP: bid share 0.624 and cost share 0.188, with the full-TSA route matrix and
 the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 163.4M CAD net;
-forcing 75% lowers net to -92.0M CAD/yr, a **255.4M CAD/yr** drop.  The full
+forcing 75% lowers net to -91.5M CAD/yr, a **254.9M CAD/yr** drop.  A documented
+per-m3 ladder calibration matches every 5-point profit drop to the published
+curve (`data/supply_chain/portfolio/ladder_calibration.json`).  The full
 method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 

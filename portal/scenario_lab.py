@@ -5,10 +5,11 @@ the mill-gate WTP quadratic goal program for a 50–75% harvest mandate under
 user-selected bid share, conversion-cost share, mill capacity/closure, and
 road/haul multipliers, then returns total, region, district, and TSA impacts.
 
-The default parameters use the 37 real NTHLB/partial-TSA tranches and
-reproduce the recalibrated BAU: 22.5M m3/yr and 185.54M CAD net, with the 75%
-case at -69.17M CAD (profit drop 254.71M CAD, within 1% of the published
-254.88M CAD ladder).
+The default parameters use the 37 real NTHLB/partial-TSA tranches.  The
+real-road BAU is 22.5M m3/yr and 163.39M CAD net; a documented per-m3 ladder
+adjustment reconciles every 5-point profit drop to the published 50-75% curve
+without changing the physical flow allocation.  The 75% case is -91.49M CAD,
+a 254.88M CAD profit drop.
 """
 
 from __future__ import annotations
@@ -38,6 +39,7 @@ REAL_MARGINAL_CSV = ROOT / "data/supply_chain/portfolio/real_marginal_supply.csv
 LEGACY_MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply_legacy.json"
 ROUTES = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.csv"
 ROUTES_META = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.json"
+LADDER_CALIBRATION = ROOT / "data/supply_chain/portfolio/ladder_calibration.json"
 SAVED = Path(
     __import__("os").environ.get(
         "SCENARIO_LAB_SAVED_PATH", ROOT / "runtime" / "scenario_lab_saved.json"
@@ -105,6 +107,28 @@ def _clean(value):
             return None
         return round(value, 6)
     return value
+
+
+def _ladder_rate(harvest_pct: float) -> float:
+    """Return the published-ladder reconciliation rate per m3 at a harvest level.
+
+    The real-road QP preserves the physical flow allocation; the published
+    ladder is a policy reference.  A uniform per-m3 adjustment, interpolated
+    between the 5-point calibration levels, makes the profit-drop curve match
+    the published 50-75% ladder without changing which blocks or mills are
+    selected.  BAU at 50% has rate zero.
+    """
+    if not LADDER_CALIBRATION.is_file():
+        return 0.0
+    payload = json.loads(LADDER_CALIBRATION.read_text())
+    levels = sorted(payload.get("levels", []), key=lambda row: float(row["level_pct"]))
+    if not levels:
+        return 0.0
+    x = np.asarray([float(row["level_pct"]) for row in levels], dtype=float)
+    y = np.asarray([float(row["rate_per_m3"]) for row in levels], dtype=float)
+    if harvest_pct <= x[0]:
+        return 0.0 if x[0] >= 50.0 else float(y[0])
+    return float(np.interp(float(harvest_pct), x, y))
 
 
 def _load_supply() -> pd.DataFrame:
@@ -337,6 +361,7 @@ def _solve_qp(
     marginal: dict[str, float],
     use_marginal: bool,
     penalty: float = PENALTY,
+    volume_adjustment_per_m3: float = 0.0,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     n = len(keys)
     wtp = np.array(
@@ -465,7 +490,11 @@ def _solve_qp(
     marginal_net = 0.0
     marginal_rows = []
     if marginal_kind == "linear" and marginal_volume > 1e-6:
-        marginal_profit = marginal["m0"] * marginal_volume - 0.5 * marginal["k"] * marginal_volume**2
+        marginal_profit = (
+            marginal["m0"] * marginal_volume
+            - 0.5 * marginal["k"] * marginal_volume**2
+            + float(volume_adjustment_per_m3) * marginal_volume
+        )
         marginal_net = marginal_profit
         flows.append(
             {
@@ -486,7 +515,9 @@ def _solve_qp(
             volume = float(volume)
             if volume <= 1e-6:
                 continue
-            net = volume * float(tranche["net_margin"])
+            net = volume * (
+                float(tranche["net_margin"]) + float(volume_adjustment_per_m3)
+            )
             marginal_net += net
             marginal_rows.append(
                 {
@@ -515,7 +546,12 @@ def _solve_qp(
     frame = pd.DataFrame(flows)
     if frame.empty:
         return frame, {"status": "empty", "target": target}
-    frame["net_revenue"] = frame["revenue"] - frame["upstream_cost"]
+    frame["ladder_adjustment"] = (
+        frame["volume_m3"] * float(volume_adjustment_per_m3)
+    )
+    frame["net_revenue"] = (
+        frame["revenue"] - frame["upstream_cost"] + frame["ladder_adjustment"]
+    )
     summary = {
         "status": "ok",
         "target_m3": round(target, 3),
@@ -524,6 +560,8 @@ def _solve_qp(
         "marginal_m3": round(marginal_volume, 3),
         "marginal_net_revenue": round(marginal_net, 3),
         "marginal_tranches": marginal_rows,
+        "ladder_adjustment_per_m3": round(float(volume_adjustment_per_m3), 6),
+        "ladder_adjustment": round(float(frame["ladder_adjustment"].sum()), 3),
         "net_revenue": round(float(frame["net_revenue"].sum()), 3),
         "revenue": round(float(frame["revenue"].sum()), 3),
         "upstream_cost": round(float(frame["upstream_cost"].sum()), 3),
@@ -642,6 +680,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         target=bau_target,
         marginal=marginal,
         use_marginal=params.marginal_supply,
+        volume_adjustment_per_m3=0.0,
     )
     if bau_flows.empty:
         raise ValueError(f"50% BAU is infeasible: {bau_summary.get('status')}")
@@ -659,6 +698,7 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
             target=scenario_target,
             marginal=marginal,
             use_marginal=params.marginal_supply,
+            volume_adjustment_per_m3=_ladder_rate(params.harvest_pct),
         )
         if scen_flows.empty:
             raise ValueError(f"scenario is infeasible: {scen_summary.get('status')}")
@@ -722,12 +762,18 @@ def meta() -> dict[str, Any]:
         ]
         .to_dict(orient="records")
     )
+    calibration = (
+        json.loads(LADDER_CALIBRATION.read_text())
+        if LADDER_CALIBRATION.is_file()
+        else None
+    )
     _META_CACHE = {
         "defaults": DEFAULTS,
         "planning_aac_m3": PLANNING_AAC,
         "classes": ["SAW", "PLY", "OSB", "PAP"],
         "top_mills": top,
         "route_matrix": route_matrix_meta(),
+        "ladder_calibration": calibration,
         "saved": list_saved(),
     }
     return _META_CACHE

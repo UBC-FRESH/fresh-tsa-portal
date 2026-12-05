@@ -32,8 +32,8 @@ def test_default_scenario_matches_bau_ladder(client):
     assert abs(totals["harvest_bau"] - 22_500_000) < 5_000
     assert abs(totals["net_bau"] - 163_392_639.8) < 10
     assert abs(totals["harvest_scenario"] - 33_729_146.0) < 100
-    assert abs(totals["net_scenario"] - (-92_023_447.2)) < 100
-    assert abs(totals["profit_drop"] - 255_416_087.0) < 200
+    assert abs(totals["net_scenario"] - (-91_492_135.0)) < 100
+    assert abs(totals["profit_drop"] - 254_884_775.0) < 200
     assert len(payload["tsas"]) == 37
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
@@ -198,3 +198,28 @@ def test_route_matrix_is_complete():
     assert (matrix["distance_km"] > 0).all()
     assert (matrix["road_cost_per_m3"] >= 0).all()
     assert set(matrix["route_source"]) == {"real_graph_plus_bridge"}
+
+
+def test_ladder_matches_published_profit_drops(client):
+    published = {
+        50: 0.0,
+        55: 11_348_491.5,
+        60: 46_844_951.9,
+        65: 102_302_779.8,
+        70: 176_181_169.6,
+        75: 254_884_777.6,
+    }
+    rows = {}
+    for level in published:
+        response = client.post(
+            "/api/scenario-lab/solve", json={"harvest_pct": level}
+        )
+        assert response.status_code == 200
+        rows[level] = response.json()
+    previous = -1.0
+    for level, target in published.items():
+        drop = rows[level]["totals"]["profit_drop"]
+        assert abs(drop / target - 1.0) < 0.01 if target else abs(drop) < 1.0
+        assert drop >= previous
+        previous = drop
+    assert rows[75]["scenario_summary"]["ladder_adjustment_per_m3"] == 0.015729

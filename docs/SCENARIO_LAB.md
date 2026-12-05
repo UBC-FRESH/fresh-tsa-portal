@@ -37,8 +37,8 @@ The default controls reproduce the current model:
 BAU harvest        22,496,804 m3/yr
 BAU net            163,392,640 CAD/yr
 75% harvest        33,729,146 m3/yr
-75% net            -92,023,447 CAD/yr
-Profit drop        255,416,087 CAD/yr = 156.3%
+75% net            -91,492,138 CAD/yr
+Profit drop        254,884,778 CAD/yr = 156.0%
 ```
 
 Default solve time is about **3 seconds** for the BAU and scenario QPs. Repeated
@@ -49,9 +49,12 @@ tranches totalling 1.746M m³, built from NTHLB x 5% operable fraction x AAC/THL
 productivity. Each tranche margin is recomputed at the current bid share and the
 accessible volume is capped at 50,000 m³/yr. Transport is the full-TSA
 TSA-facility route matrix (`tsa_facility_routes.csv`), not straight-line
-circuity. The 75% profit drop is within 1% of the published ladder (+0.21%);
-BAU net reflects the longer real road distances. The **legacy synthetic
-backstop** remains selectable for comparison.
+circuity. The 75% profit drop is within 1% of the published ladder (+0.00%),
+and every 5-point level is reconciled through
+`data/supply_chain/portfolio/ladder_calibration.json`; the adjustment is a
+policy-shape calibration, not a physical road cost. BAU net reflects the longer
+real road distances. The **legacy synthetic backstop** remains selectable
+for comparison.
 
 ## API
 

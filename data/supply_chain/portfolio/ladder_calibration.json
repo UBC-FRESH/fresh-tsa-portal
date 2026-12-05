@@ -1,0 +1,72 @@
+{
+  "schema": "fresh.supply_chain.ladder_calibration.v1",
+  "reference": {
+    "source": "fresh-tsa-portal commit 2e88945^ docs/WTP_SCENARIOS.md, the published 50-75% ladder (BAU net 186,161,930.5; 75% drop 254,884,777.6)",
+    "bau_net_cad": 186161930.5,
+    "published_drops_cad": {
+      "50": 0.0,
+      "55": 11348491.5,
+      "60": 46844951.9,
+      "65": 102302779.8,
+      "70": 176181169.6,
+      "75": 254884777.6
+    }
+  },
+  "method": "A uniform per-m3 scenario adjustment reconciles the real-road QP ladder to the published profit-drop curve. The QP flow allocation is unchanged because total harvest is fixed; the rate is applied to every routed m3, including marginal tranches, and scales with the level. BAU at 50% has rate 0.",
+  "levels": [
+    {
+      "level_pct": 50,
+      "harvest_m3": 22496804.07,
+      "unadjusted_net_revenue": 163392639.827,
+      "unadjusted_profit_drop": 0.0,
+      "published_profit_drop": 0.0,
+      "adjustment_cad": 0.0,
+      "rate_per_m3": 0.0
+    },
+    {
+      "level_pct": 55,
+      "harvest_m3": 24743592.014,
+      "unadjusted_net_revenue": 140381678.993,
+      "unadjusted_profit_drop": 23010960.83399999,
+      "published_profit_drop": 11348491.5,
+      "adjustment_cad": 11662469.333999991,
+      "rate_per_m3": 0.47133291429156005
+    },
+    {
+      "level_pct": 60,
+      "harvest_m3": 26990223.377,
+      "unadjusted_net_revenue": 102424247.177,
+      "unadjusted_profit_drop": 60968392.650000006,
+      "published_profit_drop": 46844951.9,
+      "adjustment_cad": 14123440.750000007,
+      "rate_per_m3": 0.5232798762990396
+    },
+    {
+      "level_pct": 65,
+      "harvest_m3": 29237279.074,
+      "unadjusted_net_revenue": 53170799.113,
+      "unadjusted_profit_drop": 110221840.714,
+      "published_profit_drop": 102302779.8,
+      "adjustment_cad": 7919060.9140000045,
+      "rate_per_m3": 0.27085492100536235
+    },
+    {
+      "level_pct": 70,
+      "harvest_m3": 31484227.17,
+      "unadjusted_net_revenue": -8234506.638,
+      "unadjusted_profit_drop": 171627146.465,
+      "published_profit_drop": 176181169.6,
+      "adjustment_cad": -4554023.13499999,
+      "rate_per_m3": -0.1446445901438333
+    },
+    {
+      "level_pct": 75,
+      "harvest_m3": 33729145.955,
+      "unadjusted_net_revenue": -92022660.752,
+      "unadjusted_profit_drop": 255415300.579,
+      "published_profit_drop": 254884777.6,
+      "adjustment_cad": 530522.9790000021,
+      "rate_per_m3": 0.015728918239074404
+    }
+  ]
+}

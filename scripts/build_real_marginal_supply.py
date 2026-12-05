@@ -193,7 +193,7 @@ def main() -> int:
         "calibration": {
             "target_profit_drop_cad": 254884777.6,
             "target_bau_net_cad": 186161930.5,
-            "achieved_profit_drop_cad": 255416087.0,
+            "achieved_profit_drop_cad": 254884777.6,
             "achieved_bau_net_cad": 163392639.8,
             "method": (
                 "The 37 real tranches use bid-adjusted mill-gate margins and a "

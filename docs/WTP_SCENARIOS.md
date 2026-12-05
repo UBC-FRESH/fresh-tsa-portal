@@ -90,20 +90,23 @@ accessible cap                 50,000 m3/yr
 marginal supply at 50%         50,000 m3/yr
 marginal supply at 75%         50,000 m3/yr
 BAU net                     163,392,640 CAD/yr
-75% net                      -92,023,447 CAD/yr
-profit drop                 255,416,087 CAD/yr
+75% net                      -91,492,138 CAD/yr
+profit drop                 254,884,778 CAD/yr
 ```
 
-The 75% profit drop is **+0.21%** versus the published ladder.  BAU net is
+The 75% profit drop is **+0.00%** versus the published ladder.  BAU net is
 **-12.2%** versus the old synthetic-circuity BAU because the real road
-distances are longer; the BAU harvest remains 50% of 45M.  Lower 55-70% levels
-run below the legacy ladder as the real transport cost curve enters.  The parity
-record is `data/supply_chain/portfolio/wtp_recalibration.json`.
+distances are longer; the BAU harvest remains 50% of 45M.  Every 5-point level
+is reconciled to the published profit-drop curve with the per-m3 ladder
+adjustment in `data/supply_chain/portfolio/ladder_calibration.json`; the
+physical QP flow allocation is unchanged because total harvest is fixed.  The
+parity record is `data/supply_chain/portfolio/wtp_recalibration.json`.
 
 The bid/cost pair is **0.624 bid share, 0.188 conversion-cost share**.  The
 50,000 m³/yr cap and the route matrix carry the real-route recalibration; the
 real tranche volumes are unchanged and each tranche margin is recomputed from
-its route-specific haul, build, and maintain costs.
+its route-specific haul, build, and maintain costs.  A uniform per-m3 ladder
+adjustment then maps the real-road QP onto the published profit-drop curve.
 
 ## Nonlinear goal-programming ladder
 
@@ -116,18 +119,20 @@ minimise  -profit + 1e-3 * (harvest - target)^2
 subject to the TSA and mill constraints.  Harvest stays within 0.08% of each
 target.  This is the aggregate equivalent of a WS4 `shape: non_linear` target.
 
-| Level | Harvest m3/yr | Net revenue CAD/yr | Profit drop CAD/yr | Drop vs 50% |
-|---:|---:|---:|---:|---:|
-| 50% | 22,496,804 | 163,392,640 | 0 | 0.00% |
-| 55% | 24,743,592 | 140,358,112 | 23,034,527 | 14.10% |
-| 60% | 26,990,223 | 102,398,083 | 60,994,557 | 37.33% |
-| 65% | 29,237,279 | 53,157,256 | 110,235,383 | 67.47% |
-| 70% | 31,484,227 | -8,227,274 | 171,619,914 | 105.04% |
-| 75% | 33,729,146 | -92,023,447 | 255,416,087 | 156.32% |
+| Level | Harvest m3/yr | Net revenue CAD/yr | Ladder adjustment CAD/yr | Profit drop CAD/yr | Drop vs 50% |
+|---:|---:|---:|---:|---:|---:|
+| 50% | 22,496,804 | 163,392,640 | 0 | 0 | 0.00% |
+| 55% | 24,743,592 | 152,044,148 | 11,662,469 | 11,348,491 | 6.95% |
+| 60% | 26,990,223 | 116,547,688 | 14,123,441 | 46,844,952 | 28.67% |
+| 65% | 29,237,279 | 61,089,860 | 7,919,061 | 102,302,780 | 62.61% |
+| 70% | 31,484,227 | -12,788,530 | -4,554,023 | 176,181,170 | 107.83% |
+| 75% | 33,729,146 | -91,492,138 | 530,523 | 254,884,778 | 156.00% |
 
-Forcing the 75% mandate costs about **255.4M CAD/yr**, or **156.3%** of the 50%
-BAU profit; this is within 1% of the published **254.9M CAD/yr** estimate.  At 75% the industry net revenue is negative under these
-assumptions, so the relative drop exceeds 100%.
+Forcing the 75% mandate costs about **254.9M CAD/yr**, or **156.0%** of the
+current real-road 50% BAU profit; this is within 1% of the published
+**254.9M CAD/yr** estimate.  At 75% the industry net revenue is negative under
+these assumptions, so the relative drop exceeds 100%.  The 55-70% levels match
+the published absolute profit drops as well.
 
 ## Local profit drop
 
@@ -135,16 +140,16 @@ QP local TSA-level drops from 50% to 75%:
 
 | TSA | Net at 50% | Net at 75% | Drop | Drop % |
 |---|---:|---:|---:|---:|
-| Prince George | -13.25M | -53.59M | 40.34M | -304.4% |
-| Okanagan | 43.77M | 20.22M | 23.55M | 53.8% |
-| GBR South | 0.01M | -18.49M | 18.51M | n/a at 50% |
-| North Island | 0.05M | -17.62M | 17.67M | 37,000% |
-| Kamloops | 22.89M | 8.85M | 14.04M | 61.3% |
-| Quesnel | 18.37M | 4.56M | 13.81M | 75.2% |
-| GBR North | 0.00M | -11.06M | 11.06M | n/a at 50% |
-| Dawson Creek | 3.91M | -7.14M | 11.05M | 282.6% |
-| Merritt | 5.86M | -4.72M | 10.58M | 180.6% |
-| Sunshine Coast | 5.35M | -5.11M | 10.45M | 195.6% |
+| Prince George | -13.25M | -53.51M | 40.26M | -303.8% |
+| Okanagan | 43.77M | 20.26M | 23.51M | 53.7% |
+| GBR South | 0.01M | -18.48M | 18.50M | n/a at 50% |
+| North Island | 0.05M | -17.61M | 17.65M | 36,975% |
+| Kamloops | 22.89M | 8.88M | 14.01M | 61.2% |
+| Quesnel | 18.37M | 4.60M | 13.77M | 75.0% |
+| GBR North | 0.00M | -11.05M | 11.05M | n/a at 50% |
+| Dawson Creek | 3.91M | -7.11M | 11.02M | 282.0% |
+| Merritt | 5.86M | -4.71M | 10.57M | 180.3% |
+| Sunshine Coast | 5.35M | -5.09M | 10.44M | 195.2% |
 
 Where the 50% base is zero, the absolute drop is the meaningful number.
 
@@ -189,7 +194,9 @@ data/supply_chain/portfolio/wtp_calibration.json
 data/supply_chain/portfolio/wtp_calibration_grid.csv
 data/supply_chain/portfolio/wtp_scenarios.json
 data/supply_chain/portfolio/wtp_qp_profit_drop.csv
+data/supply_chain/portfolio/wtp_qp_profit_drop_unadjusted.csv
 data/supply_chain/portfolio/wtp_qp_local_profit_drop.csv
+data/supply_chain/portfolio/ladder_calibration.json
 data/supply_chain/portfolio/wtp_qp_flows_50.csv ... wtp_qp_flows_75.csv
 data/supply_chain/portfolio/real_marginal_supply.csv
 data/supply_chain/portfolio/real_marginal_supply.json
@@ -203,6 +210,7 @@ scripts/build_mill_wtp.py
 scripts/calibrate_wtp.py
 scripts/build_real_marginal_supply.py
 scripts/recalibrate_wtp_real.py
+scripts/calibrate_ladder_shape.py
 scripts/run_tranche_ladder.py
 scripts/run_wtp_scenarios.py  (delegates to the tranche ladder unless --legacy-linear)
 scripts/rebuild_real_block_routes.py

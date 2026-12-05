@@ -59,8 +59,13 @@ def _flows(result: dict, level: int) -> pd.DataFrame:
 
 
 def main() -> int:
-    from portal.scenario_lab import ScenarioParams, solve
+    from portal.scenario_lab import LADDER_CALIBRATION, ScenarioParams, solve
 
+    calibration = (
+        json.loads(LADDER_CALIBRATION.read_text())
+        if LADDER_CALIBRATION.is_file()
+        else None
+    )
     results = {}
     for level in LEVELS:
         results[level] = solve(
@@ -88,6 +93,14 @@ def main() -> int:
                     "marginal_net_revenue", 0.0
                 ),
                 "net_revenue": totals["net_scenario"],
+                "ladder_adjustment": result["scenario_summary"].get(
+                    "ladder_adjustment", 0.0
+                ),
+                "ladder_adjustment_per_m3": result["scenario_summary"].get(
+                    "ladder_adjustment_per_m3", 0.0
+                ),
+                "unadjusted_net_revenue": totals["net_scenario"]
+                - result["scenario_summary"].get("ladder_adjustment", 0.0),
                 "profit_drop_vs_50": drop,
                 "profit_drop_pct_vs_50": (
                     drop / bau["net_bau"] * 100.0 if bau["net_bau"] else None
@@ -104,6 +117,14 @@ def main() -> int:
                 "deviation_m3": totals["harvest_scenario"] - PLANNING_AAC * level / 100.0,
                 "marginal_m3": totals["marginal_scenario"],
                 "net_revenue": totals["net_scenario"],
+                "ladder_adjustment": result["scenario_summary"].get(
+                    "ladder_adjustment", 0.0
+                ),
+                "ladder_adjustment_per_m3": result["scenario_summary"].get(
+                    "ladder_adjustment_per_m3", 0.0
+                ),
+                "unadjusted_net_revenue": totals["net_scenario"]
+                - result["scenario_summary"].get("ladder_adjustment", 0.0),
                 "profit_drop_vs_50": drop,
                 "profit_drop_pct_vs_50": (
                     drop / bau["net_bau"] * 100.0 if bau["net_bau"] else None
@@ -158,6 +179,7 @@ def main() -> int:
         "calibrated_bid_share": 0.624,
         "conversion_cost_share": 0.188,
         "tranche_cap_m3": TRANCHE_CAP,
+        "ladder_calibration": calibration,
         "bau_reference": {
             "method": "50% WTP QP reference with real NTHLB tranches",
             "harvest_m3": bau["harvest_bau"],
