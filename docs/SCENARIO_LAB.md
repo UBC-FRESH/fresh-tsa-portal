@@ -10,7 +10,9 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 - Conversion-cost share
 - Mill capacity multiplier
 - Haul-cost multiplier
-- Road-cost multiplier
+- Road build-cost multiplier
+- Road maintain-cost multiplier
+- Legacy road-cost multiplier (sets both build and maintain for older payloads)
 - Real NTHLB tranche supply on/off
 - Marginal-supply source: real NTHLB/partial-TSA curve (default) or the legacy synthetic backstop
 - Mill-class closures (SAW, PLY, OSB, PAP)
@@ -25,6 +27,8 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 - Scenario harvest and marginal supply volume
 - Active TSA and mill counts
 - TSA, region, and district tables
+- Applied build, maintain, and haul cost per m³ by TSA
+- Published-ladder reconciliation (unadjusted net, adjustment, calibrated net, published drop)
 - Top-10 TSA losers chart
 - Saved-scenario comparison (up to three)
 - JSON and CSV export
@@ -76,6 +80,8 @@ Example solve payload:
   "cost_share": 0.188,
   "capacity_multiplier": 1.0,
   "haul_multiplier": 1.0,
+  "build_multiplier": 1.0,
+  "maintain_multiplier": 1.0,
   "road_multiplier": 1.0,
   "marginal_supply": true,
   "closed_mills": [],
@@ -100,6 +106,8 @@ solver limit.
 - the real tranche supply and 50,000 m3/yr cap
 - the full-TSA route matrix covering all 37 x 152 TSA-facility pairs
 - no straight-line circuity left in the Scenario Lab transport block
+- separate build and maintain multipliers, with the legacy road multiplier
+- the route-cost breakdown and published-ladder reconciliation payload
 - the legacy marginal source changing the result
 - infeasible capacity returning 400
 

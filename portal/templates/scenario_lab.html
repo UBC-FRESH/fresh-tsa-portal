@@ -44,8 +44,17 @@
       <input id="haul_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
     </label>
     <label class="control">
-      <span>Road cost multiplier <strong id="road-value">1.00×</strong></span>
+      <span>Road build multiplier <strong id="build-value">1.00×</strong></span>
+      <input id="build_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
+    </label>
+    <label class="control">
+      <span>Road maintain multiplier <strong id="maintain-value">1.00×</strong></span>
+      <input id="maintain_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
+    </label>
+    <label class="control">
+      <span>Road cost multiplier (legacy: sets both) <strong id="road-value">1.00×</strong></span>
       <input id="road_multiplier" type="range" min="0.50" max="2.00" step="0.05" value="1.00">
+      <small>Kept for older API payloads; the separate build and maintain controls take precedence.</small>
     </label>
 
     <label class="control compact-control">
@@ -100,10 +109,19 @@
         <span class="scope-note" id="scenario-runtime">—</span>
       </div>
       <div class="dash-kpis" id="scenario-kpis"></div>
+      <div class="panel" id="ladder-panel" style="margin-top:1rem;box-shadow:none;border:1px solid rgba(0,0,0,.08)">
+        <div class="panel-head"><div><p class="eyebrow">Ladder reconciliation</p><h2>Published profit-drop parity</h2></div></div>
+        <div class="dash-kpis" id="ladder-kpis"></div>
+      </div>
       <div class="dash-two">
         <div class="chart-card"><div class="chart-wrap"><canvas id="scenario-summary-chart"></canvas></div></div>
         <div class="chart-card"><div class="chart-wrap"><canvas id="scenario-tsa-chart"></canvas></div></div>
       </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><p class="eyebrow">Route economics</p><h2>Applied road cost by TSA</h2></div></div>
+      <div class="table-wrap"><table id="route-cost-table"><thead><tr><th>TSA</th><th class="num">Volume m³</th><th class="num">Build $/m³</th><th class="num">Maintain $/m³</th><th class="num">Haul $/m³</th><th class="num">Total $/m³</th></tr></thead><tbody></tbody></table></div>
     </div>
 
     <div class="panel">
@@ -152,6 +170,8 @@ function syncLabels() {
   $("cost-value").textContent = Number($("cost_share").value).toFixed(3);
   $("cap-value").textContent = Number($("capacity_multiplier").value).toFixed(2) + "×";
   $("haul-value").textContent = Number($("haul_multiplier").value).toFixed(2) + "×";
+  $("build-value").textContent = Number($("build_multiplier").value).toFixed(2) + "×";
+  $("maintain-value").textContent = Number($("maintain_multiplier").value).toFixed(2) + "×";
   $("road-value").textContent = Number($("road_multiplier").value).toFixed(2) + "×";
 }
 
@@ -162,6 +182,8 @@ function readParams() {
     cost_share: Number($("cost_share").value),
     capacity_multiplier: Number($("capacity_multiplier").value),
     haul_multiplier: Number($("haul_multiplier").value),
+    build_multiplier: Number($("build_multiplier").value),
+    maintain_multiplier: Number($("maintain_multiplier").value),
     road_multiplier: Number($("road_multiplier").value),
     marginal_supply: $("marginal_supply").checked,
     marginal_source: $("marginal_source").value,
@@ -208,6 +230,14 @@ function render(result) {
     ["Active mills", fmt0(t.active_mills_scenario), "after closures/capacity"],
   ];
   $("scenario-kpis").innerHTML = kpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");
+  const ladder = result.ladder || {};
+  const ladderKpis = [
+    ["Unadjusted net", fmtM(ladder.unadjusted_net_revenue), "before ladder calibration"],
+    ["Ladder adjustment", fmtM(ladder.adjustment_cad), `${Number(ladder.adjustment_per_m3 || 0).toFixed(4)} $/m³`],
+    ["Calibrated net", fmtM(ladder.calibrated_net_revenue), "current scenario"],
+    ["Published drop", fmtM(ladder.published_profit_drop), fmtPct(ladder.deviation_pct) + " deviation"],
+  ];
+  $("ladder-kpis").innerHTML = ladderKpis.map(([label, value, sub]) => `<div class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`).join("");
   renderTables(result);
   renderCharts(result);
 }
@@ -217,6 +247,8 @@ function renderTables(result) {
   tsaBody.innerHTML = result.tsas.map(row => `<tr><td><strong>${row.tsa}</strong> · ${row.tsa_name}</td><td>${row.region || "—"}</td><td>${row.district || "—"}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td><td class="num">${fmt0(row.volume_scenario - row.volume_bau)}</td></tr>`).join("");
   document.querySelector("#result-region-table tbody").innerHTML = result.regions.map(row => `<tr><td>${row.region || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
   document.querySelector("#result-district-table tbody").innerHTML = result.districts.map(row => `<tr><td>${row.district || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
+  const routeBody = document.querySelector("#route-cost-table tbody");
+  routeBody.innerHTML = (result.route_costs || []).map(row => `<tr><td><strong>${row.tsa}</strong> · ${row.tsa_name}</td><td class="num">${fmt0(row.volume_m3)}</td><td class="num">${fmt1(row.build_cost_per_m3)}</td><td class="num">${fmt1(row.maintain_cost_per_m3)}</td><td class="num">${fmt1(row.haul_cost_per_m3)}</td><td class="num">${fmt1(row.route_cost_per_m3)}</td></tr>`).join("");
 }
 
 function renderCharts(result) {
@@ -298,7 +330,7 @@ function exportJSON() {
 
 function exportCSV() {
   if (!current) return;
-  const headers = ["tsa","tsa_name","region","district","volume_bau","volume_scenario","net_bau","net_scenario","profit_drop","profit_drop_pct"];
+  const headers = ["tsa","tsa_name","region","district","volume_bau","volume_scenario","net_bau","net_scenario","profit_drop","profit_drop_pct","build_cost_per_m3","maintain_cost_per_m3","haul_cost_per_m3","route_cost_per_m3"];
   const rows = [headers.join(","), ...current.tsas.map(row => headers.map(h => `"${String(row[h] ?? "").replaceAll('"','""')}"`).join(","))];
   const blob = new Blob([rows.join("\n")], {type: "text/csv"});
   const a = document.createElement("a");
@@ -309,13 +341,19 @@ function exportCSV() {
 }
 
 document.querySelectorAll(".scenario-controls input[type=range]").forEach(input => input.addEventListener("input", syncLabels));
+$("road_multiplier").addEventListener("input", () => {
+  $("build_multiplier").value = $("road_multiplier").value;
+  $("maintain_multiplier").value = $("road_multiplier").value;
+  syncLabels();
+});
 $("run-btn").addEventListener("click", runScenario);
 $("save-btn").addEventListener("click", saveScenario);
 $("export-json").addEventListener("click", exportJSON);
 $("export-csv").addEventListener("click", exportCSV);
 $("reset-btn").addEventListener("click", () => {
   $("harvest_pct").value = 75; $("bid_share").value = 0.624; $("cost_share").value = 0.188;
-  $("capacity_multiplier").value = 1; $("haul_multiplier").value = 1; $("road_multiplier").value = 1;
+  $("capacity_multiplier").value = 1; $("haul_multiplier").value = 1;
+  $("build_multiplier").value = 1; $("maintain_multiplier").value = 1; $("road_multiplier").value = 1;
   $("marginal_supply").checked = true;
   $("marginal_source").value = "nthlb";
   document.querySelectorAll(".closed-mill,.closed-class").forEach(x => x.checked = false);

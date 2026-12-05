@@ -47,7 +47,9 @@ district contacts page. See `docs/DASHBOARD.md`.
 BAU and a user-selected 50–75% mandate under adjustable bid share,
 conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
 are available by TSA, district, region, and province, with save/compare and
-JSON/CSV export. The default run reproduces the recalibrated dashboard:
+JSON/CSV export.  Separate build and maintain road multipliers show the applied
+route-cost composition, and a published-ladder panel shows the unadjusted net,
+per-m3 calibration, calibrated net, and reference profit drop. The default run reproduces the recalibrated dashboard:
 22.5M m3/yr BAU, $163.39M net, and -$91.49M at 75% (a $254.88M profit drop,
 within 1% of the published $254.88M estimate, with every 5-point level calibrated to the published drop curve). See `docs/SCENARIO_LAB.md`.
 

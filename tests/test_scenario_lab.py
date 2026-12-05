@@ -223,3 +223,69 @@ def test_ladder_matches_published_profit_drops(client):
         assert drop >= previous
         previous = drop
     assert rows[75]["scenario_summary"]["ladder_adjustment_per_m3"] == 0.015729
+
+
+def test_route_cost_breakdown_is_exposed(client):
+    payload = client.post("/api/scenario-lab/solve", json={}).json()
+    routes = payload["route_costs"]
+    assert len(routes) >= 30
+    assert {
+        "tsa",
+        "tsa_name",
+        "volume_m3",
+        "build_cost_per_m3",
+        "maintain_cost_per_m3",
+        "haul_cost_per_m3",
+        "route_cost_per_m3",
+    } <= set(routes[0])
+    for row in routes:
+        assert (
+            abs(
+                row["route_cost_per_m3"]
+                - row["build_cost_per_m3"]
+                - row["maintain_cost_per_m3"]
+                - row["haul_cost_per_m3"]
+            )
+            < 1e-9
+        )
+        assert row["volume_m3"] > 0
+    assert any(
+        abs(row["route_cost_per_m3"] - row["haul_cost_per_m3"]) > 1e-6
+        for row in routes
+    )
+
+
+def test_build_and_maintain_multipliers_are_separate(client):
+    baseline = client.post("/api/scenario-lab/solve", json={}).json()["totals"]
+    build = client.post(
+        "/api/scenario-lab/solve", json={"build_multiplier": 1.5}
+    ).json()["totals"]
+    maintain = client.post(
+        "/api/scenario-lab/solve", json={"maintain_multiplier": 1.5}
+    ).json()["totals"]
+    both = client.post(
+        "/api/scenario-lab/solve",
+        json={"build_multiplier": 1.5, "maintain_multiplier": 1.5},
+    ).json()["totals"]
+    legacy = client.post(
+        "/api/scenario-lab/solve", json={"road_multiplier": 1.5}
+    ).json()["totals"]
+    assert build["net_scenario"] < baseline["net_scenario"]
+    assert maintain["net_scenario"] < baseline["net_scenario"]
+    assert abs(build["net_scenario"] - maintain["net_scenario"]) > 1_000
+    assert abs(both["net_scenario"] - legacy["net_scenario"]) < 1e-6
+    assert abs(both["profit_drop"] - build["profit_drop"]) > 1_000
+
+
+def test_ladder_reconciliation_is_exposed(client):
+    payload = client.post("/api/scenario-lab/solve", json={}).json()
+    ladder = payload["ladder"]
+    assert abs(ladder["published_profit_drop"] - 254_884_777.6) < 1
+    assert abs(ladder["calibrated_profit_drop"] - 254_884_777.6) < 1
+    assert abs(ladder["adjustment_per_m3"] - 0.015729) < 1e-6
+    assert abs(ladder["deviation_pct"]) < 0.01
+    assert abs(
+        ladder["calibrated_net_revenue"]
+        - ladder["unadjusted_net_revenue"]
+        - ladder["adjustment_cad"]
+    ) < 1e-6

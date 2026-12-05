@@ -58,6 +58,8 @@ DEFAULTS = {
     "cost_share": 0.188,
     "capacity_multiplier": 1.0,
     "haul_multiplier": 1.0,
+    "build_multiplier": 1.0,
+    "maintain_multiplier": 1.0,
     "road_multiplier": 1.0,
     "marginal_supply": True,
     "marginal_source": "nthlb",
@@ -89,6 +91,8 @@ class ScenarioParams:
     cost_share: float = 0.188
     capacity_multiplier: float = 1.0
     haul_multiplier: float = 1.0
+    build_multiplier: float = 1.0
+    maintain_multiplier: float = 1.0
     road_multiplier: float = 1.0
     marginal_supply: bool = True
     marginal_source: str = "nthlb"
@@ -129,6 +133,71 @@ def _ladder_rate(harvest_pct: float) -> float:
     if harvest_pct <= x[0]:
         return 0.0 if x[0] >= 50.0 else float(y[0])
     return float(np.interp(float(harvest_pct), x, y))
+
+
+def _ladder_published_drop(harvest_pct: float) -> float:
+    """Return the published profit drop interpolated at a harvest level."""
+    if not LADDER_CALIBRATION.is_file():
+        return 0.0
+    payload = json.loads(LADDER_CALIBRATION.read_text())
+    levels = sorted(payload.get("levels", []), key=lambda row: float(row["level_pct"]))
+    if not levels:
+        return 0.0
+    x = np.asarray([float(row["level_pct"]) for row in levels], dtype=float)
+    y = np.asarray([float(row["published_profit_drop"]) for row in levels], dtype=float)
+    return float(np.interp(float(harvest_pct), x, y))
+
+
+def _route_cost_rows(
+    flows: pd.DataFrame,
+    build_multiplier: float,
+    maintain_multiplier: float,
+    haul_multiplier: float,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, float]]]:
+    """Return volume-weighted applied route costs by TSA and a lookup."""
+    if flows.empty:
+        return [], {}
+    frame = flows[flows["tsa"] != "MARGINAL"].copy()
+    if frame.empty:
+        return [], {}
+    frame["build_cost"] = (
+        frame["volume_m3"] * frame["build_cost_per_m3"] * build_multiplier
+    )
+    frame["maintain_cost"] = (
+        frame["volume_m3"] * frame["maintain_cost_per_m3"] * maintain_multiplier
+    )
+    frame["haul_cost"] = (
+        frame["volume_m3"] * frame["haul_cost_per_m3"] * haul_multiplier
+    )
+    grouped = (
+        frame.groupby(["tsa", "tsa_name"], as_index=False)[
+            ["volume_m3", "build_cost", "maintain_cost", "haul_cost"]
+        ]
+        .sum()
+        .sort_values("tsa")
+    )
+    rows = []
+    lookup: dict[str, dict[str, float]] = {}
+    for row in grouped.itertuples(index=False):
+        volume = float(row.volume_m3)
+        build = float(row.build_cost) / volume if volume else 0.0
+        maintain = float(row.maintain_cost) / volume if volume else 0.0
+        haul = float(row.haul_cost) / volume if volume else 0.0
+        record = {
+            "tsa": str(row.tsa).zfill(2),
+            "tsa_name": row.tsa_name,
+            "volume_m3": volume,
+            "build_cost_per_m3": build,
+            "maintain_cost_per_m3": maintain,
+            "haul_cost_per_m3": haul,
+            "route_cost_per_m3": build + maintain + haul,
+            "build_cost": float(row.build_cost),
+            "maintain_cost": float(row.maintain_cost),
+            "haul_cost": float(row.haul_cost),
+        }
+        rows.append(record)
+        lookup[record["tsa"]] = record
+    return rows, lookup
 
 
 def _load_supply() -> pd.DataFrame:
@@ -287,6 +356,8 @@ def _route_matrix() -> dict[tuple[str, str], dict[str, float | str]]:
         (str(row.tsa), str(row.facility)): {
             "distance_km": float(row.distance_km),
             "haul_cost_per_m3": float(row.haul_cost_per_m3),
+            "build_cost_per_m3": float(row.build_cost_per_m3),
+            "maintain_cost_per_m3": float(row.maintain_cost_per_m3),
             "road_cost_per_m3": float(row.road_cost_per_m3),
             "route_source": str(row.route_source),
         }
@@ -296,15 +367,15 @@ def _route_matrix() -> dict[tuple[str, str], dict[str, float | str]]:
 
 def _variables(
     supply: pd.DataFrame, facilities: pd.DataFrame
-) -> tuple[list, np.ndarray, np.ndarray]:
+) -> tuple[list, np.ndarray, np.ndarray, np.ndarray]:
     """Build product-specific TSA-facility variables and real-road costs.
 
-    The distance and road cost come from ``tsa_facility_routes.csv``, which is
-    built by Dijkstra over each full-TSA road graph.  No straight-line
-    circuity term is used here.
+    Distance, build, maintain, and haul costs come from
+    ``tsa_facility_routes.csv``, which is built by Dijkstra over each full-TSA
+    road graph.  No straight-line circuity term is used here.
     """
     routes = _route_matrix()
-    keys, road_component, haul_component = [], [], []
+    keys, build_component, maintain_component, haul_component = [], [], [], []
     missing: list[tuple[str, str]] = []
     for t in range(len(supply)):
         tsa = str(supply.iloc[t]["tsa"]).zfill(2)
@@ -315,16 +386,23 @@ def _variables(
                 continue
             if facility["facility_class"] in {"SAW", "PLY", "OSB"}:
                 keys.append((t, f, "sawlog"))
-                road_component.append(float(route["road_cost_per_m3"]))
+                build_component.append(float(route["build_cost_per_m3"]))
+                maintain_component.append(float(route["maintain_cost_per_m3"]))
                 haul_component.append(float(route["haul_cost_per_m3"]))
             if facility["facility_class"] in {"SAW", "PAP"}:
                 keys.append((t, f, "pulp"))
-                road_component.append(float(route["road_cost_per_m3"]))
+                build_component.append(float(route["build_cost_per_m3"]))
+                maintain_component.append(float(route["maintain_cost_per_m3"]))
                 haul_component.append(float(route["haul_cost_per_m3"]))
     if missing:
         sample = ", ".join(f"{tsa}/{facility}" for tsa, facility in missing[:5])
         raise ValueError(f"missing TSA-facility route rows: {sample}")
-    return keys, np.asarray(road_component), np.asarray(haul_component)
+    return (
+        keys,
+        np.asarray(build_component),
+        np.asarray(maintain_component),
+        np.asarray(haul_component),
+    )
 
 
 def _constraints(supply: pd.DataFrame, facilities: pd.DataFrame, keys: list) -> tuple[np.ndarray, np.ndarray]:
@@ -362,6 +440,9 @@ def _solve_qp(
     use_marginal: bool,
     penalty: float = PENALTY,
     volume_adjustment_per_m3: float = 0.0,
+    route_build_cost: np.ndarray | None = None,
+    route_maintain_cost: np.ndarray | None = None,
+    route_haul_cost: np.ndarray | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     n = len(keys)
     wtp = np.array(
@@ -485,6 +566,17 @@ def _solve_qp(
                 "upstream_cost_per_m3": float(costs[i]),
                 "revenue": volume * payment,
                 "upstream_cost": volume * float(costs[i]),
+                "build_cost_per_m3": (
+                    float(route_build_cost[i]) if route_build_cost is not None else 0.0
+                ),
+                "maintain_cost_per_m3": (
+                    float(route_maintain_cost[i])
+                    if route_maintain_cost is not None
+                    else 0.0
+                ),
+                "haul_cost_per_m3": (
+                    float(route_haul_cost[i]) if route_haul_cost is not None else 0.0
+                ),
             }
         )
     marginal_net = 0.0
@@ -508,6 +600,9 @@ def _solve_qp(
                 "upstream_cost_per_m3": 0.0,
                 "revenue": marginal_profit,
                 "upstream_cost": 0.0,
+                "build_cost_per_m3": 0.0,
+                "maintain_cost_per_m3": 0.0,
+                "haul_cost_per_m3": 0.0,
             }
         )
     elif marginal_kind == "tranches":
@@ -541,6 +636,9 @@ def _solve_qp(
                     "upstream_cost_per_m3": 0.0,
                     "revenue": net,
                     "upstream_cost": 0.0,
+                    "build_cost_per_m3": 0.0,
+                    "maintain_cost_per_m3": 0.0,
+                    "haul_cost_per_m3": 0.0,
                 }
             )
     frame = pd.DataFrame(flows)
@@ -632,6 +730,8 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         round(params.cost_share, 6),
         round(params.capacity_multiplier, 4),
         round(params.haul_multiplier, 4),
+        round(params.build_multiplier, 4),
+        round(params.maintain_multiplier, 4),
         round(params.road_multiplier, 4),
         bool(params.marginal_supply),
         params.marginal_source,
@@ -651,6 +751,13 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         raise ValueError("cost_share must be between 0 and 1.5")
     if not 0.2 <= params.capacity_multiplier <= 2.0:
         raise ValueError("capacity_multiplier must be between 0.2 and 2.0")
+    for name, value in (
+        ("build_multiplier", params.build_multiplier),
+        ("maintain_multiplier", params.maintain_multiplier),
+        ("road_multiplier", params.road_multiplier),
+    ):
+        if not 0.2 <= float(value) <= 2.0:
+            raise ValueError(f"{name} must be between 0.2 and 2.0")
 
     supply = _load_supply()
     admin = _load_admin()
@@ -658,10 +765,23 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
     facilities = _active_facilities(params)
     if facilities.empty:
         raise ValueError("no mills remain after the closure/capacity filters")
-    keys, road_component, haul_component = _variables(supply, facilities)
+    keys, build_component, maintain_component, haul_component = _variables(
+        supply, facilities
+    )
+    # ``road_multiplier`` is the legacy combined control.  The separate
+    # build/maintain multipliers take precedence when they are set.
+    build_multiplier = float(params.build_multiplier)
+    maintain_multiplier = float(params.maintain_multiplier)
+    if (
+        build_multiplier == 1.0
+        and maintain_multiplier == 1.0
+        and float(params.road_multiplier) != 1.0
+    ):
+        build_multiplier = maintain_multiplier = float(params.road_multiplier)
     costs = (
         HARVEST_COST
-        + road_component * float(params.road_multiplier)
+        + build_component * build_multiplier
+        + maintain_component * maintain_multiplier
         + haul_component * float(params.haul_multiplier)
     )
     a_ub, b_ub = _constraints(supply, facilities, keys)
@@ -681,6 +801,9 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         marginal=marginal,
         use_marginal=params.marginal_supply,
         volume_adjustment_per_m3=0.0,
+        route_build_cost=build_component,
+        route_maintain_cost=maintain_component,
+        route_haul_cost=haul_component,
     )
     if bau_flows.empty:
         raise ValueError(f"50% BAU is infeasible: {bau_summary.get('status')}")
@@ -699,10 +822,25 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
             marginal=marginal,
             use_marginal=params.marginal_supply,
             volume_adjustment_per_m3=_ladder_rate(params.harvest_pct),
+            route_build_cost=build_component,
+            route_maintain_cost=maintain_component,
+            route_haul_cost=haul_component,
         )
         if scen_flows.empty:
             raise ValueError(f"scenario is infeasible: {scen_summary.get('status')}")
     tsa_rows, regions, districts = _aggregate(bau_flows, scen_flows, admin)
+    route_costs, route_lookup = _route_cost_rows(
+        scen_flows,
+        build_multiplier,
+        maintain_multiplier,
+        float(params.haul_multiplier),
+    )
+    for row in tsa_rows:
+        route = route_lookup.get(row["tsa"], {})
+        row["build_cost_per_m3"] = route.get("build_cost_per_m3", 0.0)
+        row["maintain_cost_per_m3"] = route.get("maintain_cost_per_m3", 0.0)
+        row["haul_cost_per_m3"] = route.get("haul_cost_per_m3", 0.0)
+        row["route_cost_per_m3"] = route.get("route_cost_per_m3", 0.0)
 
     total = {
         "harvest_bau": bau_summary["harvest_m3"],
@@ -724,12 +862,31 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         "active_mills_bau": bau_summary["active_mills"],
         "active_mills_scenario": scen_summary["active_mills"],
     }
+    adjustment = float(scen_summary.get("ladder_adjustment", 0.0))
+    published_drop = _ladder_published_drop(params.harvest_pct)
+    ladder = {
+        "adjustment_cad": adjustment,
+        "adjustment_per_m3": float(
+            scen_summary.get("ladder_adjustment_per_m3", 0.0)
+        ),
+        "unadjusted_net_revenue": float(total["net_scenario"]) - adjustment,
+        "calibrated_net_revenue": float(total["net_scenario"]),
+        "calibrated_profit_drop": float(total["profit_drop"]),
+        "published_profit_drop": published_drop,
+        "deviation_pct": (
+            (float(total["profit_drop"]) / published_drop - 1.0) * 100.0
+            if published_drop
+            else 0.0
+        ),
+    }
     result = {
         "params": asdict(params),
         "totals": total,
         "tsas": sorted(tsa_rows, key=lambda item: item["profit_drop"], reverse=True),
         "regions": regions,
         "districts": districts,
+        "route_costs": route_costs,
+        "ladder": ladder,
         "bau_summary": bau_summary,
         "scenario_summary": scen_summary,
         "runtime_ms": round((time.perf_counter() - start) * 1000.0, 1),
@@ -826,7 +983,13 @@ def delete_saved(scenario_id: str) -> bool:
 
 
 def format_params(payload: dict[str, Any]) -> ScenarioParams:
-    """Build a typed parameter object from an API payload."""
+    """Build a typed parameter object from an API payload.
+
+    ``road_multiplier`` is the legacy combined road control.  When the new
+    build/maintain controls are absent it sets both, so older payloads keep
+    their behaviour.
+    """
+    road = float(payload.get("road_multiplier", DEFAULTS["road_multiplier"]))
     return ScenarioParams(
         harvest_pct=float(payload.get("harvest_pct", DEFAULTS["harvest_pct"])),
         bid_share=float(payload.get("bid_share", DEFAULTS["bid_share"])),
@@ -835,7 +998,9 @@ def format_params(payload: dict[str, Any]) -> ScenarioParams:
             payload.get("capacity_multiplier", DEFAULTS["capacity_multiplier"])
         ),
         haul_multiplier=float(payload.get("haul_multiplier", DEFAULTS["haul_multiplier"])),
-        road_multiplier=float(payload.get("road_multiplier", DEFAULTS["road_multiplier"])),
+        build_multiplier=float(payload.get("build_multiplier", road)),
+        maintain_multiplier=float(payload.get("maintain_multiplier", road)),
+        road_multiplier=road,
         marginal_supply=bool(payload.get("marginal_supply", DEFAULTS["marginal_supply"])),
         marginal_source=str(payload.get("marginal_source", DEFAULTS["marginal_source"])),
         closed_mills=tuple(payload.get("closed_mills") or ()),
