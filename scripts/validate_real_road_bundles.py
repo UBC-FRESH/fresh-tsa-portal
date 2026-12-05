@@ -68,14 +68,16 @@ def validate_bundle(path: Path) -> dict:
 def main() -> int:
     results = []
     for path in sorted(BUNDLES.glob("tsa-[0-9][0-9]")):
-        if path.name in {"tsa-23", "tsa-27"}:
-            continue
         summary_path = path / "summary.json"
         if not summary_path.is_file():
             continue
         summary = json.loads(summary_path.read_text())
         source = str(summary.get("road_source", ""))
-        if "DRA/FTEN" not in source and "potential-only" not in source:
+        if (
+            "DRA/FTEN" not in source
+            and "potential-only" not in source
+            and summary.get("road_scope") != "TSA boundary"
+        ):
             continue
         results.append(validate_bundle(path))
     payload = {

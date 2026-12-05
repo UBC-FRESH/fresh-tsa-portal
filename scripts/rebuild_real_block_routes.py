@@ -44,7 +44,11 @@ def _real_bundles() -> list[Path]:
             continue
         payload = json.loads(summary.read_text())
         source = str(payload.get("road_source", ""))
-        if "DRA/FTEN" in source or "potential-only" in source:
+        if (
+            "DRA/FTEN" in source
+            or "potential-only" in source
+            or payload.get("road_scope") == "TSA boundary"
+        ):
             paths.append(path)
     return paths
 
@@ -170,11 +174,16 @@ def rebuild(path: Path) -> dict:
     summary_path = path / "summary.json"
     summary = json.loads(summary_path.read_text())
     summary["block_route_scope"] = "40-block demand sample over the TSA-wide road graph"
-    summary["block_routes_source"] = (
-        "real DRA/FTEN graph shortest paths"
-        if str(summary.get("road_source", "")).startswith("real DRA/FTEN")
-        else "real potential-only graph shortest paths"
-    )
+    source = str(summary.get("road_source", ""))
+    if source.startswith("TSA 23 c5"):
+        block_source = "TSA 23 c5 dedicated graph shortest paths"
+    elif source.startswith("TSA 27 DRA"):
+        block_source = "TSA 27 DRA dedicated graph shortest paths"
+    elif source.startswith("real DRA/FTEN"):
+        block_source = "real DRA/FTEN graph shortest paths"
+    else:
+        block_source = "real potential-only graph shortest paths"
+    summary["block_routes_source"] = block_source
     summary["block_routes_method"] = (
         "Dijkstra over road_network segments; facilities connected to the nearest "
         "vertex; Euclidean circuity fallback for unreachable pairs."

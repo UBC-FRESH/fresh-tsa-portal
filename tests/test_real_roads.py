@@ -126,8 +126,8 @@ def test_all_real_road_bundles_are_block_to_mill_connected():
     payload = json.loads(
         (ROOT / "data/supply_chain/portfolio/road_validation.json").read_text()
     )
-    assert payload["bundles"] == 35
-    assert payload["blocks_checked"] > 1_200
+    assert payload["bundles"] == 37
+    assert payload["blocks_checked"] > 1_400
     assert payload["blocks_connected"] == payload["blocks_checked"]
     assert payload["all_connected"] is True
     assert payload["failures"] == []
@@ -175,6 +175,19 @@ def test_real_block_routes_are_used_by_the_industrial_lp():
         routes = pd.read_csv(path)
         assert {"block_id", "facility", "distance_km", "route_source"} <= set(routes.columns)
         assert routes["route_source"].isin(["real_graph", "real_graph_plus_bridge"]).any()
+
+
+def test_tsa23_and_tsa27_use_their_dedicated_road_bundles():
+    for tsa, label in ((23, "TSA 23 c5"), (27, "TSA 27 DRA")):
+        summary = json.loads(
+            (ROOT / f"scenarios/industrial/tsa-{tsa}/summary.json").read_text()
+        )
+        assert summary["road_source"].startswith(label)
+        assert summary["road_scope"] == "TSA boundary"
+        assert summary["existing_segments"] > 0
+        assert summary["block_routes_source"].startswith(label)
+        assert summary["block_route_graph_pairs"] == 400
+        assert summary["block_route_fallback_pairs"] == 0
 
 
 def test_former_potential_only_tsas_have_real_roads():

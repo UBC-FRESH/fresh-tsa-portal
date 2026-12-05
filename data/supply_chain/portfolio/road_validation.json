@@ -2,9 +2,9 @@
   "schema": "fresh.supply_chain.road_validation.v1",
   "road_scope": "TSA boundary",
   "linkage_scope": "40-block demand sample per bundle",
-  "bundles": 35,
-  "blocks_checked": 1364,
-  "blocks_connected": 1364,
+  "bundles": 37,
+  "blocks_checked": 1444,
+  "blocks_connected": 1444,
   "all_connected": true,
   "failures": [],
   "results": [
@@ -199,6 +199,16 @@
       "connected": true
     },
     {
+      "tsa": 23,
+      "name": "100 Mile House",
+      "road_source": "TSA 23 c5 dedicated graph + potential access",
+      "segments": 465313,
+      "destinations": 10,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
       "tsa": 24,
       "name": "Prince George",
       "road_source": "real DRA/FTEN graph + potential spurs/lattice",
@@ -224,6 +234,16 @@
       "road_source": "real DRA/FTEN graph + potential spurs/lattice",
       "segments": 27195,
       "destinations": 8,
+      "blocks_linked": 40,
+      "blocks_connected": 40,
+      "connected": true
+    },
+    {
+      "tsa": 27,
+      "name": "Revelstoke",
+      "road_source": "TSA 27 DRA dedicated graph + potential access",
+      "segments": 708214,
+      "destinations": 10,
       "blocks_linked": 40,
       "blocks_connected": 40,
       "connected": true

@@ -92,9 +92,9 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
 ## Real-road bundles and real marginal supply
 
-The 33 generic industrial bundles plus the TSA 46/47 GBR route-only bundles
-carry documented DRA/FTEN road graphs over their **TSA boundaries** instead of
-the generic strategic lattice.  The 40 blocks per bundle are the demand and
+The 33 generic industrial bundles, the TSA 23 c5/TSA 27 DRA dedicated bundles,
+and the TSA 46/47 GBR route-only bundles carry documented road graphs over their
+**TSA boundaries** instead of the generic strategic lattice.  The 40 blocks per bundle are the demand and
 linkage sample, not the road AOI; each `summary.json` records
 `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand sample"`.
 The Scenario Lab also uses the dedicated TSA 23 c5 and TSA 27 DRA graphs.  The dedicated TSA 23 c5 and TSA 27 DRA networks
@@ -130,9 +130,11 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 | 18 Merritt | 21,523 | 487 | 43 | 9 |
 | 20 Morice | 12,830 | 588 | 41 | 10 |
 | 22 Okanagan | 75,271 | 923 | 40 | 10 |
+| 23 100 Mile House | 38,947 | 426,366 | 0 | 10 |
 | 24 Prince George | 69,347 | 2,564 | 32 | 10 |
 | 25 Haida Gwaii | 7,176 | 1,068 | 39 | 9 |
 | 26 Quesnel | 26,399 | 796 | 41 | 8 |
+| 27 Revelstoke | 708,164 | 50 | 0 | 10 |
 | 29 Williams Lake | 52,038 | 1,591 | 37 | 10 |
 | 30 Fraser | 107,592 | 646 | 40 | 10 |
 | 31 Soo | 9,509 | 469 | 41 | 10 |
@@ -147,13 +149,13 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 | 47 Great Bear Rainforest South | 12,661 | 673 | 40 | 10 |
 | 48 North Island | 66,732 | 851 | 39 | 10 |
 
-The route bundles total **771,156 segments** (738,602 existing DRA/FTEN and
-32,554 potential); with the dedicated TSA 23 and TSA 27 networks the provincial
-route layer is **1,944,623 segments**.  All 35 route bundles have real DRA/FTEN
-roads; the potential-only fallback remains available for a future TSA with no
-DRA/FTEN road.  `scripts/validate_real_road_bundles.py` checks every block
-linkage against the reconstructed road graph: **1,364 of 1,364 blocks**
-across the 35 bundles reach a destination.  Each bundle's `summary.json` records
+The route bundles total **1,944,683 segments** (1,485,713 existing DRA/FTEN and
+458,970 potential), including the dedicated TSA 23 c5 and TSA 27 DRA networks.
+All 37 route bundles have real DRA/FTEN roads; the potential-only fallback
+remains available for a future TSA with no DRA/FTEN road.
+`scripts/validate_real_road_bundles.py` checks every block linkage against the
+reconstructed road graph: **1,444 of 1,444 blocks** across the 37 bundles reach
+a destination.  Each bundle's `summary.json` records
 its `road_source`, `road_scope`, `linkage_scope`, segment counts, mill count,
 route-method counts, and fixture path.  Route destinations are the bundle's
 CLEWs facilities, connected to the nearest road vertex, so the road graph and

@@ -53,6 +53,11 @@ def main() -> int:
         help="Use the fixture's own lattice instead of adding a 10 km lattice.",
     )
     parser.add_argument(
+        "--skip-spurs",
+        action="store_true",
+        help="Keep the fixture block linkages and spur metadata instead of adding new block spurs.",
+    )
+    parser.add_argument(
         "--facility-destinations",
         action="store_true",
         help="Replace fixture destinations with the bundle's CLEWs facilities, "
@@ -70,13 +75,17 @@ def main() -> int:
     )
     segments = pd.read_csv(fixture / "segments.csv")
     destinations = pd.read_csv(fixture / "destinations.csv")
-    linkages = pd.read_csv(fixture / "linkages.csv")
+    original_linkages = pd.read_csv(fixture / "linkages.csv")
+    linkages = original_linkages.copy()
+    original_spurs = (
+        pd.read_csv(fixture / "spurs.csv") if (fixture / "spurs.csv").is_file() else None
+    )
 
     next_vertex = int(vertices["vertex_id"].max()) + 1
     next_segment = int(segments["segment_id"].max()) + 1
     spur_rows = []
     new_links = []
-    for i, row in blocks.iterrows():
+    for i, row in (blocks.iterrows() if not args.skip_spurs else []):
         link = linkages[linkages["block_id"] == int(row.block_id)]
         if link.empty:
             continue
@@ -111,6 +120,8 @@ def main() -> int:
         )
     if spur_rows:
         segments = pd.concat([segments, pd.DataFrame(spur_rows)], ignore_index=True)
+    if args.skip_spurs:
+        linkages = original_linkages.copy()
     # Consistent 10 km potential lattice over the TSA boundary, connected to
     # the nearest real-road vertex within 10 km.  Potential-only fixtures
     # already carry their own lattice, so they set --skip-lattice.
@@ -238,8 +249,8 @@ def main() -> int:
         _find(parent, int(vertex)) for vertex in destinations["vertex_id"]
     }
     block_vertices = (
-        list(dict.fromkeys(int(row["vertex_id"]) for row in new_links))
-        if new_links
+        list(dict.fromkeys(int(vertex) for vertex in linkages["vertex_id"]))
+        if len(linkages)
         else []
     )
     bridge_rows = []
@@ -317,12 +328,16 @@ def main() -> int:
             _union(parent, source_vertex, target_vertex)
     if bridge_rows:
         segments = pd.concat([segments, pd.DataFrame(bridge_rows)], ignore_index=True)
-    linkages = pd.DataFrame(new_links)
+    if not args.skip_spurs:
+        linkages = pd.DataFrame(new_links)
     vertices.to_csv(out / "vertices.csv", index=False)
     segments.to_csv(out / "segments.csv", index=False)
     destinations.to_csv(out / "destinations.csv", index=False)
     linkages.to_csv(out / "linkages.csv", index=False)
-    pd.DataFrame(spur_rows).to_csv(out / "spurs.csv", index=False)
+    if args.skip_spurs and original_spurs is not None:
+        original_spurs.to_csv(out / "spurs.csv", index=False)
+    else:
+        pd.DataFrame(spur_rows).to_csv(out / "spurs.csv", index=False)
     pd.DataFrame(bridge_rows).to_csv(out / "bridges.csv", index=False)
 
     route_accounts = []

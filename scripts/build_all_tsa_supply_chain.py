@@ -525,9 +525,13 @@ def main() -> int:
                 old_summary = json.loads((bundle / "summary.json").read_text())
             except (OSError, json.JSONDecodeError):
                 old_summary = {}
-        preserve_roads = "DRA/FTEN" in str(old_summary.get("road_source", "")) or str(
-            old_summary.get("road_source", "")
-        ).startswith("potential-only")
+        preserve_roads = (
+            str(old_summary.get("road_scope", "")) == "TSA boundary"
+            or "DRA/FTEN" in str(old_summary.get("road_source", ""))
+            or str(old_summary.get("road_source", "")).startswith(
+                ("potential-only", "TSA 23 c5", "TSA 27 DRA")
+            )
+        )
         preserved: dict[Path, bytes] = {}
         real_routes = None
         real_linkages = None

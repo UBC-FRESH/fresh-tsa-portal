@@ -67,6 +67,24 @@ def _clean(value):
 
 def _bundle_stats(code: str) -> dict:
     """Return road/mill stats for one TSA bundle."""
+    generic = BUNDLES / f"tsa-{code}" / "summary.json"
+    if generic.is_file():
+        payload = json.loads(generic.read_text())
+        return {
+            "source": payload.get("road_source")
+            or payload.get("network", "strategic lattice"),
+            "blocks": payload.get("blocks"),
+            "mills": payload.get("mills"),
+            "segments": payload.get("segments"),
+            "existing_segments": payload.get("existing_segments"),
+            "potential_segments": payload.get("potential_segments"),
+            "block_routes_source": payload.get("block_routes_source"),
+            "block_route_pairs": payload.get("block_route_pairs"),
+            "block_route_graph_pairs": payload.get("block_route_graph_pairs"),
+            "block_route_real_pairs": payload.get("block_route_real_pairs"),
+            "block_route_bridge_pairs": payload.get("block_route_bridge_pairs"),
+            "block_route_fallback_pairs": payload.get("block_route_fallback_pairs"),
+        }
     if code == "23":
         payload = json.loads((BUNDLES / "tsa23/summary.json").read_text())
         return {
@@ -86,24 +104,6 @@ def _bundle_stats(code: str) -> dict:
             "segments": 708204,
             "existing_segments": 708164,
             "potential_segments": 40,
-        }
-    generic = BUNDLES / f"tsa-{code}" / "summary.json"
-    if generic.is_file():
-        payload = json.loads(generic.read_text())
-        return {
-            "source": payload.get("road_source")
-            or payload.get("network", "strategic lattice"),
-            "blocks": payload.get("blocks"),
-            "mills": payload.get("mills"),
-            "segments": payload.get("segments"),
-            "existing_segments": payload.get("existing_segments"),
-            "potential_segments": payload.get("potential_segments"),
-            "block_routes_source": payload.get("block_routes_source"),
-            "block_route_pairs": payload.get("block_route_pairs"),
-            "block_route_graph_pairs": payload.get("block_route_graph_pairs"),
-            "block_route_real_pairs": payload.get("block_route_real_pairs"),
-            "block_route_bridge_pairs": payload.get("block_route_bridge_pairs"),
-            "block_route_fallback_pairs": payload.get("block_route_fallback_pairs"),
         }
     return {
         "source": "portfolio only",
@@ -312,8 +312,8 @@ def main() -> int:
             "wtp_by_class": wtp_summary.get("wtp_by_class"),
         },
         "roads": {
-            "tsa23_c5_segments": 465263,
-            "tsa27_dra_segments": 708204,
+            "tsa23_c5_segments": 465313,
+            "tsa27_dra_segments": 708214,
             "tsa27_potential_spurs": 40,
             "generic_bundles": int((~df.tsa_code.isin(["23", "27"])).sum()),
             "generic_segments": int(
