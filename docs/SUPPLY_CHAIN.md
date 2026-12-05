@@ -218,7 +218,10 @@ totals are fixed block allocations, and haul is compared per m3.  WS4
 `route.Total.build` is 1.33M CAD at 50% and 1.35M at 75%, far below the raw
 potential-segment total of 23.80M CAD, so shared road costs are not repeated.
 The 50% and 75% pilot harvests are unchanged at 3,634,437.87 and 3,646,853.34
-m3.  The reconciliation record is
+m3.  The same route configuration also completes 200-iteration optimizer runs:
+their `route.Total.build` is 1.539M and 1.397M CAD, and
+`route.Total.maintain` is 0.616M and 0.559M CAD, each equal to its allocation
+table.  The reconciliation record is
 `data/supply_chain/portfolio/ws4_route_reconciliation.json` and its row-level
 table is `ws4_route_reconciliation.csv`.
 
