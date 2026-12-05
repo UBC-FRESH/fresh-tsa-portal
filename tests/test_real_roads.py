@@ -379,7 +379,7 @@ def test_ws4_route_cost_allocation_matches_block_routes():
             merged["haul_cost_per_m3"] - merged["haul_cost_per_m3_lp"]
         ).abs().max() < 1e-9
         checked += 1
-    assert checked == 35
+    assert checked == 37
 
 
 def test_ws4_route_reconciliation_is_exact():
@@ -401,3 +401,25 @@ def test_ws4_route_reconciliation_is_exact():
         assert abs(row["build_account_residual_cad"]) < 1e-6
         assert abs(row["maintain_account_residual_cad"]) < 1e-6
         assert abs(row["haul_account_residual_cad"]) < 1e-6
+
+
+def test_model_consistency_report_is_clean():
+    payload = json.loads(
+        (
+            ROOT
+            / "data/supply_chain/portfolio/model_consistency.json"
+        ).read_text()
+    )
+    assert payload["schema"] == "fresh.supply_chain.model_consistency.v1"
+    assert payload["ok"] is True
+    assert payload["summary"]["failed"] == 0
+    assert payload["summary"]["checks"] >= 200
+    categories = {row["category"] for row in payload["checks"]}
+    assert {
+        "bundles",
+        "matrix",
+        "ladder",
+        "local_ladder",
+        "dashboard",
+        "ws4",
+    } <= categories

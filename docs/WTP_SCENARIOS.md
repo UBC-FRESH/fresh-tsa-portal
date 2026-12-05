@@ -206,6 +206,8 @@ data/supply_chain/portfolio/wtp_qp_local_profit_drop_unadjusted.csv
 data/supply_chain/portfolio/ladder_calibration.json
 data/supply_chain/portfolio/local_ladder_calibration.json
 data/supply_chain/portfolio/local_ladder_reference.csv
+data/supply_chain/portfolio/model_consistency.json
+data/supply_chain/portfolio/model_consistency.csv
 data/supply_chain/portfolio/wtp_qp_flows_50.csv ... wtp_qp_flows_75.csv
 data/supply_chain/portfolio/real_marginal_supply.csv
 data/supply_chain/portfolio/real_marginal_supply.json
@@ -221,6 +223,7 @@ scripts/build_real_marginal_supply.py
 scripts/recalibrate_wtp_real.py
 scripts/calibrate_ladder_shape.py
 scripts/calibrate_local_ladder.py
+scripts/audit_model_consistency.py
 scripts/run_tranche_ladder.py
 scripts/run_wtp_scenarios.py  (delegates to the tranche ladder unless --legacy-linear)
 scripts/rebuild_real_block_routes.py

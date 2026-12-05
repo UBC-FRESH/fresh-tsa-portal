@@ -1,0 +1,1788 @@
+{
+  "schema": "fresh.supply_chain.model_consistency.v1",
+  "generated_utc": "2026-12-05T23:28:53+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "category": "bundles",
+      "check": "bundle_count",
+      "status": "pass",
+      "detail": "37 bundles",
+      "value": 37,
+      "expected": 37
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-01: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-01: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-01: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-01: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-01: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-02: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-02: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-02: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-02: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-02: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-03: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-03: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-03: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-03: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-03: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-04: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-04: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-04: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-04: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-04: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-05: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-05: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-05: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-05: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-05: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-07: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-07: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-07: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-07: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-07: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-08: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-08: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-08: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-08: allocation rates",
+      "status": "pass",
+      "detail": "build=1.16e-10, maintain=5.82e-11, haul=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-08: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-09: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-09: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-09: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-09: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-09: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-10: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-10: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-10: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-10: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-10: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-11: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-11: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-11: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-11: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-11: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-12: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-12: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-12: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-12: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-12: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-13: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-13: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-13: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-13: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-13: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-14: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-14: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-14: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-14: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-14: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-15: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-15: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-15: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-15: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=1.46e-11, haul=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-15: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-16: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-16: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-16: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-16: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-16: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-17: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-17: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-17: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-17: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-17: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-18: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-18: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-18: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-18: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-18: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-20: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-20: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-20: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-20: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-20: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-22: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-22: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-22: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-22: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-22: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-23: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-23: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-23: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-23: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-23: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-24: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-24: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-24: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-24: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=5.82e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-24: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-25: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-25: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-25: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-25: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-25: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-26: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-26: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-26: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-26: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-26: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-27: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-27: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-27: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-27: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-27: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-29: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-29: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-29: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-29: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-29: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-30: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-30: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-30: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-30: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-30: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-31: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-31: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-31: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-31: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-31: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-38: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-38: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-38: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-38: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-38: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-39: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-39: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-39: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-39: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-39: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-40: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-40: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-40: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-40: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=5.82e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-40: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-41: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-41: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-41: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-41: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-41: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-43: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-43: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-43: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-43: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-43: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-44: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-44: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-44: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-44: allocation rates",
+      "status": "pass",
+      "detail": "build=2.33e-10, maintain=5.82e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-44: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-45: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-45: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-45: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-45: allocation rates",
+      "status": "pass",
+      "detail": "build=2.33e-10, maintain=2.91e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-45: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-46: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-46: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-46: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-46: allocation rates",
+      "status": "pass",
+      "detail": "build=2.91e-11, maintain=5.82e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-46: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-47: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-47: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-47: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-47: allocation rates",
+      "status": "pass",
+      "detail": "build=1.46e-11, maintain=1.46e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-47: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-48: files",
+      "status": "pass",
+      "detail": "summary, block routes, allocation, route config",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-48: summary allocation",
+      "status": "pass",
+      "detail": "road_network/route_cost_allocation.csv",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-48: columns",
+      "status": "pass",
+      "detail": "required route and allocation columns",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-48: allocation rates",
+      "status": "pass",
+      "detail": "build=5.82e-11, maintain=5.82e-11, haul=3.55e-15",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "tsa-48: WS4 allocation config",
+      "status": "pass",
+      "detail": "cost_allocation=road_network/route_cost_allocation.csv, kinds=['allocated_build', 'allocated_haul', 'allocated_maintain', 'volume']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "bundles",
+      "check": "allocation_pairs",
+      "status": "pass",
+      "detail": "13941 block-facility rows",
+      "value": 13941,
+      "expected": ">10000"
+    },
+    {
+      "category": "matrix",
+      "check": "rows",
+      "status": "pass",
+      "detail": "rows=5624, real=5624",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "matrix",
+      "check": "fallbacks",
+      "status": "pass",
+      "detail": "0",
+      "value": 0,
+      "expected": null
+    },
+    {
+      "category": "matrix",
+      "check": "build reconciliation",
+      "status": "pass",
+      "detail": "residual=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "matrix",
+      "check": "cost columns",
+      "status": "pass",
+      "detail": "rows=5624, road-component residual=2.13e-14",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ladder",
+      "check": "levels",
+      "status": "pass",
+      "detail": "levels=[50, 55, 60, 65, 70, 75]",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ladder",
+      "check": "level 50 drop",
+      "status": "pass",
+      "detail": "drop=0.000, target=0.000",
+      "value": 0.0,
+      "expected": 0.0
+    },
+    {
+      "category": "ladder",
+      "check": "level 55 drop",
+      "status": "pass",
+      "detail": "drop=11348491.499, target=11348491.500",
+      "value": 11348491.498734176,
+      "expected": 11348491.5
+    },
+    {
+      "category": "ladder",
+      "check": "level 60 drop",
+      "status": "pass",
+      "detail": "drop=46844951.900, target=46844951.900",
+      "value": 46844951.90003304,
+      "expected": 46844951.9
+    },
+    {
+      "category": "ladder",
+      "check": "level 65 drop",
+      "status": "pass",
+      "detail": "drop=102302779.800, target=102302779.800",
+      "value": 102302779.80041537,
+      "expected": 102302779.8
+    },
+    {
+      "category": "ladder",
+      "check": "level 70 drop",
+      "status": "pass",
+      "detail": "drop=176181169.600, target=176181169.600",
+      "value": 176181169.5996873,
+      "expected": 176181169.6
+    },
+    {
+      "category": "ladder",
+      "check": "level 75 drop",
+      "status": "pass",
+      "detail": "drop=254884777.600, target=254884777.600",
+      "value": 254884777.59956023,
+      "expected": 254884777.6
+    },
+    {
+      "category": "ladder",
+      "check": "BAU harvest",
+      "status": "pass",
+      "detail": "22496804.1 m3",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ladder",
+      "check": "recalibration accepted",
+      "status": "pass",
+      "detail": "{'bau_net': -12.230905971040285, 'profit_drop': -1.7252865802674933e-10, 'bau_harvest_of_45m': -0.007102066666661244}",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "local_ladder",
+      "check": "TSA reference",
+      "status": "pass",
+      "detail": "max residual=3.73e-09 CAD over 36 TSAs",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "local_ladder",
+      "check": "local total",
+      "status": "pass",
+      "detail": "local sum=254884777.600, reference=254884777.589",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "local_ladder",
+      "check": "zero-sum vector",
+      "status": "pass",
+      "detail": "adjustment sum=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "dashboard",
+      "check": "net_50",
+      "status": "pass",
+      "detail": "net_50=163392639.827, ladder=163392639.827",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "dashboard",
+      "check": "net_75",
+      "status": "pass",
+      "detail": "net_75=-91492137.773, ladder=-91492137.773",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "dashboard",
+      "check": "profit_drop",
+      "status": "pass",
+      "detail": "profit_drop=254884777.600, ladder=254884777.600",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "live_api",
+      "check": "dashboard",
+      "status": "pass",
+      "detail": "dashboard totals match ladder",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "live_api",
+      "check": "scenario lab",
+      "status": "pass",
+      "detail": "Scenario Lab totals match ladder",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "live_api",
+      "check": "local ladder",
+      "status": "pass",
+      "detail": "37 TSA rows and ladder payload",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "reconciliation flags",
+      "status": "pass",
+      "detail": "rates, accounts, allocation uniqueness, and physical repeat checks",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 build_cost_cad",
+      "status": "pass",
+      "detail": "max_abs=1.46e-11",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 maintain_cost_cad",
+      "status": "pass",
+      "detail": "max_abs=7.28e-12",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 haul_cost_per_m3",
+      "status": "pass",
+      "detail": "max_abs=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 build_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=2.33e-10",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 maintain_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 50 haul_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 build_cost_cad",
+      "status": "pass",
+      "detail": "max_abs=1.46e-11",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 maintain_cost_cad",
+      "status": "pass",
+      "detail": "max_abs=7.28e-12",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 haul_cost_per_m3",
+      "status": "pass",
+      "detail": "max_abs=0",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 build_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=2.33e-10",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 maintain_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=-1.16e-10",
+      "value": null,
+      "expected": null
+    },
+    {
+      "category": "ws4",
+      "check": "level 75 haul_account_residual_cad",
+      "status": "pass",
+      "detail": "residual=0",
+      "value": null,
+      "expected": null
+    }
+  ],
+  "summary": {
+    "checks": 222,
+    "passed": 222,
+    "failed": 0
+  }
+}

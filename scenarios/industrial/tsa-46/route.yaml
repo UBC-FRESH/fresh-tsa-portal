@@ -4,132 +4,133 @@ route:
   destinations: road_network/destinations.csv
   linkages: road_network/linkages.csv
   initial_roads: all
+  cost_allocation: road_network/route_cost_allocation.csv
 route_accounts:
 - destination: destination.mill_BC-SAW-1692
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-1692.build
 - destination: destination.mill_BC-SAW-1692
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-1692.maintain
 - destination: destination.mill_BC-SAW-1692
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-1692.haul
 - destination: destination.mill_BC-SAW-1692
   kind: volume
   account: product.destination.mill_BC-SAW-1692.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-696
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-696.build
 - destination: destination.mill_BC-SAW-696
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-696.maintain
 - destination: destination.mill_BC-SAW-696
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-696.haul
 - destination: destination.mill_BC-SAW-696
   kind: volume
   account: product.destination.mill_BC-SAW-696.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-711
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-711.build
 - destination: destination.mill_BC-SAW-711
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-711.maintain
 - destination: destination.mill_BC-SAW-711
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-711.haul
 - destination: destination.mill_BC-SAW-711
   kind: volume
   account: product.destination.mill_BC-SAW-711.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-1153
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-1153.build
 - destination: destination.mill_BC-SAW-1153
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-1153.maintain
 - destination: destination.mill_BC-SAW-1153
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-1153.haul
 - destination: destination.mill_BC-SAW-1153
   kind: volume
   account: product.destination.mill_BC-SAW-1153.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-1706
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-1706.build
 - destination: destination.mill_BC-SAW-1706
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-1706.maintain
 - destination: destination.mill_BC-SAW-1706
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-1706.haul
 - destination: destination.mill_BC-SAW-1706
   kind: volume
   account: product.destination.mill_BC-SAW-1706.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-1387
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-1387.build
 - destination: destination.mill_BC-SAW-1387
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-1387.maintain
 - destination: destination.mill_BC-SAW-1387
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-1387.haul
 - destination: destination.mill_BC-SAW-1387
   kind: volume
   account: product.destination.mill_BC-SAW-1387.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-1253
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-1253.build
 - destination: destination.mill_BC-SAW-1253
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-1253.maintain
 - destination: destination.mill_BC-SAW-1253
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-1253.haul
 - destination: destination.mill_BC-SAW-1253
   kind: volume
   account: product.destination.mill_BC-SAW-1253.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-488
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-488.build
 - destination: destination.mill_BC-SAW-488
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-488.maintain
 - destination: destination.mill_BC-SAW-488
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-488.haul
 - destination: destination.mill_BC-SAW-488
   kind: volume
   account: product.destination.mill_BC-SAW-488.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-SAW-506
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-SAW-506.build
 - destination: destination.mill_BC-SAW-506
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-SAW-506.maintain
 - destination: destination.mill_BC-SAW-506
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-SAW-506.haul
 - destination: destination.mill_BC-SAW-506
   kind: volume
   account: product.destination.mill_BC-SAW-506.Yield
   product: product.HarvestedVolume.managed.Total.CC
 - destination: destination.mill_BC-PAP-179
-  kind: build
+  kind: allocated_build
   account: route.destination.mill_BC-PAP-179.build
 - destination: destination.mill_BC-PAP-179
-  kind: maintain
+  kind: allocated_maintain
   account: route.destination.mill_BC-PAP-179.maintain
 - destination: destination.mill_BC-PAP-179
-  kind: haul
+  kind: allocated_haul
   account: route.destination.mill_BC-PAP-179.haul
 - destination: destination.mill_BC-PAP-179
   kind: volume

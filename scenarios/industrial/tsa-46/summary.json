@@ -30,5 +30,7 @@
     "route_potential_maintain_cad": 18994532.053,
     "path_union_potential_maintain_cad": 18994532.053,
     "potential_maintain_residual_cad": 0.0
-  }
+  },
+  "ws4_route_cost_allocation": "road_network/route_cost_allocation.csv",
+  "ws4_route_cost_pairs": 400
 }

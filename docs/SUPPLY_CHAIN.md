@@ -225,6 +225,21 @@ table.  The reconciliation record is
 `data/supply_chain/portfolio/ws4_route_reconciliation.json` and its row-level
 table is `ws4_route_reconciliation.csv`.
 
+## Model-consistency gate
+
+`scripts/audit_model_consistency.py` is the release gate over the generated
+layers.  It checks all 37 bundles for block routes, `route_cost_allocation.csv`,
+and allocated WS4 route accounts; checks the 5,624-row route matrix and its
+zero-fallback reconciliation; checks the provincial and local ladder against
+their published references; compares the dashboard to the ladder; and verifies
+the WS4 route-account residuals.
+
+The current report is
+`data/supply_chain/portfolio/model_consistency.json` with a row-level
+`model_consistency.csv`.  The latest run has **222 checks, all passing**, and
+the TSA 46/47 route-only bundles are now included in the 37/37 allocation
+coverage.
+
 ## TSA 23 c5 lattice scenario
 
 The second road scenario uses the existing c5 lattice from
