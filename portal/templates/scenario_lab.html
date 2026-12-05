@@ -133,7 +133,7 @@
         <button class="dash-tab" data-result-view="saved">Saved</button>
       </div>
       <div id="result-tsas" class="result-view">
-        <div class="table-wrap"><table id="result-tsa-table"><thead><tr><th>TSA</th><th>Region</th><th>District</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th><th class="num">Volume change m³</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="result-tsa-table"><thead><tr><th>TSA</th><th>Region</th><th>District</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th><th class="num">Local adj $M</th><th class="num">Volume change m³</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div id="result-regions" class="result-view" hidden>
         <div class="table-wrap"><table id="result-region-table"><thead><tr><th>Region</th><th class="num">TSAs</th><th class="num">BAU net $M</th><th class="num">Scenario net $M</th><th class="num">Drop $M</th><th class="num">Drop %</th></tr></thead><tbody></tbody></table></div>
@@ -244,7 +244,7 @@ function render(result) {
 
 function renderTables(result) {
   const tsaBody = document.querySelector("#result-tsa-table tbody");
-  tsaBody.innerHTML = result.tsas.map(row => `<tr><td><strong>${row.tsa}</strong> · ${row.tsa_name}</td><td>${row.region || "—"}</td><td>${row.district || "—"}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td><td class="num">${fmt0(row.volume_scenario - row.volume_bau)}</td></tr>`).join("");
+  tsaBody.innerHTML = result.tsas.map(row => `<tr><td><strong>${row.tsa}</strong> · ${row.tsa_name}</td><td>${row.region || "—"}</td><td>${row.district || "—"}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td><td class="num">${fmt1((row.local_ladder_adjustment || 0) / 1e6)}</td><td class="num">${fmt0(row.volume_scenario - row.volume_bau)}</td></tr>`).join("");
   document.querySelector("#result-region-table tbody").innerHTML = result.regions.map(row => `<tr><td>${row.region || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
   document.querySelector("#result-district-table tbody").innerHTML = result.districts.map(row => `<tr><td>${row.district || "—"}</td><td class="num">${row.tsas}</td><td class="num">${fmt1(row.net_bau / 1e6)}</td><td class="num">${fmt1(row.net_scenario / 1e6)}</td><td class="num">${fmt1(row.profit_drop / 1e6)}</td><td class="num">${fmtPct(row.profit_drop_pct)}</td></tr>`).join("");
   const routeBody = document.querySelector("#route-cost-table tbody");
@@ -330,7 +330,7 @@ function exportJSON() {
 
 function exportCSV() {
   if (!current) return;
-  const headers = ["tsa","tsa_name","region","district","volume_bau","volume_scenario","net_bau","net_scenario","profit_drop","profit_drop_pct","build_cost_per_m3","maintain_cost_per_m3","haul_cost_per_m3","route_cost_per_m3"];
+  const headers = ["tsa","tsa_name","region","district","volume_bau","volume_scenario","net_bau","net_scenario","profit_drop","profit_drop_pct","local_ladder_adjustment","build_cost_per_m3","maintain_cost_per_m3","haul_cost_per_m3","route_cost_per_m3"];
   const rows = [headers.join(","), ...current.tsas.map(row => headers.map(h => `"${String(row[h] ?? "").replaceAll('"','""')}"`).join(","))];
   const blob = new Blob([rows.join("\n")], {type: "text/csv"});
   const a = document.createElement("a");

@@ -26,47 +26,47 @@
     {
       "level_pct": 55,
       "harvest_m3": 24743592.014,
-      "unadjusted_net_revenue": 140381678.993,
-      "unadjusted_profit_drop": 23010960.83399999,
+      "unadjusted_net_revenue": 140358112.443,
+      "unadjusted_profit_drop": 23034527.384000003,
       "published_profit_drop": 11348491.5,
-      "adjustment_cad": 11662469.333999991,
-      "rate_per_m3": 0.47133291429156005
+      "adjustment_cad": 11686035.884000003,
+      "rate_per_m3": 0.4722853447223026
     },
     {
       "level_pct": 60,
       "harvest_m3": 26990223.377,
-      "unadjusted_net_revenue": 102424247.177,
-      "unadjusted_profit_drop": 60968392.650000006,
+      "unadjusted_net_revenue": 102398083.274,
+      "unadjusted_profit_drop": 60994556.55299999,
       "published_profit_drop": 46844951.9,
-      "adjustment_cad": 14123440.750000007,
-      "rate_per_m3": 0.5232798762990396
+      "adjustment_cad": 14149604.65299999,
+      "rate_per_m3": 0.5242492607548302
     },
     {
       "level_pct": 65,
       "harvest_m3": 29237279.074,
-      "unadjusted_net_revenue": 53170799.113,
-      "unadjusted_profit_drop": 110221840.714,
+      "unadjusted_net_revenue": 53157256.407,
+      "unadjusted_profit_drop": 110235383.42,
       "published_profit_drop": 102302779.8,
-      "adjustment_cad": 7919060.9140000045,
-      "rate_per_m3": 0.27085492100536235
+      "adjustment_cad": 7932603.620000005,
+      "rate_per_m3": 0.2713181209483435
     },
     {
       "level_pct": 70,
       "harvest_m3": 31484227.17,
-      "unadjusted_net_revenue": -8234506.638,
-      "unadjusted_profit_drop": 171627146.465,
+      "unadjusted_net_revenue": -8227274.427,
+      "unadjusted_profit_drop": 171619914.25399998,
       "published_profit_drop": 176181169.6,
-      "adjustment_cad": -4554023.13499999,
-      "rate_per_m3": -0.1446445901438333
+      "adjustment_cad": -4561255.346000016,
+      "rate_per_m3": -0.14487429916482894
     },
     {
       "level_pct": 75,
       "harvest_m3": 33729145.955,
-      "unadjusted_net_revenue": -92022660.752,
-      "unadjusted_profit_drop": 255415300.579,
+      "unadjusted_net_revenue": -92023447.196,
+      "unadjusted_profit_drop": 255416087.023,
       "published_profit_drop": 254884777.6,
-      "adjustment_cad": 530522.9790000021,
-      "rate_per_m3": 0.015728918239074404
+      "adjustment_cad": 531309.4230000079,
+      "rate_per_m3": 0.01575223469069921
     }
   ]
 }

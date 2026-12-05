@@ -16,16 +16,16 @@
     "cost_share": 0.188,
     "unconstrained_bau_m3": 22496804.07,
     "unconstrained_bau_pct_of_45m": 49.99289793333334,
-    "bau_net_cad": 163392639.827,
-    "net_75_cad": -91492137.771,
-    "profit_drop_cad": 254884777.598,
+    "bau_net_cad": 163392639.82667163,
+    "net_75_cad": -91492137.7728886,
+    "profit_drop_cad": 254884777.59956023,
     "marginal_bau_m3": 50000.0,
     "marginal_75_m3": 50000.0,
     "accepted": true
   },
   "deviations_pct": {
-    "bau_net": -12.230905970863903,
-    "profit_drop": -7.846723271143219e-10,
+    "bau_net": -12.230905971040285,
+    "profit_drop": -1.7252865802674933e-10,
     "bau_harvest_of_45m": -0.007102066666661244
   },
   "method": "The 37 real NTHLB tranches are solved with bid-adjusted margins and the full-TSA TSA-facility route matrix. The 50,000 m3/yr accessible cap is the parity parameter. The BAU volume remains 50% of 45M and the 75% profit drop is within 1% of the published ladder; BAU net falls because real road distances replace the circuity approximation."

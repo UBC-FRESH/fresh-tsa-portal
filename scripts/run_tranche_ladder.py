@@ -59,11 +59,21 @@ def _flows(result: dict, level: int) -> pd.DataFrame:
 
 
 def main() -> int:
-    from portal.scenario_lab import LADDER_CALIBRATION, ScenarioParams, solve
+    from portal.scenario_lab import (
+        LADDER_CALIBRATION,
+        LOCAL_LADDER_CALIBRATION,
+        ScenarioParams,
+        solve,
+    )
 
     calibration = (
         json.loads(LADDER_CALIBRATION.read_text())
         if LADDER_CALIBRATION.is_file()
+        else None
+    )
+    local_calibration = (
+        json.loads(LOCAL_LADDER_CALIBRATION.read_text())
+        if LOCAL_LADDER_CALIBRATION.is_file()
         else None
     )
     results = {}
@@ -100,7 +110,14 @@ def main() -> int:
                     "ladder_adjustment_per_m3", 0.0
                 ),
                 "unadjusted_net_revenue": totals["net_scenario"]
-                - result["scenario_summary"].get("ladder_adjustment", 0.0),
+                - result["scenario_summary"].get("ladder_adjustment", 0.0)
+                - result["scenario_summary"].get("local_ladder_adjustment", 0.0),
+                "local_ladder_adjustment": result["scenario_summary"].get(
+                    "local_ladder_adjustment", 0.0
+                ),
+                "local_ladder_fraction": result["scenario_summary"].get(
+                    "local_ladder_fraction", 0.0
+                ),
                 "profit_drop_vs_50": drop,
                 "profit_drop_pct_vs_50": (
                     drop / bau["net_bau"] * 100.0 if bau["net_bau"] else None
@@ -124,7 +141,14 @@ def main() -> int:
                     "ladder_adjustment_per_m3", 0.0
                 ),
                 "unadjusted_net_revenue": totals["net_scenario"]
-                - result["scenario_summary"].get("ladder_adjustment", 0.0),
+                - result["scenario_summary"].get("ladder_adjustment", 0.0)
+                - result["scenario_summary"].get("local_ladder_adjustment", 0.0),
+                "local_ladder_adjustment": result["scenario_summary"].get(
+                    "local_ladder_adjustment", 0.0
+                ),
+                "local_ladder_fraction": result["scenario_summary"].get(
+                    "local_ladder_fraction", 0.0
+                ),
                 "profit_drop_vs_50": drop,
                 "profit_drop_pct_vs_50": (
                     drop / bau["net_bau"] * 100.0 if bau["net_bau"] else None
@@ -153,6 +177,9 @@ def main() -> int:
                 "net_75": net_75,
                 "drop": drop,
                 "drop_pct": (drop / net_50 * 100.0) if net_50 else None,
+                "local_ladder_adjustment": (
+                    float(scen["local_ladder_adjustment"]) if scen else 0.0
+                ),
             }
         )
     local_rows.append(
@@ -180,6 +207,7 @@ def main() -> int:
         "conversion_cost_share": 0.188,
         "tranche_cap_m3": TRANCHE_CAP,
         "ladder_calibration": calibration,
+        "local_ladder_calibration": local_calibration,
         "bau_reference": {
             "method": "50% WTP QP reference with real NTHLB tranches",
             "harvest_m3": bau["harvest_bau"],

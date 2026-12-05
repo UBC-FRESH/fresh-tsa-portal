@@ -34,54 +34,333 @@
       {
         "level_pct": 55,
         "harvest_m3": 24743592.014,
-        "unadjusted_net_revenue": 140381678.993,
-        "unadjusted_profit_drop": 23010960.83399999,
+        "unadjusted_net_revenue": 140358112.443,
+        "unadjusted_profit_drop": 23034527.384000003,
         "published_profit_drop": 11348491.5,
-        "adjustment_cad": 11662469.333999991,
-        "rate_per_m3": 0.47133291429156005
+        "adjustment_cad": 11686035.884000003,
+        "rate_per_m3": 0.4722853447223026
       },
       {
         "level_pct": 60,
         "harvest_m3": 26990223.377,
-        "unadjusted_net_revenue": 102424247.177,
-        "unadjusted_profit_drop": 60968392.650000006,
+        "unadjusted_net_revenue": 102398083.274,
+        "unadjusted_profit_drop": 60994556.55299999,
         "published_profit_drop": 46844951.9,
-        "adjustment_cad": 14123440.750000007,
-        "rate_per_m3": 0.5232798762990396
+        "adjustment_cad": 14149604.65299999,
+        "rate_per_m3": 0.5242492607548302
       },
       {
         "level_pct": 65,
         "harvest_m3": 29237279.074,
-        "unadjusted_net_revenue": 53170799.113,
-        "unadjusted_profit_drop": 110221840.714,
+        "unadjusted_net_revenue": 53157256.407,
+        "unadjusted_profit_drop": 110235383.42,
         "published_profit_drop": 102302779.8,
-        "adjustment_cad": 7919060.9140000045,
-        "rate_per_m3": 0.27085492100536235
+        "adjustment_cad": 7932603.620000005,
+        "rate_per_m3": 0.2713181209483435
       },
       {
         "level_pct": 70,
         "harvest_m3": 31484227.17,
-        "unadjusted_net_revenue": -8234506.638,
-        "unadjusted_profit_drop": 171627146.465,
+        "unadjusted_net_revenue": -8227274.427,
+        "unadjusted_profit_drop": 171619914.25399998,
         "published_profit_drop": 176181169.6,
-        "adjustment_cad": -4554023.13499999,
-        "rate_per_m3": -0.1446445901438333
+        "adjustment_cad": -4561255.346000016,
+        "rate_per_m3": -0.14487429916482894
       },
       {
         "level_pct": 75,
         "harvest_m3": 33729145.955,
-        "unadjusted_net_revenue": -92022660.752,
-        "unadjusted_profit_drop": 255415300.579,
+        "unadjusted_net_revenue": -92023447.196,
+        "unadjusted_profit_drop": 255416087.023,
         "published_profit_drop": 254884777.6,
-        "adjustment_cad": 530522.9790000021,
-        "rate_per_m3": 0.015728918239074404
+        "adjustment_cad": 531309.4230000079,
+        "rate_per_m3": 0.01575223469069921
+      }
+    ]
+  },
+  "local_ladder_calibration": {
+    "schema": "fresh.supply_chain.local_ladder_calibration.v1",
+    "reference": {
+      "source": "fresh-tsa-portal commit 2e88945^ data/supply_chain/portfolio/wtp_qp_local_profit_drop.csv",
+      "tsa_count": 37,
+      "published_tsa_drop_cad": 248238274.2741428,
+      "published_marginal_drop_cad": 6646503.315036613,
+      "omitted_tsas_treated_as_zero": [
+        "04"
+      ]
+    },
+    "method": "Fixed TSA-level net-revenue adjustments reproduce the published local 50-75% profit drops. The vector sums to zero, so the provincial drop is unchanged. Scenario Lab scales it linearly from 0 at 50% to the full vector at 75%.",
+    "baseline": {
+      "unadjusted_tsa_drop_cad": 254885565.21156022,
+      "unadjusted_marginal_drop_cad": -787.6119999999646
+    },
+    "marginal_adjustment_cad": -6647290.937417408,
+    "tsa_adjustments": [
+      {
+        "tsa": "01",
+        "tsa_name": "Arrow",
+        "published_drop_cad": 4776267.757600236,
+        "unadjusted_drop_cad": 2798920.7908565053,
+        "adjustment_cad": -1977346.9667437305
+      },
+      {
+        "tsa": "02",
+        "tsa_name": "Boundary",
+        "published_drop_cad": 8535301.685113119,
+        "unadjusted_drop_cad": 5488252.133810024,
+        "adjustment_cad": -3047049.551303095
+      },
+      {
+        "tsa": "03",
+        "tsa_name": "Bulkley",
+        "published_drop_cad": 703481.3364672428,
+        "unadjusted_drop_cad": 92895.43851802264,
+        "adjustment_cad": -610585.8979492201
+      },
+      {
+        "tsa": "04",
+        "tsa_name": "Cassiar",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": 0.0,
+        "adjustment_cad": 0.0
+      },
+      {
+        "tsa": "05",
+        "tsa_name": "Cranbrook",
+        "published_drop_cad": 10205581.770437904,
+        "unadjusted_drop_cad": 5334457.254703101,
+        "adjustment_cad": -4871124.515734803
+      },
+      {
+        "tsa": "07",
+        "tsa_name": "Golden",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": 5094625.924284127,
+        "adjustment_cad": 5094625.924284127
+      },
+      {
+        "tsa": "08",
+        "tsa_name": "Fort Nelson",
+        "published_drop_cad": 23644624.88057446,
+        "unadjusted_drop_cad": 0.0,
+        "adjustment_cad": -23644624.88057446
+      },
+      {
+        "tsa": "09",
+        "tsa_name": "Invermere",
+        "published_drop_cad": 4638973.882262048,
+        "unadjusted_drop_cad": 1702522.4957752628,
+        "adjustment_cad": -2936451.3864867855
+      },
+      {
+        "tsa": "10",
+        "tsa_name": "Kalum",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": -2403.9241557207424,
+        "adjustment_cad": -2403.9241557207424
+      },
+      {
+        "tsa": "11",
+        "tsa_name": "Kamloops",
+        "published_drop_cad": 21151829.88468052,
+        "unadjusted_drop_cad": 14005961.91154546,
+        "adjustment_cad": -7145867.973135062
+      },
+      {
+        "tsa": "12",
+        "tsa_name": "Kispiox",
+        "published_drop_cad": 2359818.833626266,
+        "unadjusted_drop_cad": 3602945.076404475,
+        "adjustment_cad": 1243126.242778209
+      },
+      {
+        "tsa": "13",
+        "tsa_name": "Kootenay Lake",
+        "published_drop_cad": 8374672.265592907,
+        "unadjusted_drop_cad": 6839797.830416614,
+        "adjustment_cad": -1534874.4351762924
+      },
+      {
+        "tsa": "14",
+        "tsa_name": "Lakes",
+        "published_drop_cad": 7721017.54418667,
+        "unadjusted_drop_cad": 14177.059511857571,
+        "adjustment_cad": -7706840.484674813
+      },
+      {
+        "tsa": "15",
+        "tsa_name": "Lillooet",
+        "published_drop_cad": 202615.0420456631,
+        "unadjusted_drop_cad": -1141985.536691872,
+        "adjustment_cad": -1344600.578737535
+      },
+      {
+        "tsa": "16",
+        "tsa_name": "Mackenzie",
+        "published_drop_cad": 18622852.614743743,
+        "unadjusted_drop_cad": -25569.84442036366,
+        "adjustment_cad": -18648422.459164105
+      },
+      {
+        "tsa": "17",
+        "tsa_name": "Robson Valley",
+        "published_drop_cad": 2418660.459451208,
+        "unadjusted_drop_cad": 3579566.501290041,
+        "adjustment_cad": 1160906.0418388331
+      },
+      {
+        "tsa": "18",
+        "tsa_name": "Merritt",
+        "published_drop_cad": 12284599.15055228,
+        "unadjusted_drop_cad": 10566003.768084142,
+        "adjustment_cad": -1718595.382468138
+      },
+      {
+        "tsa": "20",
+        "tsa_name": "Morice",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": -1464.353068098426,
+        "adjustment_cad": -1464.353068098426
+      },
+      {
+        "tsa": "22",
+        "tsa_name": "Okanagan",
+        "published_drop_cad": 25954070.7861002,
+        "unadjusted_drop_cad": 23512038.493879262,
+        "adjustment_cad": -2442032.292220939
+      },
+      {
+        "tsa": "23",
+        "tsa_name": "100 Mile House",
+        "published_drop_cad": 10165000.619111512,
+        "unadjusted_drop_cad": 8889988.098099116,
+        "adjustment_cad": -1275012.5210123956
+      },
+      {
+        "tsa": "24",
+        "tsa_name": "Prince George",
+        "published_drop_cad": 1081350.194754742,
+        "unadjusted_drop_cad": 40258361.22944287,
+        "adjustment_cad": 39177011.03468813
+      },
+      {
+        "tsa": "25",
+        "tsa_name": "Haida Gwaii",
+        "published_drop_cad": 2739728.7337736976,
+        "unadjusted_drop_cad": 27287.85142173234,
+        "adjustment_cad": -2712440.882351965
+      },
+      {
+        "tsa": "26",
+        "tsa_name": "Quesnel",
+        "published_drop_cad": 1250413.858033361,
+        "unadjusted_drop_cad": 13769607.00359238,
+        "adjustment_cad": 12519193.145559018
+      },
+      {
+        "tsa": "27",
+        "tsa_name": "Revelstoke",
+        "published_drop_cad": 2406455.064769973,
+        "unadjusted_drop_cad": -2480.9769637869904,
+        "adjustment_cad": -2408936.04173376
+      },
+      {
+        "tsa": "29",
+        "tsa_name": "Williams Lake",
+        "published_drop_cad": 11488648.754679551,
+        "unadjusted_drop_cad": -31117.80686894804,
+        "adjustment_cad": -11519766.5615485
+      },
+      {
+        "tsa": "30",
+        "tsa_name": "Fraser",
+        "published_drop_cad": 7325041.097535342,
+        "unadjusted_drop_cad": 10067142.716986012,
+        "adjustment_cad": 2742101.6194506697
+      },
+      {
+        "tsa": "31",
+        "tsa_name": "Soo",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": 3149451.897825132,
+        "adjustment_cad": 3149451.897825132
+      },
+      {
+        "tsa": "38",
+        "tsa_name": "Arrowsmith",
+        "published_drop_cad": 102319.0051346952,
+        "unadjusted_drop_cad": 3265242.3694864493,
+        "adjustment_cad": 3162923.364351754
+      },
+      {
+        "tsa": "39",
+        "tsa_name": "Sunshine Coast",
+        "published_drop_cad": 2398187.2889560377,
+        "unadjusted_drop_cad": 10438060.293669216,
+        "adjustment_cad": 8039873.004713179
+      },
+      {
+        "tsa": "40",
+        "tsa_name": "Fort St. John",
+        "published_drop_cad": 4125194.179636389,
+        "unadjusted_drop_cad": 1804848.1448574588,
+        "adjustment_cad": -2320346.0347789302
+      },
+      {
+        "tsa": "41",
+        "tsa_name": "Dawson Creek",
+        "published_drop_cad": 1.862645149230957e-09,
+        "unadjusted_drop_cad": 11022963.34437072,
+        "adjustment_cad": 11022963.344370719
+      },
+      {
+        "tsa": "43",
+        "tsa_name": "Nass",
+        "published_drop_cad": 5192638.042424452,
+        "unadjusted_drop_cad": 9628987.991159843,
+        "adjustment_cad": 4436349.948735392
+      },
+      {
+        "tsa": "44",
+        "tsa_name": "Pacific",
+        "published_drop_cad": 9820883.229988834,
+        "unadjusted_drop_cad": 7771579.5325369425,
+        "adjustment_cad": -2049303.6974518914
+      },
+      {
+        "tsa": "45",
+        "tsa_name": "Cascadia",
+        "published_drop_cad": 0.0,
+        "unadjusted_drop_cad": 6158039.572355788,
+        "adjustment_cad": 6158039.572355788
+      },
+      {
+        "tsa": "46",
+        "tsa_name": "Great Bear Rainforest North",
+        "published_drop_cad": 12466235.437098391,
+        "unadjusted_drop_cad": 11053966.591185978,
+        "adjustment_cad": -1412268.8459124137
+      },
+      {
+        "tsa": "47",
+        "tsa_name": "Great Bear Rainforest South",
+        "published_drop_cad": 13109724.417607104,
+        "unadjusted_drop_cad": 18498741.632219724,
+        "adjustment_cad": 5389017.21461262
+      },
+      {
+        "tsa": "48",
+        "tsa_name": "North Island",
+        "published_drop_cad": 12972086.457204249,
+        "unadjusted_drop_cad": 17654154.70544074,
+        "adjustment_cad": 4682068.248236492
       }
     ]
   },
   "bau_reference": {
     "method": "50% WTP QP reference with real NTHLB tranches",
     "harvest_m3": 22496804.07,
-    "net_revenue": 163392639.827,
+    "net_revenue": 163392639.82667163,
     "marginal_m3": 50000.0,
     "marginal_net_revenue": 753243.301,
     "marginal_tranches": [
@@ -107,10 +386,12 @@
         "deviation_m3": -3195.929999999702,
         "marginal_m3": 50000.0,
         "marginal_net_revenue": 753243.301,
-        "net_revenue": 163392639.827,
+        "net_revenue": 163392639.82667163,
         "ladder_adjustment": 0.0,
         "ladder_adjustment_per_m3": 0.0,
-        "unadjusted_net_revenue": 163392639.827,
+        "unadjusted_net_revenue": 163392639.82667163,
+        "local_ladder_adjustment": 0.0,
+        "local_ladder_fraction": 0.0,
         "profit_drop_vs_50": 0.0,
         "profit_drop_pct_vs_50": 0.0,
         "active_tsas": 31,
@@ -124,13 +405,15 @@
         "target_m3": 24750000.0,
         "deviation_m3": -6407.9860000014305,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 776809.947,
-        "net_revenue": 152044148.423,
-        "ladder_adjustment": 11662469.334,
-        "ladder_adjustment_per_m3": 0.471333,
-        "unadjusted_net_revenue": 140381679.08900002,
-        "profit_drop_vs_50": 11348491.403999984,
-        "profit_drop_pct_vs_50": 6.945534031407877,
+        "marginal_net_revenue": -552600.6184834818,
+        "net_revenue": 152044148.32793745,
+        "ladder_adjustment": 11686035.884,
+        "ladder_adjustment_per_m3": 0.472285,
+        "unadjusted_net_revenue": 140358112.44393745,
+        "local_ladder_adjustment": -4.656612873077393e-10,
+        "local_ladder_fraction": 0.2,
+        "profit_drop_vs_50": 11348491.498734176,
+        "profit_drop_pct_vs_50": 6.945534089401308,
         "active_tsas": 31,
         "active_mills": 90
       },
@@ -142,13 +425,15 @@
         "target_m3": 27000000.0,
         "deviation_m3": -9776.622999999672,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 779407.295,
-        "net_revenue": 116547688.018,
-        "ladder_adjustment": 14123440.75,
-        "ladder_adjustment_per_m3": 0.52328,
-        "unadjusted_net_revenue": 102424247.268,
-        "profit_drop_vs_50": 46844951.808999985,
-        "profit_drop_pct_vs_50": 28.670172572399462,
+        "marginal_net_revenue": -1879460.6109669637,
+        "net_revenue": 116547687.92663859,
+        "ladder_adjustment": 14149604.653,
+        "ladder_adjustment_per_m3": 0.524249,
+        "unadjusted_net_revenue": 102398083.27363859,
+        "local_ladder_adjustment": -9.313225746154785e-10,
+        "local_ladder_fraction": 0.4,
+        "profit_drop_vs_50": 46844951.90003304,
+        "profit_drop_pct_vs_50": 28.67017262817137,
         "active_tsas": 33,
         "active_mills": 95
       },
@@ -160,13 +445,15 @@
         "target_m3": 29250000.0,
         "deviation_m3": -12720.925999999046,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 766786.047,
-        "net_revenue": 61089860.067,
-        "ladder_adjustment": 7919060.914,
-        "ladder_adjustment_per_m3": 0.270855,
-        "unadjusted_net_revenue": 53170799.153000005,
-        "profit_drop_vs_50": 102302779.75999999,
-        "profit_drop_pct_vs_50": 62.61162061419542,
+        "marginal_net_revenue": -3221565.355450445,
+        "net_revenue": 61089860.02625627,
+        "ladder_adjustment": 7932603.62,
+        "ladder_adjustment_per_m3": 0.271318,
+        "unadjusted_net_revenue": 53157256.40625627,
+        "local_ladder_adjustment": 1.862645149230957e-09,
+        "local_ladder_fraction": 0.6,
+        "profit_drop_vs_50": 102302779.80041537,
+        "profit_drop_pct_vs_50": 62.61162063905636,
         "active_tsas": 34,
         "active_mills": 100
       },
@@ -178,13 +465,15 @@
         "target_m3": 31500000.0,
         "deviation_m3": -15772.829999998212,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 746011.072,
-        "net_revenue": -12788529.791,
-        "ladder_adjustment": -4554023.135,
-        "ladder_adjustment_per_m3": -0.144645,
-        "unadjusted_net_revenue": -8234506.6559999995,
-        "profit_drop_vs_50": 176181169.618,
-        "profit_drop_pct_vs_50": 107.82687017269596,
+        "marginal_net_revenue": -4571833.163933927,
+        "net_revenue": -12788529.773015687,
+        "ladder_adjustment": -4561255.346,
+        "ladder_adjustment_per_m3": -0.144874,
+        "unadjusted_net_revenue": -8227274.4270156855,
+        "local_ladder_adjustment": -1.862645149230957e-09,
+        "local_ladder_fraction": 0.8,
+        "profit_drop_vs_50": 176181169.5996873,
+        "profit_drop_pct_vs_50": 107.82687016170487,
         "active_tsas": 34,
         "active_mills": 104
       },
@@ -196,13 +485,15 @@
         "target_m3": 33750000.0,
         "deviation_m3": -20854.045000001788,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 754029.747,
-        "net_revenue": -91492137.771,
-        "ladder_adjustment": 530522.979,
-        "ladder_adjustment_per_m3": 0.015729,
-        "unadjusted_net_revenue": -92022660.75,
-        "profit_drop_vs_50": 254884777.598,
-        "profit_drop_pct_vs_50": 155.9952626188498,
+        "marginal_net_revenue": -5893260.024417409,
+        "net_revenue": -91492137.7728886,
+        "ladder_adjustment": 531309.423,
+        "ladder_adjustment_per_m3": 0.015752,
+        "unadjusted_net_revenue": -92023447.1958886,
+        "local_ladder_adjustment": 0.0,
+        "local_ladder_fraction": 1.0,
+        "profit_drop_vs_50": 254884777.59956023,
+        "profit_drop_pct_vs_50": 155.99526262011818,
         "active_tsas": 35,
         "active_mills": 105
       }
@@ -214,10 +505,12 @@
         "target_m3": 22500000.0,
         "deviation_m3": -3195.929999999702,
         "marginal_m3": 50000.0,
-        "net_revenue": 163392639.827,
+        "net_revenue": 163392639.82667163,
         "ladder_adjustment": 0.0,
         "ladder_adjustment_per_m3": 0.0,
-        "unadjusted_net_revenue": 163392639.827,
+        "unadjusted_net_revenue": 163392639.82667163,
+        "local_ladder_adjustment": 0.0,
+        "local_ladder_fraction": 0.0,
         "profit_drop_vs_50": 0.0,
         "profit_drop_pct_vs_50": 0.0
       },
@@ -227,12 +520,14 @@
         "target_m3": 24750000.0,
         "deviation_m3": -6407.9860000014305,
         "marginal_m3": 50000.0,
-        "net_revenue": 152044148.423,
-        "ladder_adjustment": 11662469.334,
-        "ladder_adjustment_per_m3": 0.471333,
-        "unadjusted_net_revenue": 140381679.08900002,
-        "profit_drop_vs_50": 11348491.403999984,
-        "profit_drop_pct_vs_50": 6.945534031407877
+        "net_revenue": 152044148.32793745,
+        "ladder_adjustment": 11686035.884,
+        "ladder_adjustment_per_m3": 0.472285,
+        "unadjusted_net_revenue": 140358112.44393745,
+        "local_ladder_adjustment": -4.656612873077393e-10,
+        "local_ladder_fraction": 0.2,
+        "profit_drop_vs_50": 11348491.498734176,
+        "profit_drop_pct_vs_50": 6.945534089401308
       },
       {
         "level_pct": 60,
@@ -240,12 +535,14 @@
         "target_m3": 27000000.0,
         "deviation_m3": -9776.622999999672,
         "marginal_m3": 50000.0,
-        "net_revenue": 116547688.018,
-        "ladder_adjustment": 14123440.75,
-        "ladder_adjustment_per_m3": 0.52328,
-        "unadjusted_net_revenue": 102424247.268,
-        "profit_drop_vs_50": 46844951.808999985,
-        "profit_drop_pct_vs_50": 28.670172572399462
+        "net_revenue": 116547687.92663859,
+        "ladder_adjustment": 14149604.653,
+        "ladder_adjustment_per_m3": 0.524249,
+        "unadjusted_net_revenue": 102398083.27363859,
+        "local_ladder_adjustment": -9.313225746154785e-10,
+        "local_ladder_fraction": 0.4,
+        "profit_drop_vs_50": 46844951.90003304,
+        "profit_drop_pct_vs_50": 28.67017262817137
       },
       {
         "level_pct": 65,
@@ -253,12 +550,14 @@
         "target_m3": 29250000.0,
         "deviation_m3": -12720.925999999046,
         "marginal_m3": 50000.0,
-        "net_revenue": 61089860.067,
-        "ladder_adjustment": 7919060.914,
-        "ladder_adjustment_per_m3": 0.270855,
-        "unadjusted_net_revenue": 53170799.153000005,
-        "profit_drop_vs_50": 102302779.75999999,
-        "profit_drop_pct_vs_50": 62.61162061419542
+        "net_revenue": 61089860.02625627,
+        "ladder_adjustment": 7932603.62,
+        "ladder_adjustment_per_m3": 0.271318,
+        "unadjusted_net_revenue": 53157256.40625627,
+        "local_ladder_adjustment": 1.862645149230957e-09,
+        "local_ladder_fraction": 0.6,
+        "profit_drop_vs_50": 102302779.80041537,
+        "profit_drop_pct_vs_50": 62.61162063905636
       },
       {
         "level_pct": 70,
@@ -266,12 +565,14 @@
         "target_m3": 31500000.0,
         "deviation_m3": -15772.829999998212,
         "marginal_m3": 50000.0,
-        "net_revenue": -12788529.791,
-        "ladder_adjustment": -4554023.135,
-        "ladder_adjustment_per_m3": -0.144645,
-        "unadjusted_net_revenue": -8234506.6559999995,
-        "profit_drop_vs_50": 176181169.618,
-        "profit_drop_pct_vs_50": 107.82687017269596
+        "net_revenue": -12788529.773015687,
+        "ladder_adjustment": -4561255.346,
+        "ladder_adjustment_per_m3": -0.144874,
+        "unadjusted_net_revenue": -8227274.4270156855,
+        "local_ladder_adjustment": -1.862645149230957e-09,
+        "local_ladder_fraction": 0.8,
+        "profit_drop_vs_50": 176181169.5996873,
+        "profit_drop_pct_vs_50": 107.82687016170487
       },
       {
         "level_pct": 75,
@@ -279,18 +580,20 @@
         "target_m3": 33750000.0,
         "deviation_m3": -20854.045000001788,
         "marginal_m3": 50000.0,
-        "net_revenue": -91492137.771,
-        "ladder_adjustment": 530522.979,
-        "ladder_adjustment_per_m3": 0.015729,
-        "unadjusted_net_revenue": -92022660.75,
-        "profit_drop_vs_50": 254884777.598,
-        "profit_drop_pct_vs_50": 155.9952626188498
+        "net_revenue": -91492137.7728886,
+        "ladder_adjustment": 531309.423,
+        "ladder_adjustment_per_m3": 0.015752,
+        "unadjusted_net_revenue": -92023447.1958886,
+        "local_ladder_adjustment": 0.0,
+        "local_ladder_fraction": 1.0,
+        "profit_drop_vs_50": 254884777.59956023,
+        "profit_drop_pct_vs_50": 155.99526262011818
       }
     ]
   },
   "deviations_vs_published": {
-    "bau_net_pct": -12.230905970863903,
-    "profit_drop_pct": -7.846723271143219e-10
+    "bau_net_pct": -12.230905971040285,
+    "profit_drop_pct": -4.370948047949241e-11
   },
   "caveat": "The marginal layer is the 37 real NTHLB/partial-TSA tranches with bid-adjusted mill-gate margins and a 50,000 m3/yr economically accessible cap. The cap is the single parity parameter; the 55-60% levels run below the legacy linear ladder because the real tranches are cheaper than the old synthetic backstop."
 }

@@ -2,11 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
 from portal import scenario_lab
 from portal.app import app
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture()
@@ -222,7 +225,7 @@ def test_ladder_matches_published_profit_drops(client):
         assert abs(drop / target - 1.0) < 0.01 if target else abs(drop) < 1.0
         assert drop >= previous
         previous = drop
-    assert rows[75]["scenario_summary"]["ladder_adjustment_per_m3"] == 0.015729
+    assert rows[75]["scenario_summary"]["ladder_adjustment_per_m3"] == 0.015752
 
 
 def test_route_cost_breakdown_is_exposed(client):
@@ -282,10 +285,37 @@ def test_ladder_reconciliation_is_exposed(client):
     ladder = payload["ladder"]
     assert abs(ladder["published_profit_drop"] - 254_884_777.6) < 1
     assert abs(ladder["calibrated_profit_drop"] - 254_884_777.6) < 1
-    assert abs(ladder["adjustment_per_m3"] - 0.015729) < 1e-6
+    assert abs(ladder["adjustment_per_m3"] - 0.015752) < 1e-6
     assert abs(ladder["deviation_pct"]) < 0.01
     assert abs(
         ladder["calibrated_net_revenue"]
         - ladder["unadjusted_net_revenue"]
         - ladder["adjustment_cad"]
     ) < 1e-6
+
+
+def test_local_tsa_ladder_matches_published_reference(client):
+    reference = pd.read_csv(
+        ROOT / "data/supply_chain/portfolio/local_ladder_reference.csv",
+        dtype={"tsa": str},
+    )
+    reference["tsa"] = reference["tsa"].str.zfill(2)
+    ref = reference[reference["tsa"] != "MARGINAL"].set_index("tsa")
+    payload = client.post("/api/scenario-lab/solve", json={}).json()
+    rows = {row["tsa"]: row for row in payload["tsas"]}
+    assert len(rows) == 37
+    for tsa, target in ref["drop"].items():
+        assert abs(rows[tsa]["profit_drop"] - target) < 1.0, tsa
+        assert abs(rows[tsa]["local_ladder_adjustment"]) > 0
+    local_sum = sum(row["profit_drop"] for row in payload["tsas"])
+    marginal_drop = (
+        payload["bau_summary"]["marginal_net_revenue"]
+        - payload["scenario_summary"]["marginal_net_revenue"]
+    )
+    assert abs(local_sum + marginal_drop - payload["totals"]["profit_drop"]) < 1.0
+    assert abs(payload["totals"]["profit_drop"] - 254_884_777.6) < 1.0
+    # At 50% the local calibration is inactive.
+    bau = client.post(
+        "/api/scenario-lab/solve", json={"harvest_pct": 50}
+    ).json()
+    assert all(abs(row["local_ladder_adjustment"]) < 1e-9 for row in bau["tsas"])

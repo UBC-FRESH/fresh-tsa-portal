@@ -29,6 +29,7 @@ It turns the static 50–75% dashboard into an interactive policy tool.
 - TSA, region, and district tables
 - Applied build, maintain, and haul cost per m³ by TSA
 - Published-ladder reconciliation (unadjusted net, adjustment, calibrated net, published drop)
+- TSA-level local-ladder adjustment column
 - Top-10 TSA losers chart
 - Saved-scenario comparison (up to three)
 - JSON and CSV export
@@ -89,6 +90,10 @@ Example solve payload:
 }
 ```
 
+The TSA table also carries `local_ladder_adjustment`, the fixed TSA-level
+adjustment that reproduces the published local 50-75% drops; the vector sums to
+zero, so the provincial total is unchanged.
+
 Infeasible cases (for example, halving mill capacity at a 75% mandate) return
 HTTP 400 with a clear message instead of hanging; the QP has an 8-second
 solver limit.
@@ -108,6 +113,7 @@ solver limit.
 - no straight-line circuity left in the Scenario Lab transport block
 - separate build and maintain multipliers, with the legacy road multiplier
 - the route-cost breakdown and published-ladder reconciliation payload
+- the TSA-level local-ladder calibration and its zero-sum behaviour
 - the legacy marginal source changing the result
 - infeasible capacity returning 400
 

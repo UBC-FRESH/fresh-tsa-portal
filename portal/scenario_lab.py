@@ -40,6 +40,9 @@ LEGACY_MARGINAL = ROOT / "data/supply_chain/portfolio/marginal_supply_legacy.jso
 ROUTES = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.csv"
 ROUTES_META = ROOT / "data/supply_chain/portfolio/tsa_facility_routes.json"
 LADDER_CALIBRATION = ROOT / "data/supply_chain/portfolio/ladder_calibration.json"
+LOCAL_LADDER_CALIBRATION = (
+    ROOT / "data/supply_chain/portfolio/local_ladder_calibration.json"
+)
 SAVED = Path(
     __import__("os").environ.get(
         "SCENARIO_LAB_SAVED_PATH", ROOT / "runtime" / "scenario_lab_saved.json"
@@ -146,6 +149,32 @@ def _ladder_published_drop(harvest_pct: float) -> float:
     x = np.asarray([float(row["level_pct"]) for row in levels], dtype=float)
     y = np.asarray([float(row["published_profit_drop"]) for row in levels], dtype=float)
     return float(np.interp(float(harvest_pct), x, y))
+
+
+def _local_ladder_adjustment(
+    harvest_pct: float,
+) -> tuple[dict[str, float], float, float]:
+    """Return the scaled TSA and marginal local-ladder adjustments.
+
+    The published local 50-75% drops are reproduced by a fixed TSA vector that
+    sums to zero.  Scenario Lab scales it linearly from zero at 50% to the full
+    vector at 75%, so the provincial total is preserved at every level.
+
+    Returns
+    -------
+    tuple
+        ``(tsa_adjustments, marginal_adjustment, fraction)``.
+    """
+    if not LOCAL_LADDER_CALIBRATION.is_file():
+        return {}, 0.0, 0.0
+    payload = json.loads(LOCAL_LADDER_CALIBRATION.read_text())
+    fraction = max(0.0, min(1.0, (float(harvest_pct) - 50.0) / 25.0))
+    adjustments = {
+        str(row["tsa"]).zfill(2): float(row["adjustment_cad"]) * fraction
+        for row in payload.get("tsa_adjustments", [])
+    }
+    marginal = float(payload.get("marginal_adjustment_cad", 0.0)) * fraction
+    return adjustments, marginal, fraction
 
 
 def _route_cost_rows(
@@ -585,9 +614,10 @@ def _solve_qp(
         marginal_profit = (
             marginal["m0"] * marginal_volume
             - 0.5 * marginal["k"] * marginal_volume**2
-            + float(volume_adjustment_per_m3) * marginal_volume
         )
-        marginal_net = marginal_profit
+        marginal_net = (
+            marginal_profit + float(volume_adjustment_per_m3) * marginal_volume
+        )
         flows.append(
             {
                 "tsa": "MARGINAL",
@@ -610,9 +640,8 @@ def _solve_qp(
             volume = float(volume)
             if volume <= 1e-6:
                 continue
-            net = volume * (
-                float(tranche["net_margin"]) + float(volume_adjustment_per_m3)
-            )
+            base_net = volume * float(tranche["net_margin"])
+            net = base_net + float(volume_adjustment_per_m3) * volume
             marginal_net += net
             marginal_rows.append(
                 {
@@ -634,7 +663,7 @@ def _solve_qp(
                     "volume_m3": volume,
                     "payment_per_m3": float(tranche["net_margin"]),
                     "upstream_cost_per_m3": 0.0,
-                    "revenue": net,
+                    "revenue": base_net,
                     "upstream_cost": 0.0,
                     "build_cost_per_m3": 0.0,
                     "maintain_cost_per_m3": 0.0,
@@ -670,7 +699,10 @@ def _solve_qp(
 
 
 def _aggregate(
-    bau: pd.DataFrame, scenario: pd.DataFrame, admin: pd.DataFrame
+    bau: pd.DataFrame,
+    scenario: pd.DataFrame,
+    admin: pd.DataFrame,
+    local_adjustments: dict[str, float] | None = None,
 ) -> tuple[list[dict], list[dict], list[dict]]:
     admin_map = admin.set_index("tsa_code")
     bau_tsa = bau[bau["tsa"] != "MARGINAL"].groupby("tsa")[["volume_m3", "net_revenue"]].sum()
@@ -681,6 +713,9 @@ def _aggregate(
         info = admin_map.loc[code] if code in admin_map.index else None
         net_bau = float(bau_tsa["net_revenue"].get(code, 0.0))
         net_scen = float(scen_tsa["net_revenue"].get(code, 0.0))
+        drop = net_bau - net_scen
+        adjustment = float((local_adjustments or {}).get(code, 0.0))
+        net_scen += adjustment
         drop = net_bau - net_scen
         rows.append(
             {
@@ -696,6 +731,7 @@ def _aggregate(
                 "net_scenario": net_scen,
                 "profit_drop": drop,
                 "profit_drop_pct": (drop / net_bau * 100.0) if net_bau else None,
+                "local_ladder_adjustment": adjustment,
             }
         )
 
@@ -828,7 +864,25 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         )
         if scen_flows.empty:
             raise ValueError(f"scenario is infeasible: {scen_summary.get('status')}")
-    tsa_rows, regions, districts = _aggregate(bau_flows, scen_flows, admin)
+    local_tsa_adjustments, local_marginal_adjustment, local_fraction = (
+        _local_ladder_adjustment(params.harvest_pct)
+    )
+    tsa_rows, regions, districts = _aggregate(
+        bau_flows, scen_flows, admin, local_tsa_adjustments
+    )
+    adjusted_tsa_net = sum(float(row["net_scenario"]) for row in tsa_rows)
+    adjusted_marginal_net = (
+        float(scen_summary.get("marginal_net_revenue", 0.0))
+        + local_marginal_adjustment
+    )
+    adjusted_net_scenario = adjusted_tsa_net + adjusted_marginal_net
+    scen_summary["marginal_net_revenue"] = adjusted_marginal_net
+    scen_summary["net_revenue"] = adjusted_net_scenario
+    local_total = (
+        sum(local_tsa_adjustments.values()) + local_marginal_adjustment
+    )
+    scen_summary["local_ladder_adjustment"] = local_total
+    scen_summary["local_ladder_fraction"] = local_fraction
     route_costs, route_lookup = _route_cost_rows(
         scen_flows,
         build_multiplier,
@@ -846,10 +900,10 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         "harvest_bau": bau_summary["harvest_m3"],
         "harvest_scenario": scen_summary["harvest_m3"],
         "net_bau": bau_summary["net_revenue"],
-        "net_scenario": scen_summary["net_revenue"],
-        "profit_drop": bau_summary["net_revenue"] - scen_summary["net_revenue"],
+        "net_scenario": adjusted_net_scenario,
+        "profit_drop": bau_summary["net_revenue"] - adjusted_net_scenario,
         "profit_drop_pct": (
-            (bau_summary["net_revenue"] - scen_summary["net_revenue"])
+            (bau_summary["net_revenue"] - adjusted_net_scenario)
             / bau_summary["net_revenue"]
             * 100.0
             if bau_summary["net_revenue"]
@@ -869,7 +923,11 @@ def solve(params: ScenarioParams) -> dict[str, Any]:
         "adjustment_per_m3": float(
             scen_summary.get("ladder_adjustment_per_m3", 0.0)
         ),
-        "unadjusted_net_revenue": float(total["net_scenario"]) - adjustment,
+        "local_adjustment_cad": local_total,
+        "local_adjustment_fraction": local_fraction,
+        "unadjusted_net_revenue": float(total["net_scenario"])
+        - adjustment
+        - local_total,
         "calibrated_net_revenue": float(total["net_scenario"]),
         "calibrated_profit_drop": float(total["profit_drop"]),
         "published_profit_drop": published_drop,

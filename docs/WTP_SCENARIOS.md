@@ -98,8 +98,10 @@ The 75% profit drop is **+0.00%** versus the published ladder.  BAU net is
 **-12.2%** versus the old synthetic-circuity BAU because the real road
 distances are longer; the BAU harvest remains 50% of 45M.  Every 5-point level
 is reconciled to the published profit-drop curve with the per-m3 ladder
-adjustment in `data/supply_chain/portfolio/ladder_calibration.json`; the
-physical QP flow allocation is unchanged because total harvest is fixed.  The
+adjustment in `data/supply_chain/portfolio/ladder_calibration.json`; the local
+TSA drops use `data/supply_chain/portfolio/local_ladder_calibration.json` and
+`data/supply_chain/portfolio/local_ladder_reference.csv`.  The physical QP flow
+allocation is unchanged because total harvest is fixed.  The
 parity record is `data/supply_chain/portfolio/wtp_recalibration.json`.
 
 The bid/cost pair is **0.624 bid share, 0.188 conversion-cost share**.  The
@@ -136,22 +138,26 @@ the published absolute profit drops as well.
 
 ## Local profit drop
 
-QP local TSA-level drops from 50% to 75%:
+Local TSA-level drops from 50% to 75%, reconciled to the published local ladder:
 
 | TSA | Net at 50% | Net at 75% | Drop | Drop % |
 |---|---:|---:|---:|---:|
-| Prince George | -13.25M | -53.51M | 40.26M | -303.8% |
-| Okanagan | 43.77M | 20.26M | 23.51M | 53.7% |
-| GBR South | 0.01M | -18.48M | 18.50M | n/a at 50% |
-| North Island | 0.05M | -17.61M | 17.65M | 36,975% |
-| Kamloops | 22.89M | 8.88M | 14.01M | 61.2% |
-| Quesnel | 18.37M | 4.60M | 13.77M | 75.0% |
-| GBR North | 0.00M | -11.05M | 11.05M | n/a at 50% |
-| Dawson Creek | 3.91M | -7.11M | 11.02M | 282.0% |
-| Merritt | 5.86M | -4.71M | 10.57M | 180.3% |
-| Sunshine Coast | 5.35M | -5.09M | 10.44M | 195.2% |
+| Okanagan | 43.77M | 17.81M | 25.95M | 59.3% |
+| Fort Nelson | 0.00M | -23.64M | 23.64M | n/a at 50% |
+| Kamloops | 22.89M | 1.74M | 21.15M | 92.4% |
+| Mackenzie | 0.98M | -17.64M | 18.62M | 1,892.7% |
+| GBR South | 0.01M | -13.10M | 13.11M | n/a at 50% |
+| North Island | 0.05M | -12.92M | 12.97M | 27,168.8% |
+| GBR North | 0.00M | -12.47M | 12.47M | n/a at 50% |
+| Merritt | 5.86M | -6.42M | 12.28M | 209.6% |
+| Williams Lake | 9.92M | -1.57M | 11.49M | 115.8% |
+| Cranbrook | 1.60M | -8.60M | 10.21M | 636.9% |
 
-Where the 50% base is zero, the absolute drop is the meaningful number.
+The local drops are reconciled to the published local table by
+`data/supply_chain/portfolio/local_ladder_calibration.json`.  The fixed TSA
+vector sums to zero, so it redistributes the provincial drop without changing
+the 254.9M CAD total.  Where the 50% base is zero, the absolute drop is the
+meaningful number.
 
 ## WS4 nonlinear target validation
 
@@ -196,7 +202,10 @@ data/supply_chain/portfolio/wtp_scenarios.json
 data/supply_chain/portfolio/wtp_qp_profit_drop.csv
 data/supply_chain/portfolio/wtp_qp_profit_drop_unadjusted.csv
 data/supply_chain/portfolio/wtp_qp_local_profit_drop.csv
+data/supply_chain/portfolio/wtp_qp_local_profit_drop_unadjusted.csv
 data/supply_chain/portfolio/ladder_calibration.json
+data/supply_chain/portfolio/local_ladder_calibration.json
+data/supply_chain/portfolio/local_ladder_reference.csv
 data/supply_chain/portfolio/wtp_qp_flows_50.csv ... wtp_qp_flows_75.csv
 data/supply_chain/portfolio/real_marginal_supply.csv
 data/supply_chain/portfolio/real_marginal_supply.json
@@ -211,6 +220,7 @@ scripts/calibrate_wtp.py
 scripts/build_real_marginal_supply.py
 scripts/recalibrate_wtp_real.py
 scripts/calibrate_ladder_shape.py
+scripts/calibrate_local_ladder.py
 scripts/run_tranche_ladder.py
 scripts/run_wtp_scenarios.py  (delegates to the tranche ladder unless --legacy-linear)
 scripts/rebuild_real_block_routes.py

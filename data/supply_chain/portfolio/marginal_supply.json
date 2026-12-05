@@ -16,23 +16,23 @@
   "calibration": {
     "target_profit_drop_cad": 254884777.6,
     "target_bau_net_cad": 186161930.5,
-    "achieved_profit_drop_cad": 254884777.598,
+    "achieved_profit_drop_cad": 254884777.6,
     "achieved_bau_net_cad": 163392639.827,
-    "profit_drop_deviation_pct": -0.0,
+    "profit_drop_deviation_pct": 0.0,
     "bau_net_deviation_pct": -12.231,
     "bid_share": 0.624,
     "cost_share": 0.188,
     "method": "37 real NTHLB tranches with bid-adjusted margins, a 50,000 m3/yr accessible cap, and the full-TSA TSA-facility route matrix. The 75% profit drop is within 1% of the published estimate; BAU net reflects the real road distances."
   },
   "base_harvest_m3": 22446804.1,
-  "base_net_revenue": 162638610.1,
+  "base_net_revenue": 169285899.9,
   "unconstrained_harvest_m3": 22496804.07,
   "unconstrained_marginal_m3": 50000.0,
   "unconstrained_net_revenue": 163392639.827,
-  "scenario_75_net_revenue": -91492137.771,
+  "scenario_75_net_revenue": -91492137.773,
   "scenario_75_marginal_m3": 50000.0,
-  "scenario_75_marginal_net_revenue": 754029.747,
-  "profit_drop": 254884777.598,
+  "scenario_75_marginal_net_revenue": -5893260.024,
+  "profit_drop": 254884777.6,
   "harvest_gap_m3": -53246.3,
-  "profit_gap_vs_base": 754029.747
+  "profit_gap_vs_base": -5893260.024
 }
