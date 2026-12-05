@@ -66,4 +66,4 @@ The district/region layers are cached at
 ## Tests
 
 `tests/test_portal.py` covers the page, the JSON API, the 37/8/23 counts, the
-$128.3M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.
+$136.3M BAU total, the 50–75% ladder, and the TSA-01/24/46 district mappings.

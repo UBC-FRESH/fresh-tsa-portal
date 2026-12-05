@@ -92,13 +92,12 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
 ## Real-road bundles and real marginal supply
 
-The 33 generic industrial bundles carry documented DRA/FTEN road graphs over
-their **TSA boundaries** instead of the generic strategic lattice.  The 40
-blocks per bundle are the demand and linkage sample, not the road AOI; each
-`summary.json` records `road_scope: "TSA boundary"` and
-`linkage_scope: "40-block demand sample"`.  The builder uses real DRA/FTEN where
-available and a connected potential-only 10 km lattice only when the TSA-wide
-search finds no DRA/FTEN road.  The dedicated TSA 23 c5 and TSA 27 DRA networks
+The 33 generic industrial bundles plus the TSA 46/47 GBR route-only bundles
+carry documented DRA/FTEN road graphs over their **TSA boundaries** instead of
+the generic strategic lattice.  The 40 blocks per bundle are the demand and
+linkage sample, not the road AOI; each `summary.json` records
+`road_scope: "TSA boundary"` and `linkage_scope: "40-block demand sample"`.
+The Scenario Lab also uses the dedicated TSA 23 c5 and TSA 27 DRA graphs.  The dedicated TSA 23 c5 and TSA 27 DRA networks
 remain the reference cases.
 
 The TSA-wide graph combines the real DRA/FTEN lines with a 10 km potential
@@ -144,15 +143,17 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 | 43 Nass | 2,370 | 588 | 35 | 9 |
 | 44 Pacific | 3,334 | 435 | 42 | 10 |
 | 45 Cascadia | 1,350 | 271 | 43 | 10 |
+| 46 Great Bear Rainforest North | 4,848 | 2,216 | 1 | 10 |
+| 47 Great Bear Rainforest South | 12,661 | 673 | 40 | 10 |
 | 48 North Island | 66,732 | 851 | 39 | 10 |
 
-The generic road networks total **750,758 segments** (721,093 existing DRA/FTEN
-and 29,665 potential); with the dedicated TSA 23 and TSA 27 networks the
-provincial route layer is **1,924,225 segments**.  All 33 bundles have real
-DRA/FTEN roads; the potential-only fallback remains available for a future TSA
-with no DRA/FTEN road.  `scripts/validate_real_road_bundles.py` checks every
-block linkage against the reconstructed road graph: **1,284 of 1,284 blocks**
-across the 33 bundles reach a destination.  Each bundle's `summary.json` records
+The route bundles total **771,156 segments** (738,602 existing DRA/FTEN and
+32,554 potential); with the dedicated TSA 23 and TSA 27 networks the provincial
+route layer is **1,944,623 segments**.  All 35 route bundles have real DRA/FTEN
+roads; the potential-only fallback remains available for a future TSA with no
+DRA/FTEN road.  `scripts/validate_real_road_bundles.py` checks every block
+linkage against the reconstructed road graph: **1,364 of 1,364 blocks**
+across the 35 bundles reach a destination.  Each bundle's `summary.json` records
 its `road_source`, `road_scope`, `linkage_scope`, segment counts, mill count,
 route-method counts, and fixture path.  Route destinations are the bundle's
 CLEWs facilities, connected to the nearest road vertex, so the road graph and
@@ -161,12 +162,11 @@ facilities.
 
 `scripts/rebuild_real_block_routes.py` replaces the generic `block_routes.csv`
 with shortest paths over the real graphs: **12,341 block-facility pairs**,
-all 12,341 use the real DRA/FTEN graph plus 1,165 documented potential
+all 12,341 use the real DRA/FTEN graph plus 1,206 documented potential
 connectivity/destination bridges, with **0 Euclidean fallbacks**.  The industrial
 min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
-uses `data/supply_chain/portfolio/tsa_facility_routes.csv`, the TSA-to-mill
-matrix built from the same graphs: 4,954 real-graph rows and 608 documented
-fallback rows for TSAs 23/27/46/47.  It defaults to the 37 real
+uses `data/supply_chain/portfolio/tsa_facility_routes.csv`, the 37-TSA-to-mill
+matrix built from the same graphs: 5,624 real-graph rows and 0 fallback rows.  It defaults to the 37 real
 NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³ weighted net
 margin) with a 50,000 m³/yr accessible cap; the legacy synthetic backstop is
 retained for comparison.
@@ -245,10 +245,10 @@ raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
 ```
 
 The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
-at its 0.40 default cost share.  The realized fibre price is a calibrated share
-of WTP: bid share 0.624 and cost share 0.40, with the full-TSA route matrix and
-the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 128.3M CAD net;
-forcing 75% lowers net to -126.2M CAD/yr, a **254.5M CAD/yr** drop.  The full
+at its 0.381 default cost share.  The realized fibre price is a calibrated share
+of WTP: bid share 0.624 and cost share 0.381, with the full-TSA route matrix and
+the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 136.3M CAD net;
+forcing 75% lowers net to -118.6M CAD/yr, a **254.8M CAD/yr** drop.  The full
 method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 

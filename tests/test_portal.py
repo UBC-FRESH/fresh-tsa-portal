@@ -180,7 +180,7 @@ def test_dashboard_page_and_api() -> None:
     assert len(payload["districts"]) == 23
     assert payload["totals"]["tsas"] == 37
     assert abs(payload["totals"]["aac_m3_per_year"] - 44372144.0) < 1
-    assert abs(payload["totals"]["net_50"] - 128255452.6) < 1
+    assert abs(payload["totals"]["net_50"] - 136254795.9) < 1
     assert payload["ladder"][0]["level_pct"] == 50
     assert payload["ladder"][-1]["level_pct"] == 75
 

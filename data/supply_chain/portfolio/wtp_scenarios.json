@@ -4,35 +4,35 @@
   "planning_aac_m3": 45000000.0,
   "target_50_m3": 22500000.0,
   "calibrated_bid_share": 0.624,
-  "conversion_cost_share": 0.4,
+  "conversion_cost_share": 0.381,
   "tranche_cap_m3": 50000.0,
   "bau_reference": {
     "method": "50% WTP QP reference with real NTHLB tranches",
-    "harvest_m3": 22498470.586,
-    "net_revenue": 128255452.626,
+    "harvest_m3": 22498666.433,
+    "net_revenue": 136254795.911,
     "marginal_m3": 50000.0,
-    "marginal_net_revenue": 8303.352,
+    "marginal_net_revenue": 24946.471,
     "marginal_tranches": [
       {
         "tsa": "10",
         "tsa_name": "Kalum",
-        "volume_m3": 15774.9950210344,
-        "net_margin": 0.7476404885964456,
-        "net_revenue": 11794.024985132655
+        "volume_m3": 15774.995021034398,
+        "net_margin": 1.0806144701964513,
+        "net_revenue": 17046.68788700674
       },
       {
         "tsa": "20",
         "tsa_name": "Morice",
-        "volume_m3": 30489.20852384445,
-        "net_margin": 0.04677281562962321,
-        "net_revenue": 1426.0661289789127
+        "volume_m3": 30489.208523844452,
+        "net_margin": 0.3797467972296289,
+        "net_revenue": 11578.179286996232
       },
       {
         "tsa": "11",
         "tsa_name": "Kamloops",
         "volume_m3": 3735.796455121148,
-        "net_margin": -1.3161154088845421,
-        "net_revenue": -4916.739279041193
+        "net_margin": -0.9846349687267519,
+        "net_revenue": -3678.3958257577224
       }
     ]
   },
@@ -43,90 +43,90 @@
       {
         "level": 0.5,
         "level_pct": 50,
-        "harvest_m3": 22498470.586,
-        "harvest_pct_planning_aac": 49.996601302222224,
+        "harvest_m3": 22498666.433,
+        "harvest_pct_planning_aac": 49.99703651777778,
         "target_m3": 22500000.0,
-        "deviation_m3": -1529.4140000008047,
+        "deviation_m3": -1333.567000001669,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": 128255452.626,
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": 136254795.911,
         "profit_drop_vs_50": 0.0,
         "profit_drop_pct_vs_50": 0.0,
-        "active_tsas": 32,
+        "active_tsas": 31,
         "active_mills": 87
       },
       {
         "level": 0.55,
         "level_pct": 55,
-        "harvest_m3": 24747671.555,
-        "harvest_pct_planning_aac": 54.99482567777778,
+        "harvest_m3": 24747867.402,
+        "harvest_pct_planning_aac": 54.99526089333333,
         "target_m3": 24750000.0,
-        "deviation_m3": -2328.445000000298,
+        "deviation_m3": -2132.5980000011623,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": 119962096.837,
-        "profit_drop_vs_50": 8293355.7890000045,
-        "profit_drop_pct_vs_50": 6.4662793036830095,
-        "active_tsas": 33,
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": 128842212.934,
+        "profit_drop_vs_50": 7412582.977000013,
+        "profit_drop_pct_vs_50": 5.440236380260569,
+        "active_tsas": 32,
         "active_mills": 90
       },
       {
         "level": 0.6,
         "level_pct": 60,
-        "harvest_m3": 26991015.352,
-        "harvest_pct_planning_aac": 59.98003411555556,
+        "harvest_m3": 26991231.118,
+        "harvest_pct_planning_aac": 59.980513595555564,
         "target_m3": 27000000.0,
-        "deviation_m3": -8984.647999998182,
+        "deviation_m3": -8768.881999999285,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": 95679376.746,
-        "profit_drop_vs_50": 32576075.879999995,
-        "profit_drop_pct_vs_50": 25.399369159760898,
-        "active_tsas": 35,
-        "active_mills": 97
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": 105457490.001,
+        "profit_drop_vs_50": 30797305.91000001,
+        "profit_drop_pct_vs_50": 22.602731672004,
+        "active_tsas": 34,
+        "active_mills": 96
       },
       {
         "level": 0.65,
         "level_pct": 65,
-        "harvest_m3": 29233963.55,
-        "harvest_pct_planning_aac": 64.96436344444444,
+        "harvest_m3": 29232806.993,
+        "harvest_pct_planning_aac": 64.96179331777779,
         "target_m3": 29250000.0,
-        "deviation_m3": -16036.449999999255,
+        "deviation_m3": -17193.006999999285,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": 38139127.891,
-        "profit_drop_vs_50": 90116324.735,
-        "profit_drop_pct_vs_50": 70.26315286398325,
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": 45546700.712,
+        "profit_drop_vs_50": 90708095.19900002,
+        "profit_drop_pct_vs_50": 66.57240546472173,
         "active_tsas": 36,
-        "active_mills": 99
+        "active_mills": 100
       },
       {
         "level": 0.7,
         "level_pct": 70,
-        "harvest_m3": 31481646.332,
-        "harvest_pct_planning_aac": 69.9592140711111,
+        "harvest_m3": 31481758.821,
+        "harvest_pct_planning_aac": 69.95946404666667,
         "target_m3": 31500000.0,
-        "deviation_m3": -18353.66800000146,
+        "deviation_m3": -18241.1790000014,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": -42250837.519,
-        "profit_drop_vs_50": 170506290.145,
-        "profit_drop_pct_vs_50": 132.94272224215356,
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": -34938051.084,
+        "profit_drop_vs_50": 171192846.995,
+        "profit_drop_pct_vs_50": 125.64170372896166,
         "active_tsas": 36,
         "active_mills": 104
       },
       {
         "level": 0.75,
         "level_pct": 75,
-        "harvest_m3": 33731118.054,
-        "harvest_pct_planning_aac": 74.95804011999999,
+        "harvest_m3": 33730782.658,
+        "harvest_pct_planning_aac": 74.95729479555555,
         "target_m3": 33750000.0,
-        "deviation_m3": -18881.946000002325,
+        "deviation_m3": -19217.34200000018,
         "marginal_m3": 50000.0,
-        "marginal_net_revenue": 8303.352,
-        "net_revenue": -126222058.176,
-        "profit_drop_vs_50": 254477510.802,
-        "profit_drop_pct_vs_50": 198.41457465677541,
+        "marginal_net_revenue": 24946.471,
+        "net_revenue": -118587918.741,
+        "profit_drop_vs_50": 254842714.652,
+        "profit_drop_pct_vs_50": 187.03394104267727,
         "active_tsas": 36,
         "active_mills": 106
       }
@@ -134,69 +134,69 @@
     "profit_drop": [
       {
         "level_pct": 50,
-        "harvest_m3": 22498470.586,
+        "harvest_m3": 22498666.433,
         "target_m3": 22500000.0,
-        "deviation_m3": -1529.4140000008047,
+        "deviation_m3": -1333.567000001669,
         "marginal_m3": 50000.0,
-        "net_revenue": 128255452.626,
+        "net_revenue": 136254795.911,
         "profit_drop_vs_50": 0.0,
         "profit_drop_pct_vs_50": 0.0
       },
       {
         "level_pct": 55,
-        "harvest_m3": 24747671.555,
+        "harvest_m3": 24747867.402,
         "target_m3": 24750000.0,
-        "deviation_m3": -2328.445000000298,
+        "deviation_m3": -2132.5980000011623,
         "marginal_m3": 50000.0,
-        "net_revenue": 119962096.837,
-        "profit_drop_vs_50": 8293355.7890000045,
-        "profit_drop_pct_vs_50": 6.4662793036830095
+        "net_revenue": 128842212.934,
+        "profit_drop_vs_50": 7412582.977000013,
+        "profit_drop_pct_vs_50": 5.440236380260569
       },
       {
         "level_pct": 60,
-        "harvest_m3": 26991015.352,
+        "harvest_m3": 26991231.118,
         "target_m3": 27000000.0,
-        "deviation_m3": -8984.647999998182,
+        "deviation_m3": -8768.881999999285,
         "marginal_m3": 50000.0,
-        "net_revenue": 95679376.746,
-        "profit_drop_vs_50": 32576075.879999995,
-        "profit_drop_pct_vs_50": 25.399369159760898
+        "net_revenue": 105457490.001,
+        "profit_drop_vs_50": 30797305.91000001,
+        "profit_drop_pct_vs_50": 22.602731672004
       },
       {
         "level_pct": 65,
-        "harvest_m3": 29233963.55,
+        "harvest_m3": 29232806.993,
         "target_m3": 29250000.0,
-        "deviation_m3": -16036.449999999255,
+        "deviation_m3": -17193.006999999285,
         "marginal_m3": 50000.0,
-        "net_revenue": 38139127.891,
-        "profit_drop_vs_50": 90116324.735,
-        "profit_drop_pct_vs_50": 70.26315286398325
+        "net_revenue": 45546700.712,
+        "profit_drop_vs_50": 90708095.19900002,
+        "profit_drop_pct_vs_50": 66.57240546472173
       },
       {
         "level_pct": 70,
-        "harvest_m3": 31481646.332,
+        "harvest_m3": 31481758.821,
         "target_m3": 31500000.0,
-        "deviation_m3": -18353.66800000146,
+        "deviation_m3": -18241.1790000014,
         "marginal_m3": 50000.0,
-        "net_revenue": -42250837.519,
-        "profit_drop_vs_50": 170506290.145,
-        "profit_drop_pct_vs_50": 132.94272224215356
+        "net_revenue": -34938051.084,
+        "profit_drop_vs_50": 171192846.995,
+        "profit_drop_pct_vs_50": 125.64170372896166
       },
       {
         "level_pct": 75,
-        "harvest_m3": 33731118.054,
+        "harvest_m3": 33730782.658,
         "target_m3": 33750000.0,
-        "deviation_m3": -18881.946000002325,
+        "deviation_m3": -19217.34200000018,
         "marginal_m3": 50000.0,
-        "net_revenue": -126222058.176,
-        "profit_drop_vs_50": 254477510.802,
-        "profit_drop_pct_vs_50": 198.41457465677541
+        "net_revenue": -118587918.741,
+        "profit_drop_vs_50": 254842714.652,
+        "profit_drop_pct_vs_50": 187.03394104267727
       }
     ]
   },
   "deviations_vs_published": {
-    "bau_net_pct": -31.10543477846025,
-    "profit_drop_pct": -0.1597846689138649
+    "bau_net_pct": -26.808453508704876,
+    "profit_drop_pct": -0.01650273052633544
   },
   "caveat": "The marginal layer is the 37 real NTHLB/partial-TSA tranches with bid-adjusted mill-gate margins and a 50,000 m3/yr economically accessible cap. The cap is the single parity parameter; the 55-60% levels run below the legacy linear ladder because the real tranches are cheaper than the old synthetic backstop."
 }

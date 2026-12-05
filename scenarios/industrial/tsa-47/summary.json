@@ -1,0 +1,17 @@
+{
+  "schema": "fresh.supply_chain.tsa_bundle.v1",
+  "tsa": 47,
+  "name": "Great Bear Rainforest South",
+  "blocks": 40,
+  "aac_m3_per_year": 830500.0,
+  "mills": 10,
+  "network": "real DRA/FTEN graph + potential spurs/lattice",
+  "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+  "segments": 13334,
+  "existing_segments": 12661,
+  "potential_segments": 673,
+  "road_fixture": "/tmp/tsa47_c5/route_fixture",
+  "road_scope": "TSA boundary",
+  "linkage_scope": "40-block demand sample",
+  "road_bridge_segments": 40
+}

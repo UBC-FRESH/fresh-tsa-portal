@@ -1,19 +1,14 @@
 {
-  "schema": "fresh.supply_chain.tsa_facility_routes.v1",
+  "schema": "fresh.supply_chain.tsa_facility_routes.v2",
   "tsas": 37,
   "facilities": 152,
   "rows": 5624,
-  "real_graph_rows": 4954,
-  "mixed_rows": 0,
-  "euclidean_fallback_rows": 62,
-  "portfolio_fallback_rows": 608,
-  "fallback_rows": 608,
-  "total_fallback_rows": 670,
-  "method": "Dijkstra over each full-TSA road graph from every WTP facility connector to the 40-block demand sample; volume-weighted distance. Road cost is the volume-weighted spur build+maintain cost. TSAs 23/27/46/47 use documented fallbacks.",
-  "fallback_tsas": [
-    "23",
-    "27",
-    "46",
-    "47"
-  ]
+  "real_graph_rows": 5624,
+  "euclidean_fallback_rows": 0,
+  "portfolio_fallback_rows": 0,
+  "fallback_rows": 0,
+  "total_fallback_rows": 0,
+  "method": "Dijkstra over real c5/DRA/full-TSA graphs from the 40-block demand sample to all 152 WTP facilities; disconnected important components are connected with documented potential bridges. Volume-weighted distance; road cost is the volume-weighted spur build+maintain cost.",
+  "bridge_tsas": 15,
+  "total_matrix_bridge_km": 1053.6
 }

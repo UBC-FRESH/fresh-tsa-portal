@@ -156,7 +156,7 @@ def main() -> int:
         "planning_aac_m3": PLANNING_AAC,
         "target_50_m3": PLANNING_AAC * 0.50,
         "calibrated_bid_share": 0.624,
-        "conversion_cost_share": 0.40,
+        "conversion_cost_share": 0.381,
         "tranche_cap_m3": TRANCHE_CAP,
         "bau_reference": {
             "method": "50% WTP QP reference with real NTHLB tranches",

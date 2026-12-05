@@ -74,10 +74,10 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     assert payload["tranche_count"] == 37
     assert payload["tranche_cap_m3"] == 50_000.0
     assert abs(payload["unconstrained_marginal_m3"] - 50_000.0) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 128_255_452.6) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 136_254_795.9) < 1
     assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
     assert payload["calibration"]["bid_share"] == 0.624
-    assert payload["calibration"]["cost_share"] == 0.40
+    assert payload["calibration"]["cost_share"] == 0.381
 
 
 def test_all_generic_bundles_have_real_road_networks():
@@ -88,7 +88,7 @@ def test_all_generic_bundles_have_real_road_networks():
         if path.parent.name in {"tsa-23", "tsa-27"}:
             continue
         summaries.append(json.loads(path.read_text()))
-    assert len(summaries) == 33
+    assert len(summaries) == 35
     real = [
         row
         for row in summaries
@@ -97,9 +97,9 @@ def test_all_generic_bundles_have_real_road_networks():
     potential = [
         row for row in summaries if "potential-only" in row.get("road_source", "")
     ]
-    assert len(real) + len(potential) == 33
-    assert len(real) >= 30
-    assert len(potential) <= 3
+    assert len(real) + len(potential) == 35
+    assert len(real) == 35
+    assert len(potential) == 0
     assert all(row.get("segments", 0) > 0 for row in summaries)
     assert all(row.get("road_scope") == "TSA boundary" for row in summaries)
     assert all(row.get("linkage_scope") == "40-block demand sample" for row in summaries)
@@ -111,12 +111,12 @@ def test_dashboard_reports_the_real_road_rollout():
         (ROOT / "data/portal_dashboard.json").read_text()
     )
     roads = payload["roads"]
-    assert roads["real_road_bundles"] == 33
+    assert roads["real_road_bundles"] == 35
     assert roads["potential_only_bundles"] <= 3
     assert roads["strategic_bundles"] == 0
-    assert roads["real_route_bundles"] == 33
+    assert roads["real_route_bundles"] >= 33
     assert roads["real_route_pairs"] > 11_000
-    assert roads["fallback_route_pairs"] < 500
+    assert roads["fallback_route_pairs"] == 0
     assert roads["bridge_route_pairs"] > 0
     assert roads["generic_segments"] > 170_000
     assert payload["totals"]["road_segments"] > 1_300_000
@@ -126,7 +126,7 @@ def test_all_real_road_bundles_are_block_to_mill_connected():
     payload = json.loads(
         (ROOT / "data/supply_chain/portfolio/road_validation.json").read_text()
     )
-    assert payload["bundles"] == 33
+    assert payload["bundles"] == 35
     assert payload["blocks_checked"] > 1_200
     assert payload["blocks_connected"] == payload["blocks_checked"]
     assert payload["all_connected"] is True
@@ -139,7 +139,7 @@ def test_wtp_recalibration_accepts_the_published_pair():
     )
     accepted = payload["accepted"]
     assert accepted["bid_share"] == 0.624
-    assert accepted["cost_share"] == 0.40
+    assert accepted["cost_share"] == 0.381
     assert accepted["accepted"] is True
     assert abs(accepted["unconstrained_bau_pct_of_45m"] - 50.0) <= 0.1
     assert abs(payload["deviations_pct"]["profit_drop"]) < 1.0

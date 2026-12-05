@@ -5,7 +5,7 @@
   "tranche_count": 37,
   "tranche_cap_m3": 50000.0,
   "bid_share": 0.624,
-  "cost_share": 0.4,
+  "cost_share": 0.381,
   "target": {
     "bau_harvest_m3": 22500000.0,
     "bau_net_cad": 186161930.5,
@@ -13,20 +13,20 @@
   },
   "accepted": {
     "bid_share": 0.624,
-    "cost_share": 0.4,
-    "unconstrained_bau_m3": 22498470.586,
-    "unconstrained_bau_pct_of_45m": 49.996601302222224,
-    "bau_net_cad": 128255452.626,
-    "net_75_cad": -126222058.176,
-    "profit_drop_cad": 254477510.802,
+    "cost_share": 0.381,
+    "unconstrained_bau_m3": 22498666.433,
+    "unconstrained_bau_pct_of_45m": 49.99703651777778,
+    "bau_net_cad": 136254795.911,
+    "net_75_cad": -118587918.741,
+    "profit_drop_cad": 254842714.652,
     "marginal_bau_m3": 50000.0,
     "marginal_75_m3": 50000.0,
     "accepted": true
   },
   "deviations_pct": {
-    "bau_net": -31.10543477846025,
-    "profit_drop": -0.1597846689138649,
-    "bau_harvest_of_45m": -0.0033986977777757943
+    "bau_net": -26.808453508704876,
+    "profit_drop": -0.01650273052633544,
+    "bau_harvest_of_45m": -0.002963482222220648
   },
   "method": "The 37 real NTHLB tranches are solved with bid-adjusted margins and the full-TSA TSA-facility route matrix. The 50,000 m3/yr accessible cap is the parity parameter. The BAU volume remains 50% of 45M and the 75% profit drop is within 1% of the published ladder; BAU net falls because real road distances replace the circuity approximation."
 }
