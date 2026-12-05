@@ -16,8 +16,17 @@
   "road_fixture": "/tmp/tsa39_c5/route_fixture",
   "road_bridge_segments": 40,
   "block_routes_source": "real DRA/FTEN graph shortest paths",
-  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_routes_method": "Dijkstra shortest paths over road_network segments; haul is accumulated along each path. Potential build and maintain costs are apportioned across the blocks that use each segment on their route to the same facility, then divided by block volume. Existing roads carry haul only; facilities connect to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
   "block_route_scope": "40-block demand sample over the TSA-wide road graph",
+  "block_route_cost_scope": "Route-specific haul plus shared potential build/maintain per m3.",
+  "block_route_cost_reconciliation": {
+    "route_potential_build_cad": 47656406.212,
+    "path_union_potential_build_cad": 47656406.212,
+    "potential_build_residual_cad": 0.0,
+    "route_potential_maintain_cad": 19062562.485,
+    "path_union_potential_maintain_cad": 19062562.485,
+    "potential_maintain_residual_cad": -0.0
+  },
   "block_route_pairs": 400,
   "block_route_graph_pairs": 400,
   "block_route_real_pairs": 0,
@@ -30,9 +39,12 @@
     "harvest_pct_aac": 50.0,
     "mills": 6,
     "harvest_cost": 35700000.0,
-    "haul_cost": 7600955.6,
+    "haul_cost": 7521902.7,
+    "build_cost": 636604.6,
+    "maintain_cost": 254641.8,
+    "road_cost": 891246.4,
     "revenue": 41732438.2,
-    "net": -1568517.4
+    "net": -2380710.9
   },
   "max_profit": {
     "mode": "max_profit",
@@ -41,8 +53,11 @@
     "harvest_pct_aac": 5.22,
     "mills": 6,
     "harvest_cost": 3728510.8,
-    "haul_cost": 357572.9,
+    "haul_cost": 399821.0,
+    "build_cost": 30888.0,
+    "maintain_cost": 12355.2,
+    "road_cost": 43243.2,
     "revenue": 4358539.1,
-    "net": 272455.5
+    "net": 186964.1
   }
 }

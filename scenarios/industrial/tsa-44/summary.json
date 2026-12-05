@@ -16,8 +16,17 @@
   "road_fixture": "/tmp/tsa44_c5/route_fixture",
   "road_bridge_segments": 37,
   "block_routes_source": "real DRA/FTEN graph shortest paths",
-  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_routes_method": "Dijkstra shortest paths over road_network segments; haul is accumulated along each path. Potential build and maintain costs are apportioned across the blocks that use each segment on their route to the same facility, then divided by block volume. Existing roads carry haul only; facilities connect to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
   "block_route_scope": "40-block demand sample over the TSA-wide road graph",
+  "block_route_cost_scope": "Route-specific haul plus shared potential build/maintain per m3.",
+  "block_route_cost_reconciliation": {
+    "route_potential_build_cad": 153986224.109,
+    "path_union_potential_build_cad": 153986224.109,
+    "potential_build_residual_cad": -0.0,
+    "route_potential_maintain_cad": 61594489.643,
+    "path_union_potential_maintain_cad": 61594489.643,
+    "potential_maintain_residual_cad": -0.0
+  },
   "block_route_pairs": 400,
   "block_route_graph_pairs": 400,
   "block_route_real_pairs": 0,
@@ -30,19 +39,25 @@
     "harvest_pct_aac": 50.0,
     "mills": 7,
     "harvest_cost": 28739724.0,
-    "haul_cost": 12311061.0,
+    "haul_cost": 12117247.0,
+    "build_cost": 1621252.2,
+    "maintain_cost": 648500.9,
+    "road_cost": 2269753.1,
     "revenue": 33764085.9,
-    "net": -7286699.1
+    "net": -9362638.3
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 18496.3,
-    "harvest_pct_aac": 2.19,
-    "mills": 1,
-    "harvest_cost": 1257745.4,
-    "haul_cost": 184066.9,
-    "revenue": 1477628.1,
-    "net": 35815.8
+    "harvest_m3": 0.0,
+    "harvest_pct_aac": 0.0,
+    "mills": 0,
+    "harvest_cost": 0.0,
+    "haul_cost": 0.0,
+    "build_cost": 0.0,
+    "maintain_cost": 0.0,
+    "road_cost": 0.0,
+    "revenue": 0.0,
+    "net": 0.0
   }
 }

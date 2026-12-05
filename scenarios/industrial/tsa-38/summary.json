@@ -16,8 +16,17 @@
   "road_fixture": "/tmp/tsa38_c5/route_fixture",
   "road_bridge_segments": 33,
   "block_routes_source": "real DRA/FTEN graph shortest paths",
-  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_routes_method": "Dijkstra shortest paths over road_network segments; haul is accumulated along each path. Potential build and maintain costs are apportioned across the blocks that use each segment on their route to the same facility, then divided by block volume. Existing roads carry haul only; facilities connect to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
   "block_route_scope": "40-block demand sample over the TSA-wide road graph",
+  "block_route_cost_scope": "Route-specific haul plus shared potential build/maintain per m3.",
+  "block_route_cost_reconciliation": {
+    "route_potential_build_cad": 47153962.323,
+    "path_union_potential_build_cad": 47153962.323,
+    "potential_build_residual_cad": -0.0,
+    "route_potential_maintain_cad": 18861584.929,
+    "path_union_potential_maintain_cad": 18861584.929,
+    "potential_maintain_residual_cad": -0.0
+  },
   "block_route_pairs": 400,
   "block_route_graph_pairs": 400,
   "block_route_real_pairs": 0,
@@ -30,19 +39,25 @@
     "harvest_pct_aac": 50.0,
     "mills": 3,
     "harvest_cost": 9278974.0,
-    "haul_cost": 641130.6,
+    "haul_cost": 545341.0,
+    "build_cost": 83761.6,
+    "maintain_cost": 33504.6,
+    "road_cost": 117266.2,
     "revenue": 10914666.9,
-    "net": 994562.3
+    "net": 973085.7
   },
   "max_profit": {
     "mode": "max_profit",
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "harvest_m3": 231061.5,
-    "harvest_pct_aac": 84.67,
-    "mills": 4,
-    "harvest_cost": 15712178.8,
-    "haul_cost": 1607328.6,
-    "revenue": 18481913.9,
-    "net": 1162406.5
+    "harvest_m3": 138268.2,
+    "harvest_pct_aac": 50.66,
+    "mills": 3,
+    "harvest_cost": 9402234.7,
+    "haul_cost": 556591.4,
+    "build_cost": 89991.0,
+    "maintain_cost": 35996.4,
+    "road_cost": 125987.4,
+    "revenue": 11059656.0,
+    "net": 974842.4
   }
 }

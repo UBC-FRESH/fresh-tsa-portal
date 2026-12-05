@@ -16,8 +16,9 @@ The lattice is a strategic screening network, not a DRA reconstruction.  TSA 23
 and TSA 27 retain their dedicated DRA/c5 scenarios; this batch fills the other
 validated TSAs with a consistent block-level network.  If a bundle already has a
 real DRA/FTEN or potential-only road summary, the builder preserves those road
-files and uses the existing ``block_routes.csv`` real-graph distances for the
-transport LP.  Bundles without a real-road summary get the strategic lattice.
+files and uses the existing ``block_routes.csv`` route-specific haul, build, and
+maintain costs for the transport LP.  Bundles without a real-road summary get
+the strategic lattice.
 """
 
 from __future__ import annotations
@@ -413,15 +414,29 @@ def _solve_lp(
             if route.empty:
                 continue
             distance = float(route["distance_km"].iloc[0])
-            spur = float(block.spur_km) if hasattr(block, "spur_km") else 0.0
-            build = spur * ROAD_BUILD_PER_KM / max(float(block.volume_m3), 1.0)
-            maintain = spur * ROAD_MAINTAIN_PER_KM / max(float(block.volume_m3), 1.0)
+            if not {
+                "haul_cost_per_m3",
+                "build_cost_per_m3",
+                "maintain_cost_per_m3",
+            } <= set(route.columns):
+                raise ValueError(
+                    "block_routes.csv is missing route-specific haul/build/"
+                    "maintain cost columns; rebuild the bundle with "
+                    "scripts/rebuild_real_block_routes.py"
+                )
+            haul = float(route["haul_cost_per_m3"].iloc[0])
+            build = float(route["build_cost_per_m3"].iloc[0])
+            maintain = float(route["maintain_cost_per_m3"].iloc[0])
             rows.append(
                 {
                     "block_id": int(block.block_id),
                     "facility": mill.facility,
                     "distance_km": distance,
-                    "cost": HARVEST_COST + distance * HAUL_POTENTIAL + build + maintain,
+                    "haul_cost_per_m3": haul,
+                    "build_cost_per_m3": build,
+                    "maintain_cost_per_m3": maintain,
+                    "road_cost_per_m3": build + maintain,
+                    "cost": HARVEST_COST + haul + build + maintain,
                 }
             )
     variables = pd.DataFrame(rows)
@@ -474,9 +489,17 @@ def _solve_lp(
     variables["volume_m3"] = result.x
     variables = variables[variables["volume_m3"] > 1e-6].copy()
     variables["harvest_cost"] = variables["volume_m3"] * HARVEST_COST
-    variables["haul_cost"] = variables["volume_m3"] * variables["distance_km"] * HAUL_POTENTIAL
+    variables["haul_cost"] = variables["volume_m3"] * variables["haul_cost_per_m3"]
+    variables["build_cost"] = variables["volume_m3"] * variables["build_cost_per_m3"]
+    variables["maintain_cost"] = variables["volume_m3"] * variables["maintain_cost_per_m3"]
+    variables["road_cost"] = variables["build_cost"] + variables["maintain_cost"]
     variables["revenue"] = variables["volume_m3"] * price
-    variables["net"] = variables["revenue"] - variables["harvest_cost"] - variables["haul_cost"]
+    variables["net"] = (
+        variables["revenue"]
+        - variables["harvest_cost"]
+        - variables["haul_cost"]
+        - variables["road_cost"]
+    )
     summary = {
         "mode": mode,
         "status": result.message,
@@ -487,6 +510,9 @@ def _solve_lp(
         "mills": int(variables["facility"].nunique()),
         "harvest_cost": round(float(variables["harvest_cost"].sum()), 1),
         "haul_cost": round(float(variables["haul_cost"].sum()), 1),
+        "build_cost": round(float(variables["build_cost"].sum()), 1),
+        "maintain_cost": round(float(variables["maintain_cost"].sum()), 1),
+        "road_cost": round(float(variables["road_cost"].sum()), 1),
         "revenue": round(float(variables["revenue"].sum()), 1),
         "net": round(float(variables["net"].sum()), 1),
     }
@@ -668,6 +694,8 @@ def main() -> int:
                 "block_routes_source",
                 "block_routes_method",
                 "block_route_scope",
+                "block_route_cost_scope",
+                "block_route_cost_reconciliation",
                 "block_route_pairs",
                 "block_route_graph_pairs",
                 "block_route_real_pairs",
@@ -688,8 +716,10 @@ def main() -> int:
         )
         targets = []
         annual_revenue = float(min_summary.get("revenue") or 0.0)
-        annual_cost = float(min_summary.get("harvest_cost") or 0.0) + float(
-            min_summary.get("haul_cost") or 0.0
+        annual_cost = (
+            float(min_summary.get("harvest_cost") or 0.0)
+            + float(min_summary.get("haul_cost") or 0.0)
+            + float(min_summary.get("road_cost") or 0.0)
         )
         for period in range(1, 11):
             targets.append(

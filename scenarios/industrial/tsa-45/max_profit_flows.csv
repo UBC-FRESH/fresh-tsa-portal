@@ -1,2 +1,1 @@
-block_id,facility,distance_km,cost,volume_m3,harvest_cost,haul_cost,revenue,net
-3975,BC-SAW-1387,42.13326471214355,74.74532940331068,13473.563675301097,916202.3299204746,90829.63599158125,1067705.61598886,60673.6500768041
+block_id,facility,distance_km,haul_cost_per_m3,build_cost_per_m3,maintain_cost_per_m3,road_cost_per_m3,cost,volume_m3,harvest_cost,haul_cost,build_cost,maintain_cost,road_cost,revenue,net

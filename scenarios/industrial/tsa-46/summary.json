@@ -16,10 +16,19 @@
   "road_bridge_segments": 0,
   "block_route_scope": "40-block demand sample over the TSA-wide road graph",
   "block_routes_source": "real DRA/FTEN graph shortest paths",
-  "block_routes_method": "Dijkstra over road_network segments; facilities connected to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
+  "block_routes_method": "Dijkstra shortest paths over road_network segments; haul is accumulated along each path. Potential build and maintain costs are apportioned across the blocks that use each segment on their route to the same facility, then divided by block volume. Existing roads carry haul only; facilities connect to the nearest vertex; Euclidean circuity fallback for unreachable pairs.",
   "block_route_pairs": 400,
   "block_route_graph_pairs": 400,
   "block_route_real_pairs": 0,
   "block_route_bridge_pairs": 400,
-  "block_route_fallback_pairs": 0
+  "block_route_fallback_pairs": 0,
+  "block_route_cost_scope": "Route-specific haul plus shared potential build/maintain per m3.",
+  "block_route_cost_reconciliation": {
+    "route_potential_build_cad": 47486330.131,
+    "path_union_potential_build_cad": 47486330.131,
+    "potential_build_residual_cad": 0.0,
+    "route_potential_maintain_cad": 18994532.053,
+    "path_union_potential_maintain_cad": 18994532.053,
+    "potential_maintain_residual_cad": 0.0
+  }
 }

@@ -9,9 +9,10 @@ For each industrial bundle with a real-road summary, this script:
 4. writes ``block_routes.csv`` in the schema used by the industrial LP;
 5. records the method and real-graph/fallback pair counts in ``summary.json``.
 
-The LP uses ``distance_km`` and the per-block spur length; the real graph
-therefore replaces the generic lattice distances in the min-cost/max-profit
-transport model.
+The LP uses route-specific haul, potential build, and potential maintain costs.
+Potential road costs are shared by the blocks that use each segment on their
+route to a facility, so common lattice and bridge costs are not double counted
+inside a bundle.
 
 Usage:
     python scripts/rebuild_real_block_routes.py --tsas 01
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +35,8 @@ from scipy.spatial import cKDTree
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLES = ROOT / "scenarios/industrial"
 HAUL_POTENTIAL = 0.16
+ROAD_BUILD_PER_KM = 5000.0
+ROAD_MAINTAIN_PER_KM = 2000.0
 CIRCUITY = 1.20
 
 
@@ -129,11 +133,87 @@ def rebuild(path: Path) -> dict:
     ).tocsr()
     facility_ids = list(facility_vertices.values())
     facility_names = list(facility_vertices)
-    distances = dijkstra(graph, indices=facility_ids, directed=False)
+    distances, predecessors = dijkstra(
+        graph,
+        indices=facility_ids,
+        directed=False,
+        return_predecessors=True,
+    )
     real_distances = dijkstra(real_graph, indices=facility_ids, directed=False)
+    # Edge lookup for path-cost accumulation.
+    edge_costs: dict[tuple[int, int], tuple[float, float, float, float, str, str]] = {}
+    for row in segments.itertuples(index=False):
+        key = tuple(sorted((int(row.from_vertex), int(row.to_vertex))))
+        candidate = (
+            float(row.haul_cost),
+            float(row.build_cost),
+            float(row.maintain_cost),
+            float(row.length_m),
+            str(row.source_kind),
+            str(row.road_type),
+        )
+        if key not in edge_costs or candidate[3] < edge_costs[key][3]:
+            edge_costs[key] = candidate
+    for u, v, length in zip(conn_rows, conn_cols, conn_lengths):
+        key = tuple(sorted((int(u), int(v))))
+        # Facility access connectors are potential roads.
+        candidate = (
+            float(length) / 1000.0 * HAUL_POTENTIAL,
+            float(length) / 1000.0 * 5000.0,
+            float(length) / 1000.0 * 2000.0,
+            float(length),
+            "potential",
+            "potential_mill_access",
+        )
+        if key not in edge_costs or candidate[3] < edge_costs[key][3]:
+            edge_costs[key] = candidate
 
     links = linkages.set_index("block_id")
     blocks = blocks.set_index("block_id")
+    # First pass: recover each shortest path as an ordered list of graph edges.
+    # Potential road costs are then shared by the blocks that use the same
+    # segment on their route to the same facility, so the bundle does not charge
+    # every block for the full cost of a common lattice or bridge segment.
+    paths: dict[tuple[int, int], list[tuple[tuple[int, int], tuple]]] = {}
+    for index in range(len(facility_names)):
+        facility_vertex = int(facility_ids[index])
+        for block_id, link in links.iterrows():
+            current = int(link["vertex_id"])
+            edges: list[tuple[tuple[int, int], tuple]] = []
+            if np.isfinite(float(distances[index, current])):
+                while current != facility_vertex:
+                    previous = int(predecessors[index, current])
+                    if previous < 0:
+                        break
+                    key = tuple(sorted((previous, current)))
+                    edge = edge_costs.get(key)
+                    if edge is None:
+                        break
+                    edges.append((key, edge))
+                    current = previous
+            paths[(index, int(block_id))] = edges
+    usage: list[Counter] = []
+    for index in range(len(facility_names)):
+        counter: Counter = Counter()
+        for block_id in links.index:
+            counter.update(key for key, _edge in paths[(index, int(block_id))])
+        usage.append(counter)
+
+    # Reconciliation: for each facility, the union of potential edges used by
+    # the 40 block paths should equal the sum of the allocated route costs.
+    reconcile_build = 0.0
+    reconcile_maintain = 0.0
+    for index in range(len(facility_names)):
+        seen: set[tuple[int, int]] = set()
+        for block_id in links.index:
+            for key, edge in paths[(index, int(block_id))]:
+                if key in seen:
+                    continue
+                seen.add(key)
+                if not edge[4].startswith("existing"):
+                    reconcile_build += edge[1]
+                    reconcile_maintain += edge[2]
+
     rows_out = []
     real_pairs = 0
     bridge_pairs = 0
@@ -141,9 +221,17 @@ def rebuild(path: Path) -> dict:
     for block_id, link in links.iterrows():
         vertex_id = int(link["vertex_id"])
         block = blocks.loc[int(block_id)]
+        volume = max(float(block.volume_m3), 1.0)
         for index, facility in enumerate(facility_names):
             distance_m = float(distances[index, vertex_id])
             real_m = float(real_distances[index, vertex_id])
+            haul_cost = 0.0
+            build_alloc = 0.0
+            maintain_alloc = 0.0
+            build_unshared = 0.0
+            maintain_unshared = 0.0
+            existing_m = potential_m = bridge_m = lattice_m = spur_m = 0.0
+            segment_count = 0
             if np.isfinite(distance_m):
                 if np.isfinite(real_m) and abs(real_m - distance_m) < 1e-6:
                     source = "real_graph"
@@ -151,6 +239,33 @@ def rebuild(path: Path) -> dict:
                 else:
                     source = "real_graph_plus_bridge"
                     bridge_pairs += 1
+                facility_vertex = int(facility_ids[index])
+                edges = paths[(index, int(block_id))]
+                segment_count = len(edges)
+                for key, edge in edges:
+                    (
+                        e_haul,
+                        e_build,
+                        e_maintain,
+                        e_length,
+                        e_source,
+                        e_type,
+                    ) = edge
+                    haul_cost += e_haul
+                    if e_source.startswith("existing"):
+                        existing_m += e_length
+                    else:
+                        potential_m += e_length
+                        build_alloc += e_build / max(usage[index][key], 1)
+                        maintain_alloc += e_maintain / max(usage[index][key], 1)
+                        build_unshared += e_build
+                        maintain_unshared += e_maintain
+                    if "bridge" in e_type:
+                        bridge_m += e_length
+                    if "lattice" in e_type:
+                        lattice_m += e_length
+                    if "spur" in e_type:
+                        spur_m += e_length
             else:
                 source = "euclidean_fallback"
                 fallback_pairs += 1
@@ -159,15 +274,55 @@ def rebuild(path: Path) -> dict:
                              float(block.y) - float(facilities.iloc[index].y))
                     * CIRCUITY
                 )
+                haul_cost = distance_m / 1000.0 * HAUL_POTENTIAL
+                build_alloc = distance_m / 1000.0 * ROAD_BUILD_PER_KM
+                maintain_alloc = distance_m / 1000.0 * ROAD_MAINTAIN_PER_KM
+                build_unshared = build_alloc
+                maintain_unshared = maintain_alloc
+                potential_m = distance_m
+                segment_count = 0
+            build_per_m3 = build_alloc / volume
+            maintain_per_m3 = maintain_alloc / volume
+            build_unshared_per_m3 = build_unshared / volume
+            maintain_unshared_per_m3 = maintain_unshared / volume
+            road_cost = build_per_m3 + maintain_per_m3
+            unshared_road_cost = build_unshared_per_m3 + maintain_unshared_per_m3
             rows_out.append(
                 {
                     "block_id": int(block_id),
                     "facility": facility,
                     "distance_km": distance_m / 1000.0,
-                    "route_cost_per_m3": distance_m / 1000.0 * HAUL_POTENTIAL,
+                    "haul_cost_per_m3": haul_cost,
+                    "build_cost_per_m3": build_per_m3,
+                    "maintain_cost_per_m3": maintain_per_m3,
+                    "road_cost_per_m3": road_cost,
+                    "route_total_cost_per_m3": haul_cost + road_cost,
+                    "route_cost_per_m3": haul_cost + road_cost,
+                    "build_cost_unshared_per_m3": build_unshared_per_m3,
+                    "maintain_cost_unshared_per_m3": maintain_unshared_per_m3,
+                    "road_cost_unshared_per_m3": unshared_road_cost,
+                    "shared_cost_factor": (
+                        road_cost / unshared_road_cost if unshared_road_cost > 0 else 1.0
+                    ),
+                    "existing_km": existing_m / 1000.0,
+                    "potential_km": potential_m / 1000.0,
+                    "bridge_km": bridge_m / 1000.0,
+                    "lattice_km": lattice_m / 1000.0,
+                    "spur_km": spur_m / 1000.0,
+                    "segment_count": segment_count,
                     "route_source": source,
                 }
             )
+    volume_by_block = blocks["volume_m3"].to_dict()
+    allocated_build = sum(
+        float(row["build_cost_per_m3"]) * float(volume_by_block[row["block_id"]])
+        for row in rows_out
+    )
+    allocated_maintain = sum(
+        float(row["maintain_cost_per_m3"]) * float(volume_by_block[row["block_id"]])
+        for row in rows_out
+    )
+    del paths, usage
     routes = pd.DataFrame(rows_out)
     routes.to_csv(path / "block_routes.csv", index=False)
 
@@ -185,9 +340,24 @@ def rebuild(path: Path) -> dict:
         block_source = "real potential-only graph shortest paths"
     summary["block_routes_source"] = block_source
     summary["block_routes_method"] = (
-        "Dijkstra over road_network segments; facilities connected to the nearest "
-        "vertex; Euclidean circuity fallback for unreachable pairs."
+        "Dijkstra shortest paths over road_network segments; haul is accumulated "
+        "along each path. Potential build and maintain costs are apportioned "
+        "across the blocks that use each segment on their route to the same "
+        "facility, then divided by block volume. Existing roads carry haul only; "
+        "facilities connect to the nearest vertex; Euclidean circuity fallback for "
+        "unreachable pairs."
     )
+    summary["block_route_cost_scope"] = (
+        "Route-specific haul plus shared potential build/maintain per m3."
+    )
+    summary["block_route_cost_reconciliation"] = {
+        "route_potential_build_cad": round(allocated_build, 3),
+        "path_union_potential_build_cad": round(reconcile_build, 3),
+        "potential_build_residual_cad": round(allocated_build - reconcile_build, 6),
+        "route_potential_maintain_cad": round(allocated_maintain, 3),
+        "path_union_potential_maintain_cad": round(reconcile_maintain, 3),
+        "potential_maintain_residual_cad": round(allocated_maintain - reconcile_maintain, 6),
+    }
     summary["block_route_pairs"] = int(len(routes))
     summary["block_route_graph_pairs"] = real_pairs + bridge_pairs
     summary["block_route_real_pairs"] = real_pairs

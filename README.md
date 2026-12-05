@@ -48,7 +48,7 @@ BAU and a user-selected 50–75% mandate under adjustable bid share,
 conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
 are available by TSA, district, region, and province, with save/compare and
 JSON/CSV export. The default run reproduces the recalibrated dashboard:
-22.5M m3/yr BAU, $101.25M net, and -$153.34M at 75% (a $254.59M profit drop,
+22.5M m3/yr BAU, $163.39M net, and -$92.02M at 75% (a $255.42M profit drop,
 within 1% of the published $254.88M estimate). See `docs/SCENARIO_LAB.md`.
 
 ## Real-data hardening
@@ -59,15 +59,18 @@ pipeline rather than dedicated or generic lattices. The 40 blocks
 per bundle are the demand/linkage sample, not the road AOI, and every bundle
 records `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand
 sample"`. The route bundles total 9,738,517 segments (9,703,838 existing DRA/FTEN and
-34,679 potential). The industrial min-cost/max-profit LP now uses block-to-mill
-distances rebuilt from those graphs: 13,941 graph routes, 899 documented
-potential bridges, and zero block-route fallbacks. The normalized road rule includes resource/unclassified DRA roads as well as
+34,679 potential). The industrial min-cost/max-profit LP now uses route-specific
+haul, potential build, and potential maintain costs rebuilt from those graphs:
+13,941 graph routes, 899 documented potential bridges, and zero block-route
+fallbacks.  Potential road costs are shared by the blocks that use each segment
+on their route to the same facility, and the bundle reconciliation has zero
+residual. The normalized road rule includes resource/unclassified DRA roads as well as
 public paved roads and active FTEN roads; the coverage audit is
 `data/supply_chain/portfolio/road_coverage_audit.csv`. The Scenario Lab TSA-mill
 matrix has 5,624 real-graph rows for all 37 TSAs and 0 fallback rows. The Scenario Lab defaults to
-the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³
-weighted net margin) with a 50,000 m³/yr accessible cap and the full-TSA
-TSA-facility route matrix; the legacy synthetic backstop remains selectable. See `docs/SUPPLY_CHAIN.md` and `docs/SCENARIO_LAB.md`.
+the 37 real NTHLB/partial-TSA tranches (1.746M m³ potential) with a
+50,000 m³/yr accessible cap and the full-TSA TSA-facility route matrix carrying
+route-specific road and haul costs; the legacy synthetic backstop remains selectable. See `docs/SUPPLY_CHAIN.md` and `docs/SCENARIO_LAB.md`.
 
 ## Requirements
 

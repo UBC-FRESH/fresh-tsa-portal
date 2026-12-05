@@ -5,23 +5,23 @@
   "tranche_count": 37,
   "tranche_cap_m3": 50000.0,
   "total_marginal_volume_m3": 1745804.6,
-  "weighted_net_margin": 31.2134,
-  "m0_used": 31.213448,
+  "weighted_net_margin": 21.934,
+  "m0_used": 21.933965,
   "k": 0.0002,
-  "k_unconstrained": 1.78791e-05,
-  "m0_anchored": 31.213448,
+  "k_unconstrained": 1.25638e-05,
+  "m0_anchored": 21.933965,
   "k_anchored": 0.0002,
-  "method": "NTHLB x 5% operable fraction x AAC/THLB productivity, capped at 5% of AAC; net margin from nearest sawmill/pulp WTP minus harvest/road/haul.",
+  "method": "NTHLB x 5% operable fraction x AAC/THLB productivity, capped at 5% of AAC; net margin from nearest sawmill/pulp WTP minus harvest plus route-specific road and haul costs.",
   "calibration": {
     "target_profit_drop_cad": 254884777.6,
     "target_bau_net_cad": 186161930.5,
-    "achieved_profit_drop_cad": 254590216.1,
-    "achieved_bau_net_cad": 101250157.4,
-    "method": "37 real tranches with bid-adjusted margins and a 50,000 m3/yr accessible cap. The transport layer is the full-TSA TSA-facility route matrix; the 75% profit drop remains within 1% of the published estimate, while the BAU net falls because the real road distances replace the old circuity approximation."
+    "achieved_profit_drop_cad": 255416087.023,
+    "achieved_bau_net_cad": 163392639.827,
+    "method": "The 37 real tranches use bid-adjusted mill-gate margins and a 50,000 m3/yr accessible cap. The transport layer is the full-TSA TSA-facility route matrix. The 75% profit drop remains within 1% of the published ladder; BAU net falls because real road distances replace the old circuity approximation."
   },
   "caveat": "The volume is a documented partial-TSA/NTHLB proxy, not a spatial operability inventory. Margins are bid-adjusted at the Scenario Lab bid share; the 310,000 m3/yr cap is the economically accessible tranche volume used for ladder parity.",
   "provenance": {
-    "generated_utc": "2026-12-04T08:40:34+00:00",
+    "generated_utc": "2026-12-05T19:37:29+00:00",
     "inputs": {
       "data/supply_chain/portfolio/tsa_supply.csv": "f0c1eb4f459820fa",
       "releases/bc-scale-v1.1/validated_instances.csv": "41ad29afd12a58d3",
@@ -31,9 +31,9 @@
     "land_base": "AFLB - THLB from releases/bc-scale-v1.1/validated_instances.csv; manual for 46/47 (GBR determinations not public).",
     "cost_assumptions_cad_per_m3": {
       "harvest": 68.0,
-      "road": 3.45,
-      "haul_per_km": 0.12,
-      "circuity": 1.2
+      "road": "tsa_facility_routes.csv road_cost_per_m3",
+      "haul": "tsa_facility_routes.csv haul_cost_per_m3",
+      "euclidean_fallback": "unused when the route matrix is present"
     },
     "operable_fraction_of_nthlb": 0.05,
     "aac_cap_fraction": 0.05

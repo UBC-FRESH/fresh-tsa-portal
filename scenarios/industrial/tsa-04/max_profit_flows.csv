@@ -1,1 +1,1 @@
-block_id,facility,distance_km,cost,volume_m3,harvest_cost,haul_cost,revenue,net
+block_id,facility,distance_km,haul_cost_per_m3,build_cost_per_m3,maintain_cost_per_m3,road_cost_per_m3,cost,volume_m3,harvest_cost,haul_cost,build_cost,maintain_cost,road_cost,revenue,net

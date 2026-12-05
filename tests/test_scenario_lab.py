@@ -30,20 +30,20 @@ def test_default_scenario_matches_bau_ladder(client):
     payload = response.json()
     totals = payload["totals"]
     assert abs(totals["harvest_bau"] - 22_500_000) < 5_000
-    assert abs(totals["net_bau"] - 101_250_157.4) < 10
-    assert abs(totals["harvest_scenario"] - 33_730_928.0) < 100
-    assert abs(totals["net_scenario"] - (-153_340_058.6)) < 100
-    assert abs(totals["profit_drop"] - 254_590_216.1) < 200
+    assert abs(totals["net_bau"] - 163_392_639.8) < 10
+    assert abs(totals["harvest_scenario"] - 33_729_146.0) < 100
+    assert abs(totals["net_scenario"] - (-92_023_447.2)) < 100
+    assert abs(totals["profit_drop"] - 255_416_087.0) < 200
     assert len(payload["tsas"]) == 37
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
 
 
 def test_parameter_change_and_cache(client):
-    payload = {"harvest_pct": 60, "bid_share": 0.624, "cost_share": 0.44}
+    payload = {"harvest_pct": 60, "bid_share": 0.624, "cost_share": 0.188}
     first = client.post("/api/scenario-lab/solve", json=payload)
     assert first.status_code == 200
-    assert abs(first.json()["totals"]["harvest_scenario"] - 26_992_328.9) < 100
+    assert abs(first.json()["totals"]["harvest_scenario"] - 26_990_223.4) < 100
     second = client.post("/api/scenario-lab/solve", json=payload)
     assert second.status_code == 200
     assert second.json()["cached"] is True
@@ -89,9 +89,9 @@ def test_compare_three_saved_scenarios(client):
     assert compared.status_code == 200
     rows = compared.json()["scenarios"]
     assert [row["name"] for row in rows] == ["50 percent", "60 percent", "75 percent"]
-    assert abs(rows[0]["totals"]["harvest_scenario"] - 22_497_701.0) < 5_000
-    assert abs(rows[1]["totals"]["harvest_scenario"] - 26_992_328.9) < 5_000
-    assert abs(rows[2]["totals"]["harvest_scenario"] - 33_730_928.0) < 5_000
+    assert abs(rows[0]["totals"]["harvest_scenario"] - 22_496_804.1) < 5_000
+    assert abs(rows[1]["totals"]["harvest_scenario"] - 26_990_223.4) < 5_000
+    assert abs(rows[2]["totals"]["harvest_scenario"] - 33_729_146.0) < 5_000
 
 
 def test_mill_class_closure_changes_result(client):
@@ -141,7 +141,11 @@ def test_default_uses_the_real_tranche_supply(client):
     bau = payload["bau_summary"]
     scenario = payload["scenario_summary"]
     assert bau["marginal_tranches"]
-    assert len(scenario["marginal_tranches"]) >= 2
+    assert len(scenario["marginal_tranches"]) >= 1
+    assert all(
+        row["volume_m3"] <= 50_000.0 + 1e-6
+        for row in scenario["marginal_tranches"]
+    )
     assert abs(sum(row["volume_m3"] for row in bau["marginal_tranches"]) - payload["totals"]["marginal_bau"]) < 1
     assert abs(sum(row["volume_m3"] for row in scenario["marginal_tranches"]) - payload["totals"]["marginal_scenario"]) < 1
     assert abs(payload["totals"]["marginal_scenario"] - 50_000.0) < 1

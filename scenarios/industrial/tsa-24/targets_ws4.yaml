@@ -34,7 +34,7 @@ targets:
 - account: economic.cost
   period: 1
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -130,7 +130,7 @@ targets:
 - account: economic.cost
   period: 2
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -226,7 +226,7 @@ targets:
 - account: economic.cost
   period: 3
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -322,7 +322,7 @@ targets:
 - account: economic.cost
   period: 4
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -418,7 +418,7 @@ targets:
 - account: economic.cost
   period: 5
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -514,7 +514,7 @@ targets:
 - account: economic.cost
   period: 6
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -610,7 +610,7 @@ targets:
 - account: economic.cost
   period: 7
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -706,7 +706,7 @@ targets:
 - account: economic.cost
   period: 8
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -802,7 +802,7 @@ targets:
 - account: economic.cost
   period: 9
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto
@@ -898,7 +898,7 @@ targets:
 - account: economic.cost
   period: 10
   period_width: 1
-  minimum: -280215840.1
+  minimum: -275883814.4
   shape: non_linear
   active: true
   normalization: auto

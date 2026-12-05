@@ -170,15 +170,28 @@ the LP demand points stay consistent.  `summary.json` `mills` counts those
 facilities.
 
 `scripts/rebuild_real_block_routes.py` replaces the generic `block_routes.csv`
-with shortest paths over the real graphs: **12,341 block-facility pairs**,
-all 13,941 use the real DRA/FTEN graph plus 899 documented potential
-connectivity/destination bridges, with **0 Euclidean fallbacks**.  The industrial
-min-cost/max-profit LP and dashboard now use those distances.  The Scenario Lab
-uses `data/supply_chain/portfolio/tsa_facility_routes.csv`, the 37-TSA-to-mill
-matrix built from the same graphs: 5,624 real-graph rows and 0 fallback rows.  It defaults to the 37 real
-NTHLB/partial-TSA tranches (1.746M m³ potential, 31.21 CAD/m³ weighted net
-margin) with a 50,000 m³/yr accessible cap; the legacy synthetic backstop is
-retained for comparison.
+with shortest paths over the real graphs: **13,941 block-facility pairs**, all
+on the real DRA/FTEN graph plus 899 documented potential
+connectivity/destination bridges, with **0 Euclidean fallbacks**.
+
+Each `block_routes.csv` row now reports route-specific economics:
+`haul_cost_per_m3`, potential `build_cost_per_m3`, potential
+`maintain_cost_per_m3`, `road_cost_per_m3`, and
+`route_total_cost_per_m3`, together with existing/potential/bridge/lattice/spur
+kilometres and the traversed segment count.  Potential build and maintain costs
+are shared by the blocks that use each segment on their route to the same
+facility, so a common lattice or bridge segment is not charged in full to every
+block.  `summary.json` records `block_route_cost_reconciliation`; the allocated
+and path-union potential costs match with zero residual.
+
+The industrial min-cost/max-profit LP uses those route columns directly; the
+old flat spur-only road adder is removed.  The Scenario Lab uses
+`data/supply_chain/portfolio/tsa_facility_routes.csv`, the 37-TSA-to-mill matrix
+built from the same graphs: 5,624 real-graph rows, 0 fallback rows, and
+route-specific haul/build/maintain columns.  It defaults to the 37 real
+NTHLB/partial-TSA tranches (1.746M m³ potential, route-cost-adjusted margins)
+with a 50,000 m³/yr accessible cap; the legacy synthetic backstop is retained
+for comparison.
 
 ## TSA 23 c5 lattice scenario
 
@@ -254,10 +267,10 @@ raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
 ```
 
 The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
-at its 0.44 default cost share.  The realized fibre price is a calibrated share
-of WTP: bid share 0.624 and cost share 0.44, with the full-TSA route matrix and
-the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 101.3M CAD net;
-forcing 75% lowers net to -153.3M CAD/yr, a **254.6M CAD/yr** drop.  The full
+at its 0.188 default cost share.  The realized fibre price is a calibrated share
+of WTP: bid share 0.624 and cost share 0.188, with the full-TSA route matrix and
+the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 163.4M CAD net;
+forcing 75% lowers net to -92.0M CAD/yr, a **255.4M CAD/yr** drop.  The full
 method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 
@@ -275,10 +288,10 @@ lattice.
 ```text
 bundles                        35
 min-cost harvest       21,369,322 m3/yr  (50.0% of 42.74M portal AAC)
-max-profit harvest     17,193,070 m3/yr  (40.2% of portal AAC, independent TSA view)
+max-profit harvest     16,285,431 m3/yr  (38.1% of portal AAC, independent TSA view)
 ```
 
-The per-TSA max-profit case (40.2%) is below the integrated portfolio (43.7%)
+The per-TSA max-profit case (38.1%) is below the integrated portfolio (43.7%)
 because the real-road distances are longer than the generic lattice.  The
 integrated portfolio remains the calibration case.  Details:
 `scenarios/industrial/README.md` and

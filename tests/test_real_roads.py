@@ -74,10 +74,10 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     assert payload["tranche_count"] == 37
     assert payload["tranche_cap_m3"] == 50_000.0
     assert abs(payload["unconstrained_marginal_m3"] - 50_000.0) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 101_250_157.4) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 163_392_639.8) < 1
     assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
     assert payload["calibration"]["bid_share"] == 0.624
-    assert payload["calibration"]["cost_share"] == 0.44
+    assert payload["calibration"]["cost_share"] == 0.188
 
 
 def test_all_generic_bundles_have_real_road_networks():
@@ -139,7 +139,7 @@ def test_wtp_recalibration_accepts_the_published_pair():
     )
     accepted = payload["accepted"]
     assert accepted["bid_share"] == 0.624
-    assert accepted["cost_share"] == 0.44
+    assert accepted["cost_share"] == 0.188
     assert accepted["accepted"] is True
     assert abs(accepted["unconstrained_bau_pct_of_45m"] - 50.0) <= 0.1
     assert abs(payload["deviations_pct"]["profit_drop"]) < 1.0
@@ -219,3 +219,102 @@ def test_road_coverage_audit_covers_all_tsas():
     assert len(frame) == 37
     assert (frame["retention_pct"] > 90).all()
     assert (frame["dra_excluded_class_km"] >= 0).all()
+
+
+def test_block_routes_report_reconciled_route_costs():
+    required = {
+        "block_id",
+        "facility",
+        "distance_km",
+        "haul_cost_per_m3",
+        "build_cost_per_m3",
+        "maintain_cost_per_m3",
+        "road_cost_per_m3",
+        "route_total_cost_per_m3",
+        "potential_km",
+        "bridge_km",
+        "lattice_km",
+        "spur_km",
+        "segment_count",
+        "route_source",
+    }
+    summaries = 0
+    for path in sorted(
+        (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]/block_routes.csv")
+    ):
+        routes = pd.read_csv(path)
+        assert required <= set(routes.columns), path
+        assert (routes[list(required - {"facility", "route_source"})] >= 0).all().all()
+        assert (
+            routes["road_cost_per_m3"]
+            - routes["build_cost_per_m3"]
+            - routes["maintain_cost_per_m3"]
+        ).abs().max() < 1e-9
+        assert (
+            routes["route_total_cost_per_m3"]
+            - routes["haul_cost_per_m3"]
+            - routes["road_cost_per_m3"]
+        ).abs().max() < 1e-9
+        assert routes["potential_km"].max() > 0
+        summary = json.loads((path.parent / "summary.json").read_text())
+        reconciliation = summary["block_route_cost_reconciliation"]
+        assert abs(reconciliation["potential_build_residual_cad"]) < 1e-3
+        assert abs(reconciliation["potential_maintain_residual_cad"]) < 1e-3
+        summaries += 1
+    assert summaries == 37
+
+
+def test_tsa_facility_matrix_reports_route_specific_costs():
+    payload = json.loads(
+        (
+            ROOT
+            / "data/supply_chain/portfolio/tsa_facility_routes.json"
+        ).read_text()
+    )
+    assert payload["route_potential_build_cad"] > 0
+    assert payload["route_potential_maintain_cad"] > 0
+    assert abs(
+        payload["route_potential_build_cad"]
+        - payload["path_union_potential_build_cad"]
+    ) < 1.0
+    assert abs(
+        payload["route_potential_maintain_cad"]
+        - payload["path_union_potential_maintain_cad"]
+    ) < 1.0
+    frame = pd.read_csv(
+        ROOT / "data/supply_chain/portfolio/tsa_facility_routes.csv",
+        dtype={"tsa": str},
+    )
+    assert {
+        "haul_cost_per_m3",
+        "build_cost_per_m3",
+        "maintain_cost_per_m3",
+        "road_cost_per_m3",
+    } <= set(frame.columns)
+    assert (
+        frame["road_cost_per_m3"]
+        - frame["build_cost_per_m3"]
+        - frame["maintain_cost_per_m3"]
+    ).abs().max() < 1e-9
+    assert frame["road_cost_per_m3"].gt(0).all()
+    assert frame.groupby("facility")["road_cost_per_m3"].nunique().max() > 1
+
+
+def test_industrial_lp_summaries_use_route_costs():
+    summaries = 0
+    for path in sorted(
+        (ROOT / "scenarios/industrial").glob("tsa-[0-9][0-9]/summary.json")
+    ):
+        payload = json.loads(path.read_text())
+        if "min_cost" not in payload:
+            continue
+        for mode in ("min_cost", "max_profit"):
+            result = payload[mode]
+            assert {"haul_cost", "build_cost", "maintain_cost", "road_cost"} <= set(
+                result
+            ), (path, mode)
+            assert abs(
+                result["road_cost"] - result["build_cost"] - result["maintain_cost"]
+            ) < 0.11
+        summaries += 1
+    assert summaries >= 35

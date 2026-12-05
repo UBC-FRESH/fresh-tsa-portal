@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Build the 37-TSA to 152-facility route matrix from real road graphs.
 
-Every TSA now uses a graph-backed route source:
-
-* 33 generic bundles: full-TSA DRA/FTEN graphs;
-* TSA 23: the dedicated c5 route fixture;
-* TSA 27: the dedicated DRA route fixture;
-* TSA 46/47: full-TSA graphs built for the GBR route-only bundles.
+Every TSA uses the same graph-backed route source: the TSA-boundary DRA/FTEN
+graphs compiled for the 33 generic bundles, TSA 23/27, and the TSA 46/47 GBR
+route-only bundles.  The dedicated TSA 23 c5 and TSA 27 femic graphs remain
+separate reference scenarios, not industrial route sources.
 
 Facilities are connected to the nearest graph vertex.  Any disconnected
 component containing a block or facility is bridged to the main component with
@@ -21,6 +19,7 @@ Outputs
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import geopandas as gpd
@@ -37,10 +36,9 @@ SPECS = ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
 BUNDLES = ROOT / "scenarios/industrial"
 OUT = ROOT / "data/supply_chain/portfolio"
 
-HAUL_COST = 0.12
+HAUL_COST = 0.16
 ROAD_BUILD_PER_KM = 5000.0
 ROAD_MAINTAIN_PER_KM = 2000.0
-ROAD_PER_KM = ROAD_BUILD_PER_KM + ROAD_MAINTAIN_PER_KM
 
 
 def _facilities() -> pd.DataFrame:
@@ -160,27 +158,116 @@ def _route_rows(code: str, facilities: pd.DataFrame, aac_m3: float) -> pd.DataFr
         (graph_lengths, (graph_rows, graph_cols)),
         shape=(size + len(facilities), size + len(facilities)),
     ).tocsr()
-    distances = dijkstra(graph, indices=block_vertices, directed=False)
+
+    # Route-cost lookup.  Potential road build and maintain are shared by the
+    # blocks that use each segment on their path to the same facility.
+    edge_costs: dict[tuple[int, int], tuple[float, float, float, float, str, str]] = {}
+    for row in segments.itertuples(index=False):
+        key = tuple(sorted((int(row.from_vertex), int(row.to_vertex))))
+        candidate = (
+            float(row.haul_cost),
+            float(row.build_cost),
+            float(row.maintain_cost),
+            float(row.length_m),
+            str(row.source_kind),
+            str(row.road_type),
+        )
+        if key not in edge_costs or candidate[3] < edge_costs[key][3]:
+            edge_costs[key] = candidate
+    for u, v, length in zip(conn_rows, conn_cols, conn_lengths):
+        key = tuple(sorted((int(u), int(v))))
+        candidate = (
+            float(length) / 1000.0 * HAUL_COST,
+            float(length) / 1000.0 * ROAD_BUILD_PER_KM,
+            float(length) / 1000.0 * ROAD_MAINTAIN_PER_KM,
+            float(length),
+            "potential",
+            "potential_mill_access",
+        )
+        if key not in edge_costs or candidate[3] < edge_costs[key][3]:
+            edge_costs[key] = candidate
+    for u, v, length in zip(bridge_rows, bridge_cols, bridge_lengths):
+        key = tuple(sorted((int(u), int(v))))
+        candidate = (
+            float(length) / 1000.0 * HAUL_COST,
+            float(length) / 1000.0 * ROAD_BUILD_PER_KM,
+            float(length) / 1000.0 * ROAD_MAINTAIN_PER_KM,
+            float(length),
+            "potential",
+            "potential_connectivity_bridge",
+        )
+        if key not in edge_costs or candidate[3] < edge_costs[key][3]:
+            edge_costs[key] = candidate
+
+    distances, predecessors = dijkstra(
+        graph,
+        indices=block_vertices,
+        directed=False,
+        return_predecessors=True,
+    )
     block_volume = linkages["volume_m3"].to_numpy(float)
     if block_volume.sum() <= 0:
         block_volume = np.ones(len(linkages))
-    road_cost = float(
-        (linkages["spur_km"].astype(float) * ROAD_PER_KM).sum() / block_volume.sum()
-    )
     rows_out = []
     for index, facility in enumerate(facilities.itertuples(index=False)):
-        values = distances[:, int(facility_vertex[index])] / 1000.0 + extra_km
-        if not np.isfinite(values).all():
-            raise RuntimeError(f"{code}: unreachable facility {facility.facility}")
-        distance_km = float(np.average(values, weights=block_volume))
+        facility_vertex_id = int(facility_vertex[index])
+        per_block_edges: list[list[tuple[tuple[int, int], tuple]]] = []
+        usage: Counter = Counter()
+        for block_index, block_vertex in enumerate(block_vertices):
+            current = facility_vertex_id
+            edges: list[tuple[tuple[int, int], tuple]] = []
+            while current != int(block_vertex):
+                previous = int(predecessors[block_index, current])
+                if previous < 0:
+                    break
+                key = tuple(sorted((previous, current)))
+                edge = edge_costs.get(key)
+                if edge is None:
+                    break
+                edges.append((key, edge))
+                current = previous
+            per_block_edges.append(edges)
+            usage.update(key for key, _edge in edges)
+        total_build = 0.0
+        total_maintain = 0.0
+        union_build = 0.0
+        union_maintain = 0.0
+        seen_edges: set[tuple[int, int]] = set()
+        total_haul = 0.0
+        total_distance = 0.0
+        total_volume = 0.0
+        for block_index, edges in enumerate(per_block_edges):
+            volume = float(block_volume[block_index])
+            total_volume += volume
+            total_distance += volume * (
+                float(distances[block_index, facility_vertex_id]) / 1000.0
+                + float(extra_km[block_index])
+            )
+            for key, edge in edges:
+                e_haul, e_build, e_maintain, _length, e_source, _type = edge
+                total_haul += volume * e_haul
+                if not e_source.startswith("existing"):
+                    total_build += e_build / max(usage[key], 1)
+                    total_maintain += e_maintain / max(usage[key], 1)
+                    if key not in seen_edges:
+                        seen_edges.add(key)
+                        union_build += e_build
+                        union_maintain += e_maintain
+        distance_km = total_distance / total_volume
         rows_out.append(
             {
                 "tsa": code,
                 "facility": facility.facility,
                 "facility_id": facility.facility_id,
                 "distance_km": distance_km,
-                "haul_cost_per_m3": distance_km * HAUL_COST,
-                "road_cost_per_m3": road_cost,
+                "haul_cost_per_m3": total_haul / total_volume,
+                "build_cost_per_m3": total_build / total_volume,
+                "maintain_cost_per_m3": total_maintain / total_volume,
+                "road_cost_per_m3": (total_build + total_maintain) / total_volume,
+                "route_potential_build_cad": total_build,
+                "route_potential_maintain_cad": total_maintain,
+                "path_union_potential_build_cad": union_build,
+                "path_union_potential_maintain_cad": union_maintain,
                 "route_source": "real_graph_plus_bridge",
                 "real_share": 1.0,
                 "bridge_segments": len(bridge_rows) // 2,
@@ -210,7 +297,13 @@ def main() -> int:
             "facility_id",
             "distance_km",
             "haul_cost_per_m3",
+            "build_cost_per_m3",
+            "maintain_cost_per_m3",
             "road_cost_per_m3",
+            "route_potential_build_cad",
+            "route_potential_maintain_cad",
+            "path_union_potential_build_cad",
+            "path_union_potential_maintain_cad",
             "route_source",
             "real_share",
             "bridge_segments",
@@ -233,8 +326,48 @@ def main() -> int:
             "Dijkstra over the uniformly compiled TSA-boundary DRA/FTEN graphs "
             "from the 40-block demand sample to all 152 WTP facilities; disconnected "
             "important components are connected with documented potential bridges. "
-            "Volume-weighted distance; road cost is the volume-weighted spur "
-            "build+maintain cost."
+            "Volume-weighted distance and route haul; potential build and "
+            "maintain costs are shared by the blocks that use each segment on "
+            "their path to the same facility, then volume-weighted across the "
+            "bundle. Existing roads carry haul only."
+        ),
+        "route_potential_build_cad": round(
+            float(
+                matrix.groupby(["tsa", "facility"])["route_potential_build_cad"]
+                .first()
+                .sum()
+            ),
+            1,
+        ),
+        "path_union_potential_build_cad": round(
+            float(
+                matrix.groupby(["tsa", "facility"])[
+                    "path_union_potential_build_cad"
+                ]
+                .first()
+                .sum()
+            ),
+            1,
+        ),
+        "route_potential_maintain_cad": round(
+            float(
+                matrix.groupby(["tsa", "facility"])[
+                    "route_potential_maintain_cad"
+                ]
+                .first()
+                .sum()
+            ),
+            1,
+        ),
+        "path_union_potential_maintain_cad": round(
+            float(
+                matrix.groupby(["tsa", "facility"])[
+                    "path_union_potential_maintain_cad"
+                ]
+                .first()
+                .sum()
+            ),
+            1,
         ),
         "bridge_tsas": int((matrix.groupby("tsa")["matrix_bridge_km"].first() > 0).sum()),
         "total_matrix_bridge_km": round(

@@ -8,7 +8,11 @@
   "portfolio_fallback_rows": 0,
   "fallback_rows": 0,
   "total_fallback_rows": 0,
-  "method": "Dijkstra over the uniformly compiled TSA-boundary DRA/FTEN graphs from the 40-block demand sample to all 152 WTP facilities; disconnected important components are connected with documented potential bridges. Volume-weighted distance; road cost is the volume-weighted spur build+maintain cost.",
+  "method": "Dijkstra over the uniformly compiled TSA-boundary DRA/FTEN graphs from the 40-block demand sample to all 152 WTP facilities; disconnected important components are connected with documented potential bridges. Volume-weighted distance and route haul; potential build and maintain costs are shared by the blocks that use each segment on their path to the same facility, then volume-weighted across the bundle. Existing roads carry haul only.",
+  "route_potential_build_cad": 38043497313.8,
+  "path_union_potential_build_cad": 38043497313.8,
+  "route_potential_maintain_cad": 15217398925.5,
+  "path_union_potential_maintain_cad": 15217398925.5,
   "bridge_tsas": 12,
   "total_matrix_bridge_km": 826.2
 }

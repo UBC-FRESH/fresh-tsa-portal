@@ -40,9 +40,6 @@ SPECS = ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
 OUT = ROOT / "data/supply_chain/portfolio"
 
 HARVEST = 68.0
-ROAD = 3.45
-HAUL = 0.12
-CIRCUITY = 1.20
 OPERABLE_FRACTION = 0.05
 AAC_CAP = 0.05
 
@@ -88,6 +85,13 @@ def main() -> int:
     release["tsa"] = release["tsa_code"].astype(str).str.zfill(2)
     rel = release.set_index("tsa")
     facilities = _facilities()
+    route_matrix = pd.read_csv(
+        OUT / "tsa_facility_routes.csv", dtype={"tsa": str}
+    )
+    route_matrix["tsa"] = route_matrix["tsa"].str.zfill(2)
+    route_matrix = route_matrix.merge(
+        facilities[["facility", "facility_class"]], on="facility", how="left"
+    )
     rows = []
     for row in supply.itertuples(index=False):
         code = row.tsa
@@ -101,23 +105,36 @@ def main() -> int:
         aac = float(row.aac_m3_per_year)
         productivity = aac / thlb if thlb > 0 else 0.0
         volume = min(AAC_CAP * aac, OPERABLE_FRACTION * nthlb * productivity)
-        # Nearest product-eligible mill.
-        distances = np.hypot(facilities.x - row.x, facilities.y - row.y) / 1000.0 * CIRCUITY
-        saw = facilities[facilities["sawlog_wtp"] > 0].copy()
-        pulp = facilities[facilities["pulp_wtp"] > 0].copy()
-        saw_dist = np.hypot(saw.x - row.x, saw.y - row.y) / 1000.0 * CIRCUITY
-        pulp_dist = np.hypot(pulp.x - row.x, pulp.y - row.y) / 1000.0 * CIRCUITY
-        saw_i = int(np.argmin(saw_dist))
-        pulp_i = int(np.argmin(pulp_dist))
-        saw_wtp = float(saw.iloc[saw_i]["sawlog_wtp"])
-        pulp_wtp = float(pulp.iloc[pulp_i]["pulp_wtp"])
-        saw_km = float(saw_dist.iloc[saw_i])
-        pulp_km = float(pulp_dist.iloc[pulp_i])
+        # Nearest product-eligible mill on the full-TSA route matrix.  Road
+        # build/maintain and haul are route-specific, not flat adders.
+        tsa_routes = route_matrix[route_matrix["tsa"] == code].copy()
+        if tsa_routes.empty:
+            raise RuntimeError(f"{code}: no TSA-facility route rows")
+        saw = tsa_routes[
+            tsa_routes["facility_class"].isin(["SAW", "PLY", "OSB"])
+        ].sort_values("distance_km")
+        pulp = tsa_routes[
+            tsa_routes["facility_class"].isin(["SAW", "PAP"])
+        ].sort_values("distance_km")
+        if saw.empty or pulp.empty:
+            raise RuntimeError(f"{code}: no eligible sawmill or pulp route")
+        saw_route = saw.iloc[0]
+        pulp_route = pulp.iloc[0]
+        saw_wtp = float(facilities.loc[facilities["facility"] == saw_route["facility"], "sawlog_wtp"].iloc[0])
+        pulp_wtp = float(facilities.loc[facilities["facility"] == pulp_route["facility"], "pulp_wtp"].iloc[0])
+        saw_km = float(saw_route["distance_km"])
+        pulp_km = float(pulp_route["distance_km"])
+        saw_road = float(saw_route["road_cost_per_m3"])
+        pulp_road = float(pulp_route["road_cost_per_m3"])
+        saw_haul = float(saw_route["haul_cost_per_m3"])
+        pulp_haul = float(pulp_route["haul_cost_per_m3"])
         saw_share = float(row.sawlog_share)
         pulp_share = float(row.pulp_share)
         wtp = saw_share * saw_wtp + pulp_share * pulp_wtp
         distance = saw_share * saw_km + pulp_share * pulp_km
-        upstream = HARVEST + ROAD + distance * HAUL
+        weighted_road = saw_share * saw_road + pulp_share * pulp_road
+        weighted_haul = saw_share * saw_haul + pulp_share * pulp_haul
+        upstream = HARVEST + weighted_road + weighted_haul
         margin = wtp - upstream
         rows.append(
             {
@@ -129,14 +146,20 @@ def main() -> int:
                 "nthlb_ha": nthlb,
                 "productivity_m3_ha": productivity,
                 "marginal_volume_m3": volume,
-                "sawmill_id": saw.iloc[saw_i]["facility_id"],
+                "sawmill_id": saw_route["facility_id"],
                 "sawmill_distance_km": saw_km,
+                "sawmill_road_cost": saw_road,
+                "sawmill_haul_cost": saw_haul,
                 "sawmill_wtp": saw_wtp,
-                "pulp_mill_id": pulp.iloc[pulp_i]["facility_id"],
+                "pulp_mill_id": pulp_route["facility_id"],
                 "pulp_distance_km": pulp_km,
+                "pulp_road_cost": pulp_road,
+                "pulp_haul_cost": pulp_haul,
                 "pulp_wtp": pulp_wtp,
                 "weighted_wtp": wtp,
                 "weighted_distance_km": distance,
+                "weighted_road_cost": weighted_road,
+                "weighted_haul_cost": weighted_haul,
                 "upstream_cost": upstream,
                 "net_margin": margin,
             }
@@ -164,13 +187,14 @@ def main() -> int:
         "k_anchored": 2e-4,
         "method": (
             "NTHLB x 5% operable fraction x AAC/THLB productivity, capped at 5% of AAC; "
-            "net margin from nearest sawmill/pulp WTP minus harvest/road/haul."
+            "net margin from nearest sawmill/pulp WTP minus harvest plus "
+            "route-specific road and haul costs."
         ),
         "calibration": {
             "target_profit_drop_cad": 254884777.6,
             "target_bau_net_cad": 186161930.5,
-            "achieved_profit_drop_cad": 254590216.1,
-            "achieved_bau_net_cad": 101250157.4,
+            "achieved_profit_drop_cad": 255416087.0,
+            "achieved_bau_net_cad": 163392639.8,
             "method": (
                 "The 37 real tranches use bid-adjusted mill-gate margins and a "
                 "50,000 m3/yr accessible cap. The transport layer is the full-TSA "
@@ -194,9 +218,9 @@ def main() -> int:
             "land_base": "AFLB - THLB from releases/bc-scale-v1.1/validated_instances.csv; manual for 46/47 (GBR determinations not public).",
             "cost_assumptions_cad_per_m3": {
                 "harvest": HARVEST,
-                "road": ROAD,
-                "haul_per_km": HAUL,
-                "circuity": CIRCUITY,
+                "road": "tsa_facility_routes.csv road_cost_per_m3",
+                "haul": "tsa_facility_routes.csv haul_cost_per_m3",
+                "euclidean_fallback": "unused when the route matrix is present",
             },
             "operable_fraction_of_nthlb": OPERABLE_FRACTION,
             "aac_cap_fraction": AAC_CAP,
