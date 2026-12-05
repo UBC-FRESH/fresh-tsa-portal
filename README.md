@@ -48,19 +48,18 @@ BAU and a user-selected 50–75% mandate under adjustable bid share,
 conversion-cost share, mill capacity/closures, and road/haul multipliers. Results
 are available by TSA, district, region, and province, with save/compare and
 JSON/CSV export. The default run reproduces the recalibrated dashboard:
-22.5M m3/yr BAU, $136.25M net, and -$118.59M at 75% (a $254.84M profit drop,
+22.5M m3/yr BAU, $139.74M net, and -$113.64M at 75% (a $253.38M profit drop,
 within 1% of the published $254.88M estimate). See `docs/SCENARIO_LAB.md`.
 
 ## Real-data hardening
 
-All 37 route bundles — the 33 generic industrial bundles, TSA 23 c5/TSA 27 DRA
-dedicated bundles, and TSA 46/47 GBR route-only bundles — use documented
-DRA/FTEN road graphs over their TSA boundaries rather than the generic
-strategic lattice. The 40 blocks
+All 37 route bundles — the 33 generic industrial bundles, TSA 23/27, and TSA
+46/47 GBR route-only bundles — use the same TSA-boundary DRA/FTEN compilation
+pipeline rather than dedicated or generic lattices. The 40 blocks
 per bundle are the demand/linkage sample, not the road AOI, and every bundle
 records `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand
-sample"`. The route bundles total 1,944,683 segments (1,485,713 existing DRA/FTEN and
-458,970 potential). The industrial min-cost/max-profit LP now uses block-to-mill
+sample"`. The route bundles total 791,842 segments (758,427 existing DRA/FTEN and 33,415
+potential). The industrial min-cost/max-profit LP now uses block-to-mill
 distances rebuilt from those graphs: 12,341 graph routes, 1,165 documented
 potential bridges, and zero block-route fallbacks. The Scenario Lab TSA-mill
 matrix has 5,624 real-graph rows for all 37 TSAs and 0 fallback rows. The Scenario Lab defaults to

@@ -74,7 +74,7 @@ def test_recalibrated_marginal_layer_matches_published_ladder():
     assert payload["tranche_count"] == 37
     assert payload["tranche_cap_m3"] == 50_000.0
     assert abs(payload["unconstrained_marginal_m3"] - 50_000.0) < 1
-    assert abs(payload["unconstrained_net_revenue"] - 136_254_795.9) < 1
+    assert abs(payload["unconstrained_net_revenue"] - 139_739_366.6) < 1
     assert abs(payload["profit_drop"] / 254_884_777.6 - 1) < 0.01
     assert payload["calibration"]["bid_share"] == 0.624
     assert payload["calibration"]["cost_share"] == 0.381
@@ -119,7 +119,7 @@ def test_dashboard_reports_the_real_road_rollout():
     assert roads["fallback_route_pairs"] == 0
     assert roads["bridge_route_pairs"] > 0
     assert roads["generic_segments"] > 170_000
-    assert payload["totals"]["road_segments"] > 1_300_000
+    assert payload["totals"]["road_segments"] > 700_000
 
 
 def test_all_real_road_bundles_are_block_to_mill_connected():
@@ -177,15 +177,15 @@ def test_real_block_routes_are_used_by_the_industrial_lp():
         assert routes["route_source"].isin(["real_graph", "real_graph_plus_bridge"]).any()
 
 
-def test_tsa23_and_tsa27_use_their_dedicated_road_bundles():
-    for tsa, label in ((23, "TSA 23 c5"), (27, "TSA 27 DRA")):
+def test_tsa23_and_tsa27_use_the_uniform_tsa_pipeline():
+    for tsa in (23, 27):
         summary = json.loads(
             (ROOT / f"scenarios/industrial/tsa-{tsa}/summary.json").read_text()
         )
-        assert summary["road_source"].startswith(label)
+        assert summary["road_source"].startswith("real DRA/FTEN")
         assert summary["road_scope"] == "TSA boundary"
         assert summary["existing_segments"] > 0
-        assert summary["block_routes_source"].startswith(label)
+        assert summary["block_routes_source"].startswith("real DRA/FTEN")
         assert summary["block_route_graph_pairs"] == 400
         assert summary["block_route_fallback_pairs"] == 0
 

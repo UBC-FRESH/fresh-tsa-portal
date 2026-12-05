@@ -201,8 +201,8 @@
     {
       "tsa": 23,
       "name": "100 Mile House",
-      "road_source": "TSA 23 c5 dedicated graph + potential access",
-      "segments": 465313,
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 16716,
       "destinations": 10,
       "blocks_linked": 40,
       "blocks_connected": 40,
@@ -241,8 +241,8 @@
     {
       "tsa": 27,
       "name": "Revelstoke",
-      "road_source": "TSA 27 DRA dedicated graph + potential access",
-      "segments": 708214,
+      "road_source": "real DRA/FTEN graph + potential spurs/lattice",
+      "segments": 3970,
       "destinations": 10,
       "blocks_linked": 40,
       "blocks_connected": 40,

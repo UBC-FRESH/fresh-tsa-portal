@@ -70,9 +70,9 @@ The Scenario Lab uses the tranche table directly in the quadratic goal program:
 The transport layer is now the full-TSA route matrix
 `data/supply_chain/portfolio/tsa_facility_routes.csv`: Dijkstra distances from
 every WTP facility connector to the 40-block demand sample, volume-weighted per
-TSA.  It has **5,624 real-graph rows** for all 37 TSAs: the 33 full-TSA bundles,
-the TSA 46/47 GBR route-only bundles, and the dedicated TSA 23 c5/TSA 27 DRA
-graphs.  There are **0 fallback rows**.
+TSA.  It has **5,624 real-graph rows** for all 37 TSAs, compiled with the same
+TSA-boundary DRA/FTEN pipeline; TSA 46/47 are route-only bundles.  There are
+**0 fallback rows**.
 
 ```text
 tranches                    37
@@ -80,13 +80,13 @@ potential                   1,746,805 m3/yr
 accessible cap                 50,000 m3/yr
 marginal supply at 50%         50,000 m3/yr
 marginal supply at 75%         50,000 m3/yr
-BAU net                     136,254,796 CAD/yr
-75% net                     -118,587,919 CAD/yr
-profit drop                 254,842,715 CAD/yr
+BAU net                     139,739,367 CAD/yr
+75% net                     -113,639,576 CAD/yr
+profit drop                 253,378,943 CAD/yr
 ```
 
-The 75% profit drop is **-0.02%** versus the published ladder.  BAU net is
-**-26.8%** versus the old synthetic-circuity BAU because the real road
+The 75% profit drop is **-0.59%** versus the published ladder.  BAU net is
+**-24.9%** versus the old synthetic-circuity BAU because the real road
 distances are longer; the BAU harvest remains 50% of 45M.  Lower 55-70% levels
 run below the legacy ladder as the real transport cost curve enters.  The parity
 record is `data/supply_chain/portfolio/wtp_recalibration.json
@@ -110,14 +110,14 @@ target.  This is the aggregate equivalent of a WS4 `shape: non_linear` target.
 
 | Level | Harvest m3/yr | Net revenue CAD/yr | Profit drop CAD/yr | Drop vs 50% |
 |---:|---:|---:|---:|---:|
-| 50% | 22,498,666 | 136,254,796 | 0 | 0.00% |
-| 55% | 24,747,867 | 128,842,213 | 7,412,583 | 5.44% |
-| 60% | 26,991,231 | 105,457,490 | 30,797,306 | 22.60% |
-| 65% | 29,232,807 | 45,546,701 | 90,708,095 | 66.57% |
-| 70% | 31,481,759 | -34,938,051 | 171,192,847 | 125.64% |
-| 75% | 33,730,783 | -118,587,919 | 254,842,715 | 187.03% |
+| 50% | 22,498,666 | 139,739,367 | 0 | 0.00% |
+| 55% | 24,747,867 | 132,326,784 | 7,412,583 | 5.30% |
+| 60% | 26,991,231 | 108,942,061 | 30,797,306 | 22.04% |
+| 65% | 29,232,875 | 49,555,172 | 90,184,195 | 64.54% |
+| 70% | 31,481,779 | -30,164,974 | 169,904,340 | 121.59% |
+| 75% | 33,731,216 | -113,639,576 | 253,378,943 | 181.32% |
 
-Forcing the 75% mandate costs about **254.8M CAD/yr**, or **187.0%** of the 50%
+Forcing the 75% mandate costs about **253.4M CAD/yr**, or **181.3%** of the 50%
 BAU profit; this is within 1% of the published **254.9M CAD/yr** estimate.  At 75% the industry net revenue is negative under these
 assumptions, so the relative drop exceeds 100%.
 
@@ -133,8 +133,8 @@ QP local TSA-level drops from 50% to 75%:
 | Kamloops | 13.61M | -10.55M | 24.16M | 177.5% |
 | Great Bear Rainforest North | 0.00M | -17.99M | 17.99M | n/a at 50% |
 | Fraser | 6.70M | -6.68M | 13.38M | 199.7% |
-| 100 Mile House | 3.99M | -8.00M | 11.99M | 300.5% |
 | North Island | 0.00M | -10.89M | 10.89M | n/a at 50% |
+| 100 Mile House | 6.62M | -4.05M | 10.66M | 161.2% |
 | Cranbrook | 2.56M | -7.93M | 10.49M | 410.5% |
 | Prince George | -3.72M | -13.22M | 9.49M | -254.9% |
 
@@ -210,8 +210,8 @@ scenarios/industrial/tsa-01/targets_ws4_75_harvest_only.yaml
   planning assumptions; the tranche volumes and relative margins are real.
 - The 55-70% ladder levels run below the legacy ladder as the real transport
   cost curve enters; the 50% BAU volume and 75% endpoint meet the parity tests.
-- All 37 TSA route rows are real graph paths plus documented potential bridges.
-  TSAs 23/27 use their dedicated c5/DRA graphs; 46/47 use GBR route-only bundles.
+- All 37 TSA route rows are real graph paths plus documented potential bridges,
+  compiled with the same TSA-boundary pipeline; 46/47 are route-only bundles.
 - The processing-line costs are treated as all-in; the 38% share is a flexible
   split between conversion and embedded fibre cost.
 - Pulp logs at sawmills use a 50% WTP haircut.

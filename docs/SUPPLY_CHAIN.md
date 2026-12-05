@@ -92,12 +92,13 @@ portfolio aggregate is 29.57M m3/yr sawlog and 14.80M m3/yr pulp.
 
 ## Real-road bundles and real marginal supply
 
-The 33 generic industrial bundles, the TSA 23 c5/TSA 27 DRA dedicated bundles,
-and the TSA 46/47 GBR route-only bundles carry documented road graphs over their
-**TSA boundaries** instead of the generic strategic lattice.  The 40 blocks per bundle are the demand and
+All 37 route bundles — the 33 generic industrial bundles, TSA 46/47 GBR
+route-only bundles, and TSA 23/27 — now use the same TSA-boundary DRA/FTEN
+compilation pipeline.  The dedicated c5 and femic-tsa27 networks remain
+separate reference scenarios, not the industrial-bundle road source.  The 40 blocks per bundle are the demand and
 linkage sample, not the road AOI; each `summary.json` records
 `road_scope: "TSA boundary"` and `linkage_scope: "40-block demand sample"`.
-The Scenario Lab also uses the dedicated TSA 23 c5 and TSA 27 DRA graphs.  The dedicated TSA 23 c5 and TSA 27 DRA networks
+The dedicated c5 and femic-tsa27 graphs remain reference scenarios.  The dedicated TSA 23 c5 and TSA 27 DRA networks
 remain the reference cases.
 
 The TSA-wide graph combines the real DRA/FTEN lines with a 10 km potential
@@ -130,11 +131,11 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 | 18 Merritt | 21,523 | 487 | 43 | 9 |
 | 20 Morice | 12,830 | 588 | 41 | 10 |
 | 22 Okanagan | 75,271 | 923 | 40 | 10 |
-| 23 100 Mile House | 38,947 | 426,366 | 0 | 10 |
+| 23 100 Mile House | 16,214 | 502 | 0 | 10 |
 | 24 Prince George | 69,347 | 2,564 | 32 | 10 |
 | 25 Haida Gwaii | 7,176 | 1,068 | 39 | 9 |
 | 26 Quesnel | 26,399 | 796 | 41 | 8 |
-| 27 Revelstoke | 708,164 | 50 | 0 | 10 |
+| 27 Revelstoke | 3,611 | 359 | 0 | 10 |
 | 29 Williams Lake | 52,038 | 1,591 | 37 | 10 |
 | 30 Fraser | 107,592 | 646 | 40 | 10 |
 | 31 Soo | 9,509 | 469 | 41 | 10 |
@@ -149,10 +150,10 @@ the TSA-wide 10 km lattice and the bundle facility destinations.
 | 47 Great Bear Rainforest South | 12,661 | 673 | 40 | 10 |
 | 48 North Island | 66,732 | 851 | 39 | 10 |
 
-The route bundles total **1,944,683 segments** (1,485,713 existing DRA/FTEN and
-458,970 potential), including the dedicated TSA 23 c5 and TSA 27 DRA networks.
-All 37 route bundles have real DRA/FTEN roads; the potential-only fallback
-remains available for a future TSA with no DRA/FTEN road.
+The route bundles total **791,842 segments** (758,427 existing DRA/FTEN and
+33,415 potential), all compiled with the same TSA-boundary pipeline.
+The potential-only fallback remains available for a future TSA with no
+DRA/FTEN road.
 `scripts/validate_real_road_bundles.py` checks every block linkage against the
 reconstructed road graph: **1,444 of 1,444 blocks** across the 37 bundles reach
 a destination.  Each bundle's `summary.json` records
@@ -249,8 +250,8 @@ raw median WTP: sawmill 116.56  plywood 11.82  OSB 61.51  pulp -118.14 CAD/m3
 The table above is a 0.38 reference calibration; the Scenario Lab recomputes WTP
 at its 0.381 default cost share.  The realized fibre price is a calibrated share
 of WTP: bid share 0.624 and cost share 0.381, with the full-TSA route matrix and
-the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 136.3M CAD net;
-forcing 75% lowers net to -118.6M CAD/yr, a **254.8M CAD/yr** drop.  The full
+the 37 real NTHLB tranches.  The 50% BAU is 22.5M m3/yr at 139.7M CAD net;
+forcing 75% lowers net to -113.6M CAD/yr, a **253.4M CAD/yr** drop.  The full
 method, ladder, and local TSA profit
 drops are in `docs/WTP_SCENARIOS.md`.
 

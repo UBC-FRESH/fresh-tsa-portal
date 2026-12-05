@@ -41,9 +41,6 @@ HAUL_COST = 0.12
 ROAD_BUILD_PER_KM = 5000.0
 ROAD_MAINTAIN_PER_KM = 2000.0
 ROAD_PER_KM = ROAD_BUILD_PER_KM + ROAD_MAINTAIN_PER_KM
-SAMPLE_BLOCKS = 40
-C5 = ROOT.parent / "fresh-road/examples/tsa23_c5_network/route_fixture"
-DRA27 = BUNDLES / "tsa27/ws4_route"
 
 
 def _facilities() -> pd.DataFrame:
@@ -76,44 +73,6 @@ def _union(parent: dict[int, int], a: int, b: int) -> None:
 
 def _load_graph(code: str, aac_m3: float) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, np.ndarray]:
     """Return vertices, segments, linkages, blocks, and extra block access km."""
-    if code == "23":
-        vertices = pd.read_csv(C5 / "vertices.csv").rename(columns={"x": "x", "y": "y"})
-        segments = pd.read_csv(C5 / "segments.csv")
-        linkages = pd.read_csv(C5 / "linkages.csv")
-        if len(linkages) > SAMPLE_BLOCKS:
-            keep = np.linspace(0, len(linkages) - 1, SAMPLE_BLOCKS).astype(int)
-            linkages = linkages.iloc[keep].copy()
-        linkages["spur_km"] = linkages["link_distance_m"].astype(float) / 1000.0
-        linkages["extra_km"] = linkages["spur_km"]
-        blocks = pd.DataFrame(
-            {
-                "block_id": linkages["block_id"].astype(int),
-                "volume_m3": 1.0,
-                "x": linkages["vertex_id"].map(vertices.set_index("vertex_id")["x"]),
-                "y": linkages["vertex_id"].map(vertices.set_index("vertex_id")["y"]),
-            }
-        )
-        blocks["volume_m3"] = float(aac_m3) * 0.5 / max(len(blocks), 1)
-        return vertices, segments, linkages, blocks, linkages["extra_km"].to_numpy(float)
-    if code == "27":
-        vertices = pd.read_csv(DRA27 / "vertices.csv").rename(columns={"X": "x", "Y": "y"})
-        segments = pd.read_csv(DRA27 / "segments.csv")
-        linkages = pd.read_csv(DRA27 / "linkages.csv")
-        spurs = pd.read_csv(DRA27 / "spurs.csv")
-        spur_by_vertex = spurs.groupby("from_vertex")["length_m"].first()
-        linkages["spur_km"] = (
-            linkages["vertex_id"].map(spur_by_vertex).fillna(0.0).astype(float) / 1000.0
-        )
-        blocks = pd.DataFrame(
-            {
-                "block_id": linkages["block_id"].astype(int),
-                "volume_m3": 1.0,
-                "x": linkages["vertex_id"].map(vertices.set_index("vertex_id")["x"]),
-                "y": linkages["vertex_id"].map(vertices.set_index("vertex_id")["y"]),
-            }
-        )
-        blocks["volume_m3"] = float(aac_m3) * 0.5 / max(len(blocks), 1)
-        return vertices, segments, linkages, blocks, np.zeros(len(linkages))
     bundle = BUNDLES / f"tsa-{code}"
     vertices = pd.read_csv(bundle / "road_network/vertices.csv")
     if "X" in vertices.columns:
@@ -261,7 +220,7 @@ def main() -> int:
     ]
     matrix.to_csv(OUT / "tsa_facility_routes.csv", index=False)
     payload = {
-        "schema": "fresh.supply_chain.tsa_facility_routes.v2",
+        "schema": "fresh.supply_chain.tsa_facility_routes.v3",
         "tsas": int(matrix["tsa"].nunique()),
         "facilities": int(matrix["facility"].nunique()),
         "rows": int(len(matrix)),
@@ -271,10 +230,11 @@ def main() -> int:
         "fallback_rows": 0,
         "total_fallback_rows": 0,
         "method": (
-            "Dijkstra over real c5/DRA/full-TSA graphs from the 40-block demand "
-            "sample to all 152 WTP facilities; disconnected important components "
-            "are connected with documented potential bridges. Volume-weighted "
-            "distance; road cost is the volume-weighted spur build+maintain cost."
+            "Dijkstra over the uniformly compiled TSA-boundary DRA/FTEN graphs "
+            "from the 40-block demand sample to all 152 WTP facilities; disconnected "
+            "important components are connected with documented potential bridges. "
+            "Volume-weighted distance; road cost is the volume-weighted spur "
+            "build+maintain cost."
         ),
         "bridge_tsas": int((matrix.groupby("tsa")["matrix_bridge_km"].first() > 0).sum()),
         "total_matrix_bridge_km": round(

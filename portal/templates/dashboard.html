@@ -59,7 +59,7 @@
     <div class="kpi"><span>Profit drop</span><strong>${{ "{:,.0f}".format(dashboard.totals.profit_drop / 1000000) }}M</strong><small>{{ "{:.1f}".format(dashboard.totals.profit_drop_pct) }}% of BAU</small></div>
     <div class="kpi"><span>Marginal supply</span><strong>{{ "{:,.0f}".format(dashboard.totals.marginal_supply_bau) }}</strong><small>m³/yr at BAU</small></div>
     <div class="kpi"><span>Base-case harvest</span><strong>{{ "{:,.0f}".format(dashboard.totals.base_case_m3_per_year / 1000000) }}M</strong><small>m³/yr executed</small></div>
-    <div class="kpi"><span>Facilities / roads</span><strong>{{ "{:,}".format(dashboard.facilities.wtp_mills) }} / {{ "{:,}".format(dashboard.roads.generic_segments + dashboard.roads.tsa23_c5_segments + dashboard.roads.tsa27_dra_segments) }}</strong><small>WTP mills / route segments</small></div>
+    <div class="kpi"><span>Facilities / roads</span><strong>{{ "{:,}".format(dashboard.facilities.wtp_mills) }} / {{ "{:,}".format(dashboard.roads.generic_segments + dashboard.roads.tsa23_segments + dashboard.roads.tsa27_segments) }}</strong><small>WTP mills / route segments</small></div>
   </section>
 
   <section class="panel insight">

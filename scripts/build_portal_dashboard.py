@@ -312,9 +312,15 @@ def main() -> int:
             "wtp_by_class": wtp_summary.get("wtp_by_class"),
         },
         "roads": {
-            "tsa23_c5_segments": 465313,
-            "tsa27_dra_segments": 708214,
-            "tsa27_potential_spurs": 40,
+            "tsa23_segments": int(
+                df.loc[df.tsa_code == "23", "road_segments"].fillna(0).sum()
+            ),
+            "tsa27_segments": int(
+                df.loc[df.tsa_code == "27", "road_segments"].fillna(0).sum()
+            ),
+            "tsa27_potential_segments": int(
+                df.loc[df.tsa_code == "27", "road_potential"].fillna(0).sum()
+            ),
             "generic_bundles": int((~df.tsa_code.isin(["23", "27"])).sum()),
             "generic_segments": int(
                 df.loc[~df.tsa_code.isin(["23", "27"]), "road_segments"]

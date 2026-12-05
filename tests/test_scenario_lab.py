@@ -30,10 +30,10 @@ def test_default_scenario_matches_bau_ladder(client):
     payload = response.json()
     totals = payload["totals"]
     assert abs(totals["harvest_bau"] - 22_500_000) < 5_000
-    assert abs(totals["net_bau"] - 136_254_795.9) < 10
-    assert abs(totals["harvest_scenario"] - 33_730_782.7) < 100
-    assert abs(totals["net_scenario"] - (-118_587_918.7)) < 100
-    assert abs(totals["profit_drop"] - 254_842_714.7) < 200
+    assert abs(totals["net_bau"] - 139_739_366.6) < 10
+    assert abs(totals["harvest_scenario"] - 33_731_216.0) < 100
+    assert abs(totals["net_scenario"] - (-113_639_576.2)) < 100
+    assert abs(totals["profit_drop"] - 253_378_942.8) < 200
     assert len(payload["tsas"]) == 37
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
@@ -91,7 +91,7 @@ def test_compare_three_saved_scenarios(client):
     assert [row["name"] for row in rows] == ["50 percent", "60 percent", "75 percent"]
     assert abs(rows[0]["totals"]["harvest_scenario"] - 22_498_666.4) < 5_000
     assert abs(rows[1]["totals"]["harvest_scenario"] - 26_991_231.1) < 5_000
-    assert abs(rows[2]["totals"]["harvest_scenario"] - 33_730_782.7) < 5_000
+    assert abs(rows[2]["totals"]["harvest_scenario"] - 33_731_216.0) < 5_000
 
 
 def test_mill_class_closure_changes_result(client):
