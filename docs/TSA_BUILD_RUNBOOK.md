@@ -1541,12 +1541,15 @@ validated: 35
 screening: 2
 optimized: 6
 even_flow: 29
-flagged: 7
+flagged: 6
 aac_mismatch: 0
+ndy_scenarios: 37
+ndy_satisfied: 36
 ```
 
-The remaining flags are three harvest-above-horizon cases, two even-flow
-variability cases and the two GBR coastal old-growth volume flags. Ending
+The remaining flags are two harvest-above-horizon cases, two even-flow
+variability cases and the two GBR coastal old-growth volume flags; the repaired
+yield curves removed the third harvest-above-horizon flag. Ending
 inventory is reported as a formulation, not scored: every instance carries the stock NDY
 target over the final five periods of its own base-case horizon (`p16-20` for the 200-year
 base cases, `p6-10` for the 100-year ones), and the legacy 90% final-stock floor is retired.
