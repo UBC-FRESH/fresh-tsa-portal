@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,17 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCES = ROOT.parent / "tsa-instances-consistent"
+INSTANCES = Path(
+    os.environ.get("TSA_INSTANCES_ROOT", ROOT.parent / "tsa-instances-consistent")
+)
+
+# The consistent instance bundle is a sibling data repository, not part of this
+# one. A checkout without it has nothing to scan, so the module skips instead of
+# reporting an empty bundle as a failure.
+pytestmark = pytest.mark.skipif(
+    not INSTANCES.is_dir(),
+    reason=f"consistent instance bundle not available at {INSTANCES}",
+)
 
 
 def _datasets() -> list[Path]:

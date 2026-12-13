@@ -38,3 +38,9 @@ Newest entries last. Each milestone gets a dated entry.
   `.pre-commit-config.yaml`, issue templates, a docs workflow, and the test
   modules for the validator, the planning surfaces, the dashboard, the scripts,
   their docstrings, and the QA report's invariants.
+- Made the hosted CI run the repository's own gates on a clean checkout: the dev
+  requirements now carry the parquet engine and pin `fresh-tipsy` at the commit
+  that ships the BTC lane (the 0.1.0 PyPI release predates it), the compiled
+  curve scan honours `TSA_INSTANCES_ROOT` and skips when the sibling instance
+  bundle is absent, and the workflow runs the validator and verifies the current
+  release bundle.

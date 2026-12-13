@@ -15,5 +15,6 @@ jobs:
       - run: pip install -e .
       - run: pip install -r requirements-dev.txt
       - run: ruff check scripts portal tests
+      - run: python scripts/check_workflow.py
       - run: python -m pytest -q
-      - run: python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.1 --skip-instance-files
+      - run: python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.5 --skip-instance-files

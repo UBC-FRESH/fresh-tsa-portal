@@ -12,3 +12,8 @@ pyyaml>=6.0
 jsonschema>=4.20
 highspy>=1.7
 httpx2>=0.1
+pyarrow>=15
+# The TSR/BTC lane scripts import ``fresh_tipsy.btc``, which landed after the
+# 0.1.0 PyPI release. Pin the commit that carries the lane until the next
+# release; the portal must not re-implement those rules.
+fresh-tipsy @ git+https://github.com/UBC-FRESH/fresh-tipsy@d72351d
