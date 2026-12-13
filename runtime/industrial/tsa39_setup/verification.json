@@ -1,0 +1,190 @@
+{
+  "tsa": "39",
+  "tsa_name": "Sunshine Coast",
+  "status": "tactical_plan_complete",
+  "region": "Coast",
+  "aac_m3_per_year": 1050000,
+  "effective_date": "2024-06-06",
+  "tsa_area_ha": 1906101.08,
+  "aflb_ha": 425863.0,
+  "thlb_ha": 222894.0,
+  "model_blocks": 45311,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 275764878.233,
+    "first_period_target_m3_per_year": 1363000.0,
+    "scheduled_blocks": 10447,
+    "aac_ratio": 1.2981,
+    "dataset": "tsa-instances-consistent/tsa-39/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-39/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2010 Sunshine Coast DPKG; determine live/dead, pulp, deciduous, and helicopter partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa39_setup/constraint_register.json",
+    "register_md": "docs/TSA39_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC and live partition",
+      "Deciduous partition",
+      "Mill set (option A)",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Patch size / cutblock adjacency",
+      "Community watersheds",
+      "Community interface",
+      "Old-seral / OGMA",
+      "Wildlife tree retention",
+      "Riparian and ESA spatial verification",
+      "Wildlife habitat areas",
+      "Helicopter operability verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Partial cutting / variable retention"
+    ],
+    "not_modelled": [
+      "Harvest profile priorities"
+    ],
+    "data_availability": {
+      "tsa39_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official calibrated model universe)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing",
+      "community_watershed": "missing",
+      "community_interface": "missing",
+      "wildlife_habitat": "missing",
+      "ungulate_winter_range": "missing",
+      "wildlife_tree_patches": "missing",
+      "helicopter_operability": "missing (embedded in THLB)"
+    },
+    "conclusion": "The TSA 39 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC/live assumption, the 85,900 m3/yr deciduous partition proxy, option A mills, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Visual, patch-size/adjacency, community watershed/interface, old-seral/OGMA, WTR, riparian/ESA, wildlife habitat/UWR and helicopter operability layers are deferred because the local payloads are missing. NRL and partial-cutting retention are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 41797.0,
+    "options": {
+      "A_local_plus_harmac": [
+        "BC-SAW-488",
+        "BC-SAW-1467",
+        "BC-SAW-1710",
+        "BC-SAW-308",
+        "BC-SAW-935",
+        "BC-SAW-1728"
+      ],
+      "B_two_mill_analogue": [
+        "BC-SAW-488",
+        "BC-SAW-1467"
+      ],
+      "C_market_model": [
+        "BC-SAW-488",
+        "BC-SAW-1467",
+        "BC-SAW-1710",
+        "BC-SAW-308",
+        "BC-SAW-935",
+        "BC-SAW-1728",
+        "BC-SAW-506",
+        "BC-PAP-963",
+        "BC-SAW-1253",
+        "BC-SAW-1387"
+      ]
+    },
+    "recommended": "A_local_plus_harmac"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 39 VQO/OGMA/riparian/watershed/community-interface/wildlife/UWR/WTP payloads to apply the deferred spatial constraints.",
+    "Add NRL 12,650 m3/yr and partial-cutting retention to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA39_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-39/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-39/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-39/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A: BC-SAW-488 (Harmac) + BC-SAW-1467, BC-SAW-1710, BC-SAW-308, BC-SAW-935, BC-SAW-1728",
+    "live_dead": "no live/dead AAC partition in the 2010 DPKG",
+    "deciduous_partition": "85,900 m3/yr proportional to 98,000/1,197,949 of the 2010 AAC; conifer remainder 964,100 m3/yr",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1050000
+  },
+  "candidate_pool": {
+    "blocks": 3633,
+    "live_m3": 26766011.0,
+    "area_ha": 69146.0,
+    "deciduous_blocks": 633,
+    "deciduous_live_m3": 4531612.7,
+    "conifer_blocks": 3000,
+    "conifer_live_m3": 22234398.3,
+    "source": "All scheduled deciduous-leading blocks plus a 3,000-block random conifer sample (seed 42)."
+  },
+  "route": {
+    "blocks": 3633,
+    "component_bridges": 792,
+    "bridge_km_total": 389.3,
+    "bridge_km_max": 3.95,
+    "spur_km_total": 2654.1,
+    "component_count": 795,
+    "mills": [
+      "BC-SAW-488",
+      "BC-SAW-1467",
+      "BC-SAW-1710",
+      "BC-SAW-308",
+      "BC-SAW-935",
+      "BC-SAW-1728",
+      "DECIDUOUS_PARTITION"
+    ],
+    "flag": "792 component bridges / 389.3 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 3633,
+    "years": 10,
+    "live_m3_total": 10500000.0,
+    "conifer_m3_total": 9641000.0,
+    "deciduous_m3_total": 859000.0,
+    "live_m3_per_year": 1050000.0,
+    "conifer_m3_per_year": 964100.0,
+    "deciduous_m3_per_year": 85900.0,
+    "production_by_destination": {
+      "BC-SAW-1467": 252500.0,
+      "BC-SAW-1710": 56520.0,
+      "BC-SAW-1728": 16470.0,
+      "BC-SAW-308": 49320.0,
+      "BC-SAW-488": 9223030.0,
+      "BC-SAW-935": 43160.0,
+      "DECIDUOUS_PARTITION": 859000.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-488": 922303.0,
+      "BC-SAW-1467": 25250.0,
+      "BC-SAW-1710": 5652.0,
+      "BC-SAW-308": 4932.0,
+      "BC-SAW-935": 4316.0,
+      "BC-SAW-1728": 1647.0
+    },
+    "deciduous_targets_per_year": {
+      "DECIDUOUS_PARTITION": 85900.0
+    },
+    "objective_cad": 311068066.47,
+    "solve_time_s": 2.43,
+    "build_time_s": 16.94,
+    "annual_live_m3_min": 1024273.0,
+    "annual_live_m3_max": 1102500.0,
+    "annual_live_pct_aac_min": 97.55,
+    "annual_live_pct_aac_max": 105.0,
+    "annual_deciduous_m3_min": 69939.2,
+    "annual_deciduous_m3_max": 101860.8,
+    "note": "10-year total 10,500,000 m3: 9,641,000 m3 conifer plus 859,000 m3 deciduous. Destination totals over 10 years match the targets exactly. Annual total live ranges 1,024,273-1,102,500 m3 (97.6-105.0% of AAC); annual deciduous ranges 69,939-101,861 m3 around the 85,900 m3/yr partition because of block-size granularity. The 2010 DPKG 95,000 m3/yr Weyerhaeuser deciduous NRFL is not separately identified; the deciduous product aggregates it."
+  }
+}

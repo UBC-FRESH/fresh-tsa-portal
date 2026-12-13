@@ -1,0 +1,127 @@
+{
+  "tsa": "09",
+  "tsa_name": "Invermere",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 424800,
+  "effective_date": "2022-06-30",
+  "previous_aac_m3_per_year": 496720,
+  "tsa_area_ha": 1315601.58,
+  "aflb_ha": 577004.0,
+  "thlb_ha": 195614.0,
+  "model_blocks": 199062,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-141 (Radium Hot Springs), BC-SAW-132 (Elko), BC-SAW-456 (Cranbrook)",
+    "live_dead": "no live/dead partition; dead potential about 5.8% of cut-accountable volume, embedded in AAC",
+    "partitions": "none; FMER partition removed in 2017; PFT is a harvest priority, not an AAC partition",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 424800
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa09_setup/constraint_register.json",
+    "register_md": "docs/TSA09_CONSTRAINTS.md",
+    "embedded_thlb_layers": 17,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Green-up and adjacency",
+      "Mature plus old and old seral",
+      "UWR U-4-006 forest cover",
+      "Community and domestic watershed forest cover",
+      "Steep-slope harvest distribution",
+      "Riparian, WTR and WHA verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead potential / grade 4 volume"
+    ],
+    "not_modelled": [
+      "Harvest priority sequence",
+      "Problem forest type (PFT) partition / priority",
+      "Fire-maintained ecosystem restoration (FMER) partition",
+      "Patch size distribution",
+      "Grizzly bear habitat and connectivity"
+    ],
+    "data_availability": {
+      "tsa09_data_package": "present (09tsdp15.pdf and extracted text, October 2015)",
+      "tsa09_aac_rationale": "present (09ts2017ra.pdf and extracted text, June 2017)",
+      "tsa09_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2016 THLB layer)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (U-4-013 embedded; U-4-006 not local)",
+      "wildlife_tree_patches": "missing (6% yield reduction embedded)",
+      "community_watersheds": "missing (terrain netdown embedded; forest cover not local)",
+      "slope_class": "missing"
+    },
+    "conclusion": "The TSA 09 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. VQO, green-up/adjacency, mature/old seral, UWR U-4-006, community-watershed cover, steep-slope distribution and riparian/WTR/WHA verification are deferred because the local payloads are missing. NRL and dead potential are deferred aspatial constraints; the harvest priority sequence, PFT/FMER priorities, patch size and grizzly habitat are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 12689,
+    "live_m3": 23656046.5,
+    "area_ha": 118708.1,
+    "scheduled_universe_blocks": 15022,
+    "source": "12,689 of the 15,022 scheduled blocks have positive live volume; all have geometry."
+  },
+  "route": {
+    "blocks": 12689,
+    "component_bridges": 613,
+    "bridge_km_total": 69.8,
+    "bridge_km_max": 3.74,
+    "spur_km_total": 7162.9,
+    "component_count": 616,
+    "mills": [
+      "BC-SAW-141",
+      "BC-SAW-132",
+      "BC-SAW-456"
+    ],
+    "flag": "613 component bridges / 69.8 km are straight-line connectors costed as potential road, not surveyed bridges. The 7,163 km of spurs reflects the dispersed block pattern; route costs are indicative. Transport is 34% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 12689,
+    "years": 10,
+    "live_m3_total": 4248000.0,
+    "live_m3_per_year": 424800.0,
+    "production_by_destination": {
+      "BC-SAW-132": 2093400.0,
+      "BC-SAW-141": 2062810.0,
+      "BC-SAW-456": 91790.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-141": 206281.0,
+      "BC-SAW-132": 209340.0,
+      "BC-SAW-456": 9179.0
+    },
+    "objective_cad": 108972888.36,
+    "solve_time_s": 7.24,
+    "build_time_s": 111.83,
+    "annual_live_m3_min": 424800.0,
+    "annual_live_m3_max": 424800.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "note": "10-year total 4,248,000 m3 at exactly 424,800 m3/yr. Destination totals over 10 years match the targets exactly."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 09 VQO/green-up/seral/UWR/community-watershed/slope/riparian payloads to apply the deferred spatial constraints.",
+    "Add NRL 14,811 m3/yr and dead potential to a full NDY/strategic run.",
+    "Check the 2,333 scheduled blocks with zero live volume (deciduous/non-merchantable or non-modelled).",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA09_SETUP.md",
+    "constraints_doc": "docs/TSA09_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-09/09tsdp15.pdf",
+    "aac_rationale": "data/tsr_reference/tsa-09/09ts2017ra.pdf",
+    "route_summary": "scenarios/industrial/tsa09_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-09/ws4/build/tsa09_tactical/summary.json"
+  }
+}

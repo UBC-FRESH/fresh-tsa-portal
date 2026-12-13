@@ -1,0 +1,178 @@
+{
+  "tsa": "40",
+  "tsa_name": "Fort St. John",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 2115000,
+  "effective_date": "2018-05-10",
+  "tsa_area_ha": 4676637.27,
+  "aflb_ha": 2757161.0,
+  "thlb_ha": 1020817.0,
+  "model_blocks": 557446,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 375789728.091,
+    "first_period_target_m3_per_year": 2115323.0,
+    "later_period_target_m3_per_year": 1800000.0,
+    "scheduled_blocks": 44138,
+    "aac_ratio": 1.00015,
+    "dataset": "tsa-instances-consistent/tsa-40/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-40/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2015 Fort St. John DPKG; determine live/dead, deciduous, OSB, and conifer partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa40_setup/constraint_register.json",
+    "register_md": "docs/TSA40_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC and conifer/deciduous partitions",
+      "Mill set (option A)",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Landscape-level biodiversity seral and early patch targets",
+      "Wildlife tree patch retention",
+      "Riparian and ESA spatial verification",
+      "Caribou / UWR / WHA verification",
+      "Old growth management areas",
+      "Grizzly, bull trout and mountain goat habitat"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Incidental deciduous in conifer stands",
+      "Variable retention / partial cutting"
+    ],
+    "not_modelled": [
+      "Cutblock adjacency"
+    ],
+    "data_availability": {
+      "tsa40_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 395,801-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing",
+      "ndu_seral": "missing",
+      "wildlife_tree_patches": "missing",
+      "uwh_caribou": "missing (embedded in THLB)",
+      "wildlife_habitat": "missing"
+    },
+    "conclusion": "The TSA 40 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC conifer/deciduous partitions, option A mills, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Visual, seral/early-patch, WTP, riparian/ESA, caribou/UWR/WHA, OGMA and wildlife habitat layers are deferred because the local payloads are missing. NRL, incidental deciduous and variable retention are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 3759164.0,
+    "options": {
+      "A_local_fs_j_chetwynd": [
+        "BC-SAW-1171",
+        "BC-OSB-382",
+        "BC-SAW-383",
+        "BC-SAW-609"
+      ],
+      "B_two_mill_analogue": [
+        "BC-SAW-1171",
+        "BC-OSB-382"
+      ],
+      "C_market_model": [
+        "BC-SAW-1171",
+        "BC-OSB-382",
+        "BC-SAW-383",
+        "BC-SAW-609",
+        "BC-SAW-210",
+        "BC-SAW-389",
+        "BC-SAW-208",
+        "BC-SAW-1387",
+        "BC-SAW-1253",
+        "BC-SAW-506"
+      ]
+    },
+    "recommended": "A_local_fs_j_chetwynd"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Rebuild the TSA 40 road graph; 5,460 component bridges / 2,879 km is a major data-quality flag.",
+    "Fetch the TSA 40 VQO/seral/WTP/riparian/caribou/UWR/WHA/OGMA payloads to apply the deferred spatial constraints.",
+    "Add NRL 39,217 m3/yr, incidental deciduous, and variable retention to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA40_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-40/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-40/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-40/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A: BC-SAW-1171, BC-OSB-382, BC-SAW-383, BC-SAW-609",
+    "live_dead": "no live/dead AAC partition in the 2015 DPKG",
+    "partitions": "conifer 1,200,000 m3/yr; deciduous 915,000 m3/yr",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 2115000
+  },
+  "candidate_pool": {
+    "blocks": 15421,
+    "live_m3": 55946534.5,
+    "area_ha": 213682.0,
+    "deciduous_blocks": 10421,
+    "deciduous_live_m3": 38202941.9,
+    "conifer_blocks": 5000,
+    "conifer_live_m3": 17743592.5,
+    "source": "All scheduled deciduous-leading blocks plus a 5,000-block random conifer sample (seed 42)."
+  },
+  "route": {
+    "blocks": 15421,
+    "component_bridges": 5460,
+    "bridge_km_total": 2879.3,
+    "bridge_km_max": 5.84,
+    "spur_km_total": 12491.0,
+    "component_count": 5463,
+    "mills": [
+      "BC-SAW-1171",
+      "BC-SAW-383",
+      "BC-SAW-609",
+      "BC-OSB-382",
+      "DECIDUOUS_PARTITION"
+    ],
+    "flag": "5,460 component bridges / 2,879 km are straight-line connectors costed as potential road, not surveyed bridges. The TSA 40 road graph is highly fragmented; route costs are indicative and should be rebuilt before operational use."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 15421,
+    "years": 10,
+    "live_m3_total": 21150000.0,
+    "conifer_m3_total": 12000000.0,
+    "deciduous_m3_total": 9150000.0,
+    "live_m3_per_year": 2115000.0,
+    "conifer_m3_per_year": 1200000.0,
+    "deciduous_m3_per_year": 915000.0,
+    "production_by_destination": {
+      "BC-OSB-382": 8373340.0,
+      "BC-SAW-1171": 4368000.0,
+      "BC-SAW-383": 4250000.0,
+      "BC-SAW-609": 3382000.0,
+      "DECIDUOUS_PARTITION": 776660.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1171": 436800.0,
+      "BC-SAW-383": 425000.0,
+      "BC-SAW-609": 338200.0
+    },
+    "deciduous_targets_per_year": {
+      "BC-OSB-382": 837334.0,
+      "DECIDUOUS_PARTITION": 77666.0
+    },
+    "objective_cad": 737471901.5,
+    "solve_time_s": 9.07,
+    "build_time_s": 298.85,
+    "annual_live_m3_min": 2089148.1,
+    "annual_live_m3_max": 2140851.9,
+    "annual_live_pct_aac_min": 98.78,
+    "annual_live_pct_aac_max": 101.22,
+    "note": "10-year total 21,150,000 m3: 12,000,000 m3 conifer plus 9,150,000 m3 deciduous. Destination totals over 10 years match the targets exactly. Annual total live ranges 2,089,148-2,140,852 m3 (98.8-101.2% of AAC)."
+  }
+}

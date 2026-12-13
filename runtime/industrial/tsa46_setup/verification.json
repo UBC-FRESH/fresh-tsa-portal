@@ -1,0 +1,193 @@
+{
+  "tsa": "46",
+  "tsa_name": "GBR North",
+  "status": "screening_plan_complete",
+  "validation_status": "screening_only",
+  "region": "Coast",
+  "aac_m3_per_year": 803000,
+  "effective_date": "2017-01-01",
+  "aac_partitions": {
+    "status": "published",
+    "crown_land": {
+      "volume_m3_per_year": 468600,
+      "limitation": "Crown land within the North Island Central Coast Forest District, outside the Owikeno Lake basin"
+    },
+    "cedar": {
+      "volume_m3_per_year": 113200,
+      "limitation": "Western redcedar and yellow cedar within the Coast Mountain Forest District"
+    },
+    "unpartitioned_m3_per_year": 221200,
+    "source": "B.C. Reg. 328/2016, s.6"
+  },
+  "thlb_method": "spatial_vri_femic_calibrated",
+  "thlb": {
+    "target_ha": 176670.2784,
+    "achieved_ha": 176670.278,
+    "delta_ha": -0.0004,
+    "aflb_ha": 2375677.448,
+    "nthlb_ha": 2199007.17,
+    "aflb_from_fragments_ha": 2375677.448,
+    "factor_gt0_blocks": 27672,
+    "saturated_blocks": 0,
+    "within_matches": 160816,
+    "nearest_matches": 8738,
+    "calibration_scale": 0.744568,
+    "raw_thlb_area_ha": 237279.012
+  },
+  "official_thlb": {
+    "derived_ha": 176670.2784,
+    "official_total_ha": 207622.3,
+    "official_versions": [
+      {
+        "year": 2006,
+        "version": 3,
+        "thlb_ha": 94326.449
+      },
+      {
+        "year": 2008,
+        "version": 43,
+        "thlb_ha": 2.002
+      },
+      {
+        "year": 2010,
+        "version": 24,
+        "thlb_ha": 113293.802
+      }
+    ],
+    "model_aflb_ha": 2375677.448,
+    "note": "The spatial THLB pattern is from public FEMIC/VRI data and calibrated to the AAC/MAI target (176,670 ha). The official FAIB GDB has three active old-TSA vintages totalling 207,622 ha; the latest single version (2010 v24) is 113,294 ha. The official layer is Access Only and is used for comparison, not as the plan land base.",
+    "femic_managed_ha": 268970.0,
+    "portal_target_ha": 176670.2784,
+    "land_base_note": "The FEMIC public model is calibrated to the predecessor TSR sum (North Coast 145,808 + Mid Coast 123,162 = 268,970 ha). The official FAIB GDB total is 207,622 ha. The portal AAC/MAI target is 176,670 ha; the spatial pattern is calibrated down to that target."
+  },
+  "model_universe": {
+    "blocks": 169554,
+    "fragments": 339108,
+    "managed_blocks": 27672,
+    "geometry_blocks": 169554,
+    "geometry_missing": 0,
+    "geometry_coverage_pct": 100.0,
+    "managed_area_ha": 176670.278,
+    "nthlb_area_ha": 2199007.17
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 62272033.3,
+    "area_ha": 128185.3,
+    "thlb_blocks": 27672,
+    "geometry_coverage_pct": 100.0,
+    "source": "All compiled-spatial blocks with managed THLB volume; 20,000-block random sample (seed 42)."
+  },
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-488, BC-SAW-1153, BC-SAW-711",
+    "mill_targets_per_year": {
+      "BC-SAW-488": 779008.0,
+      "BC-SAW-1153": 19808.0,
+      "BC-SAW-711": 4184.0
+    },
+    "live_dead": "no live/dead partition documented; single sawlog product",
+    "partitions": "documented but not enforced spatially",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 803000,
+    "thlb_basis": "spatial VRI/FEMIC THLB pattern calibrated to the AAC/MAI target"
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa46_setup/constraint_register.json",
+    "register_md": "docs/TSA46_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "GBR zoning and EBM spatial layers",
+      "OGMA and old-growth retention",
+      "Riparian and fish habitat",
+      "Wildlife habitat",
+      "Visual quality objectives",
+      "Cultural heritage and First Nations values",
+      "Community watersheds and hydrology",
+      "AAC partition attributes",
+      "Adjacency, cutblock size and patch size"
+    ],
+    "deferred_aspatial": [
+      "EBM aspatial old/mature seral targets",
+      "VRI/inventory volume uncertainty",
+      "Species proxy and yield-curve uncertainty",
+      "Dead volume and forest health",
+      "Grade 4 and waste",
+      "Climate change and cumulative effects",
+      "Harvest performance and economic operability"
+    ],
+    "not_modelled": [
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Carbon objectives",
+      "Community watershed ECA"
+    ]
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 414,
+    "bridge_km_total": 331.9,
+    "bridge_km_max": 5.91,
+    "spur_km_total": 36502.6,
+    "component_count": 417,
+    "mills": [
+      "BC-SAW-488",
+      "BC-SAW-1153",
+      "BC-SAW-711"
+    ],
+    "transport_share_of_objective_pct": 74.98,
+    "flag": "Bridges are straight-line connectors costed as potential road, not surveyed bridges. The spur length is severe; transport dominates the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 8030000.0,
+    "live_m3_per_year": 803000.0,
+    "production_by_destination": {
+      "BC-SAW-1153": 198080.0,
+      "BC-SAW-488": 7790080.0,
+      "BC-SAW-711": 41840.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-488": 779008.0,
+      "BC-SAW-1153": 19808.0,
+      "BC-SAW-711": 4184.0
+    },
+    "objective_cad": 541419976.8,
+    "solve_time_s": 13.96,
+    "build_time_s": 275.46,
+    "annual_live_m3_min": 803000,
+    "annual_live_m3_max": 803000,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 8,030,000 m3 at exactly 803,000 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "spatial_thlb_reconstruction": "runtime/industrial/tsa46_setup/spatial_thlb_reconstruction.json",
+  "pending_decisions": [
+    "Confirm the mill set; the plan uses Harmac plus local mills.",
+    "Decide whether to enforce the published GBR partitions spatially; the model universe lacks district, Owikeno Lake basin and cedar-species attributes.",
+    "Confirm whether the VRI/FEMIC spatial THLB pattern calibrated to the AAC/MAI target is acceptable for promotion beyond screening-only."
+  ],
+  "next_steps": [
+    "Fetch the GBR Land Use Order zoning/EBM, OGMA, riparian, wildlife, VQO, cultural, watershed and adjacency layers from open BC sources.",
+    "Add species composition and the TSA 46 Cedar/Owikeno partitions to the model universe.",
+    "Run a full strategic/NDY analysis before using the plan for any AAC or operational decision."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA46_SETUP.md",
+    "constraints_doc": "docs/TSA46_CONSTRAINTS.md",
+    "constraint_register": "runtime/industrial/tsa46_setup/constraint_register.json",
+    "spatial_thlb_reconstruction": "runtime/industrial/tsa46_setup/spatial_thlb_reconstruction.json",
+    "compiled_spatial_dataset": "tsa-instances-consistent/tsa-46/ws4/build/compiled-spatial",
+    "route_summary": "scenarios/industrial/tsa46_spatial_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-46/ws4/build/tsa46_spatial_tactical/summary.json",
+    "gbr_regulation": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/327_2016"
+  },
+  "historical_note": "The pre-spatial screening plan used the AAC/MAI proportional-retention model universe and covered 80.4%/71.9% of the old scheduled blocks. This verification supersedes it with the spatial VRI/FEMIC THLB reconstruction."
+}

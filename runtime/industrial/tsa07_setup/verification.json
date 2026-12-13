@@ -1,0 +1,117 @@
+{
+  "tsa": "07",
+  "tsa_name": "Golden",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 485000,
+  "effective_date": "2021-11-18",
+  "tsa_area_ha": 1310865.28,
+  "aflb_ha": 432677.0,
+  "thlb_ha": 141530.0,
+  "model_blocks": 67528,
+  "adopted_assumptions": {
+    "mill_set": "BC-PLY-1690 (Golden), BC-SAW-1704 (Revelstoke), BC-SAW-163 (Golden)",
+    "live_dead": "no live/dead partition; dead potential separate",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 485000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa07_setup/constraint_register.json",
+    "register_md": "docs/TSA07_CONSTRAINTS.md",
+    "embedded_thlb_layers": 14,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Green-up, adjacency and patch size",
+      "Old seral and mature-plus-old seral",
+      "Caribou HLPO/SARCO habitat",
+      "Riparian and WTR",
+      "Ungulate winter range"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead potential volume",
+      "Deciduous-leading stands"
+    ],
+    "not_modelled": [],
+    "data_availability": {
+      "tsa07_data_package": "present (Golden_TSR4_Data_Pack_Nov22_2008.pdf and extracted text)",
+      "tsa07_aac_rationale": "present (07ts10ra.pdf and extracted text)",
+      "tsa07_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 67,528-block model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing",
+      "caribou": "missing (embedded in THLB)"
+    },
+    "conclusion": "The TSA 07 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. VQO, green-up/adjacency, old/mature seral, caribou, riparian/WTR and UWR layers are deferred because the local payloads are missing. NRL, dead potential and deciduous are deferred aspatial constraints."
+  },
+  "candidate_pool": {
+    "blocks": 13973,
+    "live_m3": 23148449.6,
+    "area_ha": 100394.9,
+    "source": "All 13,973 scheduled blocks with geometry."
+  },
+  "route": {
+    "blocks": 13973,
+    "component_bridges": 229,
+    "bridge_km_total": 51.8,
+    "bridge_km_max": 4.23,
+    "spur_km_total": 10598.5,
+    "component_count": 232,
+    "mills": [
+      "BC-PLY-1690",
+      "BC-SAW-1704",
+      "BC-SAW-163"
+    ],
+    "flag": "229 component bridges / 51.8 km are straight-line connectors costed as potential road, not surveyed bridges. The 10,598 km of spurs reflects the dispersed block pattern; route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 13973,
+    "years": 10,
+    "live_m3_total": 4850000.0,
+    "live_m3_per_year": 485000.0,
+    "production_by_destination": {
+      "BC-PLY-1690": 3898650.0,
+      "BC-SAW-163": 194350.0,
+      "BC-SAW-1704": 757000.0
+    },
+    "mill_targets_per_year": {
+      "BC-PLY-1690": 389865.0,
+      "BC-SAW-1704": 75700.0,
+      "BC-SAW-163": 19435.0
+    },
+    "objective_cad": 109018620.35,
+    "solve_time_s": 8.3,
+    "build_time_s": 132.3,
+    "annual_live_m3_min": 468661.6,
+    "annual_live_m3_max": 499235.0,
+    "annual_live_pct_aac_min": 96.63,
+    "annual_live_pct_aac_max": 102.94,
+    "note": "10-year total 4,850,000 m3 at 485,000 m3/yr. Destination totals over 10 years match the targets exactly. Annual total live ranges 468,662-499,235 m3 (96.6-102.9% of AAC)."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 07 VQO/OGMA/riparian/UWR/WTR/caribou payloads to apply the deferred spatial constraints.",
+    "Add NRL 7,627 m3/yr and dead potential to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA07_SETUP.md",
+    "constraints_doc": "docs/TSA07_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-07/Golden_TSR4_Data_Pack_Nov22_2008.pdf",
+    "aac_rationale": "data/tsr_reference/tsa-07/07ts10ra.pdf",
+    "route_summary": "scenarios/industrial/tsa07_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-07/ws4/build/tsa07_tactical/summary.json"
+  }
+}

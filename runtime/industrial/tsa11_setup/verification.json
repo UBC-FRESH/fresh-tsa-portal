@@ -1,0 +1,140 @@
+{
+  "tsa": "11",
+  "tsa_name": "Kamloops",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 2100000,
+  "effective_date": "2021-05-05",
+  "previous_aac_m3_per_year": 2300000,
+  "cedar_hemlock_partition_m3_per_year": 200000,
+  "cedar_hemlock_partition_enforced": true,
+  "tsa_area_ha": 2769476.58,
+  "aflb_ha": 1686363.0,
+  "thlb_ha": 931373.0,
+  "model_blocks": 305481,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-979 (Barriere), BC-SAW-167 (Barriere), BC-SAW-66 (Barriere), BC-SAW-551 (Barriere), BC-PAP-963 (Kamloops)",
+    "live_dead": "no live/dead partition; dead pine and grade 4 embedded in AAC but not in live tactical plan",
+    "partitions": "200,000 m3/yr cedar/hemlock partition enforced; 1,900,000 m3/yr sawlog + 200,000 m3/yr cedar/hemlock",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 2100000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa11_setup/constraint_register.json",
+    "register_md": "docs/TSA11_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route",
+      "Cedar/hemlock partition"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Adjacency and patch size",
+      "Community watersheds",
+      "Mule deer winter range",
+      "Mountain caribou modified harvest and corridor",
+      "Fisheries sensitive watersheds",
+      "OGMA, riparian, WTR and WHA verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead pine and grade 4"
+    ],
+    "not_modelled": [
+      "Deciduous-leading stand partition",
+      "Natural disturbance outside the THLB",
+      "Mule deer GAR order (2014 draft)"
+    ],
+    "data_availability": {
+      "tsa11_data_package": "present (11tsdp_14.pdf and extracted text, September 2014)",
+      "tsa11_aac_rationale_2016": "present (11tsra2016_2.pdf and extracted text, May 2016)",
+      "tsa11_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official TSA 11 model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (mule deer and caribou layers not local)",
+      "wildlife_tree_patches": "missing (1.9% aspatial reduction embedded)",
+      "community_watersheds": "missing",
+      "fsw": "missing",
+      "caribou": "missing (no-harvest netdown embedded)"
+    },
+    "conclusion": "The TSA 11 land-base netdowns are embedded in the official THLB. Applied constraints are the 2,100,000 m3/yr AAC, the five-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. The 200,000 m3/yr cedar/hemlock partition is enforced in a separate partition variant. VQO, adjacency/patch size, community watersheds, mule deer winter range, mountain caribou modified/corridor, FSW and riparian/WTR/WHA verification are deferred because the local payloads are missing. NRL and dead pine/grade 4 are deferred aspatial constraints; the deciduous partition, natural disturbance outside the THLB and the draft mule deer GAR order are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 49840080.1,
+    "area_ha": 299667.2,
+    "scheduled_universe_blocks": 55687,
+    "source": "20,000-block sample: all 1,715 CW/HW-leading blocks older than 140 years plus 18,285 randomly selected other blocks (seed 42), from 39,850 scheduled blocks with positive live volume."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 1543,
+    "bridge_km_total": 303.9,
+    "bridge_km_max": 4.95,
+    "spur_km_total": 5559.4,
+    "component_count": 1546,
+    "mills": [
+      "BC-SAW-979",
+      "BC-SAW-167",
+      "BC-SAW-66",
+      "BC-SAW-551",
+      "BC-PAP-963"
+    ],
+    "flag": "1,543 component bridges / 303.9 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 4.95 km. The 5,559 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 29% of the partition objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "products": {
+      "sawlog_m3": 19000000.000000004,
+      "cedar_hemlock_m3": 2000000.0000000005
+    },
+    "total_m3": 21000000.000000004,
+    "annual_total_m3": 2100000.0,
+    "annual_sawlog_m3": 1900000.0,
+    "annual_cedar_hemlock_m3": 200000.0,
+    "production_by_destination": {
+      "BC-SAW-979": 6144850.0,
+      "BC-PAP-963": 9847830.0,
+      "BC-SAW-167": 2489400.0,
+      "BC-SAW-66": 1692050.0,
+      "BC-SAW-551": 825870.0
+    },
+    "objective_cad": 496888189.7,
+    "solve_time_s": 19.21,
+    "build_time_s": 545.12,
+    "max_closing_inventory_m3": 0,
+    "note": "10-year total 21,000,000 m3 at exactly 2,100,000 m3/yr: 1,900,000 m3/yr sawlog plus 200,000 m3/yr cedar/hemlock. Mill consumption and destination totals match the targets exactly every year; zero inventory carryover."
+  },
+  "sensitivity_no_partition": {
+    "objective_cad": 478382267.76,
+    "total_m3": 21000000.0,
+    "cedar_hemlock_harvested_m3": 109745.0,
+    "cedar_hemlock_per_year_m3": 10974.0,
+    "note": "Without the partition, the cost-minimizing plan harvests only about 10,974 m3/yr from CW/HW-leading stands older than 140 years, far below the 200,000 m3/yr partition. This is why the partition-enforced variant is the primary plan."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 11 VQO/adjacency/community-watershed/UWR/caribou/FSW/riparian/WTR/WHA payloads to apply the deferred spatial constraints.",
+    "Add NRL 116,000 m3/yr and dead pine/grade 4 to a full NDY/strategic run.",
+    "Confirm the mill set and the assignment of the 200,000 m3/yr cedar/hemlock partition to BC-SAW-167 (Gilbert Smith).",
+    "Review the 200,000 m3/yr partition enforcement as an operating assumption; the partition is apportioned to NRFLs/BCTS, not a specific mill.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA11_SETUP.md",
+    "constraints_doc": "docs/TSA11_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-11/11tsdp_14.pdf",
+    "aac_rationale": "data/tsr_reference/tsa-11/11tsra2016_2.pdf",
+    "route_summary": "scenarios/industrial/tsa11_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-11/ws4/build/tsa11_tactical_partition/out/result.json",
+    "sensitivity_no_partition": "tsa-instances-consistent/tsa-11/ws4/build/tsa11_tactical/out/result.json",
+    "partition_scenario": "scenarios/industrial/tsa11_tactical_partition/scenario.yaml"
+  }
+}

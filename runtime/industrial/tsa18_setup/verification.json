@@ -1,0 +1,141 @@
+{
+  "tsa": "18",
+  "tsa_name": "Merritt",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 1200000,
+  "effective_date": "2021-03-30",
+  "aac_2016_2021_m3_per_year": 1500000,
+  "current_aac_before_2016_m3_per_year": 2400000,
+  "tsa_area_ha": 1131166.42,
+  "aflb_ha": 805857.0,
+  "thlb_ha": 592687.0,
+  "model_blocks": 100446,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-535 (Merritt), BC-SAW-309 (Princeton), BC-SAW-1335 (West Kelowna)",
+    "live_dead": "no live/dead partition; dead pine salvage is additional to the live AAC",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1200000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa18_setup/constraint_register.json",
+    "register_md": "docs/TSA18_CONSTRAINTS.md",
+    "embedded_thlb_layers": 14,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Stoyoma Mountain and Missezula XeXe cultural areas",
+      "OGMA, WHA, UWR, riparian and WTR verification",
+      "Visual quality objectives",
+      "Community watersheds",
+      "Draft fisheries sensitive watersheds",
+      "Grizzly bear WHAs",
+      "Low-volume and dry-belt stands",
+      "Adjacency",
+      "MPB dead pine salvage"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Wildlife tree retention error",
+      "Regenerating stand volume",
+      "Genetic gain",
+      "Riparian underestimation",
+      "UWR deficit",
+      "Community-watershed overestimate"
+    ],
+    "not_modelled": [
+      "Climate change",
+      "Cumulative effects",
+      "Partial harvesting / selection systems"
+    ],
+    "data_availability": {
+      "tsa18_aac_rationale_2016": "present (merritt_tsa_rationale.pdf and extracted text, March 2016)",
+      "tsa18_data_package_2009": "present (Merritt_Draft_Data_Package_Final_2009Apr07.pdf and extracted text)",
+      "tsa18_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2015 THLB mask, 592,687 ha)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (aspatial reduction embedded)",
+      "community_watersheds": "missing",
+      "fsw": "missing",
+      "cultural_heritage": "missing",
+      "dead_pine": "missing (compiled dataset has live volume only)"
+    },
+    "conclusion": "The TSA 18 land-base netdowns are embedded in the official THLB. Applied constraints are the 1,200,000 m3/yr AAC, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. Stoyoma/XeXe, OGMA/WHA/UWR/riparian/WTR, VQO, community watersheds, draft FSWs, grizzly WHAs, low-volume/dry-belt stands, adjacency and MPB dead pine are deferred because the local payloads are missing. NRL, WTR error, regenerating stand volume, genetic gain, riparian, UWR and community-watershed adjustments are deferred aspatial constraints; climate, cumulative effects and partial harvesting are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 50186478.0,
+    "area_ha": 239173.5,
+    "full_pool_blocks": 36023,
+    "full_pool_live_m3": 90370000.0,
+    "full_pool_area_ha": 428880.0,
+    "scheduled_universe_blocks": 43387,
+    "source": "20,000-block random sample (seed 42) of the 36,023 scheduled blocks with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 1313,
+    "bridge_km_total": 361.4,
+    "bridge_km_max": 4.77,
+    "spur_km_total": 9287.8,
+    "component_count": 1316,
+    "mills": [
+      "BC-SAW-535",
+      "BC-SAW-309",
+      "BC-SAW-1335"
+    ],
+    "flag": "1,313 component bridges / 361.4 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 4.77 km. The 9,288 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 26% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 12000000.0,
+    "live_m3_per_year": 1200000.0,
+    "production_by_destination": {
+      "BC-SAW-1335": 2796930.0,
+      "BC-SAW-309": 5001670.0,
+      "BC-SAW-535": 4201400.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-535": 420140.0,
+      "BC-SAW-309": 500167.0,
+      "BC-SAW-1335": 279693.0
+    },
+    "objective_cad": 273455198.59,
+    "solve_time_s": 12.69,
+    "build_time_s": 277.99,
+    "annual_live_m3_min": 1200000.0,
+    "annual_live_m3_max": 1200000.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 12,000,000 m3 at exactly 1,200,000 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the Stoyoma/XeXe, OGMA/WHA/UWR/riparian/WTR, VQO, community-watershed, draft FSW, grizzly and cultural payloads to apply the deferred spatial constraints.",
+    "Add NRL 47,000 m3/yr, the WTR +30,000 m3/yr correction, regenerating stand +6%, genetic gain +2-5% and the riparian/UWR/watershed adjustments to a full NDY/strategic run.",
+    "Add per-block dead pine volume so the 50,000 m3/yr short-term salvage can be modelled.",
+    "Enforce the low-volume/dry-belt harvest profile and the 200,000 m3/yr from UWR cells.",
+    "Confirm the mill set and the 9,288 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA18_SETUP.md",
+    "constraints_doc": "docs/TSA18_CONSTRAINTS.md",
+    "aac_rationale_2016": "data/tsr_reference/tsa-18/merritt_tsa_rationale.pdf",
+    "data_package_2009": "data/tsr_reference/tsa-18/Merritt_Draft_Data_Package_Final_2009Apr07.pdf",
+    "route_summary": "scenarios/industrial/tsa18_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-18/ws4/build/tsa18_tactical/summary.json"
+  }
+}

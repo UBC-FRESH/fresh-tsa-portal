@@ -1,0 +1,7 @@
+account,period,year,value,minimum,maximum,raw_penalty,penalty,scale,normalization,priority,kind,status
+product.HarvestedVolume.managed.Total.CC,1,1,33387417.56362031,0.0,1500000.0,318874175.6362031,212.58278375746875,1500000.0,auto,1,level,above
+product.mill_BC-SAW-131.yield,1,1,32623301.73647563,700000.0,800000.0,31823301.73647563,39.77912717059454,800000.0,auto,1,level,above
+product.mill_BC-SAW-1009.yield,1,1,764115.8271446727,700000.0,800000.0,0.0,0.0,800000.0,auto,1,level,met
+route.Total.build,1,1,29265917.273787856,,100000000.0,0.0,0.0,100000000.0,auto,2,level,met
+route.Total.maintain,1,1,32939386.419654593,,20000000.0,167427720917141.72,8371386.045857086,20000000.0,auto,2,level,above
+economic.net,1,1,-135980594.50351357,0.0,,1.8490722081528988e+16,1.8490722081528988e+16,1.0,auto,1,level,below

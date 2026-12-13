@@ -1,0 +1,155 @@
+{
+  "tsa": "13",
+  "tsa_name": "Kootenay Lake",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 550000,
+  "effective_date": "2024-06-04",
+  "current_aac_before_determination_m3_per_year": 634861,
+  "base_case_m3_per_year": 640000,
+  "old_max_m3_per_year": 25300,
+  "non_old_max_m3_per_year": 524700,
+  "tsa_area_ha": 1240903.56,
+  "aflb_ha": 675024.0,
+  "thlb_ha": 168501.0,
+  "model_blocks": 194930,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1288 (Wynndel), BC-SAW-940 (Salmo), BC-SAW-904 (Creston), BC-SAW-915 (Slocan)",
+    "live_dead": "no live/dead partition; old/non-old forest partitions instead",
+    "partitions": "old maximum 25,300 m3/yr; non-old maximum 524,700 m3/yr; old proxy is age >140 because NDT is not in the compiled dataset",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 550000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa13_setup/constraint_register.json",
+    "register_md": "docs/TSA13_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Old / non-old partition",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "TAP at-risk old-growth deferral areas",
+      "Grizzly bear high-priority habitat and road density",
+      "Caribou draft core and matrix",
+      "Community watersheds",
+      "Domestic watersheds",
+      "Visual quality and ungulate winter range",
+      "OGMA, riparian and WTR verification",
+      "Qat'muk Indigenous Protected and Conserved Area",
+      "Northern goshawk habitat"
+    ],
+    "deferred_aspatial": [
+      "Landings / permanent access structures",
+      "Wildlife tree retention (8.75% actual vs 5% base case)",
+      "Terrain stability and steep slopes",
+      "Stand Development Monitoring (SDM)",
+      "Archaeological sites",
+      "Climate change",
+      "Managed-stand yield underestimate"
+    ],
+    "not_modelled": [
+      "Partial harvesting / climate adaptation",
+      "Carbon sequestration",
+      "Recreation and Dewdney heritage trail",
+      "Domestic-watershed harvest cap"
+    ],
+    "data_availability": {
+      "tsa13_aac_rationale_2024": "present (13ts_ra_2024.pdf and extracted text, June 2024)",
+      "tsa13_data_package_2020": "present (13ts_dpkg_2020_November.pdf and extracted text)",
+      "tsa13_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2024 THLB layer, 168,501 ha)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (5% base-case reduction embedded)",
+      "tap_deferral": "missing",
+      "grizzly": "missing",
+      "caribou": "missing (GAR orders embedded; draft core/matrix not local)",
+      "community_watersheds": "missing",
+      "domestic_watersheds": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 13 land-base netdowns are embedded in the official THLB. Applied constraints are the 550,000 m3/yr AAC, the old/non-old partition, the four-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. TAP old-growth deferrals, grizzly habitat/road density, caribou draft core/matrix, community and domestic watersheds, VQO/UWR, OGMA/riparian/WTR verification, Qat'muk IPCA and goshawk habitat are deferred because the local payloads are missing. Landings, additional WTR, steep slopes, SDM, archaeological sites, climate change and managed-stand yield are deferred aspatial constraints; partial harvesting, carbon, recreation and domestic-watershed caps are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 12538146.5,
+    "area_ha": 44931.9,
+    "full_pool_blocks": 54553,
+    "full_pool_live_m3": 33003000.0,
+    "full_pool_area_ha": 120767.0,
+    "scheduled_universe_blocks": 61261,
+    "source": "20,000-block sample: all 8,639 blocks older than 140 years plus 11,361 randomly selected younger blocks (seed 42), from the 54,553 scheduled blocks with positive live volume."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 371,
+    "bridge_km_total": 76.5,
+    "bridge_km_max": 3.59,
+    "spur_km_total": 3903.0,
+    "component_count": 374,
+    "mills": [
+      "BC-SAW-1288",
+      "BC-SAW-940",
+      "BC-SAW-904",
+      "BC-SAW-915"
+    ],
+    "flag": "371 component bridges / 76.5 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 3.59 km. The 3,903 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 33% of the partition objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "products": {
+      "old_m3": 253000.00000000003,
+      "sawlog_m3": 5247000.000000022
+    },
+    "total_m3": 5500000.000000022,
+    "annual_total_m3": 550000.0,
+    "annual_old_m3": 25300.0,
+    "annual_sawlog_m3": 524700.0,
+    "production_by_destination": {
+      "BC-SAW-1288": 2213220.0,
+      "BC-SAW-940": 1641110.0,
+      "BC-SAW-904": 1208040.0,
+      "BC-SAW-915": 437630.0
+    },
+    "objective_cad": 138640762.47,
+    "solve_time_s": 13.46,
+    "build_time_s": 537.65,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 5,500,000 m3 at exactly 550,000 m3/yr: 25,300 m3/yr old plus 524,700 m3/yr non-old. Mill consumption and destination totals match exactly every year; inventory is effectively zero."
+  },
+  "sensitivity_no_partition": {
+    "objective_cad": 130735974.88,
+    "total_m3": 5499999.999999999,
+    "old_gt140_harvested_m3": 2425089.0,
+    "old_gt140_per_year_m3": 242509.0,
+    "old_gt250_harvested_m3": 243023.0,
+    "old_gt250_per_year_m3": 24302.0,
+    "note": "Without the partition, the plan harvests about 242,509 m3/yr from stands older than 140 years and 24,302 m3/yr from stands older than 250 years. The age >140 harvest is 9.6x the 25,300 m3/yr old-forest maximum."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 13 TAP/grizzly/caribou/community-watershed/domestic-watershed/VQO/UWR/OGMA/riparian/WTR/cultural payloads to apply the deferred spatial constraints.",
+    "Resolve the NDT attribute so the old/non-old partition can use the legal NDT-specific age thresholds instead of the age >140 proxy.",
+    "Add the 2.8% landings reduction, additional WTR (8.75%), steep-slope constraint and SDM adjustment to a full NDY/strategic run.",
+    "Confirm the mill set and the old-partition assignment to BC-SAW-1288.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA13_SETUP.md",
+    "constraints_doc": "docs/TSA13_CONSTRAINTS.md",
+    "aac_rationale_2024": "data/tsr_reference/tsa-13/13ts_ra_2024.pdf",
+    "data_package_2020": "data/tsr_reference/tsa-13/13ts_dpkg_2020_November.pdf",
+    "route_summary": "scenarios/industrial/tsa13_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-13/ws4/build/tsa13_tactical_partition/out/result.json",
+    "sensitivity_no_partition": "tsa-instances-consistent/tsa-13/ws4/build/tsa13_tactical/out/result.json",
+    "partition_scenario": "scenarios/industrial/tsa13_tactical_partition/scenario.yaml"
+  }
+}

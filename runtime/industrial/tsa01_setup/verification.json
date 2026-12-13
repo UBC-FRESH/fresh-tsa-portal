@@ -1,0 +1,120 @@
+{
+  "tsa": "01",
+  "tsa_name": "Arrow",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 500000,
+  "effective_date": "2017-11-16",
+  "tsa_area_ha": 1285627.8,
+  "aflb_ha": 501246.0,
+  "thlb_ha": 186466.0,
+  "model_blocks": 51396,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1383, BC-SAW-920, BC-PAP-957",
+    "live_dead": "no live/dead partition; dead potential reported separately",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 500000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa01_setup/constraint_register.json",
+    "register_md": "docs/TSA01_CONSTRAINTS.md",
+    "embedded_thlb_layers": 14,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Cutblock adjacency / patch size",
+      "Community / domestic watersheds",
+      "Visual quality objectives",
+      "Old / mature seral and connectivity",
+      "Ungulate winter range / mountain caribou / grizzly",
+      "Wildlife tree patches",
+      "Riparian and ESA spatial verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead potential volume",
+      "Mixed deciduous"
+    ],
+    "not_modelled": [
+      "Steep-slope partition"
+    ],
+    "data_availability": {
+      "tsa01_data_package": "present (01tsdp16.pdf and extracted text)",
+      "tsa01_aac_rationale": "present (arrow_tsa_rationale_2017.pdf and extracted text)",
+      "tsa01_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 51,396-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "wildlife_tree_patches": "missing",
+      "community_watershed": "missing"
+    },
+    "conclusion": "The TSA 01 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Adjacency, community watersheds, VQO, old/mature seral, UWR/caribou/grizzly, WTP and riparian/ESA layers are deferred because the local payloads are missing. NRL, dead potential, mixed deciduous and the steep-slope partition are deferred or not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 10416,
+    "live_m3": 51777506.6,
+    "area_ha": 139426.4,
+    "source": "All 10,416 scheduled blocks with geometry."
+  },
+  "route": {
+    "blocks": 10416,
+    "component_bridges": 482,
+    "bridge_km_total": 156.9,
+    "bridge_km_max": 4.16,
+    "spur_km_total": 3579.1,
+    "component_count": 485,
+    "mills": [
+      "BC-SAW-1383",
+      "BC-SAW-920",
+      "BC-PAP-957"
+    ],
+    "flag": "482 component bridges / 156.9 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 10416,
+    "years": 10,
+    "live_m3_total": 5000000.0,
+    "live_m3_per_year": 500000.0,
+    "production_by_destination": {
+      "BC-PAP-957": 2402000.0,
+      "BC-SAW-1383": 1532000.0,
+      "BC-SAW-920": 1066000.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1383": 153200.0,
+      "BC-SAW-920": 106600.0,
+      "BC-PAP-957": 240200.0
+    },
+    "objective_cad": 102795541.02,
+    "solve_time_s": 5.94,
+    "build_time_s": 75.91,
+    "annual_live_m3_min": 475000.0,
+    "annual_live_m3_max": 525000.0,
+    "annual_live_pct_aac_min": 95.0,
+    "annual_live_pct_aac_max": 105.0,
+    "note": "10-year total 5,000,000 m3 at 500,000 m3/yr. Destination totals over 10 years match the targets exactly. Annual total live ranges 475,000-525,000 m3 (95-105% of AAC)."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 01 VQO/OGMA/riparian/UWR/WTP/community-watershed payloads to apply the deferred spatial constraints.",
+    "Add NRL 35,449 m3/yr, dead potential, and mixed deciduous to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA01_SETUP.md",
+    "constraints_doc": "docs/TSA01_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-01/01tsdp16.pdf",
+    "aac_rationale": "data/tsr_reference/tsa-01/arrow_tsa_rationale_2017.pdf",
+    "route_summary": "scenarios/industrial/tsa01_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-01/ws4/build/tsa01_tactical/summary.json"
+  }
+}

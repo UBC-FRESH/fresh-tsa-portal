@@ -1,0 +1,141 @@
+{
+  "tsa": "22",
+  "tsa_name": "Okanagan",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 2462800,
+  "effective_date": "2022-01-27",
+  "current_aac_before_determination_m3_per_year": 3078405,
+  "pre_mpb_2006_aac_m3_per_year": 2650000,
+  "tsa_area_ha": 2449150.84,
+  "aflb_ha": 1505437.0,
+  "thlb_ha": 760781.0,
+  "model_blocks": 329943,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-74 (Coldstream), BC-SAW-178 (Armstrong), BC-PLY-1434 (Armstrong), BC-PLY-473 (Lumby)",
+    "live_dead": "no live/dead partition",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 2462800
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa22_setup/constraint_register.json",
+    "register_md": "docs/TSA22_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Old growth management areas",
+      "WHA and UWR verification",
+      "Mountain caribou and grizzly habitat",
+      "Community watersheds",
+      "Peachland community watershed",
+      "Birch Creek Syilx forestry practices",
+      "Cultural heritage resources",
+      "Williamson's sapsucker habitat",
+      "National park reserve",
+      "Very dry sites and dry-belt management"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Permanent access structures",
+      "Armillaria root rot",
+      "Research areas",
+      "Waste reporting / grade 4",
+      "Cedar utilization"
+    ],
+    "not_modelled": [
+      "Climate change",
+      "Partial harvesting / Syilx forestry standards",
+      "Range and forage practices",
+      "Carbon sequestration"
+    ],
+    "data_availability": {
+      "tsa22_aac_rationale_2022": "present (22tsra_2022.pdf and extracted text, January 2022)",
+      "tsa22_data_package_2017": "present (22ts_dp_2017_Dec_22.pdf and extracted text)",
+      "tsa22_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2023 THLB layer, 760,781 ha)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing (13% aspatial reduction embedded)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (13% aspatial reduction embedded)",
+      "community_watersheds": "missing",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "cultural_heritage": "missing",
+      "national_park": "missing"
+    },
+    "conclusion": "The TSA 22 land-base netdowns are embedded in the official THLB. Applied constraints are the 2,462,800 m3/yr AAC, the four-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. OGMA, WHA/UWR, caribou/grizzly, community watersheds, Peachland, Birch Creek, cultural heritage, sapsucker, the national park reserve and very dry sites are deferred because the local payloads are missing. NRL, roads, root rot, research areas, waste/grade 4 and cedar utilization are deferred aspatial constraints; climate, partial harvesting, range practices and carbon are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 22989,
+    "live_m3": 122917356.9,
+    "area_ha": 529877.8,
+    "scheduled_universe_blocks": 22998,
+    "source": "All 22,989 scheduled blocks with positive live volume and geometry; 9 scheduled blocks have zero live volume at current age."
+  },
+  "route": {
+    "blocks": 22989,
+    "component_bridges": 2486,
+    "bridge_km_total": 492.2,
+    "bridge_km_max": 3.27,
+    "spur_km_total": 11291.8,
+    "component_count": 2489,
+    "mills": [
+      "BC-SAW-74",
+      "BC-SAW-178",
+      "BC-PLY-1434",
+      "BC-PLY-473"
+    ],
+    "flag": "2,486 component bridges / 492.2 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 3.27 km. The 11,292 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 26% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 22989,
+    "years": 10,
+    "live_m3_total": 24628000.0,
+    "live_m3_per_year": 2462800.0,
+    "production_by_destination": {
+      "BC-PLY-1434": 6328280.0,
+      "BC-PLY-473": 3597970.0,
+      "BC-SAW-178": 6530460.0,
+      "BC-SAW-74": 8171290.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-74": 817129.0,
+      "BC-SAW-178": 653046.0,
+      "BC-PLY-1434": 632828.0,
+      "BC-PLY-473": 359797.0
+    },
+    "objective_cad": 555727670.87,
+    "solve_time_s": 20.77,
+    "build_time_s": 399.03,
+    "annual_live_m3_min": 2462800.0,
+    "annual_live_m3_max": 2462800.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 24,628,000 m3 at exactly 2,462,800 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the OGMA/WHA/UWR/caribou/grizzly/community-watershed/Peachland/Birch Creek/cultural/sapsucker/NPR/very-dry payloads to apply the deferred spatial constraints.",
+    "Add NRL (28,663 m3/yr), roads (0.22%), root rot (0.74%), research (0.1%), waste/grade 4 and cedar utilization adjustments to a full NDY/strategic run.",
+    "Confirm the four-mill set and the 492 km bridge estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA22_SETUP.md",
+    "constraints_doc": "docs/TSA22_CONSTRAINTS.md",
+    "aac_rationale_2022": "data/tsr_reference/tsa-22/22tsra_2022.pdf",
+    "data_package_2017": "data/tsr_reference/tsa-22/22ts_dp_2017_Dec_22.pdf",
+    "route_summary": "scenarios/industrial/tsa22_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-22/ws4/build/tsa22_tactical/summary.json"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "tsa": "20",
+  "tsa_name": "Morice",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 1395081,
+  "effective_date": "2025-06-18",
+  "aac_2015_2020_m3_per_year": 1900000,
+  "live_max_2015_2020_m3_per_year": 1600000,
+  "aac_2020_2025_m3_per_year": 1600000,
+  "tsa_area_ha": 1501709.98,
+  "aflb_ha": 932612.0,
+  "thlb_ha": 648956.0,
+  "model_blocks": 157159,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-680 (Houston), BC-SAW-352 (Smithers), BC-SAW-384 (Burns Lake)",
+    "live_dead": "no current live/dead partition; the 2015 live maximum applied only to 2015-2020",
+    "partitions": "none in the current AAC",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1395081
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa20_setup/constraint_register.json",
+    "register_md": "docs/TSA20_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Caribou draft WHAs and UWR",
+      "Grizzly bear road density",
+      "Fisher habitat",
+      "Visual quality objectives",
+      "Old seral and old-growth retention",
+      "Riparian and WTR verification",
+      "First Nations cultural areas",
+      "MPB dead pine salvage",
+      "Operability and cable systems"
+    ],
+    "deferred_aspatial": [
+      "Dead potential volume",
+      "Wildlife tree retention",
+      "Inventory and existing-stand volume uncertainty",
+      "FNWL N2M adjustment",
+      "MPB shelf life"
+    ],
+    "not_modelled": [
+      "Climate change",
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Community watershed ECA"
+    ],
+    "data_availability": {
+      "tsa20_aac_rationale_2015": "present (20ts15ra.pdf and extracted text, March 2015)",
+      "tsa20_data_package_2013": "present (20tsdp13.pdf and extracted text, July 2013)",
+      "tsa20_data_package_2008": "present (Morice_DPackage_AB2.pdf and extracted text)",
+      "tsa20_2025_fnwl_adjustment": "documented on the BC TSA page; no separate rationale fetched",
+      "tsa20_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2014 THLB layer, 648,956 ha)",
+      "vqo": "missing",
+      "ogma": "missing (seral/old-growth targets not spatial)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (3% reduction embedded)",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "fisher": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 20 land-base netdowns are embedded in the official THLB. Applied constraints are the 1,395,081 m3/yr AAC, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. Caribou draft WHA/UWR, grizzly road density, fisher, VQO, seral/old growth, riparian/WTR, First Nations cultural areas, MPB dead pine and operability are deferred because the local payloads are missing. Dead potential, WTR, inventory, FNWL N2M and MPB shelf life are deferred aspatial constraints; climate, partial harvesting, future forest health and community-watershed ECA are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 47777541.6,
+    "area_ha": 193200.9,
+    "full_pool_blocks": 46978,
+    "full_pool_live_m3": 110830000.0,
+    "full_pool_area_ha": 449870.0,
+    "scheduled_universe_blocks": 60288,
+    "source": "20,000-block random sample (seed 42) of the 46,978 scheduled blocks with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 829,
+    "bridge_km_total": 197.4,
+    "bridge_km_max": 3.84,
+    "spur_km_total": 10522.2,
+    "component_count": 832,
+    "mills": [
+      "BC-SAW-680",
+      "BC-SAW-352",
+      "BC-SAW-384"
+    ],
+    "flag": "829 component bridges / 197.4 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 3.84 km. The 10,522 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 30% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 13950810.0,
+    "live_m3_per_year": 1395081.0,
+    "production_by_destination": {
+      "BC-SAW-352": 5457100.0,
+      "BC-SAW-384": 1163920.0,
+      "BC-SAW-680": 7329790.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-680": 732979.0,
+      "BC-SAW-352": 545710.0,
+      "BC-SAW-384": 116392.0
+    },
+    "objective_cad": 338120173.51,
+    "solve_time_s": 12.67,
+    "build_time_s": 280.67,
+    "annual_live_m3_min": 1395081.0,
+    "annual_live_m3_max": 1395081.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 13,950,810 m3 at exactly 1,395,081 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the FNWL N2M adjustment rationale and confirm the post-adjustment AAC/partition structure.",
+    "Fetch the caribou/grizzly/fisher/VQO/seral/riparian/WTR/cultural payloads to apply the deferred spatial constraints.",
+    "Add dead potential (+5.5%), WTR (-1% mid/-4% long), inventory uncertainty and MPB shelf-life adjustments to a full NDY/strategic run.",
+    "Add per-block dead pine volume so the 15-year shelf-life salvage can be modelled.",
+    "Confirm the mill set and the 10,522 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA20_SETUP.md",
+    "constraints_doc": "docs/TSA20_CONSTRAINTS.md",
+    "aac_rationale_2015": "data/tsr_reference/tsa-20/20ts15ra.pdf",
+    "data_package_2013": "data/tsr_reference/tsa-20/20tsdp13.pdf",
+    "data_package_2008": "data/tsr_reference/tsa-20/Morice_DPackage_AB2.pdf",
+    "route_summary": "scenarios/industrial/tsa20_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-20/ws4/build/tsa20_tactical/summary.json"
+  }
+}

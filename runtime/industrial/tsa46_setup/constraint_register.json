@@ -1,0 +1,255 @@
+{
+  "schema": "fresh.tsa46.constraint_register.v1",
+  "tsa": "46",
+  "tsa_name": "GBR North",
+  "region": "Coast",
+  "status": "screening_plan_complete",
+  "source": "Great Bear Rainforest (Forest Management) Regulation, B.C. Reg. 328/2016; FEMIC/VRI public full-fragment geometry; portal AAC/MAI-derived THLB",
+  "principle": "The portal instance THLB is a public AAC/MAI-derived proxy, not an official TSR land base. The GBR Order land-base and constraint spatial layers are not local. Apply only constraints with a local payload and a clear tactical representation; label the result screening-only.",
+  "thlb": {
+    "derived_ha": 176670.2784,
+    "official_total_ha": 207622.3,
+    "official_versions": [
+      {
+        "year": 2006,
+        "version": 3,
+        "thlb_ha": 94326.449
+      },
+      {
+        "year": 2008,
+        "version": 43,
+        "thlb_ha": 2.002
+      },
+      {
+        "year": 2010,
+        "version": 24,
+        "thlb_ha": 113293.802
+      }
+    ],
+    "model_aflb_ha": 2375677.448,
+    "spatial_reconstruction": "FEMIC/VRI full fragments + thlb_calibrated_checkpoint; per-block thlb_area/POLYGON_AREA factor calibrated to the AAC/MAI target; ws4 compiles exact managed area.",
+    "note": "The spatial THLB pattern is reconstructed from public FEMIC/VRI data and calibrated to the AAC/MAI target (176,670 ha). FEMIC reports 268,970 ha predecessor-derived managed area; the official FAIB GDB has three active old-TSA vintages totalling 207,622 ha (latest single version 113,294 ha). The official layer is Access Only and is used for comparison, not as the plan land base.",
+    "embedded": [
+      "GBR Land Use Order protection and special forest management zones, protected areas and conservancies",
+      "Non-Crown land, private land, Indian reserves and area-based tenures (TFLs, woodlots, community forests, FNWLs)",
+      "Non-forested, non-productive, alpine and low-productivity forest",
+      "Old-growth management areas and EBM old-forest retention",
+      "Riparian reserves, riparian management zones, fish habitat and lakeshore areas",
+      "Wildlife habitat areas and ungulate winter range (marbled murrelet, grizzly, moose, mountain goat, species at risk)",
+      "Visual quality objectives and scenic areas",
+      "Wildlife tree retention and stand-level retention",
+      "Cultural heritage, archaeological sites and First Nations traditional-use values",
+      "Community watersheds and hydrological constraints",
+      "Roads, trails, landings, operability and steep slopes",
+      "Problem forest types and low-volume stands",
+      "Deciduous-leading stands and non-merchantable volume"
+    ]
+  },
+  "applied": [
+    {
+      "constraint": "AAC",
+      "value": "AAC 803,000 m3/yr from 2017-01-01 (B.C. Reg. 328/2016).",
+      "status": "applied"
+    },
+    {
+      "constraint": "Mill set",
+      "value": "BC-SAW-488, BC-SAW-1153, BC-SAW-711.",
+      "status": "applied"
+    },
+    {
+      "constraint": "Ten-year tactical plan",
+      "value": "20,000-block candidate pool; FHOPS optimal. 8,030,000 m3 over 10 years at 803,000 m3/yr.",
+      "status": "applied"
+    },
+    {
+      "constraint": "Native TSR ages and utilization",
+      "value": "FEMIC compiled curves; native minimum harvestable criteria and utilization.",
+      "status": "applied"
+    },
+    {
+      "constraint": "Multi-mill route",
+      "value": "20,000 blocks, 414 component bridges (331.9 km), 36,502.6 km spurs, 3 mills.",
+      "status": "applied"
+    }
+  ],
+  "deferred_spatial": [
+    {
+      "constraint": "GBR zoning and EBM spatial layers",
+      "rule": "The GBR Land Use Order defines protection, special management and general management zones, and ecosystem-based management objectives.",
+      "required_layer": "GBR zoning, EBM and legal land-use polygons",
+      "local_status": "no local GBR zoning payload",
+      "consequence": "The plan does not enforce GBR zoning or EBM spatial targets."
+    },
+    {
+      "constraint": "OGMA and old-growth retention",
+      "rule": "The GBR Order and land-use objectives require old-forest retention and biodiversity conservation.",
+      "required_layer": "OGMA/old-growth and seral-stage polygons",
+      "local_status": "no local OGMA payload",
+      "consequence": "Old-growth retention is not re-verified spatially."
+    },
+    {
+      "constraint": "Riparian and fish habitat",
+      "rule": "Riparian reserves, management zones and fish-habitat protection apply under the GBR Order/FRPA.",
+      "required_layer": "Riparian, stream and fish-habitat polygons",
+      "local_status": "no local riparian payload",
+      "consequence": "Riparian buffers and fish-habitat constraints are not re-verified."
+    },
+    {
+      "constraint": "Wildlife habitat",
+      "rule": "Marbled murrelet, grizzly, moose, mountain goat and other species-at-risk habitat requirements apply.",
+      "required_layer": "Wildlife habitat area and UWR polygons",
+      "local_status": "no local wildlife payload",
+      "consequence": "Wildlife habitat constraints are not re-verified spatially."
+    },
+    {
+      "constraint": "Visual quality objectives",
+      "rule": "Scenic-area VQOs apply where legally established.",
+      "required_layer": "Visual polygon inventory",
+      "local_status": "no local VQO payload",
+      "consequence": "No visual disturbance cap is applied."
+    },
+    {
+      "constraint": "Cultural heritage and First Nations values",
+      "rule": "Archaeological sites, culturally modified trees and First Nations traditional-use values require protection and consultation.",
+      "required_layer": "CHR, archaeological and traditional-use polygons",
+      "local_status": "no local cultural payload",
+      "consequence": "Cultural and traditional-use constraints are not re-verified."
+    },
+    {
+      "constraint": "Community watersheds and hydrology",
+      "rule": "Community watershed and hydrological recovery objectives apply.",
+      "required_layer": "Watershed and ECA polygons",
+      "local_status": "no local watershed payload",
+      "consequence": "No community-watershed ECA or hydrology cap is applied."
+    },
+    {
+      "constraint": "AAC partition attributes",
+      "rule": "The published AAC partitions and species/area limitations are known, but the model universe lacks the district, Owikeno Lake basin and cedar-species attributes.",
+      "required_layer": "District, basin and species-composition attributes",
+      "local_status": "missing",
+      "consequence": "The published partitions are not enforced spatially."
+    },
+    {
+      "constraint": "Adjacency, cutblock size and patch size",
+      "rule": "FPPR and GBR patch-size/adjacency objectives apply.",
+      "required_layer": "Harvest history and adjacency polygons",
+      "local_status": "no local adjacency payload",
+      "consequence": "No green-up or patch-size constraint is applied."
+    }
+  ],
+  "deferred_aspatial": [
+    {
+      "constraint": "EBM aspatial old/mature seral targets",
+      "rule": "The GBR Order sets ecosystem-based management biodiversity and old/mature seral objectives.",
+      "consequence": "Aspatial seral targets are not modelled."
+    },
+    {
+      "constraint": "VRI/inventory volume uncertainty",
+      "rule": "The VRI is photo-interpreted and has known volume bias; no local audit correction is applied.",
+      "consequence": "The plan uses the compiled yield curves as-is."
+    },
+    {
+      "constraint": "Species proxy and yield-curve uncertainty",
+      "rule": "FEMIC uses TIPSY/VDYP curves and species proxies where tables are missing.",
+      "consequence": "Species-level volumes are uncertain."
+    },
+    {
+      "constraint": "Dead volume and forest health",
+      "rule": "Dead volume, spruce beetle, windthrow and unsalvaged losses are not separately attributed.",
+      "consequence": "No dead-volume or forest-health adjustment is applied."
+    },
+    {
+      "constraint": "Grade 4 and waste",
+      "rule": "Grade 4 cut-control credit and waste assessment affect effective harvest.",
+      "consequence": "No grade 4 or waste adjustment is applied."
+    },
+    {
+      "constraint": "Climate change and cumulative effects",
+      "rule": "Climate and cumulative watershed effects are not quantified in the GBR Order.",
+      "consequence": "No climate or cumulative-effects adjustment is applied."
+    },
+    {
+      "constraint": "Harvest performance and economic operability",
+      "rule": "Log markets, export access, mill economics and recent harvest performance are not modelled.",
+      "consequence": "The plan is a physical-volume screening run, not a market-feasibility test."
+    }
+  ],
+  "not_modelled": [
+    {
+      "constraint": "Partial harvesting / alternative silviculture",
+      "rule": "The base case assumes clearcuts with reserves; selection and other partial systems are not modelled.",
+      "consequence": "No partial-cutting system is modelled."
+    },
+    {
+      "constraint": "Future forest health",
+      "rule": "Future forest health and disturbance are not modelled beyond existing conditions.",
+      "consequence": "No future forest-health adjustment is applied."
+    },
+    {
+      "constraint": "Carbon objectives",
+      "rule": "No forest management objectives for carbon were modelled.",
+      "consequence": "No carbon objective is included."
+    },
+    {
+      "constraint": "Community watershed ECA",
+      "rule": "Community watershed constraints are managed through the GBR Order/FSP requirements; no separate ECA model is applied.",
+      "consequence": "No community-watershed ECA cap is applied."
+    }
+  ],
+  "aac_partitions": {
+    "status": "published",
+    "crown_land": {
+      "volume_m3_per_year": 468600,
+      "limitation": "Crown land within the North Island Central Coast Forest District, outside the Owikeno Lake basin"
+    },
+    "cedar": {
+      "volume_m3_per_year": 113200,
+      "limitation": "Western redcedar and yellow cedar within the Coast Mountain Forest District"
+    },
+    "unpartitioned_m3_per_year": 221200,
+    "source": "B.C. Reg. 328/2016, s.6"
+  },
+  "geometry_reconstruction": {
+    "fragments": 169554,
+    "model_blocks": 169554,
+    "scheduled_blocks": 169554,
+    "scheduled_with_geometry": 169554,
+    "scheduled_coverage_pct": 100.0,
+    "scheduled_missing": 0,
+    "candidate_blocks": 20000,
+    "candidate_live_m3": 62272033.3,
+    "candidate_area_ha": 128185.3,
+    "source": "femic/external/femic-tsa46-instance/runtime/tsa46_full_vdyp_20261023/fragments_full.geojson + thlb_calibrated_checkpoint.feather"
+  },
+  "route": {
+    "component_bridges": 414,
+    "bridge_km_total": 331.9,
+    "bridge_km_max": 5.91,
+    "spur_km_total": 36502.6,
+    "component_count": 417,
+    "transport_share_pct": 74.98
+  },
+  "tactical_plan": {
+    "total_m3": 8030000.0,
+    "annual_m3": 803000.0,
+    "objective_cad": 541419976.8,
+    "solve_s": 13.96,
+    "build_s": 275.46
+  },
+  "data_availability": {
+    "gbr_regulation": "present (B.C. Reg. 328/2016, open BC Laws)",
+    "gbr_land_use_order": "public; spatial zoning/EBM layers not local",
+    "femic_vri_fragments": "present: 169,554 full VRI fragments",
+    "model_universe": "spatial VRI/FEMIC compiled dataset: 169,554 blocks",
+    "scheduled_blocks_with_geometry": "169,554 of 169,554 (100.00%)",
+    "official_thlb": "Access Only; totals used for comparison only",
+    "ogma": "missing",
+    "riparian": "missing",
+    "wildlife": "missing",
+    "vqo": "missing",
+    "cultural": "missing",
+    "watersheds": "missing",
+    "adjacency": "missing"
+  },
+  "conclusion": "TSA 46 (GBR North) has a screening 10-year tactical plan built on the public FEMIC/VRI full-fragment geometry and the portal AAC/MAI-derived THLB. The plan covers 169,554 of 169,554 scheduled blocks (100.00%) and produces 8,030,000 m3 at exactly 803,000 m3/yr. The GBR zoning/EBM, OGMA, riparian, wildlife, VQO, cultural, watershed and adjacency layers are deferred; the official partitions are documented but not enforced spatially. The plan is screening-only: not a TSR base case or an operational plan."
+}

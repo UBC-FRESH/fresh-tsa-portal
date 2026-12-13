@@ -1,0 +1,143 @@
+{
+  "tsa": "17",
+  "tsa_name": "Robson Valley",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 337574,
+  "effective_date": "2021-02-01",
+  "aac_2014_m3_per_year": 400000,
+  "accessible_partition_2014_m3_per_year": 355000,
+  "accessible_partition_pro_rata_m3_per_year": 299597,
+  "tsa_area_ha": 1458549.67,
+  "aflb_ha": 462280.0,
+  "thlb_ha": 132497.0,
+  "model_blocks": 53778,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-754 (Valemount), BC-SAW-994 (McBride), BC-SAW-1253 (Quesnel), BC-SAW-1387 (Hixon)",
+    "live_dead": "no live/dead partition",
+    "partitions": "accessible-area partition (355,000 m3/yr in 2014; current pro-rata ~299,600 m3/yr) deferred because the accessibility boundary is not local",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 337574
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa17_setup/constraint_register.json",
+    "register_md": "docs/TSA17_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Accessible-area partition",
+      "OGMA, riparian, WTR and UWR verification",
+      "VQO, community watersheds and FSW",
+      "Aspen-leading stands",
+      "Old-growth cedar-hemlock and seral",
+      "Grizzly bear avalanche-path buffers",
+      "MPB dead pine salvage"
+    ],
+    "deferred_aspatial": [
+      "Stand-level retention",
+      "Inventory stand age",
+      "Dead potential volume",
+      "Aspen overestimate",
+      "FNWL N3C adjustment",
+      "Uneconomic areas"
+    ],
+    "not_modelled": [
+      "Partial harvesting / alternative silviculture",
+      "Climate change",
+      "Community watershed ECA",
+      "Deciduous market development"
+    ],
+    "data_availability": {
+      "tsa17_aac_rationale_2014": "present (17tsra14.pdf and extracted text, May 2014)",
+      "tsa17_data_package_2012": "present (robson_valley_tsa_data_package.pdf and extracted text)",
+      "tsa17_2021_fnwl_adjustment": "documented on the BC TSA page; no separate rationale fetched",
+      "tsa17_2025_data_package": "available online but the TSR is in progress; not used",
+      "tsa17_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2014 THLB layer, 132,497 ha)",
+      "accessible_partition": "missing",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (7% reduction embedded)",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "fsw": "missing",
+      "community_watersheds": "missing"
+    },
+    "conclusion": "The TSA 17 land-base netdowns are embedded in the official THLB. Applied constraints are the 337,574 m3/yr AAC, the four-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. The accessible-area partition, OGMA/riparian/WTR/UWR, VQO/watersheds/FSW, aspen, old-growth cedar-hemlock, grizzly buffers and MPB dead pine are deferred because the local payloads are missing. Stand-level retention, inventory age, dead potential, aspen, the FNWL adjustment and uneconomic areas are deferred aspatial constraints; partial harvesting, climate, community-watershed ECA and aspen markets are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 661,
+    "live_m3": 34075647.8,
+    "area_ha": 39457.3,
+    "scheduled_universe_blocks": 721,
+    "source": "All 661 scheduled blocks with positive live volume and geometry; 60 scheduled blocks have zero live volume at current age."
+  },
+  "route": {
+    "blocks": 661,
+    "component_bridges": 227,
+    "bridge_km_total": 57.2,
+    "bridge_km_max": 2.94,
+    "spur_km_total": 632.0,
+    "component_count": 230,
+    "mills": [
+      "BC-SAW-754",
+      "BC-SAW-994",
+      "BC-SAW-1253",
+      "BC-SAW-1387"
+    ],
+    "flag": "227 component bridges / 57.2 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 2.94 km. The 632 km of spurs is relatively contained for the TSA. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 661,
+    "years": 10,
+    "live_m3_total": 3375740.0,
+    "live_m3_per_year": 337574.0,
+    "production_by_destination": {
+      "BC-SAW-1253": 1659530.0,
+      "BC-SAW-1387": 1669440.0,
+      "BC-SAW-754": 37720.0,
+      "BC-SAW-994": 9050.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-754": 3772.0,
+      "BC-SAW-994": 905.0,
+      "BC-SAW-1253": 165953.0,
+      "BC-SAW-1387": 166944.0
+    },
+    "objective_cad": 122616186.13,
+    "solve_time_s": 0.35,
+    "build_time_s": 0.24,
+    "annual_live_m3_min": 337574.0,
+    "annual_live_m3_max": 337574.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 3,375,740 m3 at exactly 337,574 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the Accessibility 2014 boundary and rebuild with the accessible-area partition (about 299,600 m3/yr pro-rata).",
+    "Confirm the post-2021 FNWL accessible partition level from the FNWL N3C rationale.",
+    "Fetch the OGMA/riparian/WTR/UWR/VQO/community-watershed/FSW/grizzly/cultural payloads to apply the deferred constraints.",
+    "Add stand-level retention (+4%/29,000 m3/yr), inventory age (+9,000 m3/yr), dead potential and aspen adjustments to a full NDY/strategic run.",
+    "Confirm the mill set: the facility list lacks a major McBride mill, so 98.6% of the plan hauls to Quesnel/Hixon.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA17_SETUP.md",
+    "constraints_doc": "docs/TSA17_CONSTRAINTS.md",
+    "aac_rationale_2014": "data/tsr_reference/tsa-17/17tsra14.pdf",
+    "data_package_2012": "data/tsr_reference/tsa-17/robson_valley_tsa_data_package.pdf",
+    "route_summary": "scenarios/industrial/tsa17_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-17/ws4/build/tsa17_tactical/summary.json"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "tsa": "48",
+  "tsa_name": "North Island",
+  "status": "tactical_plan_complete",
+  "region": "Coast",
+  "aac_m3_per_year": 1096000,
+  "effective_date": "2024-06-26",
+  "tsa_area_ha": 2441931.03,
+  "aflb_ha": 522557.454,
+  "thlb_ha": 172388.299,
+  "model_blocks": 270013,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-488 (Harmac), BC-SAW-1153, BC-SAW-711, BC-SAW-1706",
+    "live_dead": "no live/dead partition; dead potential reported separately",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1096000,
+    "note": "Current 2024 AAC is 1,096,000 m3/yr; the 2020 DPKG AAC is 1,248,100 m3/yr with no partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa48_setup/constraint_register.json",
+    "register_md": "docs/TSA48_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Old growth / OGMA / seral",
+      "Visual quality objectives",
+      "Adjacency / green-up / patch size",
+      "Community watersheds / fisheries sensitive watersheds",
+      "Ungulate winter range / elk visual cover",
+      "Wildlife tree retention",
+      "Riparian and ESA spatial verification",
+      "Marbled murrelet / northern goshawk WHA"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead potential volume",
+      "Deciduous demand"
+    ],
+    "not_modelled": [
+      "District harvest-flow reporting"
+    ],
+    "data_availability": {
+      "tsa48_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 68,120-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "wildlife_tree_patches": "missing",
+      "community_watershed": "missing",
+      "fsw": "missing",
+      "wha": "missing"
+    },
+    "conclusion": "The TSA 48 land-base netdowns are embedded in the official THLB. Applied constraints are the current AAC, the four-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. OGMA/seral, VQO, adjacency, community/FSW watersheds, UWR/elk, WTR, riparian/ESA and WHA layers are deferred because the local payloads are missing. NRL, dead potential and deciduous demand are deferred aspatial constraints."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 15577122.6,
+    "area_ha": 28526.3,
+    "source": "20,000-block random sample of the 91,628 scheduled blocks with geometry (seed 42)."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 3001,
+    "bridge_km_total": 368.0,
+    "bridge_km_max": 4.46,
+    "spur_km_total": 3823.5,
+    "component_count": 3004,
+    "mills": [
+      "BC-SAW-488",
+      "BC-SAW-1153",
+      "BC-SAW-711",
+      "BC-SAW-1706"
+    ],
+    "flag": "3,001 component bridges / 368.0 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 10960000.0,
+    "live_m3_per_year": 1096000.0,
+    "production_by_destination": {
+      "BC-SAW-1153": 396940.0,
+      "BC-SAW-1706": 32930.0,
+      "BC-SAW-488": 10446280.0,
+      "BC-SAW-711": 83850.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-488": 1044628.0,
+      "BC-SAW-1153": 39694.0,
+      "BC-SAW-711": 8385.0,
+      "BC-SAW-1706": 3293.0
+    },
+    "objective_cad": 552383304.99,
+    "solve_time_s": 14.7,
+    "build_time_s": 275.54,
+    "annual_live_m3_min": 1041936.2,
+    "annual_live_m3_max": 1150063.8,
+    "annual_live_pct_aac_min": 95.07,
+    "annual_live_pct_aac_max": 104.93,
+    "note": "10-year total 10,960,000 m3 at 1,096,000 m3/yr. Destination totals over 10 years match the targets exactly. Annual total live ranges 1,041,936-1,150,064 m3 (95.1-104.9% of AAC)."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 48 VQO/OGMA/riparian/UWR/WTR/community-watershed/FSW/WHA payloads to apply the deferred spatial constraints.",
+    "Add NRL 2,921 m3/yr, dead potential, and deciduous demand to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA48_SETUP.md",
+    "constraints_doc": "docs/TSA48_CONSTRAINTS.md",
+    "verification": "runtime/industrial/tsa48_setup/verification.json",
+    "route_summary": "scenarios/industrial/tsa48_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-48/ws4/build/tsa48_tactical/summary.json"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "tsa": "16",
+  "tsa_name": "Mackenzie",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 2321476,
+  "effective_date": "2024-06-20",
+  "aac_2023_m3_per_year": 2390000,
+  "park_reduction_m3_per_year": 68524,
+  "sw_partition_max_m3_per_year": 1170000,
+  "tsa_area_ha": 6410665.33,
+  "aflb_ha": 3312997.0,
+  "thlb_ha": 1500726.0,
+  "thlb_rationale_ha": 1228612.0,
+  "model_blocks": 387170,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-210 (Mackenzie), BC-SAW-1472 (Fort St. James), BC-SAW-383 (Chetwynd), BC-SAW-389 (Prince George)",
+    "live_dead": "no live/dead partition; southwestern geographic partition instead",
+    "partitions": "2,321,476 m3/yr AAC; 1.17M m3/yr southwestern partition deferred because the boundary is not local",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 2321476
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa16_setup/constraint_register.json",
+    "register_md": "docs/TSA16_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route",
+      "Klinse-za park reduction"
+    ],
+    "deferred_spatial": [
+      "Southwestern geographic partition",
+      "OGMA and TAP old-growth areas",
+      "M-KMA, Ingenika IPCA and Chuyaza conservancy",
+      "Caribou, fisher and grizzly habitat",
+      "Fisheries sensitive watersheds",
+      "UWR, VQO and community watersheds",
+      "Riparian and WTR verification",
+      "Cable and mixed operability",
+      "Aspen-leading stand partition"
+    ],
+    "deferred_aspatial": [
+      "Blister rust and gall rust",
+      "Site productivity estimates",
+      "Net quantified adjustment",
+      "Genetic worth",
+      "Climate change",
+      "Harvest concentration / risk classes"
+    ],
+    "not_modelled": [
+      "Partial harvesting / cable expansion",
+      "Carbon sequestration",
+      "Community watershed ECA",
+      "Grade 4 credit"
+    ],
+    "data_availability": {
+      "tsa16_aac_rationale_2023": "present (16ts_ra_2023.pdf and extracted text, May 2023)",
+      "tsa16_klinse_za_2024": "present (klinse_za_aac.pdf and extracted text, June 2024)",
+      "tsa16_data_package_2012": "present (tsa16_DP_DMK_September_2012_final.pdf and extracted text)",
+      "tsa16_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "partial: official 2023 layer covers 81.9% of the target THLB; the instance is 1,500,726 ha vs 1,228,612 ha in the 2023 rationale",
+      "sw_partition": "missing",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (aspatial reduction embedded)",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "fisher": "missing",
+      "fsw": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 16 land-base netdowns are embedded in the official THLB. Applied constraints are the 2,321,476 m3/yr AAC, the four-mill set, native TSR ages/utilization, the multi-mill route, the Klinse-za park reduction, and the 10-year FHOPS tactical plan. The 1.17 million m3/yr southwestern partition, TAP old growth, M-KMA/Ingenika/Chuyaza, caribou/fisher/grizzly, draft FSWs, UWR/VQO/watersheds, riparian/WTR, cable/mixed operability and aspen are deferred because the local payloads are missing. Rust, site productivity, genetic worth, climate and harvest concentration are deferred aspatial constraints; partial harvesting, carbon, community-watershed ECA and grade 4 are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 92034449.9,
+    "area_ha": 410020.8,
+    "full_pool_blocks": 47638,
+    "full_pool_live_m3": 218440000.0,
+    "full_pool_area_ha": 976754.0,
+    "scheduled_universe_blocks": 53751,
+    "source": "20,000-block random sample (seed 42) of the 47,638 scheduled blocks with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 1068,
+    "bridge_km_total": 180.1,
+    "bridge_km_max": 2.97,
+    "spur_km_total": 34505.3,
+    "component_count": 1071,
+    "mills": [
+      "BC-SAW-210",
+      "BC-SAW-1472",
+      "BC-SAW-383",
+      "BC-SAW-389"
+    ],
+    "flag": "1,068 component bridges / 180.1 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 2.97 km. The 34,505 km of spurs reflects the very large, dispersed TSA. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 23214760.0,
+    "live_m3_per_year": 2321476.0,
+    "production_by_destination": {
+      "BC-SAW-1472": 3013630.0,
+      "BC-SAW-210": 5094360.0,
+      "BC-SAW-383": 6993140.0,
+      "BC-SAW-389": 8113630.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-210": 509436.0,
+      "BC-SAW-1472": 301363.0,
+      "BC-SAW-383": 699314.0,
+      "BC-SAW-389": 811363.0
+    },
+    "objective_cad": 818723493.06,
+    "solve_time_s": 15.76,
+    "build_time_s": 271.55,
+    "annual_live_m3_min": 2321476.0,
+    "annual_live_m3_max": 2321476.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 23,214,760 m3 at exactly 2,321,476 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the southwestern partition boundary and rebuild the plan with the 1.17M m3/yr cap.",
+    "Resolve the THLB discrepancy: instance 1,500,726 ha vs 1,228,612 ha in the 2023 rationale.",
+    "Fetch the TAP/OGMA/M-KMA/Ingenika/Chuyaza/caribou/fisher/grizzly/FSW/UWR/VQO/watershed/riparian/WTR/cultural payloads.",
+    "Add rust (-3.5%), site productivity (+3%/+14%), genetic worth, climate and harvest-concentration adjustments to a full NDY/strategic run.",
+    "Confirm the mill set and the 34,505 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA16_SETUP.md",
+    "constraints_doc": "docs/TSA16_CONSTRAINTS.md",
+    "aac_rationale_2023": "data/tsr_reference/tsa-16/16ts_ra_2023.pdf",
+    "klinse_za_2024": "data/tsr_reference/tsa-16/klinse_za_aac.pdf",
+    "data_package_2012": "data/tsr_reference/tsa-16/tsa16_DP_DMK_September_2012_final.pdf",
+    "route_summary": "scenarios/industrial/tsa16_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-16/ws4/build/tsa16_tactical/summary.json"
+  }
+}

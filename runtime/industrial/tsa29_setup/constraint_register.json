@@ -1,0 +1,263 @@
+{
+  "schema": "fresh.tsa29.constraint_register.v1",
+  "tsa": "29",
+  "tsa_name": "Williams Lake",
+  "source": "Williams Lake TSA Timber Supply Review Data Package, September 2024",
+  "principle": "Do not reapply constraints already embedded in the official THLB. The Table 3 netdowns are sequential and are already reflected in the 1,660,053 ha long-term THLB.",
+  "thlb": {
+    "aflb_ha": 3098168,
+    "thlb_ha": 1682843,
+    "long_term_thlb_ha": 1660053,
+    "embedded": [
+      {
+        "constraint": "Parks, protected areas, area-based tenures",
+        "area_removed_ha": 306327
+      },
+      {
+        "constraint": "Old growth management areas (OGMA)",
+        "area_removed_ha": 210719
+      },
+      {
+        "constraint": "Wildlife habitat areas (WHA)",
+        "area_removed_ha": 154056
+      },
+      {
+        "constraint": "Critical habitat for fish",
+        "area_removed_ha": 11521
+      },
+      {
+        "constraint": "Lakeshore management (Class A no-harvest)",
+        "area_removed_ha": 327
+      },
+      {
+        "constraint": "Community areas of special concern (CASC)",
+        "area_removed_ha": 62460
+      },
+      {
+        "constraint": "Proven Aboriginal Rights areas",
+        "area_removed_ha": 68401
+      },
+      {
+        "constraint": "Areas considered inoperable",
+        "area_removed_ha": 33533
+      },
+      {
+        "constraint": "Sites with low growing-timber potential",
+        "area_removed_ha": 321044
+      },
+      {
+        "constraint": "Non-merchantable timber profiles",
+        "area_removed_ha": 49052
+      },
+      {
+        "constraint": "Recreation features",
+        "area_removed_ha": 9598
+      },
+      {
+        "constraint": "Growth and yield permanent sample plots",
+        "area_removed_ha": 3577
+      },
+      {
+        "constraint": "Riparian areas",
+        "area_removed_ha": 54833
+      },
+      {
+        "constraint": "Buffered trails",
+        "area_removed_ha": 8039
+      },
+      {
+        "constraint": "Wildlife tree retention areas (existing mapped)",
+        "area_removed_ha": 94417
+      },
+      {
+        "constraint": "Cultural heritage and archaeological resources",
+        "area_removed_ha": 34205
+      },
+      {
+        "constraint": "Roads and landings",
+        "area_removed_ha": 32526
+      },
+      {
+        "constraint": "Future roads",
+        "area_removed_ha": 22754
+      }
+    ]
+  },
+  "applied": [
+    {
+      "constraint": "AAC and live/dead partition",
+      "value": "AAC 2,937,509 m3/yr; live 1,500,000 m3/yr; dead 1,437,509 m3/yr. Applied: live 1.5M/yr met; dead 1.4375M met in the one-year pulse, 297,500/yr in the sustainable 10-year plan.",
+      "status": "applied_with_dead_limit",
+      "evidence": "runtime/industrial/tsa29_setup/verification.json"
+    },
+    {
+      "constraint": "Native TSR minimum harvest ages",
+      "value": "Keep TSA 29 native TSR treatment ages; no TSA 23 CC min-age 60 override",
+      "status": "applied",
+      "evidence": "compiled-official-partition treatments"
+    },
+    {
+      "constraint": "Dead-volume shelf life",
+      "value": "DPKG Table 38: SBPS/SBS/MS/IDF 50%, ICH/ESSF 25%, zero by 2030",
+      "status": "applied",
+      "evidence": "runtime/industrial/tsa29_setup/dead_shelflife.json"
+    },
+    {
+      "constraint": "Two-mill partition",
+      "value": "BC-SAW-131 / BC-SAW-1009; 750,000 live + 148,750 dead per mill per year in the 10-year plan",
+      "status": "applied",
+      "evidence": "tsa29_tactical_10yr/out/production.csv"
+    },
+    {
+      "constraint": "Non-pine partition",
+      "value": "880,000 m3/yr maximum. Post-hoc species check of the 10-year plan: non-pine 633,649 m3/yr average, 708,880 m3/yr maximum, below the cap in all 10 years.",
+      "status": "verified_post_hoc",
+      "evidence": "runtime/industrial/tsa29_setup/non_pine_check.json"
+    },
+    {
+      "constraint": "THLB netdown",
+      "value": "AFLB 3,098,168 ha; THLB 1,682,843 ha; long-term THLB 1,660,053 ha",
+      "status": "embedded",
+      "evidence": "TSA 29 DPKG Table 3; do not reapply the embedded layers"
+    }
+  ],
+  "deferred_spatial": [
+    {
+      "constraint": "Wildlife tree retention (WTR) within harvest area",
+      "dpkg_rule": "Schedule 1 by landscape unit and BEC; typically 6-10%, range 4-17%; 80% of the target reserved inside the harvested area; retained for the full rotation.",
+      "required_layer": "CCLUP Schedule 1 LU/BEC table plus landscape-unit boundaries",
+      "local_status": "Schedule 1 table not present for TSA 29; landscape-unit payload is a git-annex pointer whose target is missing",
+      "status": "deferred",
+      "consequence": "The 10-year plan does not apply the within-block retention haircut. Volume and area are therefore upper bounds before WTR retention."
+    },
+    {
+      "constraint": "Scenic areas / visual quality objectives",
+      "dpkg_rule": "Table 35 midpoints: Preservation 0.5%, Retention 3.0%, Partial Retention 10.0%, Modification 20.0% denudation below green-up.",
+      "required_layer": "RMP_PLAN_LEGAL / REC_VISUAL_LANDSCAPE",
+      "local_status": "GPKG payload is a git-annex pointer (MD5E-s59281408...); target missing",
+      "status": "deferred",
+      "consequence": "No per-polygon VQO cap is applied to the 10-year plan."
+    },
+    {
+      "constraint": "Lakeshore management zones",
+      "dpkg_rule": "Class A no harvest (embedded in THLB); B 10% clearcut / 20% partial; C 20% / 40%; D 30% / 60%; E 50% / 100% per 20 years (Table 36).",
+      "required_layer": "CCLUP lakeshore class polygons",
+      "local_status": "RMP_PLAN_LEGAL is a git-annex pointer; target missing",
+      "status": "deferred",
+      "consequence": "Only Class A is reflected, through the THLB. B-E disturbance limits are not applied."
+    },
+    {
+      "constraint": "Mature + old seral targets",
+      "dpkg_rule": "Table 32 M+O targets by NDT/BEC and BEO; reserve M+O deficits from harvest and recruit mid-seral stands. Old-seral targets are met through spatial OGMAs.",
+      "required_layer": "BEC, landscape unit, BEO and NDT classification",
+      "local_status": "BEC and landscape-unit GPKGs are git-annex pointers; BEO/NDT attributes not assembled",
+      "status": "deferred",
+      "consequence": "No LU/BEC seral-deficit reservation is applied. Old-seral targets are already met through OGMA and are not remodelled, per DPKG."
+    },
+    {
+      "constraint": "Moose habitat (thermal/security cover)",
+      "dpkg_rule": "SBPS/IDF/MS: >=30% thermal, >=60% security; SBS: >=33% / >=66%; ICH/ESSF: >=60% / >=80%; HVMW plus 200 m management zone; MMU 100 m.",
+      "required_layer": "Cariboo-Chilcotin High Value Wetlands for Moose / WCP ungulate layer",
+      "local_status": "WCP ungulate GPKG is a git-annex pointer; target missing",
+      "status": "deferred",
+      "consequence": "No moose cover constraint is applied to the 10-year plan."
+    },
+    {
+      "constraint": "Grizzly bear security cover / berry production",
+      "dpkg_rule": "CCLUP grizzly capability; retain security cover and berry production in capable units. No numeric cap in the DPKG.",
+      "required_layer": "CCLUP Grizzly Bear Capability",
+      "local_status": "No local capability layer; wildlife habitat GPKG is a git-annex pointer",
+      "status": "deferred",
+      "consequence": "No grizzly constraint is applied."
+    },
+    {
+      "constraint": "Grassland benchmark restoration",
+      "dpkg_rule": "25,365 ha; retain large conifers and broadleaf; no reforestation after harvest; exclude from THLB/AFLB after first harvest.",
+      "required_layer": "Grassland benchmark polygons",
+      "local_status": "Grassland ZIP is a git-annex symlink with a missing target",
+      "status": "deferred",
+      "consequence": "Only 3 BG-zone blocks (8.8 ha THLB) were selected in the 10-year plan; a spatial grassland exclusion would not materially change the partition."
+    },
+    {
+      "constraint": "Fisheries sensitive watersheds (ECA)",
+      "dpkg_rule": "Table 37 maximum ECA limits by basin/sub-basin, mostly 20-40%.",
+      "required_layer": "FSW boundaries and ECA accounting",
+      "local_status": "Community watershed GPKG is a git-annex pointer; FSW-specific layer not assembled",
+      "status": "deferred",
+      "consequence": "No ECA constraint is applied."
+    },
+    {
+      "constraint": "Dasiqox harvest rate",
+      "dpkg_rule": "No more than 5% of the plan area harvested every 10 years.",
+      "required_layer": "Dasiqox boundary",
+      "local_status": "No local boundary layer",
+      "status": "deferred",
+      "consequence": "No Dasiqox rate constraint is applied."
+    }
+  ],
+  "deferred_aspatial": [
+    {
+      "constraint": "Non-recoverable losses (NRL)",
+      "dpkg_rule": "Average annual NRL 115,372 m3/yr deducted from growing stock each year in the TSR base case (DPKG Table 39).",
+      "status": "deferred",
+      "consequence": "The 10-year harvest partition does not model growing stock, so NRL is not deducted. Include it in a full NDY/strategic run."
+    },
+    {
+      "constraint": "Species / grade product split",
+      "dpkg_rule": "The official WS4 matrix carries species products (PLI, SX, FD, etc.); the TSA 29 live partition does not state a grade split.",
+      "status": "deferred",
+      "consequence": "The FHOPS scenario aggregates all live volume into one sawlog product. Sawlog/pulp and species-grade feasibility is not tested."
+    }
+  ],
+  "not_modelled_per_dpkg": [
+    {
+      "constraint": "Adjacency and cutblock size",
+      "dpkg_rule": "FPPR 60 ha net area and green-up adjacency are replaced by landscape-level biodiversity and patch assessment in current FSPs; no modelling consideration required.",
+      "status": "not_modelled_per_dpkg"
+    },
+    {
+      "constraint": "Landscape connectivity and cutblock distribution",
+      "dpkg_rule": "CCLUP objectives direct spatial design, not the amount of harvest; no modelling consideration required.",
+      "status": "not_modelled_per_dpkg"
+    },
+    {
+      "constraint": "Species composition",
+      "dpkg_rule": "CCLUP objectives direct spatial design and are accounted for through WTR; no additional modelling consideration required.",
+      "status": "not_modelled_per_dpkg"
+    },
+    {
+      "constraint": "Old-seral targets",
+      "dpkg_rule": "Met through spatial OGMAs; FSP holders exempted under FPPR 12(5); no modelling consideration required.",
+      "status": "not_modelled_per_dpkg"
+    },
+    {
+      "constraint": "Old growth deferral areas",
+      "dpkg_rule": "Provincial deferral is ongoing; no consideration applied in the base case.",
+      "status": "not_modelled_per_dpkg"
+    }
+  ],
+  "ws4_10yr_partition": {
+    "status": "not_run",
+    "decision": "formally skipped; FHOPS tactical-operational is the authoritative 10-year model",
+    "reason": "The WS4 dataset represents dead volume as a static feature (feature.DeadVolume) and the dead product curve has no calendar-time shelf-life dimension. A 10-year WS4 run would allow dead harvest in years 6-10, which violates DPKG Table 38 (zero merchantable dead by 2030). The FHOPS tactical model applies per-period live/dead demand and the shelf-life-adjusted dead pool, so it is the correct 10-year tool.",
+    "evidence": [
+      "compiled-official-partition/features.parquet: static feature.DeadVolume",
+      "compiled-official-partition/products.parquet: dead product curve, no period dimension",
+      "tsa29_tactical_10yr/summary.json: FHOPS 10-year optimal plan"
+    ]
+  },
+  "data_availability": {
+    "fresh_hectaresbc_demo": {
+      "vqo_zip": "annex_pointer_target_missing",
+      "grassland_zip": "annex_pointer_target_missing",
+      "moose_zip": "annex_pointer_target_missing"
+    },
+    "femic_tsa29": {
+      "rmp_plan_legal": "annex_pointer_target_missing",
+      "visual_landscape": "annex_pointer_target_missing",
+      "wcp_ungulate": "annex_pointer_target_missing",
+      "ogma_legal": "annex_pointer_target_missing"
+    }
+  },
+  "conclusion": "The constrainable TSA 23 stack is either embedded in the TSA 29 THLB (Table 3 netdowns), applied (AAC/live/dead partition, native TSR ages, two-mill targets, dead shelf life, post-hoc non-pine check, 10-year FHOPS tactical plan), or deferred (9 spatial layers with missing local payloads; NRL and species/grade split). The 10-year WS4 partition is formally skipped because the WS4 dead feature is static."
+}

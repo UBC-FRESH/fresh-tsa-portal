@@ -1,0 +1,118 @@
+{
+  "tsa": "04",
+  "tsa_name": "Cassiar",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 119791,
+  "effective_date": "2020-02-01",
+  "tsa_area_ha": 13131879.63,
+  "aflb_ha": 2504089.0,
+  "thlb_ha": 207581.0,
+  "model_blocks": 106033,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1437 (Kitwanga), BC-SAW-987 (Terrace)",
+    "live_dead": "no live/dead partition; dead potential separate",
+    "partitions": "current AAC 119,791 m3/yr modelled as the Iskut supply-block allocation; Dease-Liard and Atlin deferred",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 119791
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa04_setup/constraint_register.json",
+    "register_md": "docs/TSA04_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Geographic supply-block partitions",
+      "Pulp-quality stand partition / priority",
+      "Visual quality objectives",
+      "Old seral and seral-stage distribution",
+      "Patch size distribution",
+      "Sensitive watersheds / critical grizzly habitat",
+      "Riparian, WTR and OGMA verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Dead potential volume",
+      "Deciduous-leading stands"
+    ],
+    "not_modelled": [
+      "Sawlog/pulp harvest priority"
+    ],
+    "data_availability": {
+      "tsa04_data_package": "present (04tsdp13.pdf and extracted text)",
+      "tsa04_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 106,033-block model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "wildlife_tree_patches": "missing",
+      "stand_quality": "missing",
+      "supply_blocks": "missing"
+    },
+    "conclusion": "The TSA 04 land-base netdowns are embedded in the official THLB. Applied constraints are the Iskut-block AAC, the two-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Supply-block partitions, pulp priority, VQO, seral, patch size, watersheds, grizzly, riparian/WTR/OGMA are deferred because the local payloads or membership are missing. NRL, dead potential and deciduous are deferred aspatial constraints."
+  },
+  "candidate_pool": {
+    "blocks": 2394,
+    "live_m3": 15288011.5,
+    "area_ha": 110756.4,
+    "source": "All 2,394 scheduled blocks with geometry."
+  },
+  "route": {
+    "blocks": 2394,
+    "component_bridges": 115,
+    "bridge_km_total": 57.1,
+    "bridge_km_max": 3.67,
+    "spur_km_total": 7575.2,
+    "component_count": 118,
+    "mills": [
+      "BC-SAW-1437",
+      "BC-SAW-987"
+    ],
+    "flag": "115 component bridges / 57.1 km are straight-line connectors costed as potential road, not surveyed bridges. The 7,575 km of spurs reflects the remote, low-density block pattern; route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 2394,
+    "years": 10,
+    "live_m3_total": 1197910.0,
+    "live_m3_per_year": 119791.0,
+    "production_by_destination": {
+      "BC-SAW-1437": 492970.0,
+      "BC-SAW-987": 704940.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1437": 49297.0,
+      "BC-SAW-987": 70494.0
+    },
+    "objective_cad": 68666873.89,
+    "solve_time_s": 1.08,
+    "build_time_s": 3.68,
+    "annual_live_m3_min": 119791.0,
+    "annual_live_m3_max": 119791.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "note": "10-year total 1,197,910 m3 at exactly 119,791 m3/yr. Destination totals over 10 years match the targets exactly."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Resolve the Iskut/Dease-Liard/Atlin supply-block membership and model the remaining blocks if the AAC is apportioned.",
+    "Assign pulp-quality classes and apply the sawlog/pulp priority.",
+    "Fetch the TSA 04 VQO/OGMA/riparian/UWR/WTR/watershed payloads to apply the deferred spatial constraints.",
+    "Add NRL 41,546 m3/yr and dead potential to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA04_SETUP.md",
+    "constraints_doc": "docs/TSA04_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-04/04tsdp13.pdf",
+    "route_summary": "scenarios/industrial/tsa04_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-04/ws4/build/tsa04_tactical/summary.json"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "fresh.tsa29.non_pine_check.v1",
+  "method": "Map selected blocks to official WS4 species curves at their harvest offset, scale each block's species volumes to its FHOPS sawlog volume, then aggregate by year. Post-hoc check; the FHOPS model itself has one sawlog product.",
+  "non_pine_cap_m3_per_year": 880000.0,
+  "total_non_pine_m3": 6336492.9,
+  "average_non_pine_m3_per_year": 633649.3,
+  "max_non_pine_m3_per_year": 708880.4,
+  "cap_met_all_years": true,
+  "annual": [
+    {
+      "year": 1,
+      "pine_m3": 923783.4,
+      "non_pine_m3": 611157.5,
+      "sawlog_m3": 1534940.8
+    },
+    {
+      "year": 2,
+      "pine_m3": 800084.1,
+      "non_pine_m3": 697232.4,
+      "sawlog_m3": 1497316.4
+    },
+    {
+      "year": 3,
+      "pine_m3": 887584.0,
+      "non_pine_m3": 610686.8,
+      "sawlog_m3": 1498270.8
+    },
+    {
+      "year": 4,
+      "pine_m3": 868509.5,
+      "non_pine_m3": 627297.5,
+      "sawlog_m3": 1495807.0
+    },
+    {
+      "year": 5,
+      "pine_m3": 811214.1,
+      "non_pine_m3": 685208.1,
+      "sawlog_m3": 1496422.2
+    },
+    {
+      "year": 6,
+      "pine_m3": 912076.3,
+      "non_pine_m3": 581683.3,
+      "sawlog_m3": 1493759.6
+    },
+    {
+      "year": 7,
+      "pine_m3": 846195.7,
+      "non_pine_m3": 650586.4,
+      "sawlog_m3": 1496782.1
+    },
+    {
+      "year": 8,
+      "pine_m3": 905001.7,
+      "non_pine_m3": 592144.6,
+      "sawlog_m3": 1497146.4
+    },
+    {
+      "year": 9,
+      "pine_m3": 787077.3,
+      "non_pine_m3": 708880.4,
+      "sawlog_m3": 1495957.7
+    },
+    {
+      "year": 10,
+      "pine_m3": 921981.2,
+      "non_pine_m3": 571616.0,
+      "sawlog_m3": 1493597.1
+    }
+  ],
+  "species_totals_m3": {
+    "PLI": 7688104.1,
+    "PL": 975403.1,
+    "SX": 4222048.7,
+    "FD": 329649.6,
+    "FDI": 753548.0,
+    "AT": 474980.4,
+    "BL": 26540.3,
+    "CW": 21337.6,
+    "HW": 6548.6,
+    "PA": 605.4,
+    "S": 440499.1,
+    "SE": 60735.1
+  },
+  "note": "The 10-year plan's non-pine volume is below the 880,000 m3/yr maximum in every year. The species split is approximate because the FHOPS plan aggregates live volume into one sawlog product."
+}

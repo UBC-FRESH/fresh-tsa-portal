@@ -1,0 +1,39 @@
+{
+  "schema": "fresh.gbr.geometry_reconstruction.v1",
+  "tsa": "46",
+  "tsa_name": "GBR North",
+  "status": "screening_plan_complete",
+  "method": "Use the full FEMIC/VRI fragment polygons, compute block centroids in EPSG:3005, transform to EPSG:4326, and match block_id to the portal model universe and reconstructed schedule.",
+  "source": {
+    "path": "femic/external/femic-tsa46-instance/runtime/tsa46_full_vdyp_20261023/fragments.geojson",
+    "features": 169554,
+    "bytes": 56994441,
+    "sha256": "279b97cee419d0f93abaf15f125cd22edb69c239cad274db9d803915d5f161cb",
+    "declared_crs": "EPSG:4326 (incorrect; coordinates are EPSG:3005)",
+    "actual_crs": "EPSG:3005"
+  },
+  "output": {
+    "path": "tsa-instances-consistent/tsa-46/ws4/geometry/blocks.geojson",
+    "features": 169554,
+    "bytes": 26133880,
+    "sha256": "ac56f11dc557e7ce7491a7d2a3f7e1f84266a746be6da00c1e3cbee1758d52ad",
+    "crs": "EPSG:4326",
+    "geometry": "Point (block centroid)"
+  },
+  "coverage": {
+    "model_blocks": 223223,
+    "scheduled_blocks": 46086,
+    "scheduled_with_geometry": 37045,
+    "scheduled_missing_geometry": 9041,
+    "scheduled_block_coverage_pct": 80.38,
+    "scheduled_volume_m3": 80356000.0,
+    "scheduled_volume_covered_m3": 61920000.0,
+    "scheduled_volume_coverage_pct": 77.06
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 33964195.7,
+    "area_ha": 15868.5
+  },
+  "license_note": "FEMIC/VRI fragments are built from public BC VRI data. The official FAIB THLB GDB is Access Only and was used only for comparison; it is not the geometry source."
+}

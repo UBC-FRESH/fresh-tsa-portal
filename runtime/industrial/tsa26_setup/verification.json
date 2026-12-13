@@ -1,0 +1,159 @@
+{
+  "tsa": "26",
+  "tsa_name": "Quesnel",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 2537081,
+  "effective_date": "2024-09-01",
+  "aac_2017_m3_per_year": 2607000,
+  "live_conifer_2017_m3_per_year": 1250000,
+  "dead_2017_m3_per_year": 1230000,
+  "deciduous_2017_m3_per_year": 127000,
+  "cfa_conifer_m3_per_year": 42850,
+  "cfa_deciduous_m3_per_year": 10000,
+  "cfa_dead_residual_m3_per_year": 17069,
+  "live_conifer_adopted_m3_per_year": 1207150,
+  "dead_adopted_m3_per_year": 1212931,
+  "deciduous_adopted_m3_per_year": 117000,
+  "tsa_area_ha": 2079407.76,
+  "rationale_total_area_ha": 2077293,
+  "aflb_ha": 1375612.98,
+  "thlb_ha": 1020699.411,
+  "model_blocks": 247448,
+  "model_universe_rows": 134955,
+  "scheduled_blocks": 34566,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1253 (Quesnel, West Fraser), BC-SAW-1387 (Hixon, Dunkley Lumber)",
+    "live_dead": "live conifer plan only; dead conifer and deciduous-leading partitions deferred",
+    "partitions": "live conifer 1,207,150; dead 1,212,931; deciduous-leading 117,000; total 2,537,081",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1207150,
+    "partition_split_basis": "2017 AAC 1,250,000 live conifer + 1,230,000 dead + 127,000 deciduous; 2024 CFA 42,850 conifer + 10,000 deciduous; residual 17,069 dead. The partition-level split is inferred, not published."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa26_setup/constraint_register.json",
+    "register_md": "docs/TSA26_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Dead conifer partition",
+      "Deciduous-leading partition",
+      "OGMA and old-seral spatial",
+      "Visual quality objectives",
+      "Mule deer winter range",
+      "Caribou habitat",
+      "Other wildlife habitat",
+      "Riparian and community watersheds",
+      "Recreation trails and cultural heritage",
+      "Adjacency, cutblock size and patch size"
+    ],
+    "deferred_aspatial": [
+      "Non-pine partition",
+      "MPB unsalvaged losses",
+      "Spruce beetle",
+      "Grade 4 and waste",
+      "Genetic gain and managed-stand yield",
+      "Climate change and cumulative effects",
+      "Harvest performance and undercut"
+    ],
+    "not_modelled": [
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Carbon objectives",
+      "Community watershed ECA"
+    ],
+    "data_availability": {
+      "tsa26_aac_rationale_2017": "present (quesnel_tsa_rationale.pdf and extracted text, June 2017)",
+      "tsa26_data_package_2015": "present (26ts15dp.pdf and extracted text, 2015)",
+      "tsa26_2024_cfa_adjustment": "documented on the BC TSA page and in the Three Rivers CFA announcement; no separate partition order fetched, so the partition split is inferred",
+      "tsa26_tsr_instance": "present (compiled-tsr, base_case_tsr)",
+      "spatial_thlb": "present: official stand-level THLB overlay (1,020,699 ha); model universe 134,955 rows",
+      "dead_volume": "not separately attributed; the compiled-tsr is a live-volume model",
+      "deciduous": "species-leading present (AT/AC/ACT/EP); deciduous-leading stands excluded from the live conifer pool",
+      "ogma": "missing",
+      "vqo": "missing",
+      "mdwr": "missing",
+      "caribou": "missing",
+      "other_wildlife": "missing",
+      "riparian": "missing",
+      "watersheds": "missing",
+      "trails": "missing",
+      "cultural_heritage": "missing",
+      "adjacency": "missing"
+    },
+    "conclusion": "The TSA 26 land-base netdowns are embedded in the official THLB. Applied constraints are the 2024 CFA-adjusted live conifer partition (1,207,150 m3/yr), the two-mill set, native TSR ages and utilization, the multi-mill route, and the 10-year FHOPS tactical plan. The dead conifer partition (1,212,931 m3/yr), the deciduous-leading partition (117,000 m3/yr), OGMA/old-seral, VQO, mule deer, caribou, other wildlife, riparian/community watersheds, trails/cultural heritage and adjacency are deferred because the local payloads are missing. Non-pine partition, MPB unsalvaged losses, spruce beetle, grade 4/waste, genetic gain, climate/cumulative effects and harvest performance are deferred aspatial constraints; partial harvesting, future forest health, carbon and community-watershed ECA are not modelled. The partition-level CFA split is inferred from the 69,919 m3/yr reduction and the CFA's 42,850 conifer + 10,000 deciduous allocation."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 51661763.6,
+    "area_ha": 372214.6,
+    "full_pool_blocks": 28463,
+    "full_pool_live_m3": 74570000.0,
+    "full_pool_area_ha": 529229.0,
+    "scheduled_universe_blocks": 34566,
+    "source": "20,000-block random sample (seed 42) of the scheduled blocks with positive live volume, excluding deciduous-leading stands (AT/AC/ACT/EP)."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 2159,
+    "bridge_km_total": 548.5,
+    "bridge_km_max": 4.44,
+    "spur_km_total": 16782.9,
+    "component_count": 2162,
+    "mills": [
+      "BC-SAW-1253",
+      "BC-SAW-1387"
+    ],
+    "transport_share_of_objective_pct": 28.5,
+    "flag": "2,159 component bridges / 548.5 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 4.44 km. The 16,782.9 km of spurs reflects the dispersed blocks. Route costs are indicative; transport is 28.5% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 12071500.0,
+    "live_m3_per_year": 1207150.0,
+    "production_by_destination": {
+      "BC-SAW-1253": 6017770.0,
+      "BC-SAW-1387": 6053730.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1253": 601777.0,
+      "BC-SAW-1387": 605373.0
+    },
+    "objective_cad": 284657619.4,
+    "solve_time_s": 11.84,
+    "build_time_s": 269.68,
+    "annual_live_m3_min": 1207150.0,
+    "annual_live_m3_max": 1207150.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 12,071,500 m3 at exactly 1,207,150 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [
+    "Confirm the partition-level split of the 2024 CFA reduction (live conifer 1,207,150 / dead 1,212,931 / deciduous 117,000); it is inferred from the 69,919 total reduction and the CFA 42,850 conifer + 10,000 deciduous allocation."
+  ],
+  "next_steps": [
+    "Fetch the partition order or CFA AAC order to confirm the live/dead/deciduous split.",
+    "Fetch the OGMA/old-seral, VQO, mule deer, caribou, other wildlife, riparian/watershed, trail and cultural heritage payloads.",
+    "Add the dead partition (1,212,931 m3/yr, five-year shelf life) and the deciduous partition (117,000 m3/yr) to a full strategic run.",
+    "Add MPB unsalvaged losses (128,526 m3/yr), spruce beetle, grade 4/waste (100,000 m3/yr cap), genetic gain, climate/cumulative effects and harvest performance to a full NDY/strategic run.",
+    "Confirm the two-mill set and the 16,782.9 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA26_SETUP.md",
+    "constraints_doc": "docs/TSA26_CONSTRAINTS.md",
+    "aac_rationale_2017": "data/tsr_reference/tsa-26/quesnel_tsa_rationale.pdf",
+    "data_package_2015": "data/tsr_reference/tsa-26/26ts15dp.pdf",
+    "route_summary": "scenarios/industrial/tsa26_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-26/ws4/build/tsa26_tactical/summary.json"
+  }
+}

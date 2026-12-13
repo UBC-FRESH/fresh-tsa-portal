@@ -1,0 +1,149 @@
+{
+  "tsa": "14",
+  "tsa_name": "Lakes",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 970000,
+  "effective_date": "2019-11-21",
+  "current_aac_before_determination_m3_per_year": 1648660,
+  "live_conifer_max_m3_per_year": 400000,
+  "live_deciduous_max_m3_per_year": 20000,
+  "dead_max_m3_per_year": 550000,
+  "live_plan_m3_per_year": 420000,
+  "tsa_area_ha": 1577481.57,
+  "aflb_ha": 552983.0,
+  "thlb_ha": 363194.0,
+  "model_blocks": 326241,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1014 (Burns Lake), BC-SAW-1377 (Burns Lake), BC-SAW-1731 (Burns Lake)",
+    "live_dead": "live plan only; the 550,000 m3/yr dead partition is deferred because the compiled dataset has no dead volume",
+    "partitions": "live conifer 400,000 m3/yr + live deciduous 20,000 m3/yr enforced; dead 550,000 m3/yr deferred",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 970000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa14_setup/constraint_register.json",
+    "register_md": "docs/TSA14_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Live conifer / deciduous partition",
+      "Mill set",
+      "Ten-year live tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Dead-volume partition",
+      "OGMA, riparian, WTR and UWR verification",
+      "Seral stage and caribou migration corridor",
+      "Grizzly bear, moose and deer habitat",
+      "Visual quality objectives",
+      "Hydrological integrity / ECA and cumulative effects",
+      "Low live-volume stand performance"
+    ],
+    "deferred_aspatial": [
+      "Dead potential volume",
+      "Deciduous by-catch",
+      "Fire-impacted dead volume",
+      "Non-provincial land and FNWL adjustments",
+      "Grade 4 volume and credit"
+    ],
+    "not_modelled": [
+      "Low live-volume partition",
+      "Partial harvesting and commercial thinning",
+      "Climate change and carbon",
+      "Community watersheds and fisheries sensitive watersheds"
+    ],
+    "data_availability": {
+      "tsa14_aac_rationale_2019": "present (14tsra_2019.pdf and extracted text, November 2019)",
+      "tsa14_data_package_2018": "present (14tsdp_2018.pdf and extracted text, June 2018)",
+      "tsa14_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2018 THLB layer, 363,194 ha)",
+      "dead_volume": "missing (compiled dataset has live volume only)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing",
+      "seral": "missing",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "hydrology": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 14 land-base netdowns are embedded in the official THLB. Applied constraints are the 970,000 m3/yr AAC, the live conifer/deciduous partition, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS live tactical plan. The 550,000 m3/yr dead partition is deferred because the compiled dataset has no dead-volume attribute. OGMA/riparian/WTR/UWR, seral/caribou, grizzly/moose/deer, VQO, hydrological ECA and low-live-volume performance are deferred because the local payloads are missing. Dead potential, deciduous by-catch, fire-impacted dead, non-provincial land/FNWL and grade 4 are deferred aspatial constraints; the low-volume partition, partial harvesting, climate/carbon and watershed constraints are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 10028899.3,
+    "area_ha": 54606.2,
+    "full_pool_blocks": 92843,
+    "full_pool_live_m3": 46710000.0,
+    "full_pool_area_ha": 249259.0,
+    "scheduled_universe_blocks": 110936,
+    "source": "20,000-block sample: all 7,038 deciduous-leading blocks plus 12,962 randomly selected other blocks (seed 42), from the 92,843 scheduled blocks with positive live volume."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 714,
+    "bridge_km_total": 150.3,
+    "bridge_km_max": 2.86,
+    "spur_km_total": 8717.8,
+    "component_count": 717,
+    "mills": [
+      "BC-SAW-1014",
+      "BC-SAW-1377",
+      "BC-SAW-1731"
+    ],
+    "flag": "714 component bridges / 150.3 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 2.86 km. The 8,718 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 36% of the partition objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "products": {
+      "conifer_m3": 4000000.000000005,
+      "deciduous_m3": 200000.00000000012
+    },
+    "total_m3": 4200000.000000006,
+    "annual_total_m3": 420000.0,
+    "annual_conifer_m3": 400000.0,
+    "annual_deciduous_m3": 20000.0,
+    "production_by_destination": {
+      "BC-SAW-1014": 3658520.0,
+      "BC-SAW-1377": 252690.0,
+      "BC-SAW-1731": 288790.0
+    },
+    "objective_cad": 110316961.64,
+    "solve_time_s": 13.97,
+    "build_time_s": 515.73,
+    "max_closing_inventory_m3": 0,
+    "note": "10-year live total 4,200,000 m3 at exactly 420,000 m3/yr: 400,000 m3/yr live conifer plus 20,000 m3/yr live deciduous. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "sensitivity_no_partition": {
+    "objective_cad": 108852264.06,
+    "total_m3": 4200000.0,
+    "deciduous_leading_harvested_m3": 628062.0,
+    "deciduous_leading_per_year_m3": 62806.0,
+    "deciduous_leading_max_year_m3": 107942.0,
+    "note": "Without the partition, the plan harvests about 62,806 m3/yr from deciduous-leading stands, 3.1x the 20,000 m3/yr deciduous maximum. This is why the partition-enforced variant is the primary plan."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Add per-block dead volume and MPB/fire shelf-life attributes so the 550,000 m3/yr dead partition can be modelled.",
+    "Fetch the TSA 14 OGMA/riparian/WTR/UWR/seral/caribou/grizzly/moose/deer/VQO/ECA/cultural payloads to apply the deferred spatial constraints.",
+    "Add dead potential (3%), deciduous by-catch (5%), fire-impacted dead (150,000 m3/yr) and the settlement/FNWL net adjustment to a full NDY/strategic run.",
+    "Confirm the mill set and the three-Burns Lake mill allocation.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA14_SETUP.md",
+    "constraints_doc": "docs/TSA14_CONSTRAINTS.md",
+    "aac_rationale_2019": "data/tsr_reference/tsa-14/14tsra_2019.pdf",
+    "data_package_2018": "data/tsr_reference/tsa-14/14tsdp_2018.pdf",
+    "route_summary": "scenarios/industrial/tsa14_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-14/ws4/build/tsa14_tactical_partition/out/result.json",
+    "sensitivity_no_partition": "tsa-instances-consistent/tsa-14/ws4/build/tsa14_tactical/out/result.json",
+    "partition_scenario": "scenarios/industrial/tsa14_tactical_partition/scenario.yaml"
+  }
+}

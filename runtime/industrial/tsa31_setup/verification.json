@@ -1,0 +1,193 @@
+{
+  "tsa": "31",
+  "tsa_name": "Soo",
+  "status": "tactical_plan_complete",
+  "region": "Coast",
+  "aac_m3_per_year": 368276,
+  "effective_date": "2023-04-20",
+  "tsa_area_ha": 1098894.48,
+  "aflb_ha": 266517.055,
+  "thlb_ha": 93144.017,
+  "model_blocks": 27232,
+  "model_universe_rows": 41751,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 113601197.487,
+    "first_period_target_m3_per_year": 503000.0,
+    "scheduled_blocks": 4781,
+    "aac_ratio": 1.3658,
+    "dataset": "tsa-instances-consistent/tsa-31/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-31/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2008 Soo DPKG; do not copy the TSA 30 100% live assumption."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa31_setup/constraint_register.json",
+    "register_md": "docs/TSA31_CONSTRAINTS.md",
+    "embedded_thlb_layers": 14,
+    "applied": [
+      "AAC and 100% live assumption",
+      "Mill set (option A local coastal)",
+      "Ten-year tactical plan",
+      "Helicopter partition proxy",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "IRM adjacency and opening size",
+      "Community watersheds",
+      "Spotted owl SRMZ / matrix",
+      "Marbled murrelet WHA",
+      "Ungulate winter range",
+      "Old growth management areas",
+      "Wildlife tree retention",
+      "Riparian and ESA spatial verification",
+      "Helicopter operability verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Deciduous volume exclusion",
+      "Variable retention / volume retention",
+      "Pulp / chip grade split"
+    ],
+    "not_modelled": [
+      "Spotted owl matrix harvest priority"
+    ],
+    "data_availability": {
+      "tsa31_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (FAIB TSA 31 THLB overlay)",
+      "vqc": "missing",
+      "ogma": "missing",
+      "riparian": "missing",
+      "community_watershed": "missing",
+      "spotted_owl": "missing",
+      "marbled_murrelet": "missing",
+      "ungulate_winter_range": "missing",
+      "wildlife_tree_patches": "missing",
+      "helicopter_operability": "missing"
+    },
+    "conclusion": "The TSA 31 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC/100% live assumption, option A local mills, native TSR ages, the 17.9% helicopter partition proxy, the multi-mill route, and the 10-year FHOPS tactical plan. Visual, IRM, watershed, spotted owl, marbled murrelet, UWR, OGMA, WTR, riparian/ESA and helicopter-operability layers are deferred because the local payloads are missing. NRL, deciduous exclusion, variable retention and the pulp/grade split are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 1432981.0,
+    "options": {
+      "A_local_coastal": [
+        "BC-SAW-718",
+        "BC-PAP-589",
+        "BC-PLY-24",
+        "BC-SAW-992"
+      ],
+      "B_two_mill_analogue": [
+        "BC-SAW-718",
+        "BC-PAP-589"
+      ],
+      "C_market_model": [
+        "BC-SAW-718",
+        "BC-PAP-589",
+        "BC-PLY-24",
+        "BC-SAW-992",
+        "BC-SAW-1735",
+        "BC-SAW-488",
+        "BC-PAP-963",
+        "BC-SAW-1253",
+        "BC-SAW-1387",
+        "BC-PAP-511"
+      ]
+    },
+    "recommended": "A_local_coastal"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Verify the helicopter proxy against the operability code H layer when available.",
+    "Fetch the TSA 31 VQC/OGMA/riparian/watershed/spotted-owl/marbled-murrelet/UWR/WTP payloads to apply the deferred spatial constraints.",
+    "Add NRL 34,000 m3/yr, deciduous exclusion, and variable retention to a full NDY/strategic run.",
+    "Start TSA 32 using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA31_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-31/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-31/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-31/facilities.csv"
+  },
+  "partition_notes": {
+    "helicopter_partition": {
+      "dpkg_rule": "At least 90,000 m3 (17.9%) of the 503,000 m3 AAC attributable to helicopter-operable land base; separate conventional and helicopter harvest flows.",
+      "current_aac_m3": 368276,
+      "proportional_helicopter_m3": 65921.4,
+      "status": "pending"
+    },
+    "deciduous": "Deciduous species excluded from stand volume in the Soo TSA.",
+    "live_dead": "Not specified in the 2008 DPKG summary; read the full DPKG before assuming 100% live."
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A local coastal: BC-SAW-718, BC-PAP-589, BC-PLY-24, BC-SAW-992",
+    "live_dead": "100% live; no live/dead AAC partition in the 2008 DPKG",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 368276,
+    "helicopter_partition": "17.9% of AAC = 65,900 m3/yr, volume proxy (operability code H layer not local)"
+  },
+  "candidate_pool": {
+    "blocks": 3491,
+    "live_m3": 24205429.5,
+    "area_ha": 56327.5,
+    "helicopter_blocks": 789,
+    "helicopter_live_m3": 4336011.7,
+    "helicopter_share": 0.1791,
+    "source": "All 3,491 scheduled blocks with positive live volume; helicopter proxy selected from BA/HW/HM-leading blocks with seed 42."
+  },
+  "route": {
+    "blocks": 3491,
+    "component_bridges": 363,
+    "bridge_km_total": 44.5,
+    "bridge_km_max": 1.35,
+    "spur_km_total": 1171.7,
+    "component_count": 366,
+    "mills": [
+      "BC-SAW-718",
+      "BC-PAP-589",
+      "BC-PLY-24",
+      "BC-SAW-992"
+    ],
+    "flag": "363 component bridges / 44.5 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 3491,
+    "years": 10,
+    "live_m3_total": 3682760.0,
+    "ground_m3_total": 3023760.0,
+    "helicopter_m3_total": 659000.0,
+    "live_m3_per_year": 368276.0,
+    "helicopter_m3_per_year": 65900.0,
+    "production_by_destination": {
+      "BC-PAP-589": 2539780.0,
+      "BC-PLY-24": 139640.0,
+      "BC-SAW-718": 217480.0,
+      "BC-SAW-992": 126860.0,
+      "HELI_PARTITION": 659000.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-718": 21748.0,
+      "BC-PAP-589": 253978.0,
+      "BC-PLY-24": 13964.0,
+      "BC-SAW-992": 12686.0
+    },
+    "objective_cad": 106593961.45,
+    "solve_time_s": 2.13,
+    "build_time_s": 17.8,
+    "note": "10-year total 3,682,760 m3: 3,023,760 m3 ground sawlog plus 659,000 m3 helicopter volume. Destination totals over 10 years match the targets exactly; annual total live ranges 353,157-383,395 m3 (95.9-104.1% of AAC) and annual helicopter volume 62,605-69,195 m3 (95.0-105.0% of target), within a +/-5% band.",
+    "annual_live_m3_min": 353157.2,
+    "annual_live_m3_max": 383394.8,
+    "annual_live_pct_aac_min": 95.9,
+    "annual_live_pct_aac_max": 104.1,
+    "annual_heli_m3_min": 62605.0,
+    "annual_heli_m3_max": 69195.0,
+    "annual_heli_pct_target_min": 95.0,
+    "annual_heli_pct_target_max": 105.0
+  }
+}

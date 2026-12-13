@@ -1,0 +1,157 @@
+{
+  "tsa": "24",
+  "tsa_name": "Prince George",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 6917231,
+  "effective_date": "2025-08-28",
+  "aac_2017_first5_m3_per_year": 8350000,
+  "aac_2017_next5_m3_per_year": 7350000,
+  "ab_max_m3_per_year": 1500000,
+  "other_supply_max_m3_per_year": 5100000,
+  "deciduous_max_m3_per_year": 62000,
+  "bioenergy_max_m3_per_year": 750000,
+  "tsa_area_ha": 7965555.41,
+  "aflb_ha": 4762224.0,
+  "thlb_ha": 3070301.0,
+  "model_blocks": 530080,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1472 (Fort St. James), BC-SAW-210 (Mackenzie), BC-SAW-1014 (Burns Lake), BC-SAW-389 (Prince George), BC-SAW-1387 (Hixon), BC-SAW-1253 (Quesnel)",
+    "live_dead": "no live/dead partition; supply-block, bioenergy and deciduous partitions instead",
+    "partitions": "A/B max 1.5M, other supply blocks max 5.1M (incl. 62k deciduous), bioenergy max 750k; all deferred for missing boundaries/attributes",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 6917231
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa24_setup/constraint_register.json",
+    "register_md": "docs/TSA24_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Supply blocks A and B partition",
+      "Other supply blocks (C-H) partition",
+      "Bioenergy partition",
+      "UWR-7-026 and proposed UWRs",
+      "Proposed fisheries sensitive watersheds",
+      "Tl'oba grizzly bear WHA",
+      "OGMA, old forest and seral verification",
+      "VQO verification",
+      "Caribou and grizzly habitat",
+      "Area-based tenure undercount"
+    ],
+    "deferred_aspatial": [
+      "Balsam decline",
+      "MPB and spruce beetle",
+      "Managed-stand yield",
+      "Non-recoverable losses",
+      "Grade 4 credit",
+      "Climate and cumulative effects"
+    ],
+    "not_modelled": [
+      "Spatial block size, green-up and adjacency",
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Carbon sequestration"
+    ],
+    "data_availability": {
+      "tsa24_aac_rationale_2017": "present (prince_george_tsa_rationale_2017.pdf and extracted text, October 2017)",
+      "tsa24_data_package_2015": "present (24tsdp_2015.pdf and extracted text)",
+      "tsa24_2025_cf_adjustment": "documented on the BC TSA page; no separate rationale fetched",
+      "tsa24_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2017 THLB 100 m grid, 3,070,301 ha)",
+      "supply_blocks": "missing (PDF map only)",
+      "bioenergy": "missing",
+      "vqo": "missing",
+      "ogma": "missing (spatial OGMA embedded in THLB)",
+      "riparian": "missing (9.5% stand-level retention embedded)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (9.5% stand-level retention embedded)",
+      "fsw": "missing",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 24 land-base netdowns are embedded in the official THLB. Applied constraints are the 6,917,231 m3/yr AAC, the six-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. The A/B, C-H, bioenergy and deciduous partitions, UWR-7-026, proposed FSWs, Tl'oba WHA, OGMA/seral, VQO, caribou/grizzly and area-based tenure undercount are deferred because the local payloads are missing. Balsam decline, MPB/spruce beetle, managed-stand yield, NRL, grade 4 and climate/cumulative effects are deferred aspatial constraints; spatial block patterns, partial harvesting, future forest health and carbon are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 109468431.2,
+    "area_ha": 368959.9,
+    "full_pool_blocks": 94684,
+    "full_pool_live_m3": 522150000.0,
+    "full_pool_area_ha": 1749327.0,
+    "scheduled_universe_blocks": 118519,
+    "source": "20,000-block random sample (seed 42) of the 94,684 scheduled blocks with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 3775,
+    "bridge_km_total": 722.4,
+    "bridge_km_max": 4.85,
+    "spur_km_total": 26077.1,
+    "component_count": 3778,
+    "mills": [
+      "BC-SAW-1472",
+      "BC-SAW-210",
+      "BC-SAW-1014",
+      "BC-SAW-389",
+      "BC-SAW-1387",
+      "BC-SAW-1253"
+    ],
+    "flag": "3,775 component bridges / 722.4 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 4.85 km. The 26,077 km of spurs reflects the very large, dispersed TSA. Route costs are indicative; transport is 17% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 69172310.0,
+    "live_m3_per_year": 6917231.0,
+    "production_by_destination": {
+      "BC-SAW-1014": 7997320.0,
+      "BC-SAW-1253": 18363850.0,
+      "BC-SAW-1387": 18473580.0,
+      "BC-SAW-1472": 4521400.0,
+      "BC-SAW-210": 7643150.0,
+      "BC-SAW-389": 12173010.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1472": 452140.0,
+      "BC-SAW-210": 764315.0,
+      "BC-SAW-1014": 799732.0,
+      "BC-SAW-389": 1217301.0,
+      "BC-SAW-1387": 1847358.0,
+      "BC-SAW-1253": 1836385.0
+    },
+    "objective_cad": 2713775722.0,
+    "solve_time_s": 20.35,
+    "build_time_s": 312.97,
+    "annual_live_m3_min": 6917231.0,
+    "annual_live_m3_max": 6917231.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 69,172,310 m3 at exactly 6,917,231 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the spatial supply-block A/B and C-H boundaries, bioenergy classification and deciduous attribute to enforce the four partitions.",
+    "Fetch the UWR-7-026, proposed 17 FSWs, Tl'oba WHA, OGMA/seral, VQO, caribou/grizzly and area-based tenure layers.",
+    "Add balsam decline (23% in A/B), MPB/spruce beetle, managed-stand yield, NRL and grade 4 adjustments to a full NDY/strategic run.",
+    "Confirm the six-mill set and the 722 km bridge estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA24_SETUP.md",
+    "constraints_doc": "docs/TSA24_CONSTRAINTS.md",
+    "aac_rationale_2017": "data/tsr_reference/tsa-24/prince_george_tsa_rationale_2017.pdf",
+    "data_package_2015": "data/tsr_reference/tsa-24/24tsdp_2015.pdf",
+    "route_summary": "scenarios/industrial/tsa24_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-24/ws4/build/tsa24_tactical/summary.json"
+  }
+}

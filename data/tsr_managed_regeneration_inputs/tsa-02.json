@@ -1,0 +1,779 @@
+{
+  "slug": "tsa-02",
+  "source": "data/tsr_reference/tsa-02/02ts11dp.txt",
+  "rows": [
+    {
+      "raw": "ESSFdc1_FL 14.1 1.9 1333 4   30 13 43 10",
+      "table": "Table 21",
+      "bec_group": "ESSFdc1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd4",
+        "Cw30",
+        "Hw13",
+        "B43",
+        "S10"
+      ],
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density_planted": 1333,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdc1_P 14.4 1.9 1248 1   21 15 60 3",
+      "table": "Table 21",
+      "bec_group": "ESSFdc1",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd1",
+        "Cw21",
+        "Hw15",
+        "B60",
+        "S3"
+      ],
+      "site_index": 14.4,
+      "regen_delay": 1.9,
+      "density_planted": 1248,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdc1_SB 13.5 1.4 1160    29 21 49 1",
+      "table": "Table 21",
+      "bec_group": "ESSFdc1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd29",
+        "Cw21",
+        "Hw49",
+        "B1"
+      ],
+      "site_index": 13.5,
+      "regen_delay": 1.4,
+      "density_planted": 1160,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdc1_O 13.5 1.4 1160    29 21 49 1",
+      "table": "Table 21",
+      "bec_group": "ESSFdc1",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd29",
+        "Cw21",
+        "Hw49",
+        "B1"
+      ],
+      "site_index": 13.5,
+      "regen_delay": 1.4,
+      "density_planted": 1160,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdcw_FL 14.1 1.9 1333 4   30 13 43 10",
+      "table": "Table 21",
+      "bec_group": "ESSFdcw",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd4",
+        "Cw30",
+        "Hw13",
+        "B43",
+        "S10"
+      ],
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density_planted": 1333,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdcw_P 19.5 2.0 631    18 9 73",
+      "table": "Table 21",
+      "bec_group": "ESSFdcw",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd18",
+        "Hw3"
+      ],
+      "site_index": 19.5,
+      "regen_delay": 2.0,
+      "density_planted": 631,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFdcw_SB 13.3 1.1 1158    42 11 48",
+      "table": "Table 21",
+      "bec_group": "ESSFdcw",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd42",
+        "Cw11",
+        "Hw48"
+      ],
+      "site_index": 13.3,
+      "regen_delay": 1.1,
+      "density_planted": 1158,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc1_FL 15.4 2.0 1382    12 50 38",
+      "table": "Table 21",
+      "bec_group": "ESSFwc1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd12",
+        "Cw50",
+        "Hw38"
+      ],
+      "site_index": 15.4,
+      "regen_delay": 2.0,
+      "density_planted": 1382,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc1_P 15.3 1.2 363    34 22 44",
+      "table": "Table 21",
+      "bec_group": "ESSFwc1",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd34",
+        "Cw22",
+        "Hw44"
+      ],
+      "site_index": 15.3,
+      "regen_delay": 1.2,
+      "density_planted": 363,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc1_SB 15.9 1.7 739    17 51 32",
+      "table": "Table 21",
+      "bec_group": "ESSFwc1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd17",
+        "Cw51",
+        "Hw32"
+      ],
+      "site_index": 15.9,
+      "regen_delay": 1.7,
+      "density_planted": 739,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc1_O 15.9 1.7 739    17 51 32",
+      "table": "Table 21",
+      "bec_group": "ESSFwc1",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd17",
+        "Cw51",
+        "Hw32"
+      ],
+      "site_index": 15.9,
+      "regen_delay": 1.7,
+      "density_planted": 739,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc4_FL 14.1 1.9 1333 4   30 13 43 10",
+      "table": "Table 21",
+      "bec_group": "ESSFwc4",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd4",
+        "Cw30",
+        "Hw13",
+        "B43",
+        "S10"
+      ],
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density_planted": 1333,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc4_P 15.3 1.5 124    70 10 30",
+      "table": "Table 21",
+      "bec_group": "ESSFwc4",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd70",
+        "Cw10",
+        "Hw30"
+      ],
+      "site_index": 15.3,
+      "regen_delay": 1.5,
+      "density_planted": 124,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwc4_SB 14. 7 1.5 1252    17 54 30",
+      "table": "Table 21",
+      "bec_group": "ESSFwc4",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd17",
+        "Cw54",
+        "Hw30"
+      ],
+      "site_index": 14.7,
+      "regen_delay": 1.5,
+      "density_planted": 1252,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwcw_P 15.3 1.5 124    69 6 25",
+      "table": "Table 21",
+      "bec_group": "ESSFwcw",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd69",
+        "Hw5"
+      ],
+      "site_index": 15.3,
+      "regen_delay": 1.5,
+      "density_planted": 124,
+      "density_natural": null
+    },
+    {
+      "raw": "ESSFwcw_SB 14. 7 1.5 1252    17 54 30",
+      "table": "Table 21",
+      "bec_group": "ESSFwcw",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd17",
+        "Cw54",
+        "Hw30"
+      ],
+      "site_index": 14.7,
+      "regen_delay": 1.5,
+      "density_planted": 1252,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw1_FL 20.9 2.4 803 24 9 1  12 35 15 3",
+      "table": "Table 21",
+      "bec_group": "ICHdw1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd24",
+        "Hw1"
+      ],
+      "site_index": 20.9,
+      "regen_delay": 2.4,
+      "density_planted": 803,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw1_P 18.8 0.4 300 26 31   8 20 11 5",
+      "table": "Table 21",
+      "bec_group": "ICHdw1",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd26",
+        "Cw31",
+        "Hw8",
+        "B20",
+        "S11",
+        "P5"
+      ],
+      "site_index": 18.8,
+      "regen_delay": 0.4,
+      "density_planted": 300,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw1_SB 20.4 4.8 724 10 1  6 1 59 19 4",
+      "table": "Table 21",
+      "bec_group": "ICHdw1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd10",
+        "Cw1",
+        "B59",
+        "S19",
+        "P4"
+      ],
+      "site_index": 20.4,
+      "regen_delay": 4.8,
+      "density_planted": 724,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw1_O 23.6 1.1 1092 1 3 1  18 30 29 19",
+      "table": "Table 21",
+      "bec_group": "ICHdw1",
+      "leading_group": "O",
+      "species_composition": [
+        "Cw1",
+        "Hw18",
+        "B30",
+        "S29",
+        "P19"
+      ],
+      "site_index": 23.6,
+      "regen_delay": 1.1,
+      "density_planted": 1092,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw2_FL 20.9 1.8 1093 17 2  1 6 42 26 6",
+      "table": "Table 21",
+      "bec_group": "ICHdw2",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd17",
+        "Cw2",
+        "B42",
+        "S26",
+        "P6"
+      ],
+      "site_index": 20.9,
+      "regen_delay": 1.8,
+      "density_planted": 1093,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw2_P 20.8 2.1 1154 13 2  1 6 48 23 8",
+      "table": "Table 21",
+      "bec_group": "ICHdw2",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd13",
+        "Cw2",
+        "B48",
+        "S23",
+        "P8"
+      ],
+      "site_index": 20.8,
+      "regen_delay": 2.1,
+      "density_planted": 1154,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw2_SB 20.4 4.8 724 10 1  6 1 59 19 4",
+      "table": "Table 21",
+      "bec_group": "ICHdw2",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd10",
+        "Cw1",
+        "B59",
+        "S19",
+        "P4"
+      ],
+      "site_index": 20.4,
+      "regen_delay": 4.8,
+      "density_planted": 724,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHdw2_O 22.1 1.9 1175 1 2   12 42 19 23",
+      "table": "Table 21",
+      "bec_group": "ICHdw2",
+      "leading_group": "O",
+      "species_composition": [
+        "Hw12",
+        "B42",
+        "S19",
+        "P23"
+      ],
+      "site_index": 22.1,
+      "regen_delay": 1.9,
+      "density_planted": 1175,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmk1_FL 20.6 2.7 1082 11 3  3 9 38 26 9",
+      "table": "Table 21",
+      "bec_group": "ICHmk1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd11",
+        "Cw3",
+        "B38",
+        "S26",
+        "P9"
+      ],
+      "site_index": 20.6,
+      "regen_delay": 2.7,
+      "density_planted": 1082,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmk1_P 20.2 1.9 1163 9 2  3 8 45 26 7",
+      "table": "Table 21",
+      "bec_group": "ICHmk1",
+      "leading_group": "P",
+      "species_composition": [
+        "Cw3",
+        "Hw8",
+        "B45",
+        "S26",
+        "P7"
+      ],
+      "site_index": 20.2,
+      "regen_delay": 1.9,
+      "density_planted": 1163,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmk1_SB 19.3 2.0 1117 4 5  5 28 31 25 2",
+      "table": "Table 21",
+      "bec_group": "ICHmk1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Cw5",
+        "Hw28",
+        "B31",
+        "S25",
+        "P2"
+      ],
+      "site_index": 19.3,
+      "regen_delay": 2.0,
+      "density_planted": 1117,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmk1_O 20.2 2.3 891 25 9   21 12 28 4",
+      "table": "Table 21",
+      "bec_group": "ICHmk1",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd25",
+        "Cw9",
+        "Hw21",
+        "B12",
+        "S28",
+        "P4"
+      ],
+      "site_index": 20.2,
+      "regen_delay": 2.3,
+      "density_planted": 891,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmw2_FL 20.9 2.0 1042 19 11 1 4 6 29 23 7",
+      "table": "Table 21",
+      "bec_group": "ICHmw2",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd19",
+        "Cw11",
+        "B6",
+        "S29",
+        "P23",
+        "Lw7"
+      ],
+      "site_index": 20.9,
+      "regen_delay": 2.0,
+      "density_planted": 1042,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmw2_P 20.4 1.8 1214 13 2  9 15 38 22",
+      "table": "Table 21",
+      "bec_group": "ICHmw2",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd13",
+        "Cw2",
+        "P2"
+      ],
+      "site_index": 20.4,
+      "regen_delay": 1.8,
+      "density_planted": 1214,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmw2_SB 21.3 2.0 268 7 12  14 22 31 14",
+      "table": "Table 21",
+      "bec_group": "ICHmw2",
+      "leading_group": "SB",
+      "species_composition": [
+        "Cw2",
+        "Hw14",
+        "B22",
+        "S31",
+        "P14"
+      ],
+      "site_index": 21.3,
+      "regen_delay": 2.0,
+      "density_planted": 268,
+      "density_natural": null
+    },
+    {
+      "raw": "ICHmw2_O 22.3 1.1 807 6 7 4 21 22 28 11 1",
+      "table": "Table 21",
+      "bec_group": "ICHmw2",
+      "leading_group": "O",
+      "species_composition": [
+        "Cw4",
+        "Hw21",
+        "B22",
+        "S28",
+        "P11",
+        "Lw1"
+      ],
+      "site_index": 22.3,
+      "regen_delay": 1.1,
+      "density_planted": 807,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFdm1_FL 17.3 1.7 871 38    4 31 24 3",
+      "table": "Table 21",
+      "bec_group": "IDFdm1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd38"
+      ],
+      "site_index": 17.3,
+      "regen_delay": 1.7,
+      "density_planted": 871,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFdm1_P 18.0 1.7 1061 18    4 47 27 4",
+      "table": "Table 21",
+      "bec_group": "IDFdm1",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd18"
+      ],
+      "site_index": 18.0,
+      "regen_delay": 1.7,
+      "density_planted": 1061,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFdm1_SB 17.0 0.1 827 11    68 11  10",
+      "table": "Table 21",
+      "bec_group": "IDFdm1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd11",
+        "Hw68",
+        "B11",
+        "S10"
+      ],
+      "site_index": 17.0,
+      "regen_delay": 0.1,
+      "density_planted": 827,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFdm1_O 16.5 0.1 570 63     31 5 1",
+      "table": "Table 21",
+      "bec_group": "IDFdm1",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd63",
+        "Hw31",
+        "B5",
+        "S1"
+      ],
+      "site_index": 16.5,
+      "regen_delay": 0.1,
+      "density_planted": 570,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFxh4_FL 19.3 2.3 586 48   1 3 31 17",
+      "table": "Table 21",
+      "bec_group": "IDFxh4",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd48",
+        "Cw1",
+        "Hw3",
+        "B31",
+        "S17"
+      ],
+      "site_index": 19.3,
+      "regen_delay": 2.3,
+      "density_planted": 586,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFxh4_P 17.6 2.3 627 49 1    34 16",
+      "table": "Table 21",
+      "bec_group": "IDFxh4",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd49",
+        "Cw1",
+        "Hw3",
+        "S6"
+      ],
+      "site_index": 17.6,
+      "regen_delay": 2.3,
+      "density_planted": 627,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFxh4_SB 17.9 0.1 827 11    68 11  10",
+      "table": "Table 21",
+      "bec_group": "IDFxh4",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd11",
+        "Hw68",
+        "B11",
+        "S10"
+      ],
+      "site_index": 17.9,
+      "regen_delay": 0.1,
+      "density_planted": 827,
+      "density_natural": null
+    },
+    {
+      "raw": "IDFxh4_O 16.5 0.1 570 63     31 5 1",
+      "table": "Table 21",
+      "bec_group": "IDFxh4",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd63",
+        "Hw31",
+        "B5",
+        "S1"
+      ],
+      "site_index": 16.5,
+      "regen_delay": 0.1,
+      "density_planted": 570,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1_FL 19.1 2.1 1553 10    6 47 33 3",
+      "table": "Table 21",
+      "bec_group": "MSdm1",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd10"
+      ],
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density_planted": 1553,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1_P 19.4 2.1 1084 6   1 6 61 24 2",
+      "table": "Table 21",
+      "bec_group": "MSdm1",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd6",
+        "Cw1"
+      ],
+      "site_index": 19.4,
+      "regen_delay": 2.1,
+      "density_planted": 1084,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1_SB 19.1 3.0 1155 6   10 8 59 17",
+      "table": "Table 21",
+      "bec_group": "MSdm1",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd6",
+        "Cw10",
+        "Hw8",
+        "B59",
+        "S17"
+      ],
+      "site_index": 19.1,
+      "regen_delay": 3.0,
+      "density_planted": 1155,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1_O 21.4 1.4 805 3    9 39 20 28",
+      "table": "Table 21",
+      "bec_group": "MSdm1",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd3",
+        "Cw9",
+        "Hw39",
+        "B20",
+        "S28"
+      ],
+      "site_index": 21.4,
+      "regen_delay": 1.4,
+      "density_planted": 805,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1a_FL 19.1 2.1 1553 10    6 47 33 3",
+      "table": "Table 21",
+      "bec_group": "MSdm1a",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd10"
+      ],
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density_planted": 1553,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1a_P 19.4 2.1 1084 6   1 6 61 24 2",
+      "table": "Table 21",
+      "bec_group": "MSdm1a",
+      "leading_group": "P",
+      "species_composition": [
+        "Fd6",
+        "Cw1"
+      ],
+      "site_index": 19.4,
+      "regen_delay": 2.1,
+      "density_planted": 1084,
+      "density_natural": null
+    },
+    {
+      "raw": "MSdm1a_SB 19.1 3.0 1155 6   10 8 59 17",
+      "table": "Table 21",
+      "bec_group": "MSdm1a",
+      "leading_group": "SB",
+      "species_composition": [
+        "Fd6",
+        "Cw10",
+        "Hw8",
+        "B59",
+        "S17"
+      ],
+      "site_index": 19.1,
+      "regen_delay": 3.0,
+      "density_planted": 1155,
+      "density_natural": null
+    },
+    {
+      "raw": "PPxh3_FL 19.1 2.1 1553 10    6 47 33 3",
+      "table": "Table 21",
+      "bec_group": "PPxh3",
+      "leading_group": "FL",
+      "species_composition": [
+        "Fd10"
+      ],
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density_planted": 1553,
+      "density_natural": null
+    },
+    {
+      "raw": "PPxh3_O 21.4 1.4 805 03    9 39 20 28",
+      "table": "Table 21",
+      "bec_group": "PPxh3",
+      "leading_group": "O",
+      "species_composition": [
+        "Fd3",
+        "P8"
+      ],
+      "site_index": 21.4,
+      "regen_delay": 1.4,
+      "density_planted": 805,
+      "density_natural": null
+    }
+  ]
+}

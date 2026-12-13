@@ -1,0 +1,17 @@
+{
+  "schema": "fresh.supply_chain.tsa29_two_mill_route.v1",
+  "dataset": "/srv/shared-data/gep/ws4/tsa-instances-consistent/tsa-29/ws4/build/compiled-two-mill-live-route",
+  "scenario": "/srv/shared-data/gep/ws4/fresh-tsa-portal/scenarios/industrial/tsa29_two_mill_route",
+  "blocks": 2699,
+  "segments": 619252,
+  "vertices": 388529,
+  "linkages": 2699,
+  "component_bridges": 2011,
+  "bridge_km_total": 489.0326187764208,
+  "bridge_km_max": 3.351720705607891,
+  "spur_km_total": 2003.4512976982692,
+  "mills": [
+    "BC-SAW-131",
+    "BC-SAW-1009"
+  ]
+}

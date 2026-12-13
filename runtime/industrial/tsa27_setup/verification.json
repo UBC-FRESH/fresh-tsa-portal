@@ -1,0 +1,165 @@
+{
+  "tsa": "27",
+  "tsa_name": "Revelstoke",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 225000,
+  "effective_date": "2011-07-28",
+  "aac_partitions": "none",
+  "base_case_initial_m3_per_year": 207000,
+  "rationale_adjusted_initial_m3_per_year": 226000,
+  "base_case_mid_m3_per_year": 135900,
+  "long_term_m3_per_year": 240500,
+  "analysis_area_ha": 527005,
+  "instance_area_ha": 758443.68,
+  "rationale_thlb_ha": 57908,
+  "rationale_cflb_ha": 236126,
+  "instance_thlb_ha": 51454,
+  "instance_aflb_ha": 216217,
+  "model_blocks": 35683,
+  "model_universe_rows": 8144,
+  "scheduled_blocks": 4166,
+  "scheduled_blocks_with_geometry": 3793,
+  "scheduled_blocks_without_geometry": 373,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-281 (Revelstoke, Gorman/Downie), BC-SAW-1704 (Revelstoke, Joe Kozek), BC-SAW-704 (Malakwa, Hyde)",
+    "live_dead": "no live/dead partition; the AAC includes dead potential but the compiled-tsr is a live-volume model",
+    "partitions": "none; single AAC of 225,000 m3/yr",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 225000,
+    "thlb_basis": "instance THLB 51,454 ha (2009 official layer scaled to 2022 Table 14 target); 2011 rationale THLB 57,908 ha. The plan uses the smaller instance THLB."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa27_setup/constraint_register.json",
+    "register_md": "docs/TSA27_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "OGMA and MOGMA spatial biodiversity",
+      "Caribou reserves",
+      "Ungulate winter range",
+      "Visual quality objectives",
+      "Grizzly bear avalanche chute buffers",
+      "Wildlife tree retention",
+      "Problem forest types",
+      "Deciduous-leading stands",
+      "Riparian, watersheds, trails and cultural heritage"
+    ],
+    "deferred_aspatial": [
+      "Deciduous volume adjustment",
+      "VRI audit volume adjustment",
+      "Interior log grade and dead potential",
+      "Managed stand age and genetic gain",
+      "Problem forest type harvest performance",
+      "Climate change and cumulative effects",
+      "Harvest performance and economic operability"
+    ],
+    "not_modelled": [
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Carbon objectives",
+      "Community watershed ECA"
+    ],
+    "data_availability": {
+      "tsa27_aac_rationale_2011": "present (27ts11ra.pdf and extracted text, July 2011)",
+      "tsa27_data_package_2010": "present (Revelstoke_TSR4_Data_Package_23_Nov_09.pdf and extracted text)",
+      "tsa27_analysis_report_2010": "not fetched; the rationale references the Forsite TSR #4 analysis report",
+      "tsa27_tsr_instance": "present (compiled-tsr, base_case_tsr)",
+      "spatial_thlb": "present: official 2009 binary THLB surface (236,125.5 ha AFLB / 57,907.5 ha THLB), scaled to the 2022 Table 14 target (216,217 ha AFLB / 51,454 ha THLB); 8,144 polygons",
+      "vri": "present: 53,380 VRI rows / 216,217 ha",
+      "deciduous": "species-leading present (ACT/EP/AT); deciduous-leading stands excluded from the candidate pool",
+      "dead_potential": "not separately attributed; the compiled-tsr is a live-volume model",
+      "ogma": "missing",
+      "vqo": "missing",
+      "uwr": "missing",
+      "caribou": "missing",
+      "grizzly": "missing",
+      "wtr": "missing",
+      "riparian": "missing",
+      "watersheds": "missing",
+      "trails": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 27 land-base netdowns are embedded in the official THLB. Applied constraints are the 225,000 m3/yr AAC, the three-mill set, native TSR ages and utilization, the multi-mill route, and the 10-year FHOPS tactical plan. OGMA/MOGMA, caribou, UWR, VQO, grizzly, wildlife tree retention, problem forest types, deciduous leading stands and riparian/trail/cultural values are deferred because the local payloads are missing. Deciduous volume, VRI audit, dead potential, managed-stand age/genetic gain, hemlock harvest decline, climate/cumulative effects and harvest performance are deferred aspatial constraints; partial harvesting, future forest health, carbon and community-watershed ECA are not modelled. The instance THLB is 51,454 ha versus 57,908 ha in the 2011 rationale, so the plan is conservative on land base."
+  },
+  "candidate_pool": {
+    "blocks": 3142,
+    "live_m3": 7922478.5,
+    "area_ha": 31491.0,
+    "full_pool_blocks": 3247,
+    "full_pool_live_m3": 8130000.0,
+    "full_pool_area_ha": 32515.0,
+    "conifer_pool_blocks": 3142,
+    "conifer_pool_live_m3": 7922478.5,
+    "conifer_pool_area_ha": 31491.0,
+    "deciduous_leading_blocks": 105,
+    "scheduled_universe_blocks": 4166,
+    "source": "All scheduled conifer-leading blocks with geometry and positive live volume (3,142 of 4,166 scheduled blocks). Deciduous-leading stands (105 blocks) are excluded."
+  },
+  "route": {
+    "blocks": 3142,
+    "component_bridges": 102,
+    "bridge_km_total": 18.8,
+    "bridge_km_max": 1.3,
+    "spur_km_total": 3215.0,
+    "component_count": 105,
+    "mills": [
+      "BC-SAW-281",
+      "BC-SAW-1704",
+      "BC-SAW-704"
+    ],
+    "transport_share_of_objective_pct": 21.6,
+    "flag": "102 component bridges / 18.8 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 1.3 km. The 3,215 km of spurs reflects the dispersed blocks. Route costs are indicative; transport is 21.6% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 3142,
+    "years": 10,
+    "live_m3_total": 2250000.0,
+    "live_m3_per_year": 225000.0,
+    "production_by_destination": {
+      "BC-SAW-1704": 244540.0,
+      "BC-SAW-281": 1796190.0,
+      "BC-SAW-704": 209270.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-281": 179619.0,
+      "BC-SAW-1704": 24454.0,
+      "BC-SAW-704": 20927.0
+    },
+    "objective_cad": 48388328.32,
+    "solve_time_s": 1.6,
+    "build_time_s": 6.52,
+    "annual_live_m3_min": 225000.0,
+    "annual_live_m3_max": 225000.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 2,250,000 m3 at exactly 225,000 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [
+    "Confirm whether the 2022 Table 14 THLB scale (51,454 ha) or the 2011 rationale THLB (57,908 ha) should be used for the final TSA 27 record; the plan uses the instance THLB.",
+    "Confirm the three-mill set; two small local specialty mills (BC-SAW-1700 and BC-SAW-730) are excluded."
+  ],
+  "next_steps": [
+    "Fetch the OGMA/MOGMA, caribou, UWR, VQO, grizzly, wildlife tree retention, riparian/watershed, trail and cultural heritage payloads.",
+    "Reconcile the 51,454 ha instance THLB with the 57,908 ha rationale THLB and the 2022 Table 14 target.",
+    "Add deciduous-volume, VRI-audit, dead-potential, managed-stand age/genetic gain, hemlock harvest decline, climate/cumulative effects and harvest performance to a full NDY/strategic run.",
+    "Confirm the three-mill set and the 3,215 km spur estimate.",
+    "No buildable TSA instances remain; TSA 46 and 47 are data-blocked."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA27_SETUP.md",
+    "constraints_doc": "docs/TSA27_CONSTRAINTS.md",
+    "aac_rationale_2011": "data/tsr_reference/tsa-27/27ts11ra.pdf",
+    "data_package_2010": "data/tsr_reference/tsa-27/Revelstoke_TSR4_Data_Package_23_Nov_09.pdf",
+    "route_summary": "scenarios/industrial/tsa27_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-27/ws4/build/tsa27_tactical/summary.json"
+  }
+}

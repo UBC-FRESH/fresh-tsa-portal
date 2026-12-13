@@ -1,0 +1,14 @@
+{
+  "status": "near_feasible",
+  "blocks": 19,
+  "live_m3": 1496253.804,
+  "mill_BC-SAW-131_m3": 694202.835,
+  "mill_BC-SAW-1009_m3": 802050.969,
+  "route_build_cad": 2466010.652,
+  "route_maintain_cad": 2146706.603,
+  "economic_net_cad": -11373750.342,
+  "target_live_m3": 1500000,
+  "target_mill_min_m3": 700000,
+  "target_mill_max_m3": 800000,
+  "note": "WS4 live-partition screening with 1.5M live seed and two-mill route; near-feasible, small block-granularity misses. Dead partition not included."
+}

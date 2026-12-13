@@ -1,0 +1,180 @@
+{
+  "tsa": "44",
+  "tsa_name": "Pacific",
+  "status": "tactical_plan_complete",
+  "region": "Coast",
+  "aac_m3_per_year": 845286,
+  "effective_date": "2020-06-01",
+  "tsa_area_ha": 698057.97,
+  "aflb_ha": 393559.0,
+  "thlb_ha": 102187.0,
+  "model_blocks": 84599,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 123398569.933,
+    "first_period_target_m3_per_year": 688298.0,
+    "later_period_target_m3_per_year": 612000.0,
+    "scheduled_blocks": 27038,
+    "aac_ratio": 0.8143,
+    "dataset": "tsa-instances-consistent/tsa-44/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-44/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2017 Pacific DPKG; determine cedar/hemlock, deciduous, pulp, and live/dead partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa44_setup/constraint_register.json",
+    "register_md": "docs/TSA44_CONSTRAINTS.md",
+    "embedded_thlb_layers": 16,
+    "applied": [
+      "AAC and helicopter partition",
+      "Mill set (option A)",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Clayoquot Sound partition",
+      "Ecosystem Based Management partition",
+      "Visual quality objectives",
+      "Landscape green-up / adjacency",
+      "Fisheries sensitive watersheds / community watersheds",
+      "Ungulate winter range / marbled murrelet / grizzly",
+      "Old growth / seral",
+      "Wildlife tree retention",
+      "Riparian and ESA spatial verification",
+      "Helicopter operability verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "High-retention yield reduction"
+    ],
+    "not_modelled": [
+      "Cultural cedar supply"
+    ],
+    "data_availability": {
+      "tsa44_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 46,933-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "murrelet": "missing (embedded in THLB)",
+      "grizzly": "missing (embedded in THLB)",
+      "wildlife_tree_patches": "missing",
+      "clayoquot_partition": "missing",
+      "ebm_partition": "missing",
+      "helicopter_operability": "missing"
+    },
+    "conclusion": "The TSA 44 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC/helicopter partition, option A mills, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. The Clayoquot and EBM partitions, visual, adjacency, hydrology, UWR/murrelet/grizzly, old growth/seral, WTR, riparian/ESA and helicopter operability layers are deferred because the local payloads are missing. NRL and the high-retention yield reduction are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 68825.0,
+    "options": {
+      "A_harmac_plus_local": [
+        "BC-SAW-488",
+        "BC-SAW-1467",
+        "BC-SAW-905"
+      ],
+      "B_two_mill_analogue": [
+        "BC-SAW-488",
+        "BC-SAW-1467"
+      ],
+      "C_market_model": [
+        "BC-SAW-488",
+        "BC-SAW-1467",
+        "BC-SAW-905",
+        "BC-SAW-1695",
+        "BC-SAW-1698",
+        "BC-SAW-1728",
+        "BC-SAW-506",
+        "BC-PAP-963",
+        "BC-SAW-1253",
+        "BC-SAW-1387"
+      ]
+    },
+    "recommended": "A_harmac_plus_local"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Rebuild the TSA 44 road graph; 323 component bridges / 1,750.7 km and a 121 km maximum are a severe data-quality flag.",
+    "Fetch the TSA 44 VQO/OGMA/riparian/UWR/murrelet/grizzly/WTR/Clayoquot/EBM payloads to apply the deferred spatial constraints.",
+    "Add NRL 18,057 m3/yr and the high-retention yield reduction to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA44_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-44/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-44/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-44/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A: BC-SAW-488 (Harmac), BC-SAW-1467, BC-SAW-905",
+    "live_dead": "no live/dead AAC partition in the 2016/2017 DPKG",
+    "partitions": "helicopter 58,450 m3/yr; conventional remainder 786,836 m3/yr; Clayoquot/EBM deferred",
+    "deciduous": "deciduous-leading stands excluded per the DPKG",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 845286
+  },
+  "candidate_pool": {
+    "blocks": 13064,
+    "live_m3": 15494980.9,
+    "area_ha": 44978.9,
+    "heli_blocks": 3064,
+    "heli_live_m3": 4092530.4,
+    "conventional_blocks": 10000,
+    "conventional_live_m3": 11402450.6,
+    "source": "Conifer-leading scheduled blocks with geometry; helicopter proxy = 9,367 ha of HW/HM/H/BA-leading stands; 10,000-block conventional sample (seed 42)."
+  },
+  "route": {
+    "blocks": 13064,
+    "component_bridges": 323,
+    "bridge_km_total": 1750.7,
+    "bridge_km_max": 121.01,
+    "spur_km_total": 4619.7,
+    "component_count": 326,
+    "mills": [
+      "BC-SAW-488",
+      "BC-SAW-1467",
+      "BC-SAW-905",
+      "HELI_PARTITION"
+    ],
+    "flag": "323 component bridges / 1,750.7 km, with a 121.0 km maximum, is a severe route-graph artifact. The source network already contains 51 km and 37 km connector bridges. Route costs are indicative and must be rebuilt before operational use."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 13064,
+    "years": 10,
+    "live_m3_total": 8452860.0,
+    "conventional_m3_total": 7868360.0,
+    "helicopter_m3_total": 584500.0,
+    "live_m3_per_year": 845286.0,
+    "conventional_m3_per_year": 786836.0,
+    "helicopter_m3_per_year": 58450.0,
+    "production_by_destination": {
+      "BC-SAW-1467": 252500.0,
+      "BC-SAW-488": 7406240.0,
+      "BC-SAW-905": 209620.0,
+      "HELI_PARTITION": 584500.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-488": 740624.0,
+      "BC-SAW-1467": 25250.0,
+      "BC-SAW-905": 20962.0
+    },
+    "helicopter_targets_per_year": {
+      "HELI_PARTITION": 58450.0
+    },
+    "objective_cad": 433247734.32,
+    "solve_time_s": 8.48,
+    "build_time_s": 212.18,
+    "annual_live_m3_min": 816287.4,
+    "annual_live_m3_max": 869798.2,
+    "annual_live_pct_aac_min": 96.57,
+    "annual_live_pct_aac_max": 102.9,
+    "note": "10-year total 8,452,860 m3: 7,868,360 m3 conventional plus 584,500 m3 helicopter. Destination totals over 10 years match the targets exactly. Annual total live ranges 816,287-869,798 m3 (96.6-102.9% of AAC)."
+  }
+}

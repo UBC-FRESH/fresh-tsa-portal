@@ -1,0 +1,135 @@
+{
+  "tsa": "12",
+  "tsa_name": "Kispiox",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 496000,
+  "effective_date": "2026-07-02",
+  "current_aac_before_determination_m3_per_year": 987636,
+  "base_case_m3_per_year": 654200,
+  "tsa_area_ha": 1301316.23,
+  "aflb_ha": 762961.0,
+  "thlb_ha": 265619.0,
+  "model_blocks": 61186,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1437 (Kitwanga), BC-SAW-352 (Smithers), BC-SAW-680 (Houston, proxy for the Burns Lake direction)",
+    "live_dead": "no live/dead partition; dead potential 16.3% of green volume, not in the tactical plan",
+    "partitions": "none; the 2008 remote-area 177,000 m3/yr partition was not continued",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 496000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa12_setup/constraint_register.json",
+    "register_md": "docs/TSA12_CONSTRAINTS.md",
+    "embedded_thlb_layers": 15,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "TAP priority old-growth deferral areas",
+      "Moose UWR 6-040 (Xadda Moose - Cranberry, Kitwanga, Nangeese)",
+      "Grizzly bear road density and seral habitat",
+      "Hydrological integrity / equivalent clearcut area",
+      "Visual quality, patch size and ecosystem networks",
+      "OGMA, core ecosystem, riparian and WTR verification",
+      "Cedar management and Gitanyow cedar stands",
+      "Post-1846 cultural heritage and Wilp boundaries"
+    ],
+    "deferred_aspatial": [
+      "Dead potential volume",
+      "Forest inventory yield overestimate",
+      "Western balsam bark beetle (WBB)",
+      "Harvest scheduling / two remote geographic areas"
+    ],
+    "not_modelled": [
+      "AAC partitions",
+      "Deciduous / cottonwood partition",
+      "Red- and blue-listed plants and animals",
+      "Pine mushroom habitat"
+    ],
+    "data_availability": {
+      "tsa12_aac_rationale_2026": "present (kispiox_aac_rationale.pdf and extracted text, July 2026)",
+      "tsa12_data_package_2007": "present (kispiox_data_package_v4.1.pdf and extracted text)",
+      "tsa12_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "partial: official 2007/2009 THLB layer covers 49% of AFLB and is 35.9% above the 2026 THLB; instance calibrated to 265,619 ha",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (goat embedded; moose UWR not local)",
+      "wildlife_tree_patches": "missing (embedded in THLB)",
+      "tap_deferral": "missing",
+      "grizzly": "missing",
+      "hydrology": "missing",
+      "cultural_heritage": "missing",
+      "cedar": "missing"
+    },
+    "conclusion": "The TSA 12 land-base netdowns are embedded in the official THLB. Applied constraints are the 496,000 m3/yr AAC, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. TAP old-growth deferrals, moose UWR 6-040, grizzly road density/seral, hydrological ECA, visual/patch-size/ecosystem-network, OGMA/riparian/WTR verification, cedar management and cultural heritage are deferred because the local payloads are missing. Dead potential, inventory yield, WBB and remote-area harvest scheduling are deferred aspatial constraints; AAC partitions, deciduous, listed species and pine mushroom habitat are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 7311,
+    "live_m3": 105218287.0,
+    "area_ha": 189591.7,
+    "scheduled_universe_blocks": 7425,
+    "source": "All 7,311 scheduled blocks with positive live volume and geometry; 114 scheduled blocks have zero live volume at current age."
+  },
+  "route": {
+    "blocks": 7311,
+    "component_bridges": 128,
+    "bridge_km_total": 26.4,
+    "bridge_km_max": 2.16,
+    "spur_km_total": 9897.8,
+    "component_count": 131,
+    "mills": [
+      "BC-SAW-1437",
+      "BC-SAW-352",
+      "BC-SAW-680"
+    ],
+    "flag": "128 component bridges / 26.4 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 2.16 km. The 9,898 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 38% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 7311,
+    "years": 10,
+    "live_m3_total": 4960000.0,
+    "live_m3_per_year": 496000.0,
+    "production_by_destination": {
+      "BC-SAW-1437": 763900.0,
+      "BC-SAW-352": 1790780.0,
+      "BC-SAW-680": 2405320.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1437": 76390.0,
+      "BC-SAW-352": 179078.0,
+      "BC-SAW-680": 240532.0
+    },
+    "objective_cad": 135815157.38,
+    "solve_time_s": 4.51,
+    "build_time_s": 36.33,
+    "annual_live_m3_min": 496000.0,
+    "annual_live_m3_max": 496000.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 4,960,000 m3 at exactly 496,000 m3/yr. Mill consumption and destination totals match the targets exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Fetch the TSA 12 TAP old-growth/moose UWR/grizzly/hydrology/VQO/patch-size/OGMA/riparian/WTR/cedar/cultural payloads to apply the deferred spatial constraints.",
+    "Add dead potential (16.3% of green volume, cedar 2.8% of dead potential) and grade 4 to a full NDY/strategic run.",
+    "Resolve the partial official THLB layer (49% AFLB coverage; THLB 35.9% above the 2026 target).",
+    "Confirm the mill set, especially the BC-SAW-680 Houston proxy for the Burns Lake direction.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA12_SETUP.md",
+    "constraints_doc": "docs/TSA12_CONSTRAINTS.md",
+    "aac_rationale_2026": "data/tsr_reference/tsa-12/kispiox_aac_rationale.pdf",
+    "data_package_2007": "data/tsr_reference/tsa-12/kispiox_data_package_v4.1.pdf",
+    "route_summary": "scenarios/industrial/tsa12_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-12/ws4/build/tsa12_tactical/summary.json"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "fresh.tsa29.dead_shelflife.v1",
+  "source": "Williams Lake TSA Timber Supply Review Data Package, September 2024, Table 38",
+  "shelf_factors": {
+    "SBPS/SBS/MS/IDF": 0.5,
+    "ICH/ESSF": 0.25,
+    "note": "Merchantable fraction of current dead volume over the first 10 years; zero by 2030."
+  },
+  "vri_dead_total_m3": 25800423.8,
+  "dead_on_thlb_m3": 13124911.4,
+  "dead_shelf_thlb_m3": 6197489.2,
+  "dead_shelf_fraction_of_vri": 0.2402,
+  "by_bec": [
+    {
+      "BEC_ZONE_CODE": "SBPS",
+      "blocks": 142099,
+      "area_ha": 1037718.3,
+      "thlb_ha": 687601.4,
+      "dead_vri_m3": 9303282.8,
+      "dead_thlb_m3": 5823815.2,
+      "dead_shelf_thlb_m3": 2911907.6,
+      "live_thlb_m3": 202943808.8
+    },
+    {
+      "BEC_ZONE_CODE": "MS",
+      "blocks": 70426,
+      "area_ha": 524232.8,
+      "thlb_ha": 264643.8,
+      "dead_vri_m3": 6639766.8,
+      "dead_thlb_m3": 3182653.5,
+      "dead_shelf_thlb_m3": 1591326.8,
+      "live_thlb_m3": 97835312.0
+    },
+    {
+      "BEC_ZONE_CODE": "IDF",
+      "blocks": 135441,
+      "area_ha": 691563.1,
+      "thlb_ha": 345052.9,
+      "dead_vri_m3": 3639035.3,
+      "dead_thlb_m3": 1580098.7,
+      "dead_shelf_thlb_m3": 790049.4,
+      "live_thlb_m3": 111593892.0
+    },
+    {
+      "BEC_ZONE_CODE": "ESSF",
+      "blocks": 79172,
+      "area_ha": 388162.7,
+      "thlb_ha": 110447.4,
+      "dead_vri_m3": 3355212.6,
+      "dead_thlb_m3": 1023249.0,
+      "dead_shelf_thlb_m3": 255812.2,
+      "live_thlb_m3": 41540045.8
+    },
+    {
+      "BEC_ZONE_CODE": "SBS",
+      "blocks": 43983,
+      "area_ha": 199950.0,
+      "thlb_ha": 128229.7,
+      "dead_vri_m3": 2238397.5,
+      "dead_thlb_m3": 1186490.0,
+      "dead_shelf_thlb_m3": 593245.0,
+      "live_thlb_m3": 35771613.5
+    },
+    {
+      "BEC_ZONE_CODE": "ICH",
+      "blocks": 46509,
+      "area_ha": 216115.9,
+      "thlb_ha": 122958.7,
+      "dead_vri_m3": 588445.7,
+      "dead_thlb_m3": 327529.0,
+      "dead_shelf_thlb_m3": 81882.3,
+      "live_thlb_m3": 74114993.7
+    },
+    {
+      "BEC_ZONE_CODE": "BG",
+      "blocks": 7292,
+      "area_ha": 21192.5,
+      "thlb_ha": 1116.6,
+      "dead_vri_m3": 19806.5,
+      "dead_thlb_m3": 1076.0,
+      "dead_shelf_thlb_m3": 538.0,
+      "live_thlb_m3": 495514.2
+    },
+    {
+      "BEC_ZONE_CODE": "CWH",
+      "blocks": 2227,
+      "area_ha": 14354.4,
+      "thlb_ha": 2.4,
+      "dead_vri_m3": 15814.7,
+      "dead_thlb_m3": 0.0,
+      "dead_shelf_thlb_m3": 0.0,
+      "live_thlb_m3": 1707.7
+    },
+    {
+      "BEC_ZONE_CODE": "BAFA",
+      "blocks": 6,
+      "area_ha": 50.4,
+      "thlb_ha": 0.0,
+      "dead_vri_m3": 661.7,
+      "dead_thlb_m3": 0.0,
+      "dead_shelf_thlb_m3": 0.0,
+      "live_thlb_m3": 0.0
+    },
+    {
+      "BEC_ZONE_CODE": "IMA",
+      "blocks": 147,
+      "area_ha": 297.5,
+      "thlb_ha": 0.1,
+      "dead_vri_m3": 0.0,
+      "dead_thlb_m3": 0.0,
+      "dead_shelf_thlb_m3": 0.0,
+      "live_thlb_m3": 21.6
+    },
+    {
+      "BEC_ZONE_CODE": "MH",
+      "blocks": 690,
+      "area_ha": 4530.5,
+      "thlb_ha": 0.0,
+      "dead_vri_m3": 0.0,
+      "dead_thlb_m3": 0.0,
+      "dead_shelf_thlb_m3": 0.0,
+      "live_thlb_m3": 0.0
+    }
+  ],
+  "ten_year_target": {
+    "dead_target_m3": 14375090.0,
+    "dead_available_shelf_m3": 6197489.2,
+    "shortfall_m3": 8177600.8,
+    "fraction_met": 0.4311,
+    "sustainable_annual_m3": 619748.9
+  },
+  "live_coupled_limit": {
+    "live_partition_per_year_m3": 1500000.0,
+    "ten_year_live_cap_m3": 15000000.0,
+    "dead_shelf_m3_within_live_cap": 2979008.4,
+    "annual_dead_m3_within_live_cap": 297900.8,
+    "blocks": 19113,
+    "live_thlb_m3": 15004218.6,
+    "note": "Dead-rich blocks co-produce merchantable live volume. At the 1.5M m3/yr live partition, only this much shelf-adjusted dead can be recovered over 10 years without exceeding the live cap."
+  },
+  "one_year_pulse": {
+    "dead_target_m3": 1437509.0,
+    "feasible": true,
+    "note": "The 1.4375M m3 one-year plan is a high-ratio salvage pulse; it is not a sustainable 10-year rate."
+  },
+  "conclusion": "The 10-year dead partition of 14.375M m3 is not supported. The shelf-life-adjusted THLB dead volume is 6.20M m3 (43.1% of target). After accounting for live co-production at the 1.5M m3/yr live partition, at most 2.98M m3 (20.7% of target) can be recovered over 10 years. The one-year 1.4375M m3 plan is a salvage pulse, not a sustainable annual rate."
+}

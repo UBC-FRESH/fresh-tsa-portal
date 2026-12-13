@@ -1,0 +1,70 @@
+{
+  "schema": "fresh.gbr.spatial_thlb_reconstruction.v1",
+  "tsa": "47",
+  "method": "Spatial THLB reconstruction from full FEMIC/VRI fragment polygons and the FEMIC thlb_calibrated_checkpoint. The per-polygon thlb_area/POLYGON_AREA factor is spatially joined to each VRI fragment, calibrated to the portal AAC/MAI target (iterative redistribution for TSA 47 because the raw total was below target), and written as per-block RETENTION. ws4 build then creates managed/unmanaged fragments with exact THLB closure.",
+  "source": {
+    "fragments": "femic/external/femic-tsa47-instance/runtime/tsa47_full_vdyp_20261023/fragments_full.geojson",
+    "checkpoint": "femic/external/femic-tsa47-instance/runtime/tsa47_full_vdyp_20261023/thlb_calibrated_checkpoint.feather",
+    "fragments_parquet": "tsa47-tsr-instance/output/tsa47_fragments_thlb.parquet",
+    "compiled_dataset": "tsa-instances-consistent/tsa-47/ws4/build/compiled-spatial"
+  },
+  "thlb": {
+    "target_ha": 182720.6304,
+    "achieved_ha": 182720.63,
+    "delta_ha": -0.0004,
+    "aflb_ha": 692811.906,
+    "nthlb_ha": 510091.276,
+    "aflb_from_fragments_ha": 692811.906,
+    "factor_gt0_blocks": 23920,
+    "saturated_blocks": 6838,
+    "within_matches": 70458,
+    "nearest_matches": 3201,
+    "calibration_scale": 1.247017,
+    "raw_thlb_area_ha": 146526.138,
+    "calibration_note": "Raw total 146,526 ha; the first-pass scale 1.247017 clips factors at 1, so the residual is redistributed iteratively over blocks with 0 < raw_factor < 1. Final target is exact; 6,838 blocks are saturated."
+  },
+  "model": {
+    "blocks": 73659,
+    "fragments": 147318,
+    "managed_blocks": 23920,
+    "geometry_blocks": 73659,
+    "geometry_missing": 0,
+    "geometry_coverage_pct": 100.0,
+    "managed_area_ha": 182720.63,
+    "nthlb_area_ha": 510091.276
+  },
+  "plan": {
+    "path": "tsa-instances-consistent/tsa-47/ws4/build/tsa47_spatial_tactical/summary.json",
+    "candidate_blocks": 23920,
+    "candidate_live_m3": 112378391.7,
+    "candidate_area_ha": 182720.6,
+    "total_m3": 8305000.0,
+    "annual_m3": 830500.0,
+    "objective_cad": 386189461.68,
+    "termination": "optimal",
+    "solve_s": 16.5,
+    "build_s": 404.81,
+    "route": {
+      "blocks": 23920,
+      "live_m3": 112378391.7,
+      "area_ha": 182720.6,
+      "component_bridges": 804,
+      "bridge_km_total": 440.8,
+      "bridge_km_max": 4.76,
+      "spur_km_total": 18355.8,
+      "component_count": 807,
+      "mills": [
+        "BC-SAW-488",
+        "BC-SAW-1153",
+        "BC-SAW-1467"
+      ]
+    }
+  },
+  "licence_note": "Geometry and THLB pattern are from public FEMIC/VRI data. The official FAIB THLB GDB is Access Only and is used only for comparison; it is not the plan land base.",
+  "land_base_definitions": {
+    "femic_managed_ha": 145256.0,
+    "official_faib_gdb_total_ha": 180576.6,
+    "portal_aac_mai_target_ha": 182720.6304,
+    "note": "The FEMIC public model reports 145,256 ha managed. The official FAIB GDB total is 180,577 ha. The portal AAC/MAI target is 182,721 ha; the spatial pattern is calibrated up to that target with iterative redistribution."
+  }
+}

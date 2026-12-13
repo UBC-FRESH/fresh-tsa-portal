@@ -1,0 +1,167 @@
+{
+  "schema": "fresh.tsa02.constraint_register.v1",
+  "tsa": "02",
+  "tsa_name": "Boundary",
+  "region": "South",
+  "source": "Boundary TSA Data Package, June 2011; Boundary TSA AAC Rationale, 2014",
+  "principle": "The official reconstructed THLB (272,286 ha) already embeds the land-base netdowns, including OGMA, riparian, UWR, grizzly WHA, WTP and deciduous-leading exclusions. Do not reapply them. Apply only constraints with a local payload and a clear tactical representation.",
+  "thlb": {
+    "aflb_ha": 406433,
+    "thlb_ha": 272286,
+    "embedded": [
+      "Tenures not managed within the TSA AAC",
+      "Protected areas",
+      "Non-forest types",
+      "Environmentally sensitive areas (ESA)",
+      "Areas considered inoperable",
+      "Sites with low timber-growing potential",
+      "Problem forest types",
+      "Deciduous-leading stands over 40 years of age",
+      "Roads, trails and landings",
+      "Riparian reserve and management zones (Table 11)",
+      "Ungulate winter range (mule deer, moose, mountain goat, bighorn sheep)",
+      "Grizzly bear wildlife habitat areas",
+      "Old growth management areas (non-legal provincial layer)",
+      "Wildlife tree patches (5.5% yield-table reduction)"
+    ]
+  },
+  "applied": [
+    {
+      "constraint": "AAC",
+      "value": "AAC 619,746 m3/yr (2018 determination); no partitions.",
+      "status": "applied",
+      "evidence": "tsa02_tactical/summary.json"
+    },
+    {
+      "constraint": "Mill set",
+      "value": "BC-SAW-1383, BC-SAW-1287, BC-PAP-679.",
+      "status": "applied",
+      "evidence": "scenarios/industrial/tsa02_tactical/facilities.csv"
+    },
+    {
+      "constraint": "Ten-year tactical plan",
+      "value": "18,056-block pool; FHOPS optimal. 6,197,460 m3 over 10 years at 619,746 m3/yr.",
+      "status": "applied",
+      "evidence": "tsa02_tactical/summary.json"
+    },
+    {
+      "constraint": "Native TSR harvest ages and utilization",
+      "value": "Use the compiled-btc TSR curves and native treatment ages; no prior-TSA age override.",
+      "status": "applied",
+      "evidence": "compiled-btc/treatments.parquet"
+    },
+    {
+      "constraint": "Multi-mill route",
+      "value": "18,056 blocks, 626 component bridges (114.8 km), 10,719.8 km spurs, 3 mills.",
+      "status": "applied",
+      "evidence": "scenarios/industrial/tsa02_tactical/route_summary.json"
+    }
+  ],
+  "deferred_spatial": [
+    {
+      "constraint": "Cutblock adjacency / patch size",
+      "dpkg_rule": "Maximum 33% of THLB below 2.5 m by landscape unit; 40 ha maximum block size.",
+      "required_layer": "Landscape unit and harvested-area tracking",
+      "local_status": "no assembled TSA 02 LU/harvest layer",
+      "status": "deferred",
+      "consequence": "No 33% adjacency cap is applied."
+    },
+    {
+      "constraint": "Community / domestic watersheds",
+      "dpkg_rule": "Maximum 30% of CFLB below 5 m in each community watershed.",
+      "required_layer": "Community and domestic watershed polygons",
+      "local_status": "no local TSA 02 watershed payload",
+      "status": "deferred",
+      "consequence": "No watershed/ECA constraint is applied."
+    },
+    {
+      "constraint": "Visual quality objectives",
+      "dpkg_rule": "Table 18: Retention 0.1/0.7/1.5%, Partial retention 1.6/4.3/7.0%, Modification 7.1/12.5/18.0% by VAC; VEG by slope (Table 19).",
+      "required_layer": "Visual landscape inventory / VQO polygons",
+      "local_status": "no local TSA 02 VQO payload",
+      "status": "deferred",
+      "consequence": "No per-visual-polygon cap is applied."
+    },
+    {
+      "constraint": "Old / mature seral and connectivity",
+      "dpkg_rule": "Table 20 old- and mature-seral requirements by LU/BEC/NDT/BEO.",
+      "required_layer": "LU/BEC/NDT/BEO classification and OGMA polygons",
+      "local_status": "OGMA is embedded in the official THLB; source polygons are not local",
+      "status": "deferred",
+      "consequence": "The official THLB is used as-is; seral/connectivity is not re-verified spatially."
+    },
+    {
+      "constraint": "Ungulate winter range / grizzly",
+      "dpkg_rule": "UWR 8-001, 8-007, 8-008, 8-009, 8-010 constraints (Table 17); grizzly GWM not modelled.",
+      "required_layer": "UWR and grizzly WHA polygons",
+      "local_status": "netdown is embedded in the official THLB; source polygons are not local",
+      "status": "deferred",
+      "consequence": "The official THLB is used as-is; wildlife habitat is not re-verified spatially."
+    },
+    {
+      "constraint": "Wildlife tree patches",
+      "dpkg_rule": "Default 7% retention; modelled as a 5.5% yield-table reduction.",
+      "required_layer": "WTP polygons and landscape unit mapping",
+      "local_status": "no local TSA 02 WTP payload",
+      "status": "deferred",
+      "consequence": "The official THLB is used as-is; the 5% WTP reduction is not re-verified."
+    },
+    {
+      "constraint": "Riparian and ESA spatial verification",
+      "dpkg_rule": "Table 11 riparian reserve/management-zone buffers; ESA reductions are part of the THLB netdown.",
+      "required_layer": "Riparian and ESA polygons",
+      "local_status": "netdown is embedded in the official THLB; source polygons are not local",
+      "status": "deferred",
+      "consequence": "The official THLB is used as-is; the netdown is not re-verified spatially."
+    }
+  ],
+  "deferred_aspatial": [
+    {
+      "constraint": "Non-recoverable losses (NRL)",
+      "dpkg_rule": "Table 14: 29,572 m3/yr average annual unsalvaged loss.",
+      "status": "deferred",
+      "consequence": "The 10-year harvest partition does not model growing stock, so NRL is not deducted."
+    },
+    {
+      "constraint": "Dead potential volume",
+      "dpkg_rule": "Dead potential grades are reported separately and are not in the yield tables.",
+      "status": "deferred",
+      "consequence": "No dead-potential recovery target or grade adjustment is applied."
+    },
+    {
+      "constraint": "Mixed deciduous",
+      "dpkg_rule": "Deciduous species in mixed stands are not typically utilized; deciduous-leading stands over 40 years are netted out.",
+      "status": "deferred",
+      "consequence": "The tactical plan uses one sawlog product and does not separate deciduous volume."
+    }
+  ],
+  "not_modelled": [
+    {
+      "constraint": "Grizzly bear GWM",
+      "dpkg_rule": "General Wildlife Measures for grizzly bear were established, but the DPKG says grizzly bear was not modelled.",
+      "status": "not modelled",
+      "consequence": "No grizzly bear constraint is applied."
+    }
+  ],
+  "data_availability": {
+    "tsa02_data_package": "present (02ts11dp.pdf and extracted text)",
+    "tsa02_aac_rationale": "present (Boundary AAC rationale 2014 (not local))",
+    "tsa02_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+    "spatial_thlb": "present (official 51,396-row model universe)",
+    "vqo": "missing",
+    "ogma": "missing (embedded in THLB)",
+    "riparian": "missing (embedded in THLB)",
+    "uwh": "missing (embedded in THLB)",
+    "wildlife_tree_patches": "missing",
+    "community_watershed": "missing"
+  },
+  "live_dead": {
+    "status": "no_dead_partition",
+    "note": "The 2014 AAC has no live/dead partition; dead potential is reported separately."
+  },
+  "partitions": {
+    "aac_m3_per_year": 619746,
+    "note": "No partitions."
+  },
+  "conclusion": "The TSA 02 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Adjacency, community watersheds, VQO, old/mature seral, UWR/grizzly, WTP and riparian/ESA layers are deferred because the local payloads are missing. NRL, dead potential, mixed deciduous and the steep-slope partition are deferred or not modelled."
+}

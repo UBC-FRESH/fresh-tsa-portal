@@ -1,0 +1,185 @@
+{
+  "tsa": "41",
+  "tsa_name": "Dawson Creek",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 1791846,
+  "effective_date": "2024-06-20",
+  "tsa_area_ha": 2989933.26,
+  "aflb_ha": 1598262.327,
+  "thlb_ha": 758335.168,
+  "model_blocks": 73981,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 292902601.334,
+    "first_period_target_m3_per_year": 1870017.0,
+    "later_period_target_m3_per_year": 1234000.0,
+    "scheduled_blocks": 9766,
+    "aac_ratio": 1.0436,
+    "dataset": "tsa-instances-consistent/tsa-41/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-41/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2011 Dawson Creek DPKG; determine conifer/deciduous, OSB, and live/dead partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa41_setup/constraint_register.json",
+    "register_md": "docs/TSA41_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC and partitions",
+      "Mill set (option A)",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Integrated resource management adjacency",
+      "Ungulate winter range",
+      "Grizzly bear early seral retention",
+      "Old forest retention / OGMA",
+      "Wildlife tree patches",
+      "Riparian and ESA spatial verification",
+      "Identified wildlife habitat"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Pine harvest profile",
+      "Mixed-wood / variable retention"
+    ],
+    "not_modelled": [
+      "MPB dead-potential grade recovery"
+    ],
+    "data_availability": {
+      "tsa41_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 141,572-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing",
+      "uwh": "missing (embedded in THLB)",
+      "grizzly": "missing",
+      "wildlife_tree_patches": "missing",
+      "wildlife_habitat": "missing"
+    },
+    "conclusion": "The TSA 41 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC partitions (small pine, deciduous proxy, conifer), option A mills, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Visual, IRM adjacency, UWR, grizzly, old forest/OGMA, WTP, riparian/ESA and identified wildlife habitat layers are deferred because the local payloads are missing. NRL, the 70% pine profile, and mixed-wood retention are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 3759164.0,
+    "options": {
+      "A_local_chetwynd_fsj": [
+        "BC-SAW-383",
+        "BC-SAW-609",
+        "BC-SAW-1171",
+        "BC-OSB-382"
+      ],
+      "B_two_mill_analogue": [
+        "BC-SAW-383",
+        "BC-SAW-609"
+      ],
+      "C_market_model": [
+        "BC-SAW-383",
+        "BC-SAW-609",
+        "BC-SAW-1171",
+        "BC-OSB-382",
+        "BC-SAW-210",
+        "BC-SAW-389",
+        "BC-SAW-1387",
+        "BC-SAW-1253",
+        "BC-SAW-506",
+        "BC-PAP-963"
+      ]
+    },
+    "recommended": "A_local_chetwynd_fsj"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Rebuild the TSA 41 road graph; 2,003 component bridges / 733.8 km is a data-quality flag.",
+    "Fetch the TSA 41 VQO/OGMA/riparian/UWR/grizzly/WTP/wildlife payloads to apply the deferred spatial constraints.",
+    "Add NRL, the 70% pine profile, and mixed-wood retention to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA41_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-41/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-41/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-41/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A: BC-SAW-383, BC-SAW-609, BC-SAW-1171 (conifer) + BC-OSB-382 (deciduous)",
+    "live_dead": "no live/dead AAC partition in the 2011 DPKG",
+    "partitions": "small pine 100,000 m3/yr; deciduous 825,200 m3/yr (46.05% proxy); conifer 866,646 m3/yr",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 1791846
+  },
+  "candidate_pool": {
+    "blocks": 7011,
+    "live_m3": 106778161.3,
+    "area_ha": 386695.5,
+    "deciduous_blocks": 3114,
+    "deciduous_live_m3": 49174986.2,
+    "small_pine_blocks": 281,
+    "small_pine_live_m3": 6539254.5,
+    "conifer_blocks": 3616,
+    "conifer_live_m3": 51063920.6,
+    "source": "All scheduled blocks with geometry; small pine proxy = PLI/PL-leading blocks with PROJ_AGE_1 <= 60."
+  },
+  "route": {
+    "blocks": 7011,
+    "component_bridges": 2003,
+    "bridge_km_total": 733.8,
+    "bridge_km_max": 3.48,
+    "spur_km_total": 4419.0,
+    "component_count": 2006,
+    "mills": [
+      "BC-SAW-383",
+      "BC-SAW-609",
+      "BC-SAW-1171",
+      "BC-OSB-382",
+      "SMALL_PINE_PARTITION"
+    ],
+    "flag": "2,003 component bridges / 733.8 km are straight-line connectors costed as potential road, not surveyed bridges. The TSA 41 road graph is fragmented; route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 7011,
+    "years": 10,
+    "live_m3_total": 17918460.0,
+    "conifer_m3_total": 8666460.0,
+    "deciduous_m3_total": 8252000.0,
+    "small_pine_m3_total": 1000000.0,
+    "live_m3_per_year": 1791846.0,
+    "conifer_m3_per_year": 866646.0,
+    "deciduous_m3_per_year": 825200.0,
+    "small_pine_m3_per_year": 100000.0,
+    "production_by_destination": {
+      "BC-OSB-382": 8252000.0,
+      "BC-SAW-1171": 3154530.0,
+      "BC-SAW-383": 3069710.0,
+      "BC-SAW-609": 2442220.0,
+      "SMALL_PINE_PARTITION": 1000000.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-383": 306971.0,
+      "BC-SAW-609": 244222.0,
+      "BC-SAW-1171": 315453.0
+    },
+    "deciduous_targets_per_year": {
+      "BC-OSB-382": 825200.0
+    },
+    "small_pine_targets_per_year": {
+      "SMALL_PINE_PARTITION": 100000.0
+    },
+    "objective_cad": 401982011.76,
+    "solve_time_s": 4.39,
+    "build_time_s": 94.54,
+    "annual_live_m3_min": 1524192.8,
+    "annual_live_m3_max": 1881438.3,
+    "annual_live_pct_aac_min": 85.06,
+    "annual_live_pct_aac_max": 105.0,
+    "note": "10-year total 17,918,460 m3: 8,666,460 m3 conifer, 8,252,000 m3 deciduous, 1,000,000 m3 small pine. Destination totals over 10 years match the targets exactly. Annual total live ranges 1,524,193-1,881,438 m3 (85.1-105.0% of AAC); this is a tactical volume screen, not an even-flow schedule."
+  }
+}

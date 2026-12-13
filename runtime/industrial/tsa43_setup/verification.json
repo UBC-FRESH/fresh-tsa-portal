@@ -1,0 +1,160 @@
+{
+  "tsa": "43",
+  "tsa_name": "Nass",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 865000,
+  "effective_date": "2013-09-06",
+  "tsa_area_ha": 1711684.56,
+  "aflb_ha": 639368.0,
+  "thlb_ha": 189174.0,
+  "model_blocks": 35995,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 95954458.126,
+    "first_period_target_m3_per_year": 825482.0,
+    "later_period_target_m3_per_year": 407000.0,
+    "scheduled_blocks": 2816,
+    "aac_ratio": 0.9543,
+    "dataset": "tsa-instances-consistent/tsa-43/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-43/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "Read the 2019 Nass DPKG; determine cedar/hemlock, deciduous, live/dead, and pulp partitions."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa43_setup/constraint_register.json",
+    "register_md": "docs/TSA43_CONSTRAINTS.md",
+    "embedded_thlb_layers": 16,
+    "applied": [
+      "AAC and accessible partition",
+      "Deciduous exclusion",
+      "Mill set (option A)",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Upper Nass partition access",
+      "Visual quality objectives",
+      "Adjacency / patch size",
+      "Hydrologic stability / ECA",
+      "Ungulate winter range",
+      "Grizzly bear WHA",
+      "Old growth / seral",
+      "Wildlife tree retention",
+      "Riparian and ESA spatial verification"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Mixed deciduous reduction",
+      "Dead potential volume"
+    ],
+    "not_modelled": [
+      "Pine mushroom habitat"
+    ],
+    "data_availability": {
+      "tsa43_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 28,038-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "grizzly": "missing",
+      "wildlife_tree_patches": "missing",
+      "upper_nass_partition": "missing"
+    },
+    "conclusion": "The TSA 43 land-base netdowns are embedded in the official THLB. Applied constraints are the accessible AAC, deciduous exclusion, option A mills, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. The Upper Nass partition, visual, adjacency, hydrology/ECA, UWR, grizzly, old growth/seral, WTR and riparian/ESA layers are deferred because the local payloads are missing or access is unavailable. NRL, mixed deciduous and dead potential are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 833667.0,
+    "options": {
+      "A_local_kitwanga_terrace": [
+        "BC-SAW-1437",
+        "BC-SAW-987"
+      ],
+      "B_local_plus_smithers": [
+        "BC-SAW-1437",
+        "BC-SAW-987",
+        "BC-SAW-352"
+      ],
+      "C_market_model": [
+        "BC-SAW-1437",
+        "BC-SAW-987",
+        "BC-SAW-352",
+        "BC-SAW-680",
+        "BC-SAW-208",
+        "BC-SAW-389",
+        "BC-SAW-1387",
+        "BC-SAW-1253",
+        "BC-SAW-1736"
+      ]
+    },
+    "recommended": "A_local_kitwanga_terrace"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Confirm and spatially delineate the Upper Nass partition and access plan before including the 200,000 m3/yr partition.",
+    "Fetch the TSA 43 VQO/OGMA/riparian/UWR/grizzly/WTR/ECA payloads to apply the deferred spatial constraints.",
+    "Add NRL 6,284 m3/yr, mixed-deciduous reduction, and dead-potential volume to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA43_SETUP.md",
+    "instance": "tsa-instances-consistent/tsa-43/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-43/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-43/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "option A: BC-SAW-1437 (Kitwanga) + BC-SAW-987 (Terrace)",
+    "live_dead": "no live/dead AAC partition in the 2019 DPKG",
+    "partitions": "total AAC 865,000 m3/yr; Upper Nass partition 200,000 m3/yr deferred (no road access); accessible plan 665,000 m3/yr",
+    "deciduous": "deciduous-leading stands excluded from the THLB per the DPKG",
+    "horizon": "10-year first period, 2026-2035"
+  },
+  "candidate_pool": {
+    "blocks": 1676,
+    "live_m3": 33079998.1,
+    "area_ha": 85076.4,
+    "source": "Conifer-leading scheduled blocks with geometry; deciduous-leading blocks excluded."
+  },
+  "route": {
+    "blocks": 1676,
+    "component_bridges": 108,
+    "bridge_km_total": 23.7,
+    "bridge_km_max": 2.27,
+    "spur_km_total": 2023.1,
+    "component_count": 111,
+    "mills": [
+      "BC-SAW-1437",
+      "BC-SAW-987"
+    ],
+    "flag": "108 component bridges / 23.7 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 1676,
+    "years": 10,
+    "live_m3_total": 6650000.0,
+    "live_m3_per_year": 665000.0,
+    "production_by_destination": {
+      "BC-SAW-1437": 2737000.0,
+      "BC-SAW-987": 3913000.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1437": 273700.0,
+      "BC-SAW-987": 391300.0
+    },
+    "objective_cad": 222129595.33,
+    "solve_time_s": 0.84,
+    "build_time_s": 1.27,
+    "annual_live_m3_min": 631750.0,
+    "annual_live_m3_max": 698250.0,
+    "annual_live_pct_aac_min": 95.0,
+    "annual_live_pct_aac_max": 105.0,
+    "note": "10-year total 6,650,000 m3 at 665,000 m3/yr accessible AAC. Destination totals over 10 years match the targets exactly. Annual total live ranges 631,750-698,250 m3 (95.0-105.0% of accessible AAC). The 200,000 m3/yr Upper Nass partition is deferred."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "tsa": "25",
+  "tsa_name": "Haida Gwaii",
+  "status": "tactical_plan_complete",
+  "region": "Coast",
+  "aac_m3_per_year": 272061,
+  "effective_date": "2021-09-28",
+  "aac_2020_m3_per_year": 398000,
+  "cedar_max_2020_m3_per_year": 145000,
+  "historical_cedar_harvest_m3_per_year": 226530,
+  "plan_cedar_m3_per_year": 36685,
+  "tsa_area_ha": 4183251.96,
+  "aflb_ha": 286964.0,
+  "thlb_ha": 91091.0,
+  "model_blocks": 405882,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-5 (Port Clements), BC-SAW-1316 (Port Clements)",
+    "live_dead": "no live/dead partition; red/yellow cedar cap instead",
+    "partitions": "cedar cap 145,000 m3/yr (2020) deferred; post-2021 FNWL cap undocumented",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 272061
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa25_setup/constraint_register.json",
+    "register_md": "docs/TSA25_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Red/yellow cedar partition",
+      "Mosquito Lake and Slatechuck Creek",
+      "Karst verification",
+      "Visual quality objectives",
+      "OGMA and old-forest retention",
+      "Stand-level retention",
+      "Wildlife habitat and goshawk reserves",
+      "Cultural heritage and monumental cedar",
+      "Geographically isolated areas"
+    ],
+    "deferred_aspatial": [
+      "Woodlot Schedule B contribution",
+      "Municipal lands",
+      "Economic operability",
+      "Genetic gains and managed-stand yields",
+      "Residual waste and grade 4",
+      "Unused volume (undercut)",
+      "Climate and carbon"
+    ],
+    "not_modelled": [
+      "Partial harvesting / alternative silviculture",
+      "Future forest health",
+      "Carbon objectives",
+      "Community watershed ECA"
+    ],
+    "data_availability": {
+      "tsa25_aac_rationale_2020": "present (HG_MU_ra_2020.pdf and extracted text, October 2020)",
+      "tsa25_data_package_2011": "present (Haida_Gwaii_TSR_data_package_nov_2011.pdf and extracted text)",
+      "tsa25_2021_fnwl_adjustment": "documented on the BC TSA page; no separate rationale fetched",
+      "tsa25_tsr_instance": "present (compiled-btc, base_case_btc)",
+      "spatial_thlb": "partial: official 1-ha THLB grid (231,751 ha / 88,099 ha THLB); VRI coverage sparse (1,426 stands / 13,937 ha)",
+      "cedar": "present but severely undercounted (36,685 m3/yr plan vs 226,530 m3/yr historical average)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing (7% stand-level retention embedded)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing",
+      "karst": "missing",
+      "watersheds": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 25 land-base netdowns are embedded in the official THLB. Applied constraints are the 272,061 m3/yr AAC, the two-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. The cedar cap, Mosquito Lake/Slatechuck, karst, VQO, OGMA/old forest, stand-level retention, wildlife, cultural/monumental cedar and isolated areas are deferred because the local payloads are missing. Woodlots, municipal lands, economic operability, genetic gain, waste/grade 4, undercut and climate are deferred aspatial constraints; partial harvesting, future forest health, carbon and community-watershed ECA are not modelled. The compiled species data severely undercounts cedar, so the plan is not cedar-representative."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 10154296.9,
+    "area_ha": 17710.9,
+    "full_pool_blocks": 63785,
+    "full_pool_live_m3": 34290000.0,
+    "full_pool_area_ha": 60743.0,
+    "scheduled_universe_blocks": 68307,
+    "source": "20,000-block random sample (seed 42) of the 63,785 blocks in the BTC schedule with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 325,
+    "bridge_km_total": 61.8,
+    "bridge_km_max": 4.0,
+    "spur_km_total": 16697.7,
+    "component_count": 328,
+    "mills": [
+      "BC-SAW-5",
+      "BC-SAW-1316"
+    ],
+    "flag": "325 component bridges / 61.8 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 4.0 km. The 16,698 km of spurs reflects the very small, dispersed coastal blocks. Route costs are indicative; transport is 36% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 2720610.0,
+    "live_m3_per_year": 272061.0,
+    "production_by_destination": {
+      "BC-SAW-1316": 148980.0,
+      "BC-SAW-5": 2571630.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-5": 257163.0,
+      "BC-SAW-1316": 14898.0
+    },
+    "objective_cad": 71187192.33,
+    "solve_time_s": 10.7,
+    "build_time_s": 268.42,
+    "annual_live_m3_min": 272061.0,
+    "annual_live_m3_max": 272061.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year total 2,720,610 m3 at exactly 272,061 m3/yr. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Resolve the post-2021 FNWL cedar cap and obtain a cedar-representative inventory/species layer.",
+    "Fetch the Mosquito Lake/Slatechuck, karst, VQO, OGMA/old-forest, stand-level retention, wildlife, cultural/monumental cedar and isolated-area payloads.",
+    "Add woodlot (-6,000 m3/yr), municipal (+1,600 m3/yr), economic operability (-3.4% low-price), genetic gain, waste/grade 4, undercut and climate adjustments to a full NDY/strategic run.",
+    "Confirm the two-mill set and the 16,698 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA25_SETUP.md",
+    "constraints_doc": "docs/TSA25_CONSTRAINTS.md",
+    "aac_rationale_2020": "data/tsr_reference/tsa-25/HG_MU_ra_2020.pdf",
+    "data_package_2011": "data/tsr_reference/tsa-25/Haida_Gwaii_TSR_data_package_nov_2011.pdf",
+    "route_summary": "scenarios/industrial/tsa25_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-25/ws4/build/tsa25_tactical/summary.json"
+  }
+}

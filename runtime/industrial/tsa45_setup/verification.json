@@ -1,0 +1,165 @@
+{
+  "tsa": "45",
+  "tsa_name": "Cascadia",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 346920,
+  "effective_date": "2020-01-23",
+  "tsa_area_ha": 321157.57,
+  "aflb_ha": 215437.0,
+  "thlb_ha": 86258.0,
+  "model_blocks": 57080,
+  "base_case": {
+    "periods": 20,
+    "period_years": 10,
+    "scheduled_total_m3": 60443314.991,
+    "first_period_target_m3_per_year": 342217.0,
+    "later_period_target_m3_per_year": 293000.0,
+    "scheduled_blocks": 3248,
+    "aac_ratio": 0.9864,
+    "dataset": "tsa-instances-consistent/tsa-45/ws4/build/compiled-tsr",
+    "run": "tsa-instances-consistent/tsa-45/ws4/runs/base_case_tsr",
+    "feasible": true
+  },
+  "live_dead": {
+    "status": "not_built",
+    "assumption": "The TSR data-package text is not local. Read the 2020 AAC rationale before assuming a 100% live conifer partition."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa45_setup/constraint_register.json",
+    "register_md": "docs/TSA45_CONSTRAINTS.md",
+    "embedded_thlb_layers": 13,
+    "applied": [
+      "AAC and aggregate partition",
+      "Dead potential exclusion",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Four business-area partitions",
+      "Old growth / OGMA",
+      "Visual quality objectives",
+      "Adjacency / green-up",
+      "Riparian and WTR",
+      "Ungulate winter range / caribou / moose / grizzly",
+      "Community watersheds"
+    ],
+    "deferred_aspatial": [
+      "Unsalvaged losses",
+      "Variable retention / partial cutting"
+    ],
+    "not_modelled": [
+      "Business-area spatial partition enforcement"
+    ],
+    "data_availability": {
+      "tsa45_aac_rationale": "present (45tsra_2020.pdf and extracted text)",
+      "tsa45_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 57,080-row model universe)",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing",
+      "business_area_membership": "missing",
+      "community_watershed": "missing"
+    },
+    "conclusion": "The TSA 45 land-base netdowns are embedded in the official THLB. Applied constraints are the aggregate AAC, dead-potential exclusion, the four-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. The four business-area partitions, OGMA/seral, VQO, adjacency/green-up, riparian/WTR, UWR/wildlife and community watershed layers are deferred because the local payloads or business-area membership are missing. Unsalvaged losses and variable retention are deferred aspatial constraints."
+  },
+  "candidate_mills": {
+    "local_capacity_m3_per_year": 1080679.0,
+    "options": {
+      "A_local_100_mile_house": [
+        "BC-SAW-810",
+        "BC-SAW-697"
+      ],
+      "B_williams_lake": [
+        "BC-SAW-506",
+        "BC-SAW-1009"
+      ],
+      "C_market_model": [
+        "BC-SAW-810",
+        "BC-SAW-697",
+        "BC-SAW-506",
+        "BC-SAW-1009",
+        "BC-PLY-410",
+        "BC-PAP-963",
+        "BC-SAW-1253",
+        "BC-SAW-1387",
+        "BC-SAW-488",
+        "BC-PAP-511"
+      ]
+    },
+    "recommended": "A_local_100_mile_house"
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Assign blocks to the four BCTS business areas and enforce the TKO/TOC/TCC/TSK partitions spatially.",
+    "Fetch the TSA 45 VQO/OGMA/riparian/UWR/WTR/community-watershed payloads to apply the deferred spatial constraints.",
+    "Add unsalvaged losses and variable retention to a full NDY/strategic run.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA45_SETUP.md",
+    "tsr_summary": "docs/TSR_CASCADIA.md",
+    "instance": "tsa-instances-consistent/tsa-45/instance.json",
+    "base_case_summary": "tsa-instances-consistent/tsa-45/ws4/runs/base_case_tsr/summary.json",
+    "facilities": "fresh-tsa-portal/scenarios/industrial/tsa-45/facilities.csv"
+  },
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-810, BC-SAW-697, BC-SAW-506, BC-SAW-1009",
+    "live_dead": "no live/dead partition; dead potential excluded per the 2020 AAC rationale",
+    "partitions": "aggregate AAC 346,920 m3/yr; four BCTS business-area partitions documented but deferred spatially",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 346920
+  },
+  "candidate_pool": {
+    "blocks": 2796,
+    "live_m3": 14849390.3,
+    "area_ha": 61234.7,
+    "source": "Conifer-leading scheduled blocks with geometry; deciduous-leading blocks excluded."
+  },
+  "route": {
+    "blocks": 2796,
+    "component_bridges": 182,
+    "bridge_km_total": 158.5,
+    "bridge_km_max": 4.75,
+    "spur_km_total": 955.7,
+    "component_count": 185,
+    "mills": [
+      "BC-SAW-810",
+      "BC-SAW-697",
+      "BC-SAW-506",
+      "BC-SAW-1009"
+    ],
+    "flag": "182 component bridges / 158.5 km are straight-line connectors costed as potential road, not surveyed bridges. Route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 2796,
+    "years": 10,
+    "live_m3_total": 3469200.0,
+    "live_m3_per_year": 346920.0,
+    "production_by_destination": {
+      "BC-SAW-1009": 670580.0,
+      "BC-SAW-506": 1556070.0,
+      "BC-SAW-697": 552240.0,
+      "BC-SAW-810": 690310.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-810": 69031.0,
+      "BC-SAW-697": 55224.0,
+      "BC-SAW-506": 155607.0,
+      "BC-SAW-1009": 67058.0
+    },
+    "objective_cad": 216352323.3,
+    "solve_time_s": 1.55,
+    "build_time_s": 5.41,
+    "annual_live_m3_min": 346920.0,
+    "annual_live_m3_max": 346920.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "note": "10-year total 3,469,200 m3 at exactly 346,920 m3/yr. Destination totals over 10 years match the targets exactly."
+  }
+}

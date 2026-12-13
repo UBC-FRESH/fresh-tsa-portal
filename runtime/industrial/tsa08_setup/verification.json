@@ -1,0 +1,124 @@
+{
+  "tsa": "08",
+  "tsa_name": "Fort Nelson",
+  "status": "tactical_plan_complete",
+  "region": "North",
+  "aac_m3_per_year": 2582350,
+  "effective_date": "2019-07-16",
+  "tsa_area_ha": 9860869.08,
+  "aflb_ha": 5741212.0,
+  "thlb_ha": 1432269.0,
+  "model_blocks": 1131884,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-1171 (Fort St. John), BC-SAW-383 (Chetwynd), BC-SAW-609 (Chetwynd)",
+    "live_dead": "no live/dead partition; no dead-potential partition reported",
+    "partitions": "none",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 2582350
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa08_setup/constraint_register.json",
+    "register_md": "docs/TSA08_CONSTRAINTS.md",
+    "embedded_thlb_layers": 19,
+    "applied": [
+      "AAC",
+      "Mill set",
+      "Ten-year tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Visual quality objectives",
+      "Adjacency / green-up",
+      "Old forest retention",
+      "Boreal caribou WHA/UWR",
+      "Riparian and stand-level retention",
+      "Fort Nelson West operability"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Deciduous / coniferous volume separation",
+      "Dead potential volume"
+    ],
+    "not_modelled": [
+      "Patch size distribution"
+    ],
+    "data_availability": {
+      "tsa08_data_package": "present (08tsdp_17.pdf and extracted text, February 2017)",
+      "tsa08_aac_rationale_2019": "not in the document index; guessed rationale URL returned 404",
+      "tsa08_aac_rationale_2006": "present (08ts06ra.pdf, historical context)",
+      "tsa08_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "partial: official 2022 THLB-factor grid covers 44% of the published THLB; remainder VRI-derived",
+      "vqo": "missing",
+      "ogma": "missing (old-forest retention embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing (embedded in THLB)",
+      "wildlife_tree_patches": "missing (embedded in THLB)",
+      "caribou": "missing (embedded in THLB)",
+      "operability_west": "missing"
+    },
+    "conclusion": "The TSA 08 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS tactical plan. VQO, adjacency/green-up, old-forest retention, caribou WHA/UWR, riparian/stand-level retention and western operability are deferred because the local payloads are missing. NRL, deciduous/conifer separation and dead potential are deferred aspatial constraints; patch size is not modelled per the data package. The official THLB layer is partial (44% coverage)."
+  },
+  "candidate_pool": {
+    "blocks": 15000,
+    "live_m3": 26442974.5,
+    "area_ha": 102858.4,
+    "scheduled_universe_blocks": 170385,
+    "source": "15,000-block random sample (seed 42) of the 170,385 scheduled blocks with geometry."
+  },
+  "route": {
+    "blocks": 15000,
+    "component_bridges": 480,
+    "bridge_km_total": 291.0,
+    "bridge_km_max": 4.81,
+    "spur_km_total": 24079.4,
+    "component_count": 483,
+    "mills": [
+      "BC-SAW-1171",
+      "BC-SAW-383",
+      "BC-SAW-609"
+    ],
+    "flag": "480 component bridges / 291.0 km are straight-line connectors costed as potential road, not surveyed bridges. The 24,079 km of spurs reflects the remote, dispersed block pattern. No Fort Nelson sawmill is in the facility list; the nearest sawmill is BC-SAW-1171 at Fort St. John (402 km straight-line), so transport is 77% of the objective and route costs are indicative."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 15000,
+    "years": 10,
+    "live_m3_total": 25823500.0,
+    "live_m3_per_year": 2582350.0,
+    "production_by_destination": {
+      "BC-SAW-1171": 9399570.0,
+      "BC-SAW-383": 9146840.0,
+      "BC-SAW-609": 7277090.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-1171": 939957.0,
+      "BC-SAW-383": 914684.0,
+      "BC-SAW-609": 727709.0
+    },
+    "objective_cad": 1893849543.11,
+    "solve_time_s": 9.92,
+    "build_time_s": 158.37,
+    "annual_live_m3_min": 2582350.0,
+    "annual_live_m3_max": 2582350.0,
+    "annual_live_pct_aac_min": 100.0,
+    "annual_live_pct_aac_max": 100.0,
+    "note": "10-year total 25,823,500 m3 at exactly 2,582,350 m3/yr. Destination totals over 10 years match the targets exactly."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Confirm the Fort Nelson mill set: no local sawmill is in the facility list, so the plan hauls 402-435 km to Fort St. John/Chetwynd.",
+    "Fetch the TSA 08 VQO/adjacency/old-forest/caribou/riparian/WTR/western-operability payloads to apply the deferred spatial constraints.",
+    "Add NRL 82,835 m3/yr to a full NDY/strategic run.",
+    "Resolve the partial official THLB coverage (44%) for Fort Nelson.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA08_SETUP.md",
+    "constraints_doc": "docs/TSA08_CONSTRAINTS.md",
+    "data_package": "data/tsr_reference/tsa-08/08tsdp_17.pdf",
+    "aac_rationale_2006": "data/tsr_reference/tsa-08/08ts06ra.pdf",
+    "route_summary": "scenarios/industrial/tsa08_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-08/ws4/build/tsa08_tactical/summary.json"
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "tsa": "29",
+  "tsa_name": "Williams Lake",
+  "aac_m3_per_year": 2937509,
+  "live_partition_m3_per_year": 1500000,
+  "non_pine_expectation_m3_per_year": 880000,
+  "first_period_years": 10,
+  "base_case_first_period_live_m3": 34006460.946,
+  "base_case_live_vs_live_partition_ratio": 2.2671,
+  "base_case_live_vs_aac_ratio": 1.1577,
+  "base_case_partition_compliant": false,
+  "two_mill_route_build": {
+    "schema": "fresh.supply_chain.tsa29_two_mill_route.v1",
+    "dataset": "/srv/shared-data/gep/ws4/tsa-instances-consistent/tsa-29/ws4/build/compiled-two-mill-live-route",
+    "scenario": "/srv/shared-data/gep/ws4/fresh-tsa-portal/scenarios/industrial/tsa29_two_mill_route",
+    "blocks": 2699,
+    "segments": 619252,
+    "vertices": 388529,
+    "linkages": 2699,
+    "component_bridges": 2011,
+    "bridge_km_total": 489.0326187764208,
+    "bridge_km_max": 3.351720705607891,
+    "spur_km_total": 2003.4512976982692,
+    "mills": [
+      "BC-SAW-131",
+      "BC-SAW-1009"
+    ]
+  },
+  "optimizer_attempt": {
+    "status": "failed_to_meet_partition",
+    "live_harvest_m3": 33387417.564,
+    "mill_BC-SAW-131_m3": 32623301.736,
+    "mill_BC-SAW-1009_m3": 764115.827,
+    "route_maintain_cad": 32939386.42,
+    "economic_net_cad": -135980594.504,
+    "target_total_max_m3": 1500000,
+    "target_mill_min_m3": 700000,
+    "target_mill_max_m3": 800000,
+    "note": "Optimizer remained near the 34M live base-case seed; did not converge to the 1.5M live partition. The compiled-tsr matrix has no dead product, so the 1.437M/yr dead salvage partition is not modeled. Superseded by the 1.5M-seed live-partition run: 1.496M live, near-feasible."
+  },
+  "conclusion": "TSA 29 has a verified one-year live+dead partition and a verified 10-year shelf-life-constrained tactical plan. The 10-year 14.375M m3 dead target is not supported: DPKG Table 38 shelf life leaves 6.20M m3 of THLB dead, and live co-production at the 1.5M m3/yr live partition limits recovery to 2.979M m3 over 10 years. The 10-year plan meets 1.5M m3/yr live and 297,500 m3/yr dead optimally; its non-pine volume is 633,649 m3/yr average and 708,880 m3/yr maximum, below the 880,000 m3/yr cap in every year. The constraint stack is ported as a register: 18 THLB netdown layers are embedded and must not be reapplied; 5 constraints are applied; 9 spatial and 2 aspatial layers are deferred because the local CCLUP/BCGW payloads are git-annex pointers with missing targets; 5 items need no modelling per the DPKG. The 10-year WS4 live+dead partition is formally skipped because WS4 dead volume is a static feature with no calendar-time shelf-life dimension; FHOPS is authoritative. The WS4 one-year live partition is near-feasible, and the route graph is accepted with a data-quality caveat.",
+  "live_dead_matrix": {
+    "dataset": "tsa-instances-consistent/tsa-29/ws4/build/compiled-tsr-live-dead",
+    "blocks": 672635,
+    "tracks": 893,
+    "treatments": 758,
+    "dead_classes": 11,
+    "dead_total_m3": 5756917.4,
+    "vri_dead_total_m3": 29720866.27,
+    "matched_fragment_rows": 78587,
+    "matched_vri_features": 78587,
+    "note": "VRI dead volume matched to compiled-tsr via FEATURE_ID; only a fraction of fragments match. The 5.76M m3 is a lower bound; VRI total is 29.72M m3."
+  },
+  "live_seed": {
+    "blocks": 17,
+    "live_m3": 1566160.4,
+    "dead_m3": 22752.7,
+    "file": "scenarios/industrial/tsa29_two_mill_live/seed_1p5m_live_detail.csv"
+  },
+  "fhops_tactical_live": {
+    "status": "optimal",
+    "blocks": 17,
+    "live_m3": 1500000.0,
+    "dead_m3": 22752.0,
+    "harvested_area_ha": 4289.525,
+    "objective_cad": 39637056.0,
+    "solve_time_s": 0.0336,
+    "facilities": [
+      "mill_131",
+      "mill_1009"
+    ],
+    "note": "One-year tactical-operational pilot at the 1.5M live partition; dead demand limited to the 22,752 m3 available in the seed."
+  },
+  "dead_partition": {
+    "one_year_target_m3": 1437509.0,
+    "one_year_feasible": true,
+    "one_year_note": "One-year high-ratio salvage pulse; not a sustainable 10-year rate.",
+    "ten_year_target_m3": 14375090.0,
+    "ten_year_shelf_adjusted_thlb_m3": 6197489.2,
+    "ten_year_target_fraction_met": 0.4311,
+    "ten_year_live_coupled_max_m3": 2979008.4,
+    "ten_year_live_coupled_fraction_met": 0.2072,
+    "ten_year_sustainable_annual_m3": 297900.8,
+    "ten_year_planned_total_m3": 2975000.0,
+    "ten_year_planned_annual_m3": 297500.0,
+    "ten_year_sustainable": false,
+    "reason": "The 10-year dead partition of 14.375M m3 is not supported. The shelf-life-adjusted THLB dead volume is 6.20M m3 (43.1% of target). After accounting for live co-production at the 1.5M m3/yr live partition, at most 2.98M m3 (20.7% of target) can be recovered over 10 years. The one-year 1.4375M m3 plan is a salvage pulse, not a sustainable annual rate."
+  },
+  "road_graph": {
+    "dataset": "compiled-official-partition-route",
+    "component_bridges": 2011,
+    "bridge_km_total": 468.8394933613181,
+    "bridge_km_max": 2.9291022140239393,
+    "spur_km_total": 5666.052669530047,
+    "status": "accepted_with_caveat",
+    "flag": "The 2,011 component bridges are straight-line connectors between disconnected source-network components, costed as potential road at 5,000 CAD/km; they are not surveyed bridges. Route costs are indicative, not production-grade. Rebuild with proper noding/snapping before operational use."
+  },
+  "ws4_live_partition": {
+    "status": "near_feasible",
+    "blocks": 19,
+    "live_m3": 1496253.804,
+    "mill_BC-SAW-131_m3": 694202.835,
+    "mill_BC-SAW-1009_m3": 802050.969,
+    "route_build_cad": 2466010.652,
+    "route_maintain_cad": 2146706.603,
+    "economic_net_cad": -11373750.342,
+    "target_live_m3": 1500000,
+    "target_mill_min_m3": 700000,
+    "target_mill_max_m3": 800000,
+    "note": "WS4 live-partition screening with 1.5M live seed and two-mill route; near-feasible, small block-granularity misses. Dead partition not included."
+  },
+  "managed_dead": {
+    "blocks": 3247,
+    "dead_m3": 6970616.3,
+    "live_m3": 38321014.7,
+    "note": "Managed tracks with CC treatments; unmanaged/no-CC dead 6,244,634 m3 is not available to the AAC."
+  },
+  "fhops_tactical_partition": {
+    "status": "optimal",
+    "planning_units": 3256,
+    "live_m3": 1500000.0,
+    "dead_m3": 1437509.0,
+    "objective_cad": 79250252.0,
+    "solve_time_s": 2.67,
+    "facilities": [
+      "mill_131",
+      "mill_1009"
+    ],
+    "note": "One-year tactical-operational partition: 750,000 m3 live and 718,754.5 m3 dead to each mill. This is a one-year high-ratio salvage pulse; see fhops_tactical_10yr for the sustainable 10-year result."
+  },
+  "dead_shelflife": {
+    "schema": "fresh.tsa29.dead_shelflife.v1",
+    "source": "Williams Lake TSA Timber Supply Review Data Package, September 2024, Table 38",
+    "shelf_factors": {
+      "SBPS/SBS/MS/IDF": 0.5,
+      "ICH/ESSF": 0.25,
+      "note": "Merchantable fraction of current dead volume over the first 10 years; zero by 2030."
+    },
+    "vri_dead_total_m3": 25800423.8,
+    "dead_on_thlb_m3": 13124911.4,
+    "dead_shelf_thlb_m3": 6197489.2,
+    "dead_shelf_fraction_of_vri": 0.2402,
+    "ten_year_target": {
+      "dead_target_m3": 14375090.0,
+      "dead_available_shelf_m3": 6197489.2,
+      "shortfall_m3": 8177600.8,
+      "fraction_met": 0.4311,
+      "sustainable_annual_m3": 619748.9
+    },
+    "live_coupled_limit": {
+      "live_partition_per_year_m3": 1500000.0,
+      "ten_year_live_cap_m3": 15000000.0,
+      "dead_shelf_m3_within_live_cap": 2979008.4,
+      "annual_dead_m3_within_live_cap": 297900.8,
+      "blocks": 19113,
+      "live_thlb_m3": 15004218.6,
+      "note": "Dead-rich blocks co-produce merchantable live volume. At the 1.5M m3/yr live partition, only this much shelf-adjusted dead can be recovered over 10 years without exceeding the live cap."
+    },
+    "by_bec": [
+      {
+        "BEC_ZONE_CODE": "SBPS",
+        "blocks": 142099,
+        "area_ha": 1037718.3,
+        "thlb_ha": 687601.4,
+        "dead_vri_m3": 9303282.8,
+        "dead_thlb_m3": 5823815.2,
+        "dead_shelf_thlb_m3": 2911907.6,
+        "live_thlb_m3": 202943808.8
+      },
+      {
+        "BEC_ZONE_CODE": "MS",
+        "blocks": 70426,
+        "area_ha": 524232.8,
+        "thlb_ha": 264643.8,
+        "dead_vri_m3": 6639766.8,
+        "dead_thlb_m3": 3182653.5,
+        "dead_shelf_thlb_m3": 1591326.8,
+        "live_thlb_m3": 97835312.0
+      },
+      {
+        "BEC_ZONE_CODE": "IDF",
+        "blocks": 135441,
+        "area_ha": 691563.1,
+        "thlb_ha": 345052.9,
+        "dead_vri_m3": 3639035.3,
+        "dead_thlb_m3": 1580098.7,
+        "dead_shelf_thlb_m3": 790049.4,
+        "live_thlb_m3": 111593892.0
+      },
+      {
+        "BEC_ZONE_CODE": "ESSF",
+        "blocks": 79172,
+        "area_ha": 388162.7,
+        "thlb_ha": 110447.4,
+        "dead_vri_m3": 3355212.6,
+        "dead_thlb_m3": 1023249.0,
+        "dead_shelf_thlb_m3": 255812.2,
+        "live_thlb_m3": 41540045.8
+      },
+      {
+        "BEC_ZONE_CODE": "SBS",
+        "blocks": 43983,
+        "area_ha": 199950.0,
+        "thlb_ha": 128229.7,
+        "dead_vri_m3": 2238397.5,
+        "dead_thlb_m3": 1186490.0,
+        "dead_shelf_thlb_m3": 593245.0,
+        "live_thlb_m3": 35771613.5
+      },
+      {
+        "BEC_ZONE_CODE": "ICH",
+        "blocks": 46509,
+        "area_ha": 216115.9,
+        "thlb_ha": 122958.7,
+        "dead_vri_m3": 588445.7,
+        "dead_thlb_m3": 327529.0,
+        "dead_shelf_thlb_m3": 81882.3,
+        "live_thlb_m3": 74114993.7
+      },
+      {
+        "BEC_ZONE_CODE": "BG",
+        "blocks": 7292,
+        "area_ha": 21192.5,
+        "thlb_ha": 1116.6,
+        "dead_vri_m3": 19806.5,
+        "dead_thlb_m3": 1076.0,
+        "dead_shelf_thlb_m3": 538.0,
+        "live_thlb_m3": 495514.2
+      },
+      {
+        "BEC_ZONE_CODE": "CWH",
+        "blocks": 2227,
+        "area_ha": 14354.4,
+        "thlb_ha": 2.4,
+        "dead_vri_m3": 15814.7,
+        "dead_thlb_m3": 0.0,
+        "dead_shelf_thlb_m3": 0.0,
+        "live_thlb_m3": 1707.7
+      },
+      {
+        "BEC_ZONE_CODE": "BAFA",
+        "blocks": 6,
+        "area_ha": 50.4,
+        "thlb_ha": 0.0,
+        "dead_vri_m3": 661.7,
+        "dead_thlb_m3": 0.0,
+        "dead_shelf_thlb_m3": 0.0,
+        "live_thlb_m3": 0.0
+      },
+      {
+        "BEC_ZONE_CODE": "IMA",
+        "blocks": 147,
+        "area_ha": 297.5,
+        "thlb_ha": 0.1,
+        "dead_vri_m3": 0.0,
+        "dead_thlb_m3": 0.0,
+        "dead_shelf_thlb_m3": 0.0,
+        "live_thlb_m3": 21.6
+      },
+      {
+        "BEC_ZONE_CODE": "MH",
+        "blocks": 690,
+        "area_ha": 4530.5,
+        "thlb_ha": 0.0,
+        "dead_vri_m3": 0.0,
+        "dead_thlb_m3": 0.0,
+        "dead_shelf_thlb_m3": 0.0,
+        "live_thlb_m3": 0.0
+      }
+    ],
+    "conclusion": "The 10-year dead partition of 14.375M m3 is not supported. The shelf-life-adjusted THLB dead volume is 6.20M m3 (43.1% of target). After accounting for live co-production at the 1.5M m3/yr live partition, at most 2.98M m3 (20.7% of target) can be recovered over 10 years. The one-year 1.4375M m3 plan is a salvage pulse, not a sustainable annual rate."
+  },
+  "fhops_tactical_10yr": {
+    "status": "optimal",
+    "planning_units": 19106,
+    "options": 20006,
+    "transport_arcs": 60652,
+    "live_m3_total": 15000000.0,
+    "dead_m3_total": 2975000.0,
+    "live_m3_per_year": 1500000.0,
+    "dead_m3_per_year": 297500.0,
+    "mill_131_live_per_year_m3": 750000.0,
+    "mill_1009_live_per_year_m3": 750000.0,
+    "mill_131_dead_per_year_m3": 148750.0,
+    "mill_1009_dead_per_year_m3": 148750.0,
+    "objective_cad": 399244216.23,
+    "solve_time_s": 20.72,
+    "build_time_s": 500.5,
+    "active_blocks": 19104,
+    "harvested_area_ha": 80800.9,
+    "mean_block_area_ha": 4.04,
+    "median_block_area_ha": 0.75,
+    "facilities": [
+      "mill_131",
+      "mill_1009"
+    ],
+    "note": "Ten-year live+dead tactical plan using the DPKG Table 38 shelf-life pool. Dead is 99.9% of the live-coupled maximum (2.979M m3) but only 20.7% of the 14.375M m3 target."
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa29_setup/constraint_register.json",
+    "register_md": "docs/TSA29_CONSTRAINTS.md",
+    "principle": "Do not reapply constraints already embedded in the official THLB. The Table 3 netdowns are sequential and are already reflected in the 1,660,053 ha long-term THLB.",
+    "embedded_thlb_layers": 18,
+    "applied": [
+      "AAC and live/dead partition",
+      "Native TSR minimum harvest ages",
+      "Dead-volume shelf life",
+      "Two-mill partition",
+      "Non-pine partition",
+      "THLB netdown"
+    ],
+    "deferred_spatial": [
+      "Wildlife tree retention (WTR) within harvest area",
+      "Scenic areas / visual quality objectives",
+      "Lakeshore management zones",
+      "Mature + old seral targets",
+      "Moose habitat (thermal/security cover)",
+      "Grizzly bear security cover / berry production",
+      "Grassland benchmark restoration",
+      "Fisheries sensitive watersheds (ECA)",
+      "Dasiqox harvest rate"
+    ],
+    "not_modelled_per_dpkg": [
+      "Adjacency and cutblock size",
+      "Landscape connectivity and cutblock distribution",
+      "Species composition",
+      "Old-seral targets",
+      "Old growth deferral areas"
+    ],
+    "data_availability": {
+      "fresh_hectaresbc_demo": {
+        "vqo_zip": "annex_pointer_target_missing",
+        "grassland_zip": "annex_pointer_target_missing",
+        "moose_zip": "annex_pointer_target_missing"
+      },
+      "femic_tsa29": {
+        "rmp_plan_legal": "annex_pointer_target_missing",
+        "visual_landscape": "annex_pointer_target_missing",
+        "wcp_ungulate": "annex_pointer_target_missing",
+        "ogma_legal": "annex_pointer_target_missing"
+      }
+    },
+    "conclusion": "The constrainable TSA 23 stack is either embedded in the TSA 29 THLB (Table 3 netdowns), applied (AAC/live/dead partition, native TSR ages, two-mill targets, dead shelf life, post-hoc non-pine check, 10-year FHOPS tactical plan), or deferred (9 spatial layers with missing local payloads; NRL and species/grade split). The 10-year WS4 partition is formally skipped because the WS4 dead feature is static.",
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Species / grade product split"
+    ],
+    "counts": {
+      "embedded_thlb": 18,
+      "applied": 6,
+      "deferred_spatial": 9,
+      "deferred_aspatial": 2,
+      "not_modelled_per_dpkg": 5
+    }
+  },
+  "ws4_10yr_partition": {
+    "status": "not_run",
+    "decision": "formally skipped; FHOPS tactical-operational is the authoritative 10-year model",
+    "reason": "The WS4 dataset represents dead volume as a static feature (feature.DeadVolume) and the dead product curve has no calendar-time shelf-life dimension. A 10-year WS4 run would allow dead harvest in years 6-10, which violates DPKG Table 38 (zero merchantable dead by 2030). The FHOPS tactical model applies per-period live/dead demand and the shelf-life-adjusted dead pool, so it is the correct 10-year tool.",
+    "evidence": [
+      "compiled-official-partition/features.parquet: static feature.DeadVolume",
+      "compiled-official-partition/products.parquet: dead product curve, no period dimension",
+      "tsa29_tactical_10yr/summary.json: FHOPS 10-year optimal plan"
+    ]
+  },
+  "non_pine_check": {
+    "path": "runtime/industrial/tsa29_setup/non_pine_check.json",
+    "cap_m3_per_year": 880000.0,
+    "average_non_pine_m3_per_year": 633649.3,
+    "max_non_pine_m3_per_year": 708880.4,
+    "cap_met_all_years": true,
+    "method": "Map selected blocks to official WS4 species curves at their harvest offset, scale each block's species volumes to its FHOPS sawlog volume, then aggregate by year. Post-hoc check; the FHOPS model itself has one sawlog product.",
+    "note": "The 10-year plan's non-pine volume is below the 880,000 m3/yr maximum in every year. The species split is approximate because the FHOPS plan aggregates live volume into one sawlog product."
+  }
+}

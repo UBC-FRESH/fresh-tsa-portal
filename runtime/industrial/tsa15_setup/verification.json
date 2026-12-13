@@ -1,0 +1,142 @@
+{
+  "tsa": "15",
+  "tsa_name": "Lillooet",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 375000,
+  "effective_date": "2023-10-12",
+  "current_aac_before_determination_m3_per_year": 570000,
+  "live_max_m3_per_year": 300000,
+  "live_slope_lt40_max_m3_per_year": 180000,
+  "dead_component_m3_per_year": 75000,
+  "live_plan_m3_per_year": 300000,
+  "tsa_area_ha": 1125024.95,
+  "aflb_ha": 513859.0,
+  "thlb_ha": 163040.0,
+  "model_blocks": 210795,
+  "adopted_assumptions": {
+    "mill_set": "BC-PLY-168 (Lillooet), BC-PLY-813 (Savona), BC-SAW-535 (Merritt)",
+    "live_dead": "live plan only; the 75,000 m3/yr dead component is deferred because the compiled dataset has no dead volume",
+    "partitions": "300,000 m3/yr live maximum enforced; 180,000 m3/yr live-slope<40% maximum and 75,000 m3/yr dead component deferred",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 375000
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa15_setup/constraint_register.json",
+    "register_md": "docs/TSA15_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Live partition",
+      "Mill set",
+      "Ten-year live tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Live-slope partition",
+      "Dead-volume partition",
+      "TAP old-growth deferral areas",
+      "OGMA and WHA verification",
+      "Grizzly bear GAR order",
+      "Ungulate winter range and community watersheds",
+      "Riparian and stand-level retention verification",
+      "Very dry sites / low-volume stands"
+    ],
+    "deferred_aspatial": [
+      "Dead potential volume",
+      "Cultural heritage resources",
+      "Net quantified adjustment",
+      "Wildfire and forest health",
+      "Wildland urban interface"
+    ],
+    "not_modelled": [
+      "Low-volume stand partition",
+      "Partial cutting on very dry sites",
+      "Climate change",
+      "WUI fuel treatments"
+    ],
+    "data_availability": {
+      "tsa15_aac_rationale_2023": "present (15ts_ra_2023.pdf and extracted text, October 2023)",
+      "tsa15_data_package_2021": "present (15ts_dpkg_Jan2021.pdf and extracted text)",
+      "tsa15_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2023 THLB layer, 163,040 ha)",
+      "dead_volume": "missing (compiled dataset has live volume only)",
+      "slope_class": "missing",
+      "vqo": "missing",
+      "ogma": "missing (embedded in THLB)",
+      "riparian": "missing (embedded in THLB)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing (7% reduction embedded)",
+      "tap_deferral": "missing",
+      "grizzly": "missing",
+      "community_watersheds": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 15 land-base netdowns are embedded in the official THLB. Applied constraints are the 375,000 m3/yr AAC, the 300,000 m3/yr live maximum, the three-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS live tactical plan. The 75,000 m3/yr dead component and the 180,000 m3/yr live-slope<40% partition are deferred because the compiled dataset has no dead volume or slope class. TAP old-growth, OGMA/WHA, grizzly, UWR, community watersheds, riparian/WTR, dry sites and low-volume stands are deferred because the local payloads are missing. Dead potential, cultural heritage, the net quantified adjustment, wildfire/forest health and WUI are deferred aspatial constraints; low-volume partition, partial cutting, climate and WUI fuel treatments are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 27370,
+    "live_m3": 22644104.2,
+    "area_ha": 107102.3,
+    "scheduled_universe_blocks": 28046,
+    "source": "All 27,370 scheduled blocks with positive live volume and geometry; 676 scheduled blocks have zero live volume at current age."
+  },
+  "route": {
+    "blocks": 27370,
+    "component_bridges": 150,
+    "bridge_km_total": 36.8,
+    "bridge_km_max": 2.2,
+    "spur_km_total": 28808.5,
+    "component_count": 153,
+    "mills": [
+      "BC-PLY-168",
+      "BC-PLY-813",
+      "BC-SAW-535"
+    ],
+    "flag": "150 component bridges / 36.8 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 2.2 km. The 28,809 km of spurs reflects the very dispersed small-block pattern. Route costs are indicative; transport is 34% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 27370,
+    "years": 10,
+    "live_m3_total": 3000000.0,
+    "live_m3_per_year": 300000.0,
+    "production_by_destination": {
+      "BC-PLY-168": 423150.0,
+      "BC-PLY-813": 603750.0,
+      "BC-SAW-535": 1973100.0
+    },
+    "mill_targets_per_year": {
+      "BC-PLY-168": 42315.0,
+      "BC-PLY-813": 60375.0,
+      "BC-SAW-535": 197310.0
+    },
+    "objective_cad": 76478726.99,
+    "solve_time_s": 21.17,
+    "build_time_s": 558.11,
+    "annual_live_m3_min": 300000.0,
+    "annual_live_m3_max": 300000.0,
+    "annual_live_pct_aac_min": 80.0,
+    "annual_live_pct_aac_max": 80.0,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year live total 3,000,000 m3 at exactly 300,000 m3/yr, which is 80% of the 375,000 m3/yr AAC. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Add per-block dead volume so the 75,000 m3/yr dead component can be modelled.",
+    "Add a per-block slope class so the 180,000 m3/yr live-slope<40% maximum (and the implicit 120,000 m3/yr steep-slope minimum) can be enforced.",
+    "Fetch the TSA 15 TAP/OGMA/WHA/grizzly/UWR/community-watershed/riparian/WTR/dry-site/cultural payloads to apply the deferred spatial constraints.",
+    "Add dead potential (9.3%), cultural heritage (-7%), wildfire/forest-health and WUI adjustments to a full NDY/strategic run.",
+    "Confirm the mill set and the 28,809 km spur estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA15_SETUP.md",
+    "constraints_doc": "docs/TSA15_CONSTRAINTS.md",
+    "aac_rationale_2023": "data/tsr_reference/tsa-15/15ts_ra_2023.pdf",
+    "data_package_2021": "data/tsr_reference/tsa-15/15ts_dpkg_Jan2021.pdf",
+    "route_summary": "scenarios/industrial/tsa15_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-15/ws4/build/tsa15_tactical/summary.json"
+  }
+}
