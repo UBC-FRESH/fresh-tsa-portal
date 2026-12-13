@@ -44,3 +44,12 @@ Newest entries last. Each milestone gets a dated entry.
   curve scan honours `TSA_INSTANCES_ROOT` and skips when the sibling instance
   bundle is absent, and the workflow runs the validator and verifies the current
   release bundle.
+- Completed P3.4: FEMIC merged the optional `fresh-tipsy` adoption to its `main`
+  as `58dd34b` (pull request UBC-FRESH/femic#614, parent issue #613). The portal
+  lane already ran on `fresh_tipsy.btc`; FEMIC now carries the same package as an
+  optional extra with the import-safe adapter `femic.fresh_tipsy`. The merge is
+  recorded in `fresh-tipsy` at `a6929ec`.
+- Hosted CI is green on `main`: lint, the workflow validator, the test suite, and
+  the release check run on a clean checkout, and the docs site deploys from
+  `main`.
+

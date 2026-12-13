@@ -63,6 +63,8 @@ Goal: close the small gaps between the repository and the workflow it follows.
 - [x] P3.2 Adopt the UBC-FRESH workflow validator and dashboard, after cleaning
   the absolute paths its hygiene scan rejects
 - [x] P3.3 Give the repository a remote so phases can carry parent issues
+- [x] P3.4 Land the FEMIC adapter adoption and record the merge in
+  `fresh-tipsy`
 
 Acceptance criteria:
 
