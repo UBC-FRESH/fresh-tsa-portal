@@ -3,12 +3,11 @@
 
 from __future__ import annotations
 
-import os
-import sys
-
 import argparse
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path("/srv/shared-data/gep/ws4")

@@ -17,13 +17,11 @@ young-cohort count so the remaining gap is visible in the report.
 
 from __future__ import annotations
 
-import os
-import sys
-
 import argparse
 import json
+import os
 import subprocess
-import time
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 

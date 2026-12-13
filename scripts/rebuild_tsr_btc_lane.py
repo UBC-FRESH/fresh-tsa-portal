@@ -229,7 +229,7 @@ def _site_index_table(
             for au_id, group in frame.groupby("au_id"):
                 table[(int(au_id), species)] = (
                     round(float(np.average(group["value"], weights=group["area"])), 1),
-                    int(len(group)),
+                    len(group),
                 )
     return table
 
@@ -250,7 +250,7 @@ def _inventory_table(stands: pd.DataFrame) -> dict[int, tuple[float, int]]:
                 ),
                 1,
             ),
-            int(len(group)),
+            len(group),
         )
     return table
 

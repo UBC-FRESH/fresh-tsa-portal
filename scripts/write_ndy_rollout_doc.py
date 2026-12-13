@@ -136,9 +136,9 @@ def main() -> int:
         "",
         "## Results",
         "",
-        f"Instances rolled out: **{len(records)}** · runs completed: **{len(ok)}** · "
+        (f"Instances rolled out: **{len(records)}** · runs completed: **{len(ok)}** · "
         f"closing window non-declining: **{len(satisfied)}** · "
-        f"not evaluable (no yield curve on some tracks): **{len(not_evaluable)}**",
+        f"not evaluable (no yield curve on some tracks): **{len(not_evaluable)}**"),
         "",
         "| TSA | Horizon (yr) | NDY window | Iterations | Objective | NDY met | Final / initial stock | Closing level (m³/yr) |",
         "|---|---:|---|---:|---:|---|---:|---:|",

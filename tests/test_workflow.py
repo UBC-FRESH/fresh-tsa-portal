@@ -32,7 +32,7 @@ def test_the_tracker_matches_the_phases() -> None:
     rows = re.findall(r"^\| (P\d+) [^|]+\| (#\d+|TBD) \| `[^`]+` \| ([a-z-]+) \|$", ROADMAP, flags=re.MULTILINE)
     assert rows
     for phase, _parent, status in rows:
-        assert f"## {phase}" in ROADMAP or re.search(rf"^## Phase \d+", ROADMAP, flags=re.MULTILINE)
+        assert f"## {phase}" in ROADMAP or re.search(r"^## Phase \d+", ROADMAP, flags=re.MULTILINE)
         assert status in {"planned", "active", "pr-open", "complete", "deferred"}
 
 

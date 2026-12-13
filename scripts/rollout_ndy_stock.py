@@ -36,7 +36,7 @@ PERIOD = 10
 NDY_WINDOW = 5
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_base_case_targets import build_targets  # noqa: E402
+from build_base_case_targets import build_targets
 
 
 def _profile(code: str, instance: dict, root: Path) -> dict:
@@ -101,7 +101,6 @@ def _yield_gap(dataset: Path) -> dict:
     evaluated for the instance at all.
     """
     import numpy as np
-
     from ws4.sim.engine import Simulator
 
     simulator = Simulator.from_dataset(dataset)
@@ -153,7 +152,7 @@ def _verify(out: Path, periods: int) -> dict:
         "objective": summary.get("objective"),
         "verified_objective": summary.get("verified_objective"),
         "exact_match": summary.get("exact_match"),
-        "ndy_rows": int(len(ndy)),
+        "ndy_rows": len(ndy),
         "ndy_met": int((ndy["status"] == "met").sum()) if len(ndy) else 0,
         "ndy_window_periods": [min(window), max(window)],
         "ndy_window_changes_m3": [round(value, 1) for value in changes],
