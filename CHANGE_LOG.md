@@ -52,4 +52,10 @@ Newest entries last. Each milestone gets a dated entry.
 - Hosted CI is green on `main`: lint, the workflow validator, the test suite, and
   the release check run on a clean checkout, and the docs site deploys from
   `main`.
+- Landed P4.1 and P4.2: `scripts/verify.py` now resolves the consistent instance
+  bundle by default and falls back to the archive `instances/` directory, and the
+  TSA 46 cross-check test accepts either the `GBR spatial THLB cross-check` or the
+  `Official TSR cross-check` label. A clean checkout of `main` next to the bundle
+  now passes `make ci`, `make verify`, and the dashboard with no environment
+  variable set.
 
