@@ -49,7 +49,7 @@ Inputs:
 data/catalog/tsa_catalog.json
 data/supply_chain/portfolio/tsa_supply.csv
 data/supply_chain/portfolio/tsa_admin_regions.csv
-releases/bc-scale-v1.1/validated_instances.csv
+releases/bc-scale-v1.2/validated_instances.csv
 data/supply_chain/portfolio/wtp_qp_local_profit_drop.csv
 data/supply_chain/portfolio/wtp_qp_flows_50.csv
 data/supply_chain/portfolio/wtp_qp_flows_75.csv

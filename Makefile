@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
-RELEASE ?= bc-scale-v1.5
+RELEASE ?= bc-scale-v1.2
 JOBS ?= 6
 RELEASE_FLAGS ?= --skip-simulate
 NDY_SECONDS ?= 600
