@@ -71,4 +71,10 @@ _build/
 /scripts/*tsa23*.py
 /scripts/*tsa29*.py
 /scenarios/industrial/tsa??_tactical/
+# Parked TSA 23 artefacts and the remaining tactical and spatial scenarios.
+/data/tsa23_*
+/portal/static/tsa23_*
+/runtime/industrial/tsa23/
+/scenarios/industrial/tsa??_tactical_*/
+/scenarios/industrial/tsa??_spatial_tactical/
 
