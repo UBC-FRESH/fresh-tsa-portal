@@ -12,7 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]"
+      - run: pip install -e .
+      - run: pip install -r requirements-dev.txt
       - run: ruff check scripts portal tests
       - run: python -m pytest -q
       - run: python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.1 --skip-instance-files
