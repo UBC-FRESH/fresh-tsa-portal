@@ -36,3 +36,12 @@ runtime/industrial/tsa-01/ws4_opt_75/network_table.csv
 runtime/industrial/tsa-01/ws4_opt_75/route_table.*.csv
 runtime/industrial/tsa-01/ws4_opt_75/used_roads.csv
 runtime/scenario_lab_saved.json
+
+# Oversized generated road-network tables: they exceed the 100 MB file limit and
+# are rebuilt by the supply-chain scripts. Kept on disk, not versioned.
+scenarios/industrial/tsa-11/road_network/segments.csv
+scenarios/industrial/tsa-22/road_network/segments.csv
+scenarios/industrial/tsa-24/road_network/segments.csv
+scenarios/industrial/tsa-27/road_network/segments.csv
+scenarios/industrial/tsa-29/road_network/segments.csv
+scenarios/industrial/tsa-48/road_network/segments.csv
