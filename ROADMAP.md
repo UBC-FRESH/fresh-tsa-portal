@@ -1,0 +1,71 @@
+# Roadmap
+
+The plan of record for the portal. `docs/TSA_BUILD_RUNBOOK.md` is the build
+record; this file carries the phases.
+
+## Issue Tracker Map
+
+| Phase | Parent issue | Branch | Status |
+| --- | --- | --- | --- |
+| P1 Instances repository hygiene | TBD | `feature/p1-instances-hygiene` | complete |
+| P2 Constraint-payload acquisition | TBD | `feature/p2-constraint-payloads` | active |
+| P3 Release and workflow housekeeping | TBD | `feature/p3-release-housekeeping` | planned |
+
+## Phase 1: Instances repository hygiene
+
+Parent issue: TBD
+Branch: `feature/p1-instances-hygiene`
+Status: complete
+
+Goal: record the published scenario and the repaired yield curves in the
+instances repository without sweeping in earlier uncommitted work.
+
+- [x] P1.1 Stage and commit the session's instance artifacts - the stock-NDY
+  targets and runs, the lane artifacts, and the repaired bundles and datasets
+- [x] P1.2 Verify the committed tree against the curve guards and the portal gates
+
+Acceptance criteria:
+
+- Every session artifact is committed and every pre-existing uncommitted entry
+  is untouched.
+- No published dataset carries an all-zero, one-point, or non-finite managed
+  yield curve.
+
+## Phase 2: Constraint-payload acquisition
+
+Parent issue: TBD
+Branch: `feature/p2-constraint-payloads`
+Status: active
+
+Goal: turn the deferred constraints into an acquisition queue and work it.
+
+- [x] P2.1 Derive the acquisition queue from the constraint registers
+- [ ] P2.2 Acquire and record the highest-demand layers - VQO, riparian and ESA,
+  WTP, landscape units, WHA and UWR, OGMA
+- [ ] P2.3 Apply each acquired layer through the TSA's constraint register and
+  re-run that TSA's tactical plan
+
+Acceptance criteria:
+
+- The queue is derived from the registers, never edited by hand.
+- An acquired layer is recorded with its source and vintage before it is applied.
+- Applying a layer changes the register and the plan together.
+
+## Phase 3: Release and workflow housekeeping
+
+Parent issue: TBD
+Branch: `feature/p3-release-housekeeping`
+Status: planned
+
+Goal: close the small gaps between the repository and the workflow it follows.
+
+- [ ] P3.1 Commit `releases/bc-scale-v1.2` and refresh the runbook's QA numbers
+- [ ] P3.2 Adopt the UBC-FRESH workflow validator and dashboard, after cleaning
+  the absolute paths its hygiene scan rejects
+- [ ] P3.3 Give the repository a remote so phases can carry parent issues
+
+Acceptance criteria:
+
+- The release directory and the runbook match what the gates report.
+- The validator and dashboard run green, or the remaining findings are recorded
+  with their cause.
