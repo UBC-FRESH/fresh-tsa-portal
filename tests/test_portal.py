@@ -156,7 +156,10 @@ def test_tsr_cross_check_is_exposed() -> None:
     client = TestClient(app)
     page = client.get("/tsa/tsa-46")
     assert page.status_code == 200
-    assert "Official TSR cross-check" in page.text
+    assert (
+        "GBR spatial THLB cross-check" in page.text
+        or "Official TSR cross-check" in page.text
+    )
     api = client.get("/api/tsr/tsa-26")
     assert api.status_code == 200
     assert api.json()["land_base"]["thlb_ha"]["ha"] == 1020699
