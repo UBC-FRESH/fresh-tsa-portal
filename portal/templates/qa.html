@@ -13,8 +13,14 @@
 <section class="stats" aria-label="QA summary">
   <div><strong>{{ report.summary.instances or 0 }}</strong><span>instances checked</span></div>
   <div><strong>{{ report.summary.valid or 0 }}</strong><span>valid WS4 datasets</span></div>
+  <div><strong>{{ report.summary.validated or 0 }}</strong><span>validated instances</span></div>
+  <div><strong>{{ report.summary.screening or 0 }}</strong><span>screening instances</span></div>
+  <div><strong>{{ report.summary.even_flow or 0 }}</strong><span>even-flow base cases</span></div>
   <div><strong>{{ report.summary.optimized or 0 }}</strong><span>optimized schedules</span></div>
   <div><strong>{{ report.summary.flagged or 0 }}</strong><span>instances with flags</span></div>
+  <div><strong>{{ report.summary.aac_mismatch or 0 }}</strong><span>AAC mismatches</span></div>
+  <div><strong>{{ report.summary.ndy_scenarios or 0 }}</strong><span>stock-NDY scenarios</span></div>
+  <div><strong>{{ report.summary.ndy_satisfied or 0 }}</strong><span>closing windows non-declining</span></div>
 </section>
 
 <section class="panel">
@@ -29,22 +35,38 @@
     <table>
       <thead>
         <tr>
-          <th>TSA</th><th>Blocks</th><th>Area (ha)</th><th>Modelled managed (ha)</th>
-          <th>Standing (m³)</th><th>m³/ha</th><th>Harvest (m³)</th>
-          <th>Harvest / AAC</th><th>Flags</th>
+          <th>TSA</th><th>Tier</th><th>Blocks</th><th>Area (ha)</th>
+          <th>Managed (ha)</th><th>Standing (m³)</th><th>Managed m³/ha</th>
+          <th>Horizon (yr)</th><th>Harvest (m³)</th><th>Harvest / AAC</th>
+          <th>CV</th><th>Ending inventory</th><th>Stock NDY run</th><th>Flags</th>
         </tr>
       </thead>
       <tbody>
         {% for row in report.instances %}
         <tr>
           <td><a href="/tsa/{{ row.slug }}">{{ row.code }} {{ row.name }}</a></td>
+          <td><span class="badge {{ row.tier }}">{{ row.tier }}</span></td>
           <td>{{ "{:,}".format(row.blocks or 0) }}</td>
           <td>{{ "{:,.0f}".format(row.area_ha or 0) }}</td>
           <td>{{ "{:,.0f}".format(row.managed_area_ha or 0) }}</td>
           <td>{{ "{:,.0f}".format(row.standing_m3 or 0) }}</td>
-          <td>{{ "{:,.0f}".format(row.volume_per_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.managed_volume_per_ha or 0) }}</td>
+          <td>{{ "{:,.0f}".format(row.horizon_years or 0) }}</td>
           <td>{{ "{:,.0f}".format(row.harvest_m3 or 0) }}</td>
           <td>{{ "{:.2f}".format(row.harvest_aac_ratio or 0) }}</td>
+          <td>{% if row.even_flow_cv is not none %}{{ "{:.3f}".format(row.even_flow_cv) }}{% else %}—{% endif %}</td>
+          <td>{{ row.ending_inventory_label or "—" }}</td>
+          <td>
+            {% if row.ndy_stock %}
+              {% if row.ndy_stock.evaluable %}
+                p{{ row.ndy_stock.ndy_window_periods[0] }}–{{ row.ndy_stock.ndy_window_periods[1] }} ·
+                {{ row.ndy_stock.ndy_met }}/{{ row.ndy_stock.ndy_rows }} met ·
+                final/initial {{ row.ndy_stock.final_over_initial }}
+              {% else %}
+                <span class="flag">not evaluable: {{ row.ndy_stock.yield_gap.tracks_without_yield_curve }} tracks without a yield curve</span>
+              {% endif %}
+            {% else %}—{% endif %}
+          </td>
           <td>
             {% if row.flags %}
             <span class="flag">{{ row.flags|join("; ") }}</span>
@@ -62,11 +84,12 @@
 <section class="limits">
   <strong>Interpretation</strong>
   <ul>
-    <li><code>m³/ha</code> uses modelled fragment area, not gross administrative TSA area.</li>
-    <li><code>Harvest / AAC</code> compares 100-year modelled harvest with 100 × current AAC.</li>
-    <li><code>AAC capped</code> means the current AAC exceeds the modelled 100-year even-flow capacity; the schedule uses the sustainable level.</li>
-    <li>Archive instances retain their lab land base and are flagged where no Proxy THLB split is present.</li>
-    <li>The Proxy THLB is a strategic land base, not an operational operability model.</li>
+    <li><code>Managed m³/ha</code> uses initial managed standing volume and managed area.</li>
+    <li><code>Harvest / AAC</code> compares executed harvest with catalog AAC × the actual run horizon.</li>
+    <li>Validated instances use the 200-year base-case run; TSA 46/47 use the 10-year spatial THLB plan.</li>
+    <li><code>AAC capped</code> means the current AAC exceeds the modelled even-flow capacity at the 70% floor.</li>
+    <li>Instance/catalog AAC mismatches are reported, not silently corrected.</li>
+    <li>The spatial THLB is a calibrated public FEMIC/VRI pattern, not an official TSR THLB.</li>
   </ul>
 </section>
 {% endblock %}

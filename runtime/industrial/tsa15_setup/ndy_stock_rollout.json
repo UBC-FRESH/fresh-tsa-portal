@@ -1,0 +1,51 @@
+{
+  "tsa": "15",
+  "tsa_name": "Lillooet",
+  "dataset": "ws4/build/compiled-tsr",
+  "targets": "tsa-instances-consistent/tsa-15/ws4/targets/base_case_ndy_stock.yaml",
+  "run": "tsa-instances-consistent/tsa-15/ws4/runs/base_case_ndy_stock",
+  "periods": 10,
+  "horizon_years": 100,
+  "ndy_window_periods": [
+    6,
+    10
+  ],
+  "seed": "tsa-instances-consistent/tsa-15/ws4/runs/base_case_tsr/schedule.csv",
+  "returncode": 0,
+  "target_account_nan": 0,
+  "engine": "state-sa",
+  "iterations": 768987,
+  "elapsed_s": 901.3390676369891,
+  "objective": 4.8628885198031355,
+  "verified_objective": 4.862888519803141,
+  "exact_match": true,
+  "ndy_rows": 5,
+  "ndy_met": 5,
+  "ndy_window_changes_m3": [
+    1.4,
+    31.8,
+    11.7,
+    0.5,
+    0.1
+  ],
+  "ndy_satisfied": true,
+  "initial_managed_stock_m3": 25549061.8,
+  "final_managed_stock_m3": 16283436.1,
+  "final_over_initial": 0.6373,
+  "harvest_per_period_m3": [
+    4040709.1,
+    4152745.6,
+    3867539.6,
+    3303942.9,
+    2990519.1,
+    2097060.4,
+    2263257.6,
+    2476436.9,
+    2620173.7,
+    2703252.9
+  ],
+  "index_source": "rebuilt",
+  "seed_blocks": 28046,
+  "seed_dropped": 0,
+  "valid": true
+}

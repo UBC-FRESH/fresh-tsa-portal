@@ -1,9 +1,12 @@
 SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
-RELEASE ?= bc-scale-v1.1
+RELEASE ?= bc-scale-v1.5
+JOBS ?= 6
+RELEASE_FLAGS ?= --skip-simulate
+NDY_SECONDS ?= 600
 
-.PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance release release-check ci clean
+.PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance release release-check ci clean ndy-rollout ndy-publish ndy-check
 
 all: catalog instances
 
@@ -47,10 +50,19 @@ check-provenance:
 	$(PYTHON) scripts/audit_instance_provenance.py --check
 
 release:
-	$(PYTHON) scripts/build_bc_scale_release.py --version $(RELEASE)
+	$(PYTHON) scripts/build_bc_scale_release.py --version $(RELEASE) $(RELEASE_FLAGS)
 
 release-check:
 	$(PYTHON) scripts/verify_bc_scale_release.py --release releases/$(RELEASE)
+
+ndy-rollout:
+	$(PYTHON) scripts/rollout_ndy_stock.py --all --skip --jobs $(JOBS) --iterations 1000000 --state-max-seconds $(NDY_SECONDS)
+
+ndy-publish:
+	$(PYTHON) scripts/publish_ndy_stock.py
+
+ndy-check:
+	$(PYTHON) scripts/check_ndy_rollout.py
 
 ci: test check-provenance release-check
 

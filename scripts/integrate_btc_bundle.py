@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Integrate a TSA BTC output CSV into a FEMIC curve bundle.
+"""Integrate a BatchTIPSY output into a model-input bundle.
 
-The build AU table's ``source_managed_local_au_id`` (21000/22000/23000) is the
-feature_id in the BTC TSR output. This script replaces each AU's managed and
-treated total curves with the BTC MVcon age series, leaving natural curves and
-species proportions untouched.
+Thin CLI over ``fresh_tipsy.btc``: the rules live in the package. A unit whose
+feature is missing from the output, or whose replacement curve is empty,
+degenerate, or all zero, is an error - not something to skip.
+
+Usage:
+    python scripts/integrate_btc_bundle.py --instance-root full-builds/tsa-30 \
+        --btc-output full-builds/tsa-30/data/04_output-tsa-30_btc.csv \
+        --bundle data/model_input_bundle --out data/model_input_bundle_btc
 """
 
 from __future__ import annotations
 
 import argparse
-import shutil
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+from fresh_tipsy.btc import (
+    read_au_table,
+    read_btc_output,
+    read_curve_points,
+    replace_treated_curves,
+    treated_curve_points,
+    write_curve_points,
+)
 
-AGES = list(range(0, 351, 10))
+AGES: tuple[int, ...] = tuple(range(0, 351, 10))
 
 
 def main() -> int:
+    """Replace a bundle's treated curves with a BatchTIPSY run."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instance-root", type=Path, required=True)
     parser.add_argument("--btc-output", type=Path, required=True)
@@ -30,41 +41,29 @@ def main() -> int:
     root = args.instance_root.resolve()
     source = root / args.bundle
     target = root / args.out
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.copytree(source, target)
 
-    au = pd.read_csv(target / "au_table.csv")
-    points = pd.read_csv(target / "curve_points_table.csv")
-    btc = pd.read_csv(args.btc_output)
-    btc = btc.set_index("feature_id")
+    bindings = read_au_table(source / "au_table.csv")
+    rows = read_btc_output(args.btc_output)
+    points = treated_curve_points(
+        rows,
+        curve_of_feature={
+            binding.feature_id: binding.treated_curve_id for binding in bindings
+        },
+        ages=AGES,
+    )
+    merged = replace_treated_curves(
+        existing=read_curve_points(source / "curve_points_table.csv"),
+        replacement=points,
+        bindings=bindings,
+    )
 
-    replaced = 0
-    missing = []
-    for row in au.itertuples(index=False):
-        raw_id = getattr(row, "source_managed_local_au_id")
-        if pd.isna(raw_id):
-            missing.append(f"au-{row.au_id}-no-managed-id")
-            continue
-        feature_id = int(raw_id)
-        if feature_id not in btc.index:
-            missing.append(feature_id)
-            continue
-        source_row = btc.loc[feature_id]
-        values = []
-        for age in AGES:
-            column = f"MVcon_{age}"
-            values.append(float(source_row[column]) if column in source_row else np.nan)
-        frame = pd.DataFrame({"curve_id": int(row.treated_curve_id), "x": AGES, "y": values})
-        points = points[points["curve_id"] != int(row.treated_curve_id)]
-        points = pd.concat([points, frame], ignore_index=True)
-        replaced += 1
-
-    points.to_csv(target / "curve_points_table.csv", index=False)
-    au.to_csv(target / "au_table.csv", index=False)
-    print(f"wrote {target} replaced_AUs={replaced} missing={len(missing)}")
-    if missing:
-        print("missing feature ids", sorted(set(missing))[:20])
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("au_table.csv", "curve_table.csv"):
+        candidate = source / name
+        if candidate.is_file():
+            (target / name).write_bytes(candidate.read_bytes())
+    write_curve_points(target / "curve_points_table.csv", merged)
+    print(f"wrote {target} replaced_AUs={len(bindings)} points={len(merged)}")
     return 0
 
 

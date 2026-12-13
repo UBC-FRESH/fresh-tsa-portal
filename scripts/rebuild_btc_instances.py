@@ -3,7 +3,9 @@
 
 For each TSA with a BTC output and an AU-assigned checkpoint7:
 
-1. integrate the BTC output into ``data/model_input_bundle_btc``;
+1. run the BatchTIPSY lane through ``fresh_tipsy.btc``, which prepares the
+   input, runs the model, validates its output, and integrates it into
+   ``data/model_input_bundle_btc``;
 2. export Patchworks with that bundle and checkpoint7;
 3. apply the official FAIB THLB at the instance's published AFLB/THLB;
 4. build and validate the WS4 dataset;
@@ -41,9 +43,9 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
     code = slug.split("-")[1]
     root = BUILDS / slug
     data = root / "data"
-    btc = data / f"04_output-{slug}_btc.csv"
-    if not btc.is_file():
-        return {"slug": slug, "status": "missing_btc"}
+    raw_input = data / f"03_input-{code}.csv"
+    if not raw_input.is_file():
+        return {"slug": slug, "status": "missing_btc_input"}
     checkpoint = data / "vri_vclr1p_checkpoint7.feather"
     for candidate in (
         data / "vri_vclr1p_checkpoint7_young_au.feather",
@@ -109,10 +111,10 @@ def rebuild(slug: str, skip_simulate: bool = False) -> dict:
     steps.extend(
         [
             (
-                "integrate",
-                [PY, str(PORTAL / "scripts" / "integrate_btc_bundle.py"),
-                 "--instance-root", str(root), "--btc-output", str(btc)],
-                Path(f"/tmp/btc_rebuild_{slug}_integrate.log"),
+                "lane",
+                [PY, str(PORTAL / "scripts" / "rebuild_tsr_btc_lane.py"),
+                 "--codes", code, "--lane", "btc"],
+                Path(f"/tmp/btc_rebuild_{slug}_lane.log"),
             ),
             (
                 "export",

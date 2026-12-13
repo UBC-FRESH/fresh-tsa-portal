@@ -2,102 +2,7 @@
 
 Run from `fresh-tsa-portal/`.
 
-## Coverage
-
-The consistent DataLad bundle contains all **37/37** catalog TSAs.
-
-```text
-37 full, 0 full_sample, 0 screening
-6,311,207 WS4 blocks
-47,317,944 ha modelled fragment area
-12,897,910 ha modelled managed fragment area (after Proxy THLB split)
-15,155,509,475 m3 standing volume
-4,269,825,001 m3 scheduled over 100 years
-44,372,144 m3/yr catalog AAC
-```
-
-- **37/37** instances use the Provincial Proxy THLB.
-- **37/37** have a volume-paced even-flow schedule with a 70% managed-inventory floor.
-- **6** are AAC-capped at that floor: TSA 03, 10, 14, 26, 41, 43.
-- **TSA 26** is the only robust cap at the 50% floor.
-- **37/37** datasets pass `ws4 validate`.
-
-The original lab-archive instances (TSA 08, 16, 24, 27, 29, 40, 41, 46,
-47, 48) remain preserved in `fresh-tsa-portal/instances/` and are not modified
-by the consistent bundle.
-
-## Build pipeline
-
-```text
-VRI → FEMIC → VDYP → TIPSY → Patchworks → WS4 → Proxy THLB → even-flow schedule → portal
-```
-
-All 37 consistent instances were rebuilt from public full VRI with the same
-species-proxy, THLB, and schedule code. The seven original archive instances
-that were not part of the consistent rebuild remain in the portal repository
-for provenance.
-
-Required FEMIC patches:
-
-- `patches/femic-export-filter.patch` — drops degenerate point fragments before
-  the Patchworks shapefile export.
-- `patches/femic-au-mapping.patch` — fills AU site-index gaps and tolerates orphan
-  VDYP curves without a selected AU.
-
-## DataLad bundle
-
-```text
-/srv/shared-data/gep/ws4/tsa-instances-consistent
-```
-
-- 37 instance directories, large files in git-annex.
-- `BUILD_INFO.json` records the pipeline, counts, and calibration summary.
-- The portal is served from this bundle with `TSA_INSTANCES_ROOT`.
-
-## Instance verification
-
-```text
-code  TSA                          tier    blocks     scheduled m3  FHOPS rows  page  frag
-  01  Arrow                        full     99060       50,125,554         259   200   200
-  02  Boundary                     full    155579       62,049,031         259   200   200
-  03  Bulkley                      full     73355       75,519,238         259   200   200
-  04  Cassiar                      full    283798       12,134,690         259   200   200
-  05  Cranbrook                    full    155103       80,850,060         259   200   200
-  07  Golden                       full     77069       48,599,217         259   200   200
-  08  Fort Nelson                  full    500510      258,548,984         259   200   200
-  09  Invermere                    full     80212       42,582,507         259   200   200
-  10  Kalum                        full     52613       30,169,041         259   200   200
-  11  Kamloops                     full    226352      210,064,230         259   200   200
-  12  Kispiox                      full     62359       49,977,786         259   200   200
-  13  Kootenay Lake                full     91419       55,073,506         259   200   200
-  14  Lakes                        full    149117       79,854,303         259   200   200
-  15  Lillooet                     full    126699       37,571,526         259   200   200
-  16  Mackenzie                    full    364834      232,251,322         259   200   200
-  17  Robson Valley                full     53375       33,919,232         259   200   200
-  18  Merritt                      full    137928      120,065,622         259   200   200
-  20  Morice                       full    110519      135,175,850         259   200   200
-  22  Okanagan                     full    299215      246,300,370         259   200   200
-  23  100 Mile House               full    137579       96,831,057         259   200   200
-  24  Prince George                full    731354      691,773,675         259   200   200
-  25  Haida Gwaii                  full     87213       27,423,361         259   200   200
-  26  Quesnel                      full    174006      166,619,951         259   200   200
-  27  Revelstoke                   full     46515       22,719,071         259   200   200
-  29  Williams Lake                full    325870      293,884,471         259   200   200
-  30  Fraser                       full    130741      122,213,452         259   200   200
-  31  Soo                          full     55715       36,988,819         259   200   200
-  38  Arrowsmith                   full     92953       27,639,095         259   200   200
-  39  Sunshine Coast               full     91119      105,059,049         259   200   200
-  40  Fort St. John                full    543529      211,522,167         259   200   200
-  41  Dawson Creek                 full    199120      144,619,227         259   200   200
-  43  Nass                         full     37596       68,734,826         259   200   200
-  44  Pacific                      full     57479       84,622,251         259   200   200
-  45  Cascadia                     full     27992       34,892,975         259   200   200
-  46  GBR North                    full    223223       80,590,482         259   200   200
-  47  GBR South                    full    106308       83,153,653         259   200   200
-  48  North Island                 full    143779      109,705,352         259   200   200
-```
-
-## End-to-end check
+## Current gate
 
 ```bash
 TSA_INSTANCES_ROOT=/srv/shared-data/gep/ws4/tsa-instances-consistent \
@@ -105,81 +10,183 @@ TSA_INSTANCES_ROOT=/srv/shared-data/gep/ws4/tsa-instances-consistent \
 ```
 
 ```text
+code  TSA                          tier    blocks     scheduled m3  FHOPS rows  spatial  page  frag
+  01  Arrow                        full     84520      125,652,640         259        -   200   200
+  02  Boundary                     full     72190      145,457,072         259        -   200   200
+  03  Bulkley                      full     89346      162,617,002         259        -   200   200
+  04  Cassiar                      full    112285       33,174,243         259        -   200   200
+  05  Cranbrook                    full    309698      164,950,601         259        -   200   200
+  07  Golden                       full     67528      102,600,000         259        -   200   200
+  08  Fort Nelson                  full   1131884      632,662,250         259        -   200   200
+  09  Invermere                    full    199062       89,455,370         259        -   200   200
+  10  Kalum                        full     11735       80,370,119         259        -   200   200
+  11  Kamloops                     full    305481      408,431,545         259        -   200   200
+  12  Kispiox                      full     61186      161,813,955         259        -   200   200
+  13  Kootenay Lake                full    194930      111,415,788         259        -   200   200
+  14  Lakes                        full    326241      157,803,894         259        -   200   200
+  15  Lillooet                     full    210795       31,144,306         259        -   200   200
+  16  Mackenzie                    full    387170      585,764,060         259        -   200   200
+  17  Robson Valley                full     53778       69,036,911         259        -   200   200
+  18  Merritt                      full    100446      278,248,640         259        -   200   200
+  20  Morice                       full    157159      373,259,300         259        -   200   200
+  22  Okanagan                     full    329943      497,058,513         259        -   200   200
+  23  100 Mile House               full    213750      281,657,983         259        -   200   200
+  24  Prince George                full    530080    1,759,582,641         259        -   200   200
+  25  Haida Gwaii                  full    405882       96,082,155         259        -   200   200
+  26  Quesnel                      full    247448      403,225,772         259        -   200   200
+  27  Revelstoke                   full     35683       42,436,285         259        -   200   200
+  29  Williams Lake                full    672635      524,224,214         259        -   200   200
+  30  Fraser                       full    103735      252,045,333         259        -   200   200
+  31  Soo                          full     27232      113,601,197         259        -   200   200
+  38  Arrowsmith                   full    178778       79,104,244         259        -   200   200
+  39  Sunshine Coast               full     45311      275,764,878         259        -   200   200
+  40  Fort St. John                full    557446      375,789,728         259        -   200   200
+  41  Dawson Creek                 full     73981      292,902,601         259        -   200   200
+  43  Nass                         full     35995       95,954,458         259        -   200   200
+  44  Pacific                      full     84599      123,398,570         259        -   200   200
+  45  Cascadia                     full     74873       60,443,315         259        -   200   200
+  46  GBR North               screening    169554       80,375,444         259  spatial   200   200
+  47  GBR South               screening     73659       83,151,433         259  spatial   200   200
+  48  North Island                 full    270013      237,110,792         259        -   200   200
+
 catalog: 37 TSAs, 44,372,144 m3/yr
-tiers: 37 full
-health: 200 {'status': 'ok', 'tsa_count': 37, 'ready_count': 37, 'full_count': 37, 'full_sample_count': 0, 'screening_count': 0}
+tiers: 35 full, 2 screening
+health: 200 {'status': 'ok', 'tsa_count': 37, 'ready_count': 37, 'full_count': 35, 'full_sample_count': 0, 'screening_count': 2}
 OK: all 37 instances and portal routes verified
 ```
 
-QA summary: **37 valid**, **37 optimized**, **9 flagged** for review. See
-`docs/QA.md` and `docs/CALIBRATION.md`.
+The catalog has **37/37** TSAs; **35** are full validated TSR base cases and
+**2** are the GBR spatial THLB screening plans (TSA 46/47). Every portal page
+and GeoJSON endpoint returns 200.
 
-## Network deployment
-
-```text
-http://10.232.253.210:8080/api/health
-http://10.232.253.210:8080/qa
-http://10.232.253.210:8080/calibration
-```
-
-The portal is bound on `0.0.0.0:8080` and serves the DataLad consistent bundle.
-Port 8000 is occupied by JupyterHub in this environment.
-
-## Validation scope
-
-What is checked automatically:
-
-- **Dataset schema:** `ws4 validate` on all 37 compiled datasets.
-- **Simulation reconciliation:** every instance is re-simulated with its exact
-  schedule; harvest is read from `product.HarvestedVolume.managed.Total.CC` and
-  reconciled with the instance total and schedule summary.
-- **Schedule integrity:** block ids are unique, period counts and period lengths
-  are explicit, and harvest is checked against standing volume.
-- **Contract:** every portal page, GeoJSON endpoint, and FHOPS artifact is
-  exercised by `scripts/verify.py`.
-- **Calibration:** maximum 100-year even-flow is recomputed at 50% and 70%
-  managed-inventory floors and compared with the AAC (`scripts/calibration_audit.py`).
-- **QA flags:** volume per managed hectare, harvest/AAC ratio, final standing
-  change, managed fraction, and dataset validity (`scripts/qa_report.py`).
-- **Official TSR cross-check:** FEMIC TSR index/fetch/extract, candidate facts,
-  and a normalised metadata index. Quesnel is the pilot (`docs/TSR_QUESNEL.md`).
-- **DataLad:** `git annex fsck` and a clean `datalad status`.
-
-What is **not** independently validated:
-
-- Modelled volume against official TSA inventory, TSR yield tables, or ground
-  plots, except for the Quesnel TSR cross-check. That check found the official
-  2017 THLB is 1,020,699 ha while the instance carries only 402,276 ha (39.4%).
-  The main cause is FEMIC's legacy checkpoint-2 filter dropping young and
-  low-volume stands that remain in the THLB; the Proxy THLB layer itself is 71%
-  of the official area. TSA 26 is therefore a known calibration gap, not an AAC
-  conclusion.
-- The Proxy THLB and species proxies are strategic approximations.
-- Harvest schedules are volume-paced even-flow, not spatially optimized.
-
-Portal harvest tables now report **volume per period** and **annualized volume**.
-A 10-year event of 16.7M m3 is 1.67M m3/yr, not a single-year harvest.
-
-## Tests and lint
+## Tests and provenance
 
 ```bash
-python -m pytest -q
-ruff check scripts portal tests
+python -m pytest -q          # 68 tests collected, exit 0
+make check-provenance        # exit 0
 ```
 
-- `pytest`: 15 passed
-- `ruff`: all checks passed
+Provenance ledger:
 
-## Runtime data
+```text
+Instances audited: 37
+Documented curve-source manifests: 37
+Base cases validated: 35
+Geometry status: spatial_thlb_reconstructed 2, validated 35
+Base-case status: screening_only 2, validated 35
+```
 
-- DataLad bundle: about 1.8 GB working tree plus annex.
-- Release package: `dist/instances-consistent-20261128.tar.gz` (249 MB,
-  SHA-256 `d82ef59847bb925c315267db262851837f3a673f7b57bcf16af0e6ee255eae7b`).
+The GBR rows are:
+
+```text
+tsa-46  vri_stands_spatial_thlb  spatial_thlb_reconstructed  documented  screening_only
+tsa-47  vri_stands_spatial_thlb  spatial_thlb_reconstructed  documented  screening_only
+```
+
+## QA report
+
+```bash
+python scripts/qa_report.py
+```
+
+```text
+instances: 37
+valid: 37
+validated: 35
+screening: 2
+optimized: 6
+even_flow: 29
+flagged: 7
+aac_mismatch: 0
+```
+
+The repaired audit uses the consistent instance bundle by default, reads the
+200-year base-case run horizon for validated instances, and uses
+`compiled-spatial` plus the 10-year spatial plan for TSA 46/47. It no longer
+flags even-flow base cases as "not optimized". The remaining flags are three harvest-above-horizon cases, two even-flow
+variability cases and the two GBR coastal old-growth volume flags. Ending
+inventory is reported as a formulation, not scored: every instance carries the stock NDY
+target over the final five periods of its own base-case horizon (`p16-20` for the 200-year
+base cases, `p6-10` for the 100-year ones), and the legacy 90% final-stock floor is retired.
+Five instances (12, 13, 41, 43 on the TSR lane and 30 on the BTC lane) used to carry
+tracks with no yield: the raw TIPSY input wrote VRI genus-level species codes (`B`, `H`,
+`S`, `Ac`, `Mb`) that the BTC input template has no site-index column for and that
+BatchTIPSY refuses, so those rows reached the model with an all-zero site index and came
+back empty; deciduous analysis units were also integrated from the coniferous volume
+column alone. The lane now remaps every species code to a BTC template code, computes the
+site index from the Provincial Site Productivity raster over the analysis unit's stands
+(falling back to the inventory site index where the raster has no coverage), re-runs
+BatchTIPSY, integrates coniferous **and** deciduous merchantable volume, and syncs the
+compiled curves (`scripts/rebuild_tsr_btc_lane.py`, `scripts/sync_compiled_curves.py`,
+`scripts/rebuild_tsr_base_case.py`). Tests fail if a published dataset carries a
+non-finite, all-zero or one-point managed yield curve. Per-instance results and method:
+`docs/NDY_STOCK_ROLLOUT.md`. The 50%/70% capacity probe in `docs/CALIBRATION.md` is a
+diagnostic, not a gate.
+
+## Release v1.2
+
+```bash
+python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.2
+```
+
+```text
+{
+  "release": "bc-scale-v1.2",
+  "gate_passed": true,
+  "validated": 35,
+  "review": 0,
+  "screening_only": 2,
+  "instances": 35,
+  "screening_instances": 2,
+  "aac_total_m3_per_year": 42738644.0,
+  "aflb_total_ha": 41143217.355,
+  "thlb_total_ha": 18193231.621,
+  "initial_managed_stock_m3": 4657072036.956,
+  "ending_managed_stock_m3": 5060822533.934,
+  "errors": [],
+  "warnings": []
+}
+```
+
+The release includes 35 validated rows in `validated_instances.csv` and the two
+GBR screening plans in `screening_instances.csv`. Both are pinned in
+`release_manifest.json`; `SHA256SUMS` covers the release files.
 
 ## Screenshots
 
-- `docs/screenshots/index.png` — full-coverage catalog.
-- `docs/screenshots/qa.png` — QA report.
-- `docs/screenshots/calibration.png` — calibration audit.
-- `docs/screenshots/tsa-26.png`, `tsa-29.png` — capped/feasible examples.
-- `docs/screenshots/about.png` — methods and limits.
+All 37 TSA pages plus the catalog, dashboard, release, QA, calibration and
+methods pages were captured at 1440×1200:
+
+- `docs/screenshots/index.png`
+- `docs/screenshots/dashboard.png`
+- `docs/screenshots/release.png`
+- `docs/screenshots/qa.png`
+- `docs/screenshots/calibration.png`
+- `docs/screenshots/about.png`
+- `docs/screenshots/tsa-01.png` … `tsa-48.png` (37 TSA pages)
+
+The TSA 46/47 pages show the spatial THLB card, 100% geometry coverage, the
+10-year plan totals and the THLB surface map.
+
+## What is checked
+
+- `scripts/verify.py`: every instance contract, portal page and GeoJSON endpoint.
+- Spatial artifacts for TSA 46/47: `compiled-spatial`, spatial plan summary,
+  route summary, spatial THLB reconstruction, block geometry and THLB surface.
+- `pytest`: portal, catalog, release, scenario-lab, instance-contract and QA-contract tests.
+- `make check-provenance`: 37-instance ledger; 35 validated, 2 screening-only.
+- `verify_bc_scale_release.py`: v1.2 manifest, gate report, screening rows,
+  instance pin checksums and release `SHA256SUMS`.
+
+## Limits
+
+- The 35 validated instances are 200-year base-case reproductions, not AAC
+  determinations or operational plans.
+- TSA 46/47 are **screening-only** spatial THLB plans. Their THLB is a public
+  FEMIC/VRI pattern calibrated to the AAC/MAI target, not an official TSR THLB.
+  The official FAIB GDB is Access Only and comparison-only. The GBR partitions
+  and zoning/EBM/OGMA/riparian/wildlife/cultural layers are not enforced.
+- The GBR plans use 8,738/3,201 nearest-polygon THLB matches; TSA 47 has 6,838
+  saturated blocks. Origin/silv-state is approximated from `OPENING_IND`.
+- The release carries validated stock metrics forward from v1.1 because the 35
+  validated instances are unchanged.

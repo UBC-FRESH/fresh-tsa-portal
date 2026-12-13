@@ -61,7 +61,13 @@
 <div class="two-col">
   <div class="card">
     <h2>WS4 {{ instance.model_status|replace("_", " ") }} model</h2>
-    {% if instance.model_status == "full" %}
+    {% if instance.screening_tactical_plan %}
+    <p>
+      A full public-data WS4 baseline is retained for comparison. The current
+      screening plan uses a spatial VRI/FEMIC THLB reconstruction and is shown
+      in the <strong>Spatial THLB screening plan</strong> panel below.
+    </p>
+    {% elif instance.model_status == "full" %}
     {% if instance.ws4.optimized %}
     <p>
       A full public-data WS4 dataset built from FEMIC/VRI/VDYP/TIPSY inputs and split by
@@ -144,7 +150,24 @@
     {% if harvest|length > 24 %}
     <p style="font-size:12px;">Showing the first 24 of {{ harvest|length }} periods.</p>
     {% endif %}
-    {% if tsr %}
+    {% if instance.screening_tactical_plan %}
+    <h3>GBR spatial THLB cross-check</h3>
+    <div class="kv">
+      <span>Spatial THLB target</span>
+      <span>{{ "{:,.0f}".format(instance.screening_tactical_plan.thlb_target_ha) }} ha</span>
+      <span>Spatial THLB achieved</span>
+      <span>{{ "{:,.0f}".format(instance.screening_tactical_plan.thlb_achieved_ha) }} ha</span>
+      <span>Geometry coverage</span>
+      <span>{{ "{:.1f}%".format(instance.screening_tactical_plan.geometry_coverage_pct) }}</span>
+      <span>Published AAC</span>
+      <span>{{ "{:,.0f}".format(row.aac_m3) }} m³/yr</span>
+    </div>
+    <p class="muted">
+      The GBR instances have no completed TSR base case. Their THLB is a public
+      FEMIC/VRI spatial pattern calibrated to the AAC/MAI target; the official
+      FAIB GDB is Access Only and comparison-only.
+    </p>
+    {% elif tsr %}
     <h3>Official TSR cross-check</h3>
     {% if tsr.status == "no_completed_tsr" %}
     <p class="muted">
@@ -217,6 +240,100 @@
     <pre class="mono" style="white-space:pre-wrap; background:#f4f7f5; padding:10px; border-radius:10px;">{{ instance.fhops.note }}</pre>
   </div>
 </div>
+
+{% if instance.screening_tactical_plan %}
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Spatial THLB screening plan</p>
+      <h2>{{ row.tsa_code }} · VRI/FEMIC spatial THLB</h2>
+    </div>
+    <span class="badge screening">Screening only</span>
+  </div>
+  <div class="grid-4">
+    <div class="metric"><span>THLB target</span><strong>{{ "{:,.0f}".format(instance.screening_tactical_plan.thlb_target_ha) }} ha</strong></div>
+    <div class="metric"><span>THLB achieved</span><strong>{{ "{:,.0f}".format(instance.screening_tactical_plan.thlb_achieved_ha) }} ha</strong></div>
+    <div class="metric"><span>Compiled blocks</span><strong>{{ "{:,}".format(instance.grid.blocks) }}</strong></div>
+    <div class="metric"><span>Geometry coverage</span><strong>{{ "{:.1f}%".format(instance.screening_tactical_plan.geometry_coverage_pct) }}</strong></div>
+  </div>
+  <div class="kv">
+    <span>10-year production</span><span>{{ "{:,.0f}".format(instance.screening_tactical_plan.production_total_m3) }} m³</span>
+    <span>Annual production</span><span>{{ "{:,.0f}".format(instance.screening_tactical_plan.annual_m3) }} m³/yr</span>
+    <span>Objective</span><span>{{ "{:,.0f}".format(instance.screening_tactical_plan.objective_cad) }} CAD</span>
+    <span>Termination</span><span>{{ instance.screening_tactical_plan.termination_condition }}</span>
+    <span>Candidate blocks / volume</span><span>{{ "{:,}".format(instance.screening_tactical_plan.candidate_blocks) }} / {{ "{:,.0f}".format(instance.screening_tactical_plan.candidate_live_m3) }} m³</span>
+    <span>Route</span><span>{{ instance.screening_tactical_plan.component_bridges }} bridges · {{ "{:,.1f}".format(instance.screening_tactical_plan.spur_km_total) }} km spurs</span>
+    <span>Transport share</span><span>{{ "{:.1f}%".format(instance.screening_tactical_plan.transport_share_pct) }}</span>
+  </div>
+  <p class="muted">
+    This plan uses the public FEMIC/VRI full-fragment geometry and a per-block
+    spatial THLB pattern calibrated to the AAC/MAI target. It is a screening
+    plan, not a validated TSR base case or an operational plan.
+  </p>
+  <div class="links">
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.screening_tactical_plan.plan_summary }}">10-year plan summary</a>
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.screening_tactical_plan.route_summary }}">route summary</a>
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.screening_tactical_plan.spatial_thlb_reconstruction }}">spatial THLB reconstruction</a>
+    <a href="/tsa/{{ row.slug }}/files/ws4/build/compiled-spatial/manifest.json">compiled-spatial manifest</a>
+    <a href="/tsa/{{ row.slug }}/files/ws4/geometry/blocks.geojson">block geometry</a>
+    <a href="/tsa/{{ row.slug }}/files/ws4/surface.geojson">THLB surface</a>
+  </div>
+</section>
+{% endif %}
+
+{% if instance.ws4.ndy_stock %}
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Ending-inventory scenario</p>
+      <h2>Stock NDY over the final five periods</h2>
+    </div>
+    <span class="badge {{ 'full' if instance.ws4.ndy_stock.evaluable else 'screening' }}">
+      {{ instance.ws4.ndy_stock.engine or 'not evaluable' }}
+    </span>
+  </div>
+  {% if instance.ws4.ndy_stock.evaluable %}
+  <div class="grid-4">
+    <div class="metric"><span>NDY window</span><strong>p{{ instance.ws4.ndy_stock.ndy_window_periods[0] }}–{{ instance.ws4.ndy_stock.ndy_window_periods[1] }}</strong></div>
+    <div class="metric"><span>NDY targets met</span><strong>{{ instance.ws4.ndy_stock.ndy_met }}/{{ instance.ws4.ndy_stock.ndy_rows }}</strong></div>
+    <div class="metric"><span>Final / initial stock</span><strong>{{ "{:.3f}".format(instance.ws4.ndy_stock.final_over_initial or 0) }}</strong></div>
+    <div class="metric"><span>Closing level</span><strong>{{ "{:,.0f}".format(instance.ws4.ndy_stock.closing_level_m3_per_year or 0) }} m³/yr</strong></div>
+  </div>
+  <div class="kv">
+    <span>Formulation</span><span>non-declining yield on <code>feature.Yield.managed.Total</code></span>
+    <span>Search</span><span>{{ "{:,}".format(instance.ws4.ndy_stock.iterations or 0) }} iterations · objective {{ "%.4f"|format(instance.ws4.ndy_stock.objective or 0) }}</span>
+    <span>Exact re-evaluation</span><span>{{ "match" if instance.ws4.ndy_stock.exact_match else "MISMATCH" }}</span>
+    <span>Horizon</span><span>{{ instance.ws4.ndy_stock.horizon_years }} years</span>
+  </div>
+  {% else %}
+  <p class="flag">
+    <strong>Scenario not evaluable for this instance.</strong>
+    {{ instance.ws4.ndy_stock.reason }}
+  </p>
+  <div class="kv">
+    <span>Formulation</span><span>non-declining yield on <code>feature.Yield.managed.Total</code></span>
+    <span>Tracks without a yield curve</span><span>{{ instance.ws4.ndy_stock.yield_gap.tracks_without_yield_curve }}</span>
+    <span>Blocks on those tracks</span><span>{{ "{:,}".format(instance.ws4.ndy_stock.yield_gap.blocks_on_those_tracks) }} of {{ "{:,}".format(instance.ws4.ndy_stock.yield_gap.total_blocks) }}</span>
+    <span>Area on those tracks</span><span>{{ "{:,.0f}".format(instance.ws4.ndy_stock.yield_gap.area_on_those_tracks_ha) }} ha of {{ "{:,.0f}".format(instance.ws4.ndy_stock.yield_gap.total_area_ha) }} ha</span>
+    <span>NDY window</span><span>p{{ instance.ws4.ndy_stock.ndy_window_periods[0] }}–{{ instance.ws4.ndy_stock.ndy_window_periods[1] }} over {{ instance.ws4.ndy_stock.horizon_years }} years</span>
+  </div>
+  {% endif %}
+  <p class="muted">
+    The ending-inventory constraint exists only to mitigate deterministic
+    end-of-horizon drawdown. It is expressed as a non-declining-yield flow target
+    on managed growing stock over the final five periods, not as an arbitrary
+    final-stock floor and not as a pass/fail gate.
+  </p>
+  <div class="links">
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.ndy_stock.targets }}">NDY targets</a>
+    {% if instance.ws4.ndy_stock.evaluable %}
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.ndy_stock.run }}/summary.json">run summary</a>
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.ndy_stock.run }}/schedule.csv">run schedule</a>
+    <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.ndy_stock.run }}/report_targets.csv">target report</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section class="panel">
   <div class="panel-head">

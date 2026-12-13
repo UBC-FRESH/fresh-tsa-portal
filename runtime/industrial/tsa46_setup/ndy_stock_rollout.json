@@ -1,0 +1,51 @@
+{
+  "tsa": "46",
+  "tsa_name": "GBR North",
+  "dataset": "ws4/build/compiled-reconstructed",
+  "targets": "tsa-instances-consistent/tsa-46/ws4/targets/base_case_ndy_stock.yaml",
+  "run": "tsa-instances-consistent/tsa-46/ws4/runs/base_case_ndy_stock",
+  "periods": 10,
+  "horizon_years": 100,
+  "ndy_window_periods": [
+    6,
+    10
+  ],
+  "seed": "tsa-instances-consistent/tsa-46/ws4/runs/reconstructed_harvest/schedule.csv",
+  "returncode": 0,
+  "target_account_nan": 0,
+  "engine": "state-sa",
+  "iterations": 654758,
+  "elapsed_s": 902.367241424974,
+  "objective": 0.0,
+  "verified_objective": 0.0,
+  "exact_match": true,
+  "ndy_rows": 5,
+  "ndy_met": 5,
+  "ndy_window_changes_m3": [
+    438.9,
+    1797.8,
+    7170.6,
+    6666.8,
+    3972.4
+  ],
+  "ndy_satisfied": true,
+  "initial_managed_stock_m3": 280072734.7,
+  "final_managed_stock_m3": 236801197.9,
+  "final_over_initial": 0.8455,
+  "harvest_per_period_m3": [
+    20203215.6,
+    16431825.3,
+    14794100.2,
+    12933864.7,
+    10180809.5,
+    8031559.5,
+    8492071.9,
+    8604513.3,
+    8718855.6,
+    8913820.0
+  ],
+  "index_source": "rebuilt",
+  "seed_blocks": 46086,
+  "seed_dropped": 0,
+  "valid": true
+}

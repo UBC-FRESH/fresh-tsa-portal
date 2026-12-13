@@ -123,8 +123,100 @@ def simulate_stock(dataset: Path, schedule: Path, workdir: Path) -> dict[str, fl
     }
 
 
+def build_screening_instances(instances_root: Path) -> tuple[list[dict], list[str]]:
+    """Build release records for the two screening-only GBR instances."""
+    audit = pd.read_csv(AUDIT)
+    rows: list[dict] = []
+    problems: list[str] = []
+    for _, audit_row in audit[audit["base_case_status"] == "screening_only"].iterrows():
+        slug = str(audit_row["slug"])
+        root = instances_root / slug
+        instance = read_json(root / "instance.json")
+        plan = instance.get("screening_tactical_plan") or {}
+        if not plan:
+            problems.append(f"{slug}: no screening_tactical_plan in instance.json")
+            continue
+        reconstruction_path = root / "provenance" / "spatial_thlb_reconstruction.json"
+        reconstruction = read_json(reconstruction_path) if reconstruction_path.is_file() else {}
+        plan_path = root / str(plan.get("plan_summary") or "")
+        route_path = root / str(plan.get("route_summary") or "")
+        compiled_manifest = root / "ws4" / "build" / "compiled-spatial" / "manifest.json"
+        geometry_path = root / "ws4" / "geometry" / "blocks.geojson"
+        for path in (plan_path, route_path, compiled_manifest, geometry_path, reconstruction_path):
+            if not path.is_file():
+                problems.append(f"{slug}: missing screening artifact {path.relative_to(root)}")
+        plan_summary = read_json(plan_path) if plan_path.is_file() else {}
+        route = read_json(route_path) if route_path.is_file() else {}
+        checksums = {}
+        for key, path in {
+            "instance": root / "instance.json",
+            "provenance": root / "provenance" / "instance_provenance.json",
+            "spatial_thlb_reconstruction": reconstruction_path,
+            "plan_summary": plan_path,
+            "route_summary": route_path,
+            "compiled_spatial_manifest": compiled_manifest,
+            "geometry": geometry_path,
+            "surface": root / "ws4" / "surface.geojson",
+        }.items():
+            if path.is_file():
+                checksums[key] = sha256_file(path)
+        rows.append({
+            "slug": slug,
+            "tsa_code": str(audit_row["tsa_code"]).zfill(2),
+            "tsa_name": str(audit_row["tsa_name"]),
+            "status": "screening_only",
+            "aac_m3_per_year": float(instance.get("aac_m3") or 0),
+            "aflb_ha": float((reconstruction.get("thlb") or {}).get("aflb_ha") or 0),
+            "thlb_target_ha": float(plan.get("thlb_target_ha") or 0),
+            "thlb_achieved_ha": float(plan.get("thlb_achieved_ha") or 0),
+            "blocks": int(instance.get("grid", {}).get("blocks") or 0),
+            "managed_blocks": int((reconstruction.get("thlb") or {}).get("factor_gt0_blocks") or 0),
+            "geometry_coverage_pct": float(plan.get("geometry_coverage_pct") or 0),
+            "plan_total_m3": float(plan_summary.get("production_total", {}).get("sawlog") or 0),
+            "plan_annual_m3": float(plan_summary.get("production_total", {}).get("sawlog") or 0) / 10.0,
+            "objective_cad": float(plan_summary.get("objective_cad") or 0),
+            "termination": plan_summary.get("termination_condition"),
+            "candidate_blocks": int(route.get("blocks") or 0),
+            "component_bridges": int(route.get("component_bridges") or 0),
+            "bridge_km_total": float(route.get("bridge_km_total") or 0),
+            "spur_km_total": float(route.get("spur_km_total") or 0),
+            "transport_share_pct": float(plan.get("transport_share_pct") or 0),
+            "plan_summary": str(plan.get("plan_summary")),
+            "route_summary": str(plan.get("route_summary")),
+            "spatial_thlb_reconstruction": str(plan.get("spatial_thlb_reconstruction")),
+            "compiled_dataset": str(plan.get("compiled_dataset")),
+            "checksums": checksums,
+        })
+        if plan_summary.get("termination_condition") != "optimal":
+            problems.append(f"{slug}: screening plan is not optimal")
+        if rows[-1]["thlb_target_ha"] and abs(rows[-1]["thlb_target_ha"] - rows[-1]["thlb_achieved_ha"]) > 0.01:
+            problems.append(f"{slug}: screening THLB target/achieved mismatch")
+    return rows, problems
+
+
+def load_previous_stock(path: Path) -> dict[str, dict]:
+    if not path.is_file():
+        return {}
+    frame = pd.read_csv(path)
+    keys = [
+        "initial_managed_stock_m3",
+        "ending_managed_stock_m3",
+        "minimum_managed_stock_m3",
+        "simulated_harvest_m3",
+        "simulated_m3_per_year",
+        "over_schedule_ratio",
+    ]
+    return {
+        str(row.slug): {key: getattr(row, key, None) for key in keys}
+        for row in frame.itertuples(index=False)
+    }
+
+
 def build_instances(
-    instances_root: Path, simulate: bool, jobs: int = 4
+    instances_root: Path,
+    simulate: bool,
+    jobs: int = 4,
+    previous_stock: dict[str, dict] | None = None,
 ) -> tuple[list[dict], list[str]]:
     audit = pd.read_csv(AUDIT)
     validated = audit[audit["base_case_status"] == "validated"].sort_values("tsa_code")
@@ -184,10 +276,13 @@ def build_instances(
                 "simulated_m3_per_year": None,
                 "over_schedule_ratio": None,
                 **empty_stock,
+                "ndy_stock": instance_ws4.get("ndy_stock"),
                 "checksums": checksums,
             }
             if not row["feasible"]:
                 problems.append(f"{slug}: base case is not feasible")
+            if not simulate and previous_stock and slug in previous_stock:
+                row.update(previous_stock[slug])
             rows.append(row)
             if simulate:
                 pending.append(
@@ -292,6 +387,53 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         "simulated_harvest_m3",
         "over_schedule_ratio",
         "run",
+        "ndy_window",
+        "ndy_targets_met",
+        "ndy_final_over_initial",
+    ]
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for row in rows:
+            record = {key: row.get(key) for key in fields}
+            scenario = row.get("ndy_stock") or {}
+            window = scenario.get("ndy_window_periods") or []
+            record["ndy_window"] = (
+                f"p{window[0]}-{window[1]}" if len(window) == 2 else ""
+            )
+            record["ndy_targets_met"] = (
+                f"{scenario.get('ndy_met')}/{scenario.get('ndy_rows')}" if scenario else ""
+            )
+            record["ndy_final_over_initial"] = scenario.get("final_over_initial")
+            writer.writerow(record)
+
+
+def write_screening_csv(path: Path, rows: list[dict]) -> None:
+    fields = [
+        "slug",
+        "tsa_code",
+        "tsa_name",
+        "status",
+        "aac_m3_per_year",
+        "aflb_ha",
+        "thlb_target_ha",
+        "thlb_achieved_ha",
+        "blocks",
+        "managed_blocks",
+        "geometry_coverage_pct",
+        "plan_total_m3",
+        "plan_annual_m3",
+        "objective_cad",
+        "termination",
+        "candidate_blocks",
+        "component_bridges",
+        "bridge_km_total",
+        "spur_km_total",
+        "transport_share_pct",
+        "plan_summary",
+        "route_summary",
+        "spatial_thlb_reconstruction",
+        "compiled_dataset",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -348,6 +490,7 @@ def write_readme(
     release: str,
     manifest: dict,
     summary: dict,
+    screening_rows: list[dict],
 ) -> None:
     lines = [
         f"# {release}",
@@ -359,6 +502,7 @@ def write_readme(
         "- `release_manifest.json` — pinned instance list, git commits and file checksums.",
         "- `validated_instances.csv` — one row per validated TSA.",
         "- `provincial_summary.json` / `.md` — provincial rollup.",
+        "- `screening_instances.csv` — the two GBR spatial screening plans and their pinned artifacts.",
         "- `gate_report.txt` — `make check-provenance` output.",
         "- `SHA256SUMS` — checksums for the release files.",
         "",
@@ -368,6 +512,7 @@ def write_readme(
         f"- review: **{manifest['counts']['review']}**",
         f"- screening-only: **{manifest['counts']['screening_only']}**",
         f"- gate passed: **{manifest['gate']['passed']}**",
+        f"- stock metrics: **{manifest.get('stock_source', 'unknown')}**",
         "",
         "## Provincial totals",
         "",
@@ -389,13 +534,29 @@ def write_readme(
         "The verifier re-checks the gate report, counts, feasibility flags, instance",
         "file checksums and the release `SHA256SUMS`.",
         "",
+        "## Screening-only GBR instances",
+        "",
+        "The two Great Bear Rainforest instances are included as screening-only",
+        "spatial THLB plans. They are pinned in `screening_instances.csv` with",
+        "plan/route/geometry checksums and are excluded from the validated totals.",
+        "",
+        "| TSA | Name | AAC m3/yr | THLB ha | Blocks | 10-year m3 | Objective CAD |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *[
+            f"| {row['tsa_code']} | {row['tsa_name']} | {fmt_int(row['aac_m3_per_year'])} | "
+            f"{fmt_int(row['thlb_achieved_ha'])} | {row['blocks']:,} | "
+            f"{fmt_m3(row['plan_total_m3'])} | {fmt_int(row['objective_cad'])} |"
+            for row in screening_rows
+        ],
+        "",
         "## Limits",
         "",
         "- The models are 200-year base-case reproductions, not AAC determinations.",
         "- TSA 46 and 47 are Great Bear Rainforest screening models and are outside",
         "  the TSR base-case gate.",
-        "- Ending stock is simulated from each instance's base-case schedule; it is",
-        "  a release metric, not yet a binding TSR stock-floor constraint for every TSA.",
+        "- Validated stock metrics are carried forward from v1.1; the 35 validated",
+        "  instances are unchanged.",
+        "- Ending stock is a release metric, not a binding TSR stock-floor constraint.",
         f"- {summary['over_scheduled_instances']} instances over-schedule by more than 1.1x",
         "  because the published level targets are minimum-only. The release reports the",
         "  target-satisfying volume and the simulated harvest separately; tightening the",
@@ -407,7 +568,7 @@ def write_readme(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="bc-scale-v1.1")
+    parser.add_argument("--version", default="bc-scale-v1.2")
     parser.add_argument("--instances", type=Path, default=DEFAULT_INSTANCES)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--skip-simulate", action="store_true")
@@ -435,9 +596,17 @@ def main(argv: list[str] | None = None) -> int:
     gate_text = gate.stdout + gate.stderr
     (out / "gate_report.txt").write_text(gate_text, encoding="utf-8")
 
-    rows, problems = build_instances(
-        args.instances, simulate=not args.skip_simulate, jobs=args.jobs
+    previous_stock = load_previous_stock(
+        PORTAL / "releases" / "bc-scale-v1.1" / "validated_instances.csv"
     )
+    rows, problems = build_instances(
+        args.instances,
+        simulate=not args.skip_simulate,
+        jobs=args.jobs,
+        previous_stock=previous_stock,
+    )
+    screening_rows, screening_problems = build_screening_instances(args.instances)
+    problems.extend(screening_problems)
     summary = provincial_summary(rows)
     manifest = {
         "schema_version": "fresh.tsa_portal.bc_scale_release.v1",
@@ -454,8 +623,10 @@ def main(argv: list[str] | None = None) -> int:
             "catalogued": len(audit),
             **counts,
         },
+        "stock_source": "ws4_simulate" if not args.skip_simulate else "carried_forward_bc_scale_v1.1",
         "provincial": summary,
         "instances": rows,
+        "screening_instances": screening_rows,
         "problems": problems,
     }
     (out / "release_manifest.json").write_text(
@@ -465,8 +636,9 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
     write_csv(out / "validated_instances.csv", rows)
+    write_screening_csv(out / "screening_instances.csv", screening_rows)
     write_summary_md(out / "provincial_summary.md", args.version, summary, rows)
-    write_readme(out / "README.md", args.version, manifest, summary)
+    write_readme(out / "README.md", args.version, manifest, summary, screening_rows)
 
     checksum_targets = [
         "README.md",
@@ -474,6 +646,7 @@ def main(argv: list[str] | None = None) -> int:
         "provincial_summary.json",
         "provincial_summary.md",
         "validated_instances.csv",
+        "screening_instances.csv",
         "gate_report.txt",
     ]
     lines = [f"{sha256_file(out / name)}  {name}" for name in checksum_targets]
@@ -486,6 +659,8 @@ def main(argv: list[str] | None = None) -> int:
                 "gate_passed": gate.returncode == 0,
                 "validated": counts["validated"],
                 "review": counts["review"],
+                "screening_only": counts["screening_only"],
+                "screening_instances": len(screening_rows),
                 "problems": problems,
                 "provincial": summary,
             },
