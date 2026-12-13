@@ -11,7 +11,7 @@ commit and source-file checksum.
 make release
 ```
 
-The default release is `bc-scale-v1.2`, built from the instances the portal
+The default release is `bc-scale-v1.6`, built from the instances the portal
 serves (`tsa-instances-consistent` at `47ffab3`). It
 runs `scripts/build_bc_scale_release.py --version $(RELEASE)`:
 
@@ -38,7 +38,7 @@ the per-instance source-file checksums.
 ## Bundle contents
 
 ```text
-releases/bc-scale-v1.2/
+releases/bc-scale-v1.6/
   README.md
   release_manifest.json
   provincial_summary.json
@@ -54,8 +54,8 @@ releases/bc-scale-v1.2/
 After the release files are committed:
 
 ```bash
-git tag -a bc-scale-v1.2 -m "BC-scale v1.2: stock-NDY scenario with the repaired TSR/BTC curves"
-git push origin bc-scale-v1.2
+git tag -a bc-scale-v1.6 -m "BC-scale v1.2: stock-NDY scenario with the repaired TSR/BTC curves"
+git push origin bc-scale-v1.6
 ```
 
 Tag both repositories:
@@ -67,12 +67,12 @@ Tag both repositories:
 - `bc-scale-v1` and `bc-scale-v1.1` are withdrawn. Each bundle carries a
   `WITHDRAWN.md` explaining why; they must not be used as TSR base-case
   reproductions.
-- `bc-scale-v1.2` is the current release. It covers the 35 validated TSAs plus
+- `bc-scale-v1.6` is the current release. It covers the 35 validated TSAs plus
   the two GBR screening instances (TSA 46 and 47) and the stock-NDY scenario.
-- Two intermediate snapshots, built on 2026-12-09 and 2026-12-12 and briefly
-  labelled `bc-scale-v1.3` and `bc-scale-v1.4`, are not part of the release
-  surface. Their bytes are preserved in this repository's history at commit
-  `cfadff4`, pinned to `tsa-instances-consistent` at `4b8dbfd9`.
+- `bc-scale-v1.2` to `bc-scale-v1.5` are earlier snapshots, built between
+  2026-12-08 and 2026-12-12. They are not part of the release surface; their
+  bytes are preserved in this repository's history at commit `cfadff4`, pinned
+  to `tsa-instances-consistent` at `4b8dbfd9`.
 
 `bc-scale-v1` remains the original base-case release. `bc-scale-v1.1` rebuilds
 34 seeds with transition-aware accounting so the realized harvest tracks the

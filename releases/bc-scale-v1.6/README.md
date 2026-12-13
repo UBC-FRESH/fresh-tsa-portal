@@ -1,4 +1,4 @@
-# bc-scale-v1.2
+# bc-scale-v1.6
 
 Generated 2026-12-13T06:25:33+00:00 from the validated BC-scale TSA set.
 
@@ -33,7 +33,7 @@ Generated 2026-12-13T06:25:33+00:00 from the validated BC-scale TSA set.
 ## Verify
 
 ```bash
-python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.2
+python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.6
 ```
 
 The verifier re-checks the gate report, counts, feasibility flags, instance

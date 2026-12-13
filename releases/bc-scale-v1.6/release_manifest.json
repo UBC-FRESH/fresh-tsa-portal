@@ -1,6 +1,6 @@
 {
   "schema_version": "fresh.tsa_portal.bc_scale_release.v1",
-  "release": "bc-scale-v1.2",
+  "release": "bc-scale-v1.6",
   "generated_utc": "2026-12-13T06:25:33+00:00",
   "portal_git_commit": "cfadff4e411d36aee055cae340fbb37802466aa3",
   "instances_git_commit": "47ffab3398b33e58dda697a8a3984121dedffcf2",

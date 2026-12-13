@@ -126,12 +126,12 @@ diagnostic, not a gate.
 ## Release v1.2
 
 ```bash
-python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.2
+python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.6
 ```
 
 ```text
 {
-  "release": "bc-scale-v1.2",
+  "release": "bc-scale-v1.6",
   "gate_passed": true,
   "validated": 35,
   "review": 0,
