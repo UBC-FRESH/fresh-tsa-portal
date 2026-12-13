@@ -25,6 +25,18 @@ NDY_WINDOW = 5
 
 
 def check(code: str) -> dict:
+    """Verify one instance's rollout record against its run directory.
+
+    Parameters
+    ----------
+    code : str
+        TSA code.
+
+    Returns
+    -------
+    dict
+        The check result for the instance.
+    """
     record_path = ROOT / "runtime" / "industrial" / f"tsa{code}_setup" / "ndy_stock_rollout.json"
     if not record_path.is_file():
         return {"tsa": code, "status": "missing_record"}
@@ -108,6 +120,13 @@ def check(code: str) -> dict:
 
 
 def main() -> int:
+    """Check every recorded rollout and write the report.
+
+    Returns
+    -------
+    int
+        Zero when the check completed.
+    """
     codes = sorted(
         path.parent.name.split("_")[0][3:]
         for path in (ROOT / "runtime" / "industrial").glob("tsa*_setup/ndy_stock_rollout.json")

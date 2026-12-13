@@ -9,7 +9,7 @@
         "artifacts": {},
         "data": {
           "command": [
-            "/home/gep/.venv/bin/python",
+            "<python>",
             "fresh-tsa-portal/scripts/replace_curves_with_btc.py",
             "--dataset",
             "tsa-instances-consistent/tsa-01/ws4/build/compiled-reconstructed",
@@ -57,7 +57,7 @@
         "artifacts": {},
         "data": {
           "command": [
-            "/home/gep/.venv/bin/python",
+            "<python>",
             "fresh-tsa-portal/scripts/build_profile_schedule.py",
             "--dataset",
             "tsa-instances-consistent/tsa-01/ws4/build/compiled-btc",
@@ -181,6 +181,7 @@
     "warning_count": 0,
     "workflow_id": "tsa01_btc_model_build"
   },
-  "workdir": "/srv/shared-data/gep/ws4",
-  "workflow_id": "tsa01_btc_model_build"
+  "workdir": "<workspace>",
+  "workflow_id": "tsa01_btc_model_build",
+  "publication_note": "Machine-specific interpreter and workspace paths were replaced with placeholders when this record was published."
 }

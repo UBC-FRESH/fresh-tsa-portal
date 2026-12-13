@@ -45,3 +45,11 @@ scenarios/industrial/tsa-24/road_network/segments.csv
 scenarios/industrial/tsa-27/road_network/segments.csv
 scenarios/industrial/tsa-29/road_network/segments.csv
 scenarios/industrial/tsa-48/road_network/segments.csv
+
+# Local TIPSY/BTC runtime scratch: third-party install copies, wine prefixes, and
+# run logs. Never versioned.
+tipsy_io/
+vdyp_io/
+
+# Sphinx build output
+_build/

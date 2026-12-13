@@ -388,6 +388,13 @@ def integrate(code: str, lane: str) -> dict[str, object]:
 
 
 def main() -> int:
+    """Rebuild the lane for the requested instances.
+
+    Returns
+    -------
+    int
+        Zero when every instance completed.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codes", nargs="+", required=True)
     parser.add_argument("--lane", choices=sorted(LANES), default="tsr")

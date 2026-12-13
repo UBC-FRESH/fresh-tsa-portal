@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: BC open wood supply portal
+message: >-
+  If you use this portal or its instance builds, please cite it with the
+  metadata below.
+type: software
+authors:
+  - name: UBC FRESH Lab
+license: MIT
+repository-code: https://github.com/UBC-FRESH/fresh-tsa-portal
+abstract: >-
+  An open web portal and build pipeline for the 37 British Columbia timber
+  supply areas, combining WS4 strategic and tactical models with FHOPS
+  operational pilots, with a stock non-declining-yield ending-inventory
+  scenario for every instance.
+keywords:
+  - timber supply analysis
+  - forest estate modelling
+  - British Columbia

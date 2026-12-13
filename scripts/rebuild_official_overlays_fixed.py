@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+
 import argparse
 import json
 import subprocess
@@ -10,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path("/srv/shared-data/gep/ws4")
 PORTAL = ROOT / "fresh-tsa-portal"
-PY = "/home/gep/.venv/bin/python"
+PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 
 DEFAULT_TSAS = [
     "02", "04", "09", "11", "13", "14", "22", "23", "26",

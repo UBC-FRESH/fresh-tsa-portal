@@ -8,6 +8,9 @@ realized harvest is within the requested band in every period.
 
 from __future__ import annotations
 
+import os
+import sys
+
 import argparse
 import json
 import subprocess
@@ -21,7 +24,7 @@ ROOT = Path("/srv/shared-data/gep/ws4")
 PORTAL = ROOT / "fresh-tsa-portal"
 INSTANCES = ROOT / "tsa-instances-consistent"
 AUDIT = PORTAL / "data" / "tsr" / "instance_provenance_audit.csv"
-PY = "/home/gep/.venv/bin/python"
+PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 HORIZON = 200
 
 

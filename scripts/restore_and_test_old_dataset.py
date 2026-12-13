@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+
 import argparse
 import shutil
 import subprocess
@@ -11,7 +14,7 @@ from pathlib import Path
 ROOT = Path("/srv/shared-data/gep/ws4")
 REPO = ROOT / "tsa-instances-consistent"
 COMMIT = "9c9b1f5"
-PY = "/home/gep/.venv/bin/python"
+PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 
 
 def main() -> int:

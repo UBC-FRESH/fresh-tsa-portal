@@ -392,7 +392,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         "ndy_final_over_initial",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             record = {key: row.get(key) for key in fields}
@@ -436,7 +436,7 @@ def write_screening_csv(path: Path, rows: list[dict]) -> None:
         "compiled_dataset",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({key: row.get(key) for key in fields})

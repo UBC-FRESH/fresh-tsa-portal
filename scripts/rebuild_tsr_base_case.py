@@ -35,6 +35,18 @@ def _run(command: list[str]) -> None:
 
 
 def rebuild(code: str) -> dict[str, object]:
+    """Rebuild one instance's published base case on its current dataset.
+
+    Parameters
+    ----------
+    code : str
+        TSA code.
+
+    Returns
+    -------
+    dict of str to object
+        The rebuilt run's headline numbers.
+    """
     root = INSTANCES / f"tsa-{code}"
     instance_path = root / "instance.json"
     instance = json.loads(instance_path.read_text())
@@ -145,6 +157,13 @@ def rebuild(code: str) -> dict[str, object]:
 
 
 def main() -> int:
+    """Rebuild the base cases for the requested instances.
+
+    Returns
+    -------
+    int
+        Zero when every instance completed.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codes", nargs="+", required=True)
     args = parser.parse_args()

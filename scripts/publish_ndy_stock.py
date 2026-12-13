@@ -77,6 +77,13 @@ def _scenario(record: dict) -> dict[str, object]:
 
 
 def main() -> int:
+    """Publish the scenario block into every instance contract.
+
+    Returns
+    -------
+    int
+        Zero when every instance was published.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codes", nargs="*", default=None)
     args = parser.parse_args()

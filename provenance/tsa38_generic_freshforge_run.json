@@ -9,7 +9,7 @@
         "artifacts": {},
         "data": {
           "command": [
-            "/home/gep/.venv/bin/python",
+            "<python>",
             "fresh-tsa-portal/scripts/build_full_batch.py",
             "--only",
             "tsa-38",
@@ -18,8 +18,8 @@
             "1"
           ],
           "returncode": 0,
-          "stderr": "/home/gep/.venv/lib/python3.12/site-packages/osgeo/gdal.py:312: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.\n  warnings.warn(\nWarning 1: organizePolygons() received a polygon with more than 100 parts. The processing may be really slow.  You can skip the processing by setting METHOD=SKIP, or only make it analyze counter-clock wise parts by setting METHOD=ONLY_CCW if you can assume that the outline of holes is counter-clock wise defined\n",
-          "stdout": "BUILT tsa-38 -> /srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-38\nBuilt 1; failed 0\n"
+          "stderr": "<venv>/lib/python3.12/site-packages/osgeo/gdal.py:312: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.\n  warnings.warn(\nWarning 1: organizePolygons() received a polygon with more than 100 parts. The processing may be really slow.  You can skip the processing by setting METHOD=SKIP, or only make it analyze counter-clock wise parts by setting METHOD=ONLY_CCW if you can assume that the outline of holes is counter-clock wise defined\n",
+          "stdout": "BUILT tsa-38 -> <workspace>/fresh-tsa-portal/full-builds/tsa-38\nBuilt 1; failed 0\n"
         },
         "diagnostics": [],
         "id": "build_full",
@@ -35,7 +35,7 @@
         "artifacts": {},
         "data": {
           "command": [
-            "/home/gep/.venv/bin/python",
+            "<python>",
             "fresh-tsa-portal/scripts/apply_faib_thlb.py",
             "--instance-root",
             "fresh-tsa-portal/full-builds/tsa-38",
@@ -117,7 +117,7 @@
         "artifacts": {},
         "data": {
           "command": [
-            "/home/gep/.venv/bin/python",
+            "<python>",
             "fresh-tsa-portal/scripts/build_profile_schedule.py",
             "--dataset",
             "fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled_official",
@@ -224,6 +224,7 @@
     "warning_count": 0,
     "workflow_id": "tsa_model_build"
   },
-  "workdir": "/srv/shared-data/gep/ws4",
-  "workflow_id": "tsa_model_build"
+  "workdir": "<workspace>",
+  "workflow_id": "tsa_model_build",
+  "publication_note": "Machine-specific interpreter and workspace paths were replaced with placeholders when this record was published."
 }

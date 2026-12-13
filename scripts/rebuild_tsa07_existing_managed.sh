@@ -11,7 +11,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORTAL_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 INSTANCE_ROOT="${INSTANCE_ROOT:-${PORTAL_ROOT}/full-builds/tsa-07}"
-PYTHON="${PYTHON:-/home/gep/.venv/bin/python}"
+PYTHON="${PYTHON:-python3}"
 THLB="${THLB:-/srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb}"
 THLB_LAYER="${THLB_LAYER:-tsa07_thlb}"
 

@@ -15,7 +15,7 @@ nodes:
     outputs:
       command_result: full_build
     parameters:
-      command: /home/gep/.venv/bin/python fresh-tsa-portal/scripts/build_full_batch.py
+      command: python fresh-tsa-portal/scripts/build_full_batch.py
       args:
         - --only
         - tsa-38

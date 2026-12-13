@@ -7,13 +7,13 @@ record; this file carries the phases.
 
 | Phase | Parent issue | Branch | Status |
 | --- | --- | --- | --- |
-| P1 Instances repository hygiene | TBD | `feature/p1-instances-hygiene` | complete |
-| P2 Constraint-payload acquisition | TBD | `feature/p2-constraint-payloads` | active |
-| P3 Release and workflow housekeeping | TBD | `feature/p3-release-housekeeping` | planned |
+| P1 Instances repository hygiene | #1 | `feature/p1-instances-hygiene` | complete |
+| P2 Constraint-payload acquisition | #2 | `feature/p2-constraint-payloads` | active |
+| P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 
 ## Phase 1: Instances repository hygiene
 
-Parent issue: TBD
+Parent issue: #1
 Branch: `feature/p1-instances-hygiene`
 Status: complete
 
@@ -33,7 +33,7 @@ Acceptance criteria:
 
 ## Phase 2: Constraint-payload acquisition
 
-Parent issue: TBD
+Parent issue: #2
 Branch: `feature/p2-constraint-payloads`
 Status: active
 
@@ -53,16 +53,16 @@ Acceptance criteria:
 
 ## Phase 3: Release and workflow housekeeping
 
-Parent issue: TBD
+Parent issue: #3
 Branch: `feature/p3-release-housekeeping`
-Status: planned
+Status: complete
 
 Goal: close the small gaps between the repository and the workflow it follows.
 
-- [ ] P3.1 Commit `releases/bc-scale-v1.2` and refresh the runbook's QA numbers
-- [ ] P3.2 Adopt the UBC-FRESH workflow validator and dashboard, after cleaning
+- [x] P3.1 Commit `releases/bc-scale-v1.2` and refresh the runbook's QA numbers
+- [x] P3.2 Adopt the UBC-FRESH workflow validator and dashboard, after cleaning
   the absolute paths its hygiene scan rejects
-- [ ] P3.3 Give the repository a remote so phases can carry parent issues
+- [x] P3.3 Give the repository a remote so phases can carry parent issues
 
 Acceptance criteria:
 

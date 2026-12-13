@@ -166,6 +166,22 @@ def _verify(out: Path, periods: int) -> dict:
 
 
 def run_one(code: str, iterations: int, state_max_seconds: float) -> dict:
+    """Write the targets, run the search, and verify one instance.
+
+    Parameters
+    ----------
+    code : str
+        TSA code.
+    iterations : int
+        Iteration cap for the state search.
+    state_max_seconds : float
+        Wall-clock cap for the state search.
+
+    Returns
+    -------
+    dict
+        The rollout record for the instance.
+    """
     root = INSTANCES / f"tsa-{code}"
     instance = json.loads((root / "instance.json").read_text())
     profile = _profile(code, instance, root)
@@ -272,6 +288,13 @@ def run_one(code: str, iterations: int, state_max_seconds: float) -> dict:
 
 
 def main() -> int:
+    """Run the rollout for the requested instances.
+
+    Returns
+    -------
+    int
+        Zero when every instance succeeded.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codes", nargs="*", default=None)
     parser.add_argument("--all", action="store_true")

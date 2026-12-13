@@ -1,9 +1,9 @@
 {
   "schema_version": "fresh.tsa_portal.bc_scale_release.v1",
   "release": "bc-scale-v1.3",
-  "generated_utc": "2026-12-09T23:53:22+00:00",
-  "portal_git_commit": "136fb732f1985bc1ebcd7452ec29b248223fb654",
-  "instances_git_commit": "4b8dbfd95af77a00457047ca1c4ea8832ef3150b",
+  "generated_utc": "2026-12-13T06:25:35+00:00",
+  "portal_git_commit": "cfadff4e411d36aee055cae340fbb37802466aa3",
+  "instances_git_commit": "47ffab3398b33e58dda697a8a3984121dedffcf2",
   "gate": {
     "passed": true,
     "exit_code": 0,
@@ -25,9 +25,9 @@
     "thlb_total_ha": 18193231.621,
     "thlb_share": 0.442193,
     "base_case_target_total_m3": 9221300570.0,
-    "base_case_scheduled_total_m3": 9224240376.085,
-    "base_case_mean_m3_per_year": 46121201.88,
-    "scheduled_to_aac_ratio": 1.079145,
+    "base_case_scheduled_total_m3": 9224499323.731,
+    "base_case_mean_m3_per_year": 46122496.619,
+    "scheduled_to_aac_ratio": 1.079175,
     "initial_managed_stock_m3": 4657072036.956,
     "ending_managed_stock_m3": 5060822533.934,
     "minimum_managed_stock_m3": 3887723559.462,
@@ -672,8 +672,8 @@
       "dataset": "tsa-12/ws4/build/compiled-reconstructed",
       "run": "ws4/runs/base_case_tsr",
       "base_case_target_m3": 161600000.0,
-      "base_case_scheduled_m3": 161813954.898,
-      "base_case_m3_per_year": 809069.774,
+      "base_case_scheduled_m3": 161924208.151,
+      "base_case_m3_per_year": 809621.041,
       "feasible": true,
       "simulated_harvest_m3": 162178056.622,
       "simulated_m3_per_year": null,
@@ -683,24 +683,42 @@
       "minimum_managed_stock_m3": 124328870.891,
       "ndy_stock": {
         "targets": "ws4/targets/base_case_ndy_stock.yaml",
-        "run": null,
-        "evaluable": false,
-        "reason": "the dataset has tracks whose managed-yield curve carries no values, so feature.Yield.managed.Total is non-finite in every run and the stock-NDY target cannot be evaluated",
-        "yield_gap": {
-          "tracks_without_yield_curve": 24,
-          "blocks_on_those_tracks": 5272,
-          "area_on_those_tracks_ha": 59154.9,
-          "total_blocks": 61186,
-          "total_area_ha": 762961.0
-        },
+        "run": "ws4/runs/base_case_ndy_stock",
+        "evaluable": true,
+        "engine": "state-sa",
+        "iterations": 1000000,
+        "objective": 0.0,
+        "exact_match": true,
         "ndy_window_periods": [
           16,
           20
         ],
-        "horizon_years": 200
+        "ndy_rows": 5,
+        "ndy_met": 5,
+        "ndy_satisfied": true,
+        "ndy_window_changes_m3": [
+          6169.6,
+          96535.1,
+          36583.9,
+          100731.0,
+          123625.1
+        ],
+        "initial_managed_stock_m3": 141302823.0,
+        "final_managed_stock_m3": 99317149.7,
+        "final_over_initial": 0.7029,
+        "closing_level_m3_per_year": 731987.3,
+        "closing_harvest_per_period_m3": [
+          7346326.7,
+          7303187.9,
+          7357616.5,
+          7293567.3,
+          7298664.2
+        ],
+        "horizon_years": 200,
+        "seed": "tsa-instances-consistent/tsa-12/ws4/runs/base_case_tsr/schedule.csv"
       },
       "checksums": {
-        "instance": "d2c0f9c687e8995c73608e3321df96190c36139028a742259d788437cec92374",
+        "instance": "334abb1bc01694f1d43ebe7bc34f996c480dd135726ce80f9788ac3d717dcfca",
         "provenance": "b78438321095b469f250078bd4f96154c00dc231b953f02a2ebd8fb65b4cff29",
         "validation": "46940f500ac3b5698f397d7b3bef60abb809fc5b67d40ca777b8571a2982dd79"
       }
@@ -716,8 +734,8 @@
       "dataset": "tsa-13/ws4/build/compiled-reconstructed",
       "run": "ws4/runs/base_case_tsr",
       "base_case_target_m3": 111380000.0,
-      "base_case_scheduled_m3": 111415788.38,
-      "base_case_m3_per_year": 557078.942,
+      "base_case_scheduled_m3": 111403825.642,
+      "base_case_m3_per_year": 557019.128,
       "feasible": true,
       "simulated_harvest_m3": 111461730.19,
       "simulated_m3_per_year": null,
@@ -727,24 +745,42 @@
       "minimum_managed_stock_m3": 27973036.805,
       "ndy_stock": {
         "targets": "ws4/targets/base_case_ndy_stock.yaml",
-        "run": null,
-        "evaluable": false,
-        "reason": "the dataset has tracks whose managed-yield curve carries no values, so feature.Yield.managed.Total is non-finite in every run and the stock-NDY target cannot be evaluated",
-        "yield_gap": {
-          "tracks_without_yield_curve": 2,
-          "blocks_on_those_tracks": 1150,
-          "area_on_those_tracks_ha": 1916.63,
-          "total_blocks": 194930,
-          "total_area_ha": 675023.97
-        },
+        "run": "ws4/runs/base_case_ndy_stock",
+        "evaluable": true,
+        "engine": "state-sa",
+        "iterations": 780515,
+        "objective": 0.3358412157211223,
+        "exact_match": true,
         "ndy_window_periods": [
           16,
           20
         ],
-        "horizon_years": 200
+        "ndy_rows": 5,
+        "ndy_met": 5,
+        "ndy_satisfied": true,
+        "ndy_window_changes_m3": [
+          210316.2,
+          206639.0,
+          214326.9,
+          63500.5,
+          36372.1
+        ],
+        "initial_managed_stock_m3": 34131886.7,
+        "final_managed_stock_m3": 38442524.3,
+        "final_over_initial": 1.1263,
+        "closing_level_m3_per_year": 544048.6,
+        "closing_harvest_per_period_m3": [
+          5440060.2,
+          5440490.0,
+          5440411.7,
+          5440067.9,
+          5441398.5
+        ],
+        "horizon_years": 200,
+        "seed": "tsa-instances-consistent/tsa-13/ws4/runs/base_case_tsr/schedule.csv"
       },
       "checksums": {
-        "instance": "7d2c61ba2fd5ddad80caee1f7318dc8fcdfd6771d9718e7f28f6a904144c4a1e",
+        "instance": "d4515d1bfd5b07809d22541872a8fc464be4f6fd3ad55f9683ba14bd09a76ff8",
         "provenance": "b75f4221f5d79bcbf00eb106510c3fcbeb6085bb0d6dd7b1c0637f8cb8ec422f",
         "validation": "018e7acd83b020811c678466a36f05aa9f13def1ff3bf83fab62bbe9e084b786"
       }
@@ -1566,8 +1602,8 @@
       "dataset": "tsa-30/ws4/build/compiled-reconstructed",
       "run": "ws4/runs/base_case_btc",
       "base_case_target_m3": 252000000.0,
-      "base_case_scheduled_m3": 252045332.569,
-      "base_case_m3_per_year": 1260226.663,
+      "base_case_scheduled_m3": 252046012.258,
+      "base_case_m3_per_year": 1260230.061,
       "feasible": true,
       "simulated_harvest_m3": 252087152.966,
       "simulated_m3_per_year": null,
@@ -1581,7 +1617,7 @@
         "evaluable": true,
         "engine": "state-sa",
         "iterations": 1000000,
-        "objective": 0.2897417158857014,
+        "objective": 0.17323330451743174,
         "exact_match": true,
         "ndy_window_periods": [
           16,
@@ -1591,28 +1627,28 @@
         "ndy_met": 5,
         "ndy_satisfied": true,
         "ndy_window_changes_m3": [
-          23.7,
-          342.8,
-          274.6,
-          20.3,
-          430.1
+          43.5,
+          13.4,
+          79.5,
+          142.7,
+          22.7
         ],
-        "initial_managed_stock_m3": 77360124.2,
-        "final_managed_stock_m3": 50704655.9,
-        "final_over_initial": 0.6554,
-        "closing_level_m3_per_year": 1191267.7,
+        "initial_managed_stock_m3": 77988755.5,
+        "final_managed_stock_m3": 53016378.8,
+        "final_over_initial": 0.6798,
+        "closing_level_m3_per_year": 1216345.2,
         "closing_harvest_per_period_m3": [
-          11924482.3,
-          11933189.0,
-          11901263.4,
-          11766896.4,
-          12037551.5
+          12178851.5,
+          12188207.4,
+          12180725.9,
+          12020322.6,
+          12249153.0
         ],
         "horizon_years": 200,
         "seed": "tsa-instances-consistent/tsa-30/ws4/runs/base_case_btc/schedule.csv"
       },
       "checksums": {
-        "instance": "3c54e59c37477072a0b52be20de8e6937b5cfe295156b9a022bf62625922377a",
+        "instance": "2cacf288771b4db9343f81b2c5741a6f065e786ff1c1e705c5f6fddb9f97fa01",
         "provenance": "873734aa7d6650ea29a9f0df6ce2b9acb4e2102664db722d2f4b5c7949f33008",
         "validation": "22337e024b9bdc16e669e56827b21631d959a9bac0370277271d5ca1933162ac"
       }
@@ -1876,8 +1912,8 @@
       "dataset": "tsa-41/ws4/build/compiled-reconstructed",
       "run": "ws4/runs/base_case_tsr",
       "base_case_target_m3": 292595400.0,
-      "base_case_scheduled_m3": 292902601.334,
-      "base_case_m3_per_year": 1464513.007,
+      "base_case_scheduled_m3": 293080608.911,
+      "base_case_m3_per_year": 1465403.045,
       "feasible": true,
       "simulated_harvest_m3": 292855611.817,
       "simulated_m3_per_year": null,
@@ -1887,24 +1923,42 @@
       "minimum_managed_stock_m3": 131244569.531,
       "ndy_stock": {
         "targets": "ws4/targets/base_case_ndy_stock.yaml",
-        "run": null,
-        "evaluable": false,
-        "reason": "the dataset has tracks whose managed-yield curve carries no values, so feature.Yield.managed.Total is non-finite in every run and the stock-NDY target cannot be evaluated",
-        "yield_gap": {
-          "tracks_without_yield_curve": 6,
-          "blocks_on_those_tracks": 2211,
-          "area_on_those_tracks_ha": 44232.5,
-          "total_blocks": 73981,
-          "total_area_ha": 1598262.33
-        },
+        "run": "ws4/runs/base_case_ndy_stock",
+        "evaluable": true,
+        "engine": "state-sa",
+        "iterations": 1000000,
+        "objective": 0.0,
+        "exact_match": true,
         "ndy_window_periods": [
           16,
           20
         ],
-        "horizon_years": 200
+        "ndy_rows": 5,
+        "ndy_met": 5,
+        "ndy_satisfied": true,
+        "ndy_window_changes_m3": [
+          3460412.6,
+          3831400.4,
+          3207141.2,
+          2081650.6,
+          1448197.6
+        ],
+        "initial_managed_stock_m3": 149550692.0,
+        "final_managed_stock_m3": 135242339.2,
+        "final_over_initial": 0.9043,
+        "closing_level_m3_per_year": 1233590.0,
+        "closing_harvest_per_period_m3": [
+          12331275.1,
+          12332240.7,
+          12342038.7,
+          12331798.0,
+          12342148.8
+        ],
+        "horizon_years": 200,
+        "seed": "tsa-instances-consistent/tsa-41/ws4/runs/base_case_tsr/schedule.csv"
       },
       "checksums": {
-        "instance": "6aaab9f6a984d95c1136c00940fb7e41172d46815e824ce809b263688aa72658",
+        "instance": "357d2e0e1841d8cdb7f7fe650c88ff23e2f8fd25c8ee5eef2ddb27690880ad2a",
         "provenance": "beb1ab5d5e1abb0978c07f72043a5db3b764088dc913e733631ee73cb9ccc163",
         "validation": "dca34511af5702ecd4d5d10242073aa4b7ba8140209429b548c035d297c6e22d"
       }
@@ -1920,8 +1974,8 @@
       "dataset": "tsa-43/ws4/build/compiled-reconstructed",
       "run": "ws4/runs/base_case_tsr",
       "base_case_target_m3": 95689660.0,
-      "base_case_scheduled_m3": 95954458.126,
-      "base_case_m3_per_year": 479772.291,
+      "base_case_scheduled_m3": 95936427.991,
+      "base_case_m3_per_year": 479682.14,
       "feasible": true,
       "simulated_harvest_m3": 96528331.313,
       "simulated_m3_per_year": null,
@@ -1931,24 +1985,42 @@
       "minimum_managed_stock_m3": 122293183.274,
       "ndy_stock": {
         "targets": "ws4/targets/base_case_ndy_stock.yaml",
-        "run": null,
-        "evaluable": false,
-        "reason": "the dataset has tracks whose managed-yield curve carries no values, so feature.Yield.managed.Total is non-finite in every run and the stock-NDY target cannot be evaluated",
-        "yield_gap": {
-          "tracks_without_yield_curve": 6,
-          "blocks_on_those_tracks": 55,
-          "area_on_those_tracks_ha": 3584.33,
-          "total_blocks": 35995,
-          "total_area_ha": 639367.77
-        },
+        "run": "ws4/runs/base_case_ndy_stock",
+        "evaluable": true,
+        "engine": "state-sa",
+        "iterations": 1000000,
+        "objective": 0.0,
+        "exact_match": true,
         "ndy_window_periods": [
           16,
           20
         ],
-        "horizon_years": 200
+        "ndy_rows": 5,
+        "ndy_met": 5,
+        "ndy_satisfied": true,
+        "ndy_window_changes_m3": [
+          202820.8,
+          232172.2,
+          238114.5,
+          196928.4,
+          106120.1
+        ],
+        "initial_managed_stock_m3": 68516219.2,
+        "final_managed_stock_m3": 42780307.3,
+        "final_over_initial": 0.6244,
+        "closing_level_m3_per_year": 407994.4,
+        "closing_harvest_per_period_m3": [
+          4071472.4,
+          4079278.2,
+          4073086.4,
+          4072408.5,
+          4103475.9
+        ],
+        "horizon_years": 200,
+        "seed": "tsa-instances-consistent/tsa-43/ws4/runs/base_case_tsr/schedule.csv"
       },
       "checksums": {
-        "instance": "64a7d688610a5c7dce6092ebd6848e8c4f0f5455e12328d717e08c2275f23f08",
+        "instance": "9c2263a911ec057e07afb0636663bc0e8eadadaba4d682ce2df757224e8def16",
         "provenance": "1f1a7a93a5c9e157d5d3799992c14b5c23612651860b3c2b18bb086d2aceec89",
         "validation": "1c158fe660d100799724c935ae1eb3456096d43e4f660811a4060f3d410e609d"
       }

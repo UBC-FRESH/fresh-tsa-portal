@@ -87,6 +87,13 @@ def _lane_table() -> str:
 
 
 def main() -> int:
+    """Write the rollout document from the recorded results.
+
+    Returns
+    -------
+    int
+        Zero when the document was written.
+    """
     records = [
         json.loads(path.read_text())
         for path in sorted(RECORDS.glob("tsa*_setup/ndy_stock_rollout.json"))

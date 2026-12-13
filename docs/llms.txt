@@ -1,0 +1,14 @@
+# BC open wood supply portal
+
+> Agent-facing index. Read the linked pages before you change the project.
+
+## Start here
+
+- [Home](index.html): the documentation home.
+- [API reference](api/index.html): the workflow validator and the dashboard.
+- [Build runbook](TSA_BUILD_RUNBOOK.md): the build record for all 37 TSAs and the QA contract.
+- [QA report](QA.md): the generated audit and its method notes.
+- [Stock-NDY rollout](NDY_STOCK_ROLLOUT.md): the ending-inventory scenario and its results.
+- [Constraint payload queue](CONSTRAINT_PAYLOADS.md): the deferred layers and the TSAs waiting for them.
+- [Roadmap](https://github.com/UBC-FRESH/fresh-tsa-portal/blob/main/ROADMAP.md): the phases.
+- [Working contract](https://github.com/UBC-FRESH/fresh-tsa-portal/blob/main/AGENTS.md): the agent contract and gates.

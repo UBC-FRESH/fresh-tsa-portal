@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import os
+import sys
+
 import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path("/srv/shared-data/gep/ws4")
 PORTAL = ROOT / "fresh-tsa-portal"
-PY = "/home/gep/.venv/bin/python"
+PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 REPORT = Path("/tmp/btc_batch_report.json")
 OUT = Path("/tmp/young_batch_report.json")
 

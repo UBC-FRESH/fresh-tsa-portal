@@ -1,6 +1,6 @@
 # bc-scale-v1.4
 
-Generated 2026-12-12T18:03:59+00:00 from the validated BC-scale TSA set.
+Generated 2026-12-13T06:25:37+00:00 from the validated BC-scale TSA set.
 
 ## Release contents
 
@@ -24,7 +24,7 @@ Generated 2026-12-12T18:03:59+00:00 from the validated BC-scale TSA set.
 - AAC: **42,738,644 m3/yr**
 - AFLB: **41,143,217 ha**
 - THLB: **18,193,232 ha**
-- base-case target mean: **46,122,053 m3/yr**
+- base-case target mean: **46,122,497 m3/yr**
 - simulated harvest mean: **46,476,885 m3/yr**
 - over-scheduled instances (>1.1x): **0**
 - initial managed stock: **4,657.07M m3**

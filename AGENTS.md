@@ -34,14 +34,12 @@ Cite the pages you relied on in your report.
 ## Gates
 
 ```bash
-make ci      # tests, provenance check, and release verification
-make verify  # every instance and portal route
+python scripts/dashboard.py   # validator, tests, provenance, release, verify
 ```
 
-Both must pass before a change is reported as done. The seed's dashboard and
-workflow validator are not adopted yet; that is a roadmap task, because the
-repository carries absolute paths and generated artifacts its hygiene scan
-rejects.
+`make ci` and `make verify` remain the individual gates the dashboard runs.
+Every change leaves the dashboard green; a gate changes only with a changelog
+entry that says why.
 
 ## Planning workflow
 

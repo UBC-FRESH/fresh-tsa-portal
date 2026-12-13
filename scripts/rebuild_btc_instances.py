@@ -17,6 +17,9 @@ young-cohort count so the remaining gap is visible in the report.
 
 from __future__ import annotations
 
+import os
+import sys
+
 import argparse
 import json
 import subprocess
@@ -30,7 +33,7 @@ ROOT = Path("/srv/shared-data/gep/ws4")
 PORTAL = ROOT / "fresh-tsa-portal"
 BUILDS = PORTAL / "full-builds"
 INSTANCES = ROOT / "tsa-instances-consistent"
-PY = "/home/gep/.venv/bin/python"
+PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 
 
 def run(command: list[str], cwd: Path, log: Path) -> int:

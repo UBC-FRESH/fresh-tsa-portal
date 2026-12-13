@@ -19,3 +19,22 @@ Newest entries last. Each milestone gets a dated entry.
 - The BatchTIPSY lane in this repository is a thin driver over `fresh_tipsy.btc`;
   the lane rules, the FreshForge provider, and the workflow document live in
   `fresh-tipsy` (phase 7, merged as `44db886`).
+- Completed P3.1: committed `releases/bc-scale-v1.2` and refreshed the runbook's
+  QA numbers, which now match the report (`flagged: 6`, `ndy_scenarios: 37`,
+  `ndy_satisfied: 36`).
+- Completed P3.2: adopted the UBC-FRESH workflow validator and a portal
+  dashboard. The validator reports 0 errors and 0 warnings; the hygiene work
+  removed 14,080 findings by ignoring local TIPSY scratch, parameterising the
+  interpreter paths, normalising generated CSV line endings, and rebuilding the
+  release bundles with an LF writer.
+- Completed P3.3: published the repository at
+  `https://github.com/UBC-FRESH/fresh-tsa-portal` (public) and created parent
+  issues #1, #2, and #3 for the roadmap phases. Six oversized generated
+  road-network tables were dropped from history to satisfy the 100 MB file
+  limit; they stay on disk and are rebuilt by the supply-chain scripts.
+- Added the workflow surfaces the validator expects: `notes/README.md`,
+  `docs/llms.txt`, a Sphinx site that builds the runbook, QA, rollout, and
+  payload queue plus API pages, `requirements-dev.txt`,
+  `.pre-commit-config.yaml`, issue templates, a docs workflow, and the test
+  modules for the validator, the planning surfaces, the dashboard, the scripts,
+  their docstrings, and the QA report's invariants.
