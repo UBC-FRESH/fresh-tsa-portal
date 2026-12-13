@@ -10,6 +10,7 @@ record; this file carries the phases.
 | P1 Instances repository hygiene | #1 | `feature/p1-instances-hygiene` | complete |
 | P2 Constraint-payload acquisition | #2 | `feature/p2-constraint-payloads` | active |
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
+| P4 Committed-tree parity | TBD | `feature/p4-committed-parity` | planned |
 
 ## Phase 1: Instances repository hygiene
 
@@ -71,3 +72,29 @@ Acceptance criteria:
 - The release directory and the runbook match what the gates report.
 - The validator and dashboard run green, or the remaining findings are recorded
   with their cause.
+
+## Phase 4: Committed-tree parity
+
+Parent issue: TBD
+Branch: `feature/p4-committed-parity`
+Status: planned
+
+Goal: make the published tree pass the gates it documents, without sweeping in
+in-flight work that is still uncommitted in a working tree.
+
+- [ ] P4.1 Land the instance-root default in `scripts/verify.py`, so a clean
+  checkout resolves the consistent bundle the way the working tree already does
+- [ ] P4.2 Land the TSA 46 cross-check assertion that accepts either label, so
+  the committed test matches the data the instances repository now publishes
+- [ ] P4.3 Clear the deferred `F401`/`F841` findings the lint policy ignores
+
+Acceptance criteria:
+
+- `make ci` and `make verify` pass on a clean checkout of `main` next to the
+  consistent instance bundle, with no environment variable set.
+- The lint policy selects `F401` and `F841` again with no findings.
+
+Evidence for P4.1 and P4.2: on a clean checkout of `adfb9f4` next to the bundle,
+`make verify` reported every instance `MISSING` and
+`tests/test_portal.py::test_tsr_cross_check_is_exposed` failed. Both fixes exist
+as uncommitted working-tree changes and were left untouched.
