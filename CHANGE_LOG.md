@@ -295,4 +295,20 @@ Newest entries last. Each milestone gets a dated entry.
   at the Patchworks export and runs neither a second dataset nor an import, and
   `--legacy` still reaches the old lineage.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 recipe's chain was run end to end through the
+  FreshForge engine on the lane's own fragments. `thlb_overlay`,
+  `compile_dataset`, `validate_dataset`, `base_case_seed`, `base_case_simulate`,
+  `base_case_summary`, `instance_geometry` and `import_instance` all succeeded in
+  38 seconds, and the imported instance carries the run, the geometry and no
+  placeholder.
+- The run exposed two things the old pipeline hid. The TSA 27 FAIB layer totals
+  236,125 ha AFLB and 57,908 ha THLB against the recipe's published targets of
+  216,217 and 51,454, so the overlay now fails on a two-sided tolerance instead
+  of scaling the difference away. And the land base cannot meet the published
+  base case: the run schedules 35,974,778 of 42,388,000 m3 with a minimum period
+  ratio of 0.353, which the old diagnostic sample schedule never tested.
+- `scripts/summarise_base_case_run.py` writes the run summary the instance, the
+  release and the TSR comparison read, from the seed schedule and the
+  simulation, and the four recipes gained a `base_case_summary` stage for it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

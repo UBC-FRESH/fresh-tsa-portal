@@ -191,10 +191,10 @@ def main(argv: list[str] | None = None) -> int:
         help="the published THLB, reported against what the fragments carry",
     )
     parser.add_argument(
-        "--max-shortfall-pct",
+        "--max-deviation-pct",
         type=float,
         default=None,
-        help="fail when the fragments carry less than this share of a target",
+        help="fail when the fragments carry more or less than this share of a target",
     )
     args = parser.parse_args(argv)
 
@@ -288,14 +288,17 @@ def main(argv: list[str] | None = None) -> int:
     summary_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
-    if args.max_shortfall_pct is not None:
+    if args.max_deviation_pct is not None:
         for name in ("aflb", "thlb"):
-            shortfall = summary.get(f"{name}_shortfall_pct")
-            if shortfall is not None and shortfall > args.max_shortfall_pct:
-                raise SystemExit(
-                    f"the fragments carry {shortfall:.2f} percent less {name.upper()} than "
-                    f"the target, over the declared {args.max_shortfall_pct} percent"
-                )
+            deviation = summary.get(f"{name}_shortfall_pct")
+            if deviation is None or abs(deviation) <= args.max_deviation_pct:
+                continue
+            direction = "less" if deviation > 0 else "more"
+            raise SystemExit(
+                f"the fragments carry {abs(deviation):.2f} percent {direction} {name.upper()} "
+                f"than the published target, over the declared "
+                f"{args.max_deviation_pct} percent; the layer and the target disagree"
+            )
     return 0
 
 

@@ -89,7 +89,7 @@ nodes:
         - "216217"
         - --target-thlb-ha
         - "51454"
-        - --max-shortfall-pct
+        - --max-deviation-pct
         - "5.0"
 
   - id: compile_dataset
@@ -219,6 +219,39 @@ nodes:
         - --out
         - femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr/simulation
 
+  - id: base_case_summary
+    provider: femic.run_script
+    name: Base-case run summary
+    description: >
+      Writes the run summary the instance, the release and the TSR comparison
+      read: the simulated totals, the period ratios and the mean annual
+      increment over the managed area the overlay allocated.
+    needs:
+      - base_case_simulate
+    inputs:
+      run: femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr
+      overlay_summary: femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    outputs:
+      script_result: tsa27_run_summary
+    artifacts:
+      summary: femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr/summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr/summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/summarise_base_case_run.py
+      args:
+        - --run
+        - femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr
+        - --overlay-summary
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - --out
+        - femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr/summary.json
+
   - id: instance_geometry
     provider: femic.run_script
     name: Block centroids
@@ -227,7 +260,7 @@ nodes:
       every block has a centroid that belongs to it. A block without one fails
       the stage.
     needs:
-      - base_case_simulate
+      - base_case_summary
     inputs:
       stand_geometry: femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: femic/external/femic-tsa27-instance/ws4/build/compiled-tsr
@@ -294,3 +327,5 @@ nodes:
         - tsa-instances-consistent
         - --geometry
         - femic/external/femic-tsa27-instance/ws4/geometry/blocks.geojson
+        - --stand-geometry
+        - femic/external/femic-tsa27-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet

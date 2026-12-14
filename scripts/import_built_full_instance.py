@@ -21,7 +21,9 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import geopandas as gpd
 import pandas as pd
+import shapely
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = Path(os.environ.get("TSA_INSTANCES_ROOT", ROOT / "instances"))
@@ -42,6 +44,8 @@ def import_built(
     with_fhops_pilot: bool = False,
     geometry: Path | None = None,
     allow_missing_geometry: bool = False,
+    stand_geometry: Path | None = None,
+    allow_boundary_map: bool = False,
 ) -> dict[str, object]:
     source_root = source_root.resolve()
     dataset = source_root / "ws4" / "build" / dataset_name
@@ -161,14 +165,39 @@ def import_built(
             columns={"block_id": "BLOCK", "area_ha": "AREA_HA"}
         )
         fhops_summary = _write_fhops(root, schedule, fhops_fragments)
-    map_count = _full_map(
-        instance,
-        {
-            "geometry": None,
-            "fragments": source_root / "output" / "patchworks" / "fragments" / "fragments_clipped.shp",
-        },
-        ws4_root / "fragments.geojson",
-    )
+    fragments_path = source_root / "output" / "patchworks" / "fragments" / "fragments_clipped.shp"
+    map_source: dict[str, object] = {"geometry": None, "fragments": fragments_path}
+    boundary_map = True
+    if stand_geometry is not None:
+        stand_geometry = stand_geometry.resolve()
+        if not stand_geometry.is_file():
+            raise SystemExit(f"the stand geometry {stand_geometry} does not exist")
+        mapping = pd.read_parquet(stand_geometry)
+        dataset_fragments = pd.read_parquet(dataset / "fragments.parquet")
+        frame = dataset_fragments.merge(mapping, left_on="block_id", right_on="BLOCK", how="inner")
+        map_frame = gpd.GeoDataFrame(
+            {
+                "block_id": frame["block_id"].astype(int),
+                "area_ha": frame["area_ha"].astype(float),
+                "age": frame["age"].astype(int),
+            },
+            geometry=shapely.from_wkb(frame["geometry_wkb"].to_numpy()),
+            crs="EPSG:3005",
+        )
+        map_path = ws4_root / "fragments_map_source.gpkg"
+        map_frame.to_file(map_path, layer="fragments", driver="GPKG")
+        map_source = {"geometry": None, "fragments": map_path}
+        boundary_map = False
+    elif not fragments_path.is_file():
+        if not allow_boundary_map:
+            raise SystemExit(
+                "no fragments map: the lane has no "
+                "output/patchworks/fragments/fragments_clipped.shp, so the instance "
+                "map would fall back to the TSA boundary. Pass --stand-geometry with "
+                "the overlay's stand geometry, or --allow-boundary-map to publish a "
+                "boundary map on purpose"
+            )
+    map_count = _full_map(instance, map_source, ws4_root / "fragments.geojson")
 
     instance.update(
         {
@@ -248,6 +277,7 @@ def import_built(
                 "diagnostic_schedule": not optimized,
                 "fhops_pilot": bool(with_fhops_pilot),
                 "missing_geometry": geometry is None,
+                "boundary_map": boundary_map,
             },
             "full_source": str(source_root),
             "promoted_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -319,6 +349,17 @@ def main(argv: list[str] | None = None) -> int:
         help="publish an instance that carries no block geometry",
     )
     parser.add_argument(
+        "--stand-geometry",
+        type=Path,
+        default=None,
+        help="the overlay's stand geometry, used to write the instance map",
+    )
+    parser.add_argument(
+        "--allow-boundary-map",
+        action="store_true",
+        help="publish a TSA-boundary map when the lane has no fragments",
+    )
+    parser.add_argument(
         "--allow-diagnostic-schedule",
         action="store_true",
         help="import a diagnostic sample schedule instead of a real run",
@@ -343,6 +384,8 @@ def main(argv: list[str] | None = None) -> int:
         with_fhops_pilot=args.with_fhops_pilot,
         geometry=args.geometry,
         allow_missing_geometry=args.allow_missing_geometry,
+        stand_geometry=args.stand_geometry,
+        allow_boundary_map=args.allow_boundary_map,
     )
     return 0
 

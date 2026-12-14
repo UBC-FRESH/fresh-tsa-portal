@@ -185,7 +185,7 @@ nodes:
         - "432677"
         - --target-thlb-ha
         - "141530"
-        - --max-shortfall-pct
+        - --max-deviation-pct
         - "5.0"
 
   - id: compile_dataset
@@ -315,6 +315,39 @@ nodes:
         - --out
         - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/simulation
 
+  - id: base_case_summary
+    provider: femic.run_script
+    name: Base-case run summary
+    description: >
+      Writes the run summary the instance, the release and the TSR comparison
+      read: the simulated totals, the period ratios and the mean annual
+      increment over the managed area the overlay allocated.
+    needs:
+      - base_case_simulate
+    inputs:
+      run: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr
+      overlay_summary: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
+    outputs:
+      script_result: tsa07_run_summary
+    artifacts:
+      summary: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/summarise_base_case_run.py
+      args:
+        - --run
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr
+        - --overlay-summary
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/summary.json
+
   - id: instance_geometry
     provider: femic.run_script
     name: Block centroids
@@ -323,7 +356,7 @@ nodes:
       every block has a centroid that belongs to it. A block without one fails
       the stage.
     needs:
-      - base_case_simulate
+      - base_case_summary
     inputs:
       stand_geometry: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
@@ -390,3 +423,5 @@ nodes:
         - tsa-instances-consistent
         - --geometry
         - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson
+        - --stand-geometry
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
