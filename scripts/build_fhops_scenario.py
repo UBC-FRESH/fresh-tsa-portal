@@ -3,9 +3,10 @@
 
 The instance's strategic run says which blocks are harvested in which period.
 This script takes one period, computes each scheduled block's harvest volume and
-species mix from the instance's compiled dataset, groups the blocks into
-landings, sizes a machine fleet to the period's workload, assigns every block to
-a mill, solves the operational plan, and reports the delivered volume by mill
+species mix from the instance's compiled dataset, splits the blocks into
+operational units, takes the units that cover one year of the period, groups them
+into landings, sizes a machine fleet to that workload, assigns every unit to a
+mill, solves the operational plan, and reports the delivered volume by mill
 against the strategic schedule.
 
 Every assumption is written into the scenario's ``assumptions.json`` so the plan
@@ -389,6 +390,90 @@ def run_solver(scenario: Path, out: Path, solver: str, iters: int) -> tuple[bool
     return result.returncode == 0 and assignments.is_file(), text, figures
 
 
+def size_fleet(
+    volumes: pd.DataFrame, landing_of: dict[str, str], num_days: int, rate: float
+) -> list[dict]:
+    """Return the machines that work the slice.
+
+    Each stage needs volume/rate machine-days, and the last stage cannot start
+    until the first has run, so a landing's fleet is sized against half the
+    horizon. A landing is worked by its own machines, sized against that
+    landing's volume, so the fleet grows with the work and not with the number
+    of landings.
+
+    Parameters
+    ----------
+    volumes : pandas.DataFrame
+        The operational units, with ``id`` and ``volume_m3``.
+    landing_of : dict of str to str
+        Unit id to landing id.
+    num_days : int
+        Days the plan covers.
+    rate : float
+        Cubic metres per machine per day.
+
+    Returns
+    -------
+    list of dict
+        One machine per landing, role and index.
+    """
+
+    landing_ids = sorted(set(landing_of.values()))
+    volume_by_landing = (
+        volumes.assign(landing=volumes["id"].map(landing_of)).groupby("landing")["volume_m3"].sum()
+    )
+    fleet: list[dict] = []
+    for landing in landing_ids:
+        machines = max(
+            1,
+            math.ceil((float(volume_by_landing.get(landing, 0.0)) / rate) / max(num_days / 2, 1)),
+        )
+        for role in ROLES:
+            for index in range(machines):
+                fleet.append(
+                    {
+                        "id": f"{landing}-{role.split('_')[0][:3].upper()}{index + 1}",
+                        "crew": f"{landing}-C{index + 1}",
+                        "daily_hours": 10.0,
+                        "role": role,
+                        "landing_id": landing,
+                    }
+                )
+    return fleet
+
+
+def slice_units(units: list[dict], target: float) -> list[dict]:
+    """Return the operational units that cover one year's target volume.
+
+    The strategic schedule's blocks are stands, not cutblocks, so one block can
+    be larger than the year the plan covers. The slice takes units in schedule
+    order and stops once the target is covered, so a plan does not carry a whole
+    stand into a year that cannot harvest it and two harvest levels do not
+    collapse onto the same slice.
+
+    Parameters
+    ----------
+    units : list of dict
+        Operational units in schedule order, each with ``volume_m3``.
+    target : float
+        The volume the slice must cover, in cubic metres.
+
+    Returns
+    -------
+    list of dict
+        The units of the slice; at least one when any unit exists.
+    """
+
+    kept: list[dict] = []
+    running = 0.0
+    for unit in units:
+        if kept and running >= target:
+            break
+        kept.append(unit)
+        running += float(unit["volume_m3"])
+    return kept
+
+
 def main() -> int:
     """Build, solve and report one operational scenario."""
 
@@ -471,8 +556,19 @@ def main() -> int:
             for name in SPECIES:
                 record[name] = float(getattr(row, name, 0.0)) / parts
             unit_rows.append(record)
-    volumes = pd.DataFrame(unit_rows)
+    volumes = pd.DataFrame(slice_units(unit_rows, target))
     points = centroids(instance_root, block_ids)
+    # A block with no centroid cannot be put on a landing or routed to a mill, so
+    # it is left out of the plan and reported rather than crashing the build.
+    missing = sorted(block_ids - set(points))
+    excluded_volume = 0.0
+    if missing:
+        keep = ~volumes["parent_id"].isin(set(missing))
+        excluded_volume = float(volumes.loc[~keep, "volume_m3"].sum())
+        volumes = volumes[keep].reset_index(drop=True)
+    if volumes.empty:
+        print(f"no scheduled block in the slice of TSA {args.tsa} has a centroid")
+        return 1
     parent_landing = landings(points, args.blocks_per_landing)
     parent_mill = mills_for(args.tsa, block_ids, points)
     landing_of = {row.id: parent_landing[int(row.parent_id)] for row in volumes.itertuples(index=False)}
@@ -481,22 +577,7 @@ def main() -> int:
     num_days = args.horizon_years * args.working_days
     total_volume = float(volumes["volume_m3"].sum())
     landing_ids = sorted(set(landing_of.values()))
-    # Each stage needs volume/rate machine-days, and the last stage cannot start
-    # until the first has run, so the fleet is sized against half the horizon.
-    machines_per_role = max(1, math.ceil((total_volume / args.rate) / max(num_days / 2, 1)))
-    fleet: list[dict] = []
-    for landing in landing_ids:
-        for role in ROLES:
-            for index in range(machines_per_role):
-                fleet.append(
-                    {
-                        "id": f"{landing}-{role.split('_')[0][:3].upper()}{index + 1}",
-                        "crew": f"{landing}-C{index + 1}",
-                        "daily_hours": 10.0,
-                        "role": role,
-                        "landing_id": landing,
-                    }
-                )
+    fleet = size_fleet(volumes, landing_of, num_days, args.rate)
 
     out = args.out or (DEFAULT_OUT / f"tsa-{args.tsa}" / f"offset-{args.offset}")
     out.mkdir(parents=True, exist_ok=True)
@@ -549,6 +630,8 @@ def main() -> int:
         "horizon_years": args.horizon_years,
         "annual_target_m3": annual_target,
         "num_days": num_days,
+        "blocks_without_centroid": len(missing),
+        "excluded_volume_m3": excluded_volume,
         "blocks_scheduled": len(block_ids),
         "blocks_in_scenario": len(volumes),
         "landings": len(landing_ids),
@@ -575,6 +658,8 @@ def main() -> int:
     print(f"strategic blocks in the slice: {len(block_ids)}")
     print(f"operational units: {len(volumes)}")
     print(f"landings: {len(landing_ids)}  machines: {len(fleet)}  days: {num_days}")
+    if missing:
+        print(f"blocks without a centroid, left out: {len(missing)} ({excluded_volume:,.0f} m3)")
     print(f"strategic period volume: {strategic_volume:,.0f} m3")
     print(f"annual target:           {annual_target:,.0f} m3")
     print(f"scenario volume:         {total_volume:,.0f} m3")

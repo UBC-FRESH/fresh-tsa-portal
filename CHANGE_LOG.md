@@ -232,4 +232,12 @@ Newest entries last. Each milestone gets a dated entry.
   run budget, so the TSA is not published. The largest TSAs need a longer budget
   or a coarser operational slice; that is a limit of the current increment, not
   of the model.
+- P12.2: the operational slice now covers the year's target with operational
+  units rather than whole stands, so a stand larger than the year is not carried
+  whole into the plan and two harvest levels do not collapse onto the same slice.
+  A landing's machines are sized against that landing's own volume, so the fleet
+  grows with the work and not with the number of landings. A scheduled block with
+  no centroid is left out of the plan and reported instead of crashing the build.
+  `scripts/summarise_harvest_level.py` reads every run and writes the
+  province-wide table.
 
