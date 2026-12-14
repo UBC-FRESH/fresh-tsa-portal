@@ -135,6 +135,18 @@ Newest entries last. Each milestone gets a dated entry.
   163,889,008 m3 and is not feasible, so the dataset cannot meet the published
   base case in every period.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P10.1: `scripts/build_fhops_scenario.py` builds an FHOPS operational scenario
+  from a TSA's own strategic schedule. For TSA 01 and the first period it takes
+  the scheduled blocks in schedule order up to the annual target, reads their
+  volumes and species from the compiled dataset, splits them into operational
+  units of at most 15,000 m3, sizes a fleet for the four jobs the harvest system
+  requires, assigns every unit to the nearest operating facility, and solves the
+  plan. The plan completes all 40 units and delivers 528,781 m3 against an annual
+  target of 506,890 m3: 282,920 m3 to MILL-626, 155,395 m3 to MILL-390 and
+  90,466 m3 to MILL-188, with a species mix of 437,715 m3 BL, 205,574 m3 SE and
+  53,883 m3 PLI. The first run exposed that the pilot's three machine roles
+  cannot complete a block: the default harvest system needs a loader as its
+  fourth job.
 - P9.1 follow-up: the parsed-profile rebuild ran over every TSA whose profile is
   assembled. Of 31 profiles, 6 reproduce the base case the instance carries
   (tsa-01, 02, 05, 08, 16, 30), 25 differ, and 8 cannot be met by the dataset at

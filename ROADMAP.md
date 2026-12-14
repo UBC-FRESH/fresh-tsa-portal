@@ -16,6 +16,7 @@ record; this file carries the phases.
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
 | P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | active |
 | P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
+| P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -231,3 +232,29 @@ Acceptance criteria:
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 9.
 
+## Phase 10: Operational layer at TSA scale
+
+Parent issue: #25
+Branch: `feature/p10-operational-layer`
+Status: active
+
+Goal: each TSA gets an FHOPS operational plan built from its own strategic
+schedule, replacing the 8-block pilot that all 37 instances carry.
+
+- [ ] P10.1 Build an FHOPS scenario for one TSA from its strategic schedule
+  - [x] Take the scheduled blocks in schedule order up to the annual target
+  - [x] Read volumes and species from the instance's compiled dataset
+  - [x] Split the strategic blocks into operational units of at most 15,000 m3
+  - [x] Size a fleet for the four jobs the harvest system requires
+  - [x] Assign every unit to a mill and solve the plan
+  - [x] Report delivered volume by mill against the strategic schedule
+
+Acceptance criteria:
+
+- The scenario is generated from the instance's own schedule, with volumes and
+  species from its dataset.
+- The solver produces a plan, and the delivered volume is reported by mill
+  against the strategic schedule.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 10.
