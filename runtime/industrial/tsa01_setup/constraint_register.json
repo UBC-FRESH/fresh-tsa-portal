@@ -62,7 +62,7 @@
       "constraint": "Cutblock adjacency / patch size",
       "dpkg_rule": "Maximum 33% of THLB below 2.5 m by landscape unit; 40 ha maximum block size.",
       "required_layer": "Landscape unit and harvested-area tracking",
-      "local_status": "no assembled TSA 01 LU/harvest layer",
+      "local_status": "landscape unit polygons acquired (Open Government Licence - British Columbia, 167 polygons); harvested-area tracking is not local",
       "status": "deferred",
       "consequence": "No 33% adjacency cap is applied."
     },
@@ -70,7 +70,7 @@
       "constraint": "Community / domestic watersheds",
       "dpkg_rule": "Maximum 30% of CFLB below 6 m in each community/domestic watershed.",
       "required_layer": "Community and domestic watershed polygons",
-      "local_status": "no local TSA 01 watershed payload",
+      "local_status": "community watershed polygons acquired (Open Government Licence - British Columbia, 75 polygons); domestic watersheds are not local",
       "status": "deferred",
       "consequence": "No watershed/ECA constraint is applied."
     },
@@ -78,7 +78,7 @@
       "constraint": "Visual quality objectives",
       "dpkg_rule": "Table 23: Retention 2/3/4%, Partial retention 6.7/10/13.3%, Modification 16.7/20/23.3% by VAC; VEG by slope (Table 24).",
       "required_layer": "Visual landscape inventory / VQO polygons",
-      "local_status": "no local TSA 01 VQO payload",
+      "local_status": "payload acquired: Visual Landscape Inventory, Open Government Licence - British Columbia, 2156 polygons over the model universe; not applied - the WS4 instance has no per-polygon alteration account",
       "status": "deferred",
       "consequence": "No per-visual-polygon cap is applied."
     },
@@ -86,7 +86,7 @@
       "constraint": "Old / mature seral and connectivity",
       "dpkg_rule": "Table 25 old- and mature-seral requirements by LU/BEC/NDT/BEO; ecosystem connectivity corridor targets.",
       "required_layer": "LU/BEC/NDT/BEO classification and OGMA polygons",
-      "local_status": "OGMA is embedded in the official THLB; source polygons are not local",
+      "local_status": "OGMA is embedded in the official THLB; landscape unit polygons acquired; the NDT and BEO classification is not local",
       "status": "deferred",
       "consequence": "The official THLB is used as-is; seral/connectivity is not re-verified spatially."
     },
@@ -148,12 +148,13 @@
     "tsa01_aac_rationale": "present (arrow_tsa_rationale_2017.pdf and extracted text)",
     "tsa01_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
     "spatial_thlb": "present (official 51,396-row model universe)",
-    "vqo": "missing",
+    "vqo": "acquired 2026-12-13T20:00:52+00:00 (Visual Landscape Inventory, Open Government Licence - British Columbia, 2156 polygons)",
     "ogma": "missing (embedded in THLB)",
     "riparian": "missing (embedded in THLB)",
     "uwh": "missing (embedded in THLB)",
     "wildlife_tree_patches": "missing",
-    "community_watershed": "missing"
+    "community_watershed": "acquired 2026-12-13T20:02:38+00:00 (Community Watersheds - Current, Open Government Licence - British Columbia, 75 polygons)",
+    "landscape_units": "acquired 2026-12-13T20:01:38+00:00 (Landscape Units of British Columbia - Current, Open Government Licence - British Columbia, 167 polygons)"
   },
   "live_dead": {
     "status": "no_dead_partition",
@@ -163,5 +164,351 @@
     "aac_m3_per_year": 500000,
     "note": "No partitions. A steep-slope partition was considered but not established."
   },
-  "conclusion": "The TSA 01 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Adjacency, community watersheds, VQO, old/mature seral, UWR/caribou/grizzly, WTP and riparian/ESA layers are deferred because the local payloads are missing. NRL, dead potential, mixed deciduous and the steep-slope partition are deferred or not modelled."
+  "conclusion": "The TSA 01 land-base netdowns are embedded in the official THLB. Applied constraints are the AAC, the three-mill set, native TSR ages, the multi-mill route, and the 10-year FHOPS tactical plan. Adjacency, community watersheds, VQO, old/mature seral, UWR/caribou/grizzly, WTP and riparian/ESA layers are deferred because the local payloads are missing. NRL, dead potential, mixed deciduous and the steep-slope partition are deferred or not modelled.",
+  "acquired_payloads": [
+    {
+      "layer_key": "vli",
+      "title": "Visual Landscape Inventory",
+      "source_url": "https://catalogue.data.gov.bc.ca/dataset/visual-landscape-inventory",
+      "warehouse_endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.REC_VISUAL_LANDSCAPE_INVENTORY/wfs",
+      "licence": "Open Government Licence - British Columbia",
+      "retrieved_utc": "2026-12-13T20:00:52+00:00",
+      "payload_sha256": "56a951148a46d93b6785fcd26ed63398cb2d9431fb91b0f71fedb14a9fc04c01",
+      "features": 2156,
+      "blocks_in_a_polygon": 51396,
+      "by_class": {
+        "none": {
+          "blocks": 38276,
+          "area_ha": 349866.912
+        },
+        "PR": {
+          "blocks": 9815,
+          "area_ha": 66641.369
+        },
+        "M": {
+          "blocks": 2865,
+          "area_ha": 24994.06
+        },
+        "R": {
+          "blocks": 440,
+          "area_ha": 2654.939
+        }
+      },
+      "register_key": "vqo",
+      "applied": false,
+      "not_applied_because": "the WS4 instance has no per-polygon alteration account and no green-up target; the constraint stays deferred"
+    },
+    {
+      "layer_key": "lu",
+      "title": "Landscape Units of British Columbia - Current",
+      "source_url": "https://catalogue.data.gov.bc.ca/dataset/landscape-units-of-british-columbia-current",
+      "warehouse_endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/wfs",
+      "licence": "Open Government Licence - British Columbia",
+      "retrieved_utc": "2026-12-13T20:01:38+00:00",
+      "payload_sha256": "5e43b74d434eb3cff077773114ca279eb6a74a39cc80c2ea539e1dc09c421c6d",
+      "features": 167,
+      "blocks_in_a_polygon": 51396,
+      "by_class": {
+        "Lake": {
+          "blocks": 8121,
+          "area_ha": 70130.272
+        },
+        "Stagleap": {
+          "blocks": 4691,
+          "area_ha": 46436.988
+        },
+        "Sheep": {
+          "blocks": 3963,
+          "area_ha": 40293.081
+        },
+        "Ladybird": {
+          "blocks": 3824,
+          "area_ha": 37749.607
+        },
+        "Bear": {
+          "blocks": 3475,
+          "area_ha": 24298.86
+        },
+        "Eagle": {
+          "blocks": 3271,
+          "area_ha": 27410.414
+        },
+        "Hills": {
+          "blocks": 3055,
+          "area_ha": 21550.245
+        },
+        "Pend Oreille": {
+          "blocks": 2246,
+          "area_ha": 11432.009
+        },
+        "Blueberry": {
+          "blocks": 2197,
+          "area_ha": 15787.662
+        },
+        "Rossland": {
+          "blocks": 2062,
+          "area_ha": 15851.819
+        },
+        "Wilson": {
+          "blocks": 2012,
+          "area_ha": 29353.736
+        },
+        "Caribou": {
+          "blocks": 1996,
+          "area_ha": 13093.263
+        },
+        "Lemon": {
+          "blocks": 1893,
+          "area_ha": 16142.781
+        },
+        "West Arm": {
+          "blocks": 1680,
+          "area_ha": 10417.527
+        },
+        "Kuskanax": {
+          "blocks": 1290,
+          "area_ha": 13774.656
+        },
+        "Glade": {
+          "blocks": 1249,
+          "area_ha": 9098.312
+        },
+        "Pedro": {
+          "blocks": 1130,
+          "area_ha": 6473.737
+        },
+        "Erie": {
+          "blocks": 697,
+          "area_ha": 7351.503
+        },
+        "Gladstone": {
+          "blocks": 419,
+          "area_ha": 2046.181
+        },
+        "Christina": {
+          "blocks": 398,
+          "area_ha": 5249.263
+        },
+        "Fish": {
+          "blocks": 286,
+          "area_ha": 2699.73
+        },
+        "Perry": {
+          "blocks": 281,
+          "area_ha": 2058.396
+        },
+        "Burrell": {
+          "blocks": 263,
+          "area_ha": 3553.323
+        },
+        "Hoder": {
+          "blocks": 231,
+          "area_ha": 4885.545
+        },
+        "Summit Creek": {
+          "blocks": 224,
+          "area_ha": 2666.02
+        },
+        "Dog": {
+          "blocks": 89,
+          "area_ha": 893.072
+        },
+        "Woden": {
+          "blocks": 83,
+          "area_ha": 493.833
+        },
+        "Johnston": {
+          "blocks": 79,
+          "area_ha": 506.748
+        },
+        "Gable": {
+          "blocks": 78,
+          "area_ha": 1929.369
+        },
+        "Trout": {
+          "blocks": 76,
+          "area_ha": 258.868
+        },
+        "McKian - Schroeder": {
+          "blocks": 18,
+          "area_ha": 220.328
+        },
+        "Halfway": {
+          "blocks": 10,
+          "area_ha": 5.215
+        },
+        "Hawkins Creek": {
+          "blocks": 5,
+          "area_ha": 15.696
+        },
+        "Akolkolex": {
+          "blocks": 4,
+          "area_ha": 29.225
+        }
+      },
+      "register_key": "landscape_units",
+      "applied": false,
+      "not_applied_because": "the WS4 instance has no per-polygon alteration account and no green-up target; the constraint stays deferred"
+    },
+    {
+      "layer_key": "watershed",
+      "title": "Community Watersheds - Current",
+      "source_url": "https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+      "warehouse_endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.WLS_COMMUNITY_WS_PUB_SVW/wfs",
+      "licence": "Open Government Licence - British Columbia",
+      "retrieved_utc": "2026-12-13T20:02:38+00:00",
+      "payload_sha256": "ea39f19a7699d413c140f00926a9e5c075332e7fd02a8c992e25a4649056987d",
+      "features": 75,
+      "blocks_in_a_polygon": 12345,
+      "by_class": {
+        "none": {
+          "blocks": 39051,
+          "area_ha": 330151.89
+        },
+        "Norns Community Watershed": {
+          "blocks": 3137,
+          "area_ha": 31319.575
+        },
+        "Caribou Community Watershed": {
+          "blocks": 2995,
+          "area_ha": 20842.532
+        },
+        "Kuskanax Community Watershed": {
+          "blocks": 2153,
+          "area_ha": 30281.986
+        },
+        "Deer Community Watershed": {
+          "blocks": 1080,
+          "area_ha": 6302.803
+        },
+        "Springer Community Watershed": {
+          "blocks": 818,
+          "area_ha": 5559.014
+        },
+        "Glade Community Watershed": {
+          "blocks": 378,
+          "area_ha": 2612.021
+        },
+        "China Community Watershed": {
+          "blocks": 265,
+          "area_ha": 4061.849
+        },
+        "Hanna Community Watershed": {
+          "blocks": 243,
+          "area_ha": 2175.834
+        },
+        "Dog Community Watershed": {
+          "blocks": 157,
+          "area_ha": 910.646
+        },
+        "Gwillim Community Watershed": {
+          "blocks": 146,
+          "area_ha": 2956.47
+        },
+        "Bartlett Community Watershed": {
+          "blocks": 121,
+          "area_ha": 700.861
+        },
+        "Quartz Community Watershed": {
+          "blocks": 120,
+          "area_ha": 755.303
+        },
+        "Mcfayden Community Watershed": {
+          "blocks": 120,
+          "area_ha": 1006.331
+        },
+        "Baerg Community Watershed": {
+          "blocks": 86,
+          "area_ha": 385.716
+        },
+        "Mcdermid Community Watershed": {
+          "blocks": 70,
+          "area_ha": 531.951
+        },
+        "Rover Community Watershed": {
+          "blocks": 60,
+          "area_ha": 845.927
+        },
+        "Bath Community Watershed": {
+          "blocks": 57,
+          "area_ha": 227.267
+        },
+        "Kelly Community Watershed": {
+          "blocks": 51,
+          "area_ha": 189.466
+        },
+        "Falls Community Watershed": {
+          "blocks": 46,
+          "area_ha": 520.366
+        },
+        "Duhamel Community Watershed": {
+          "blocks": 45,
+          "area_ha": 412.139
+        },
+        "Fruitvale Community Watershed": {
+          "blocks": 39,
+          "area_ha": 222.599
+        },
+        "Topping Community Watershed": {
+          "blocks": 35,
+          "area_ha": 121.093
+        },
+        "South Murphy Community Watershed": {
+          "blocks": 31,
+          "area_ha": 591.657
+        },
+        "Sutherland Community Watershed": {
+          "blocks": 24,
+          "area_ha": 160.724
+        },
+        "Elgood Community Watershed": {
+          "blocks": 17,
+          "area_ha": 119.613
+        },
+        "West Little Sheep Community Watershed": {
+          "blocks": 14,
+          "area_ha": 78.876
+        },
+        "Casino Community Watershed": {
+          "blocks": 10,
+          "area_ha": 17.944
+        },
+        "Mads Community Watershed": {
+          "blocks": 5,
+          "area_ha": 27.042
+        },
+        "Rashdell Community Watershed": {
+          "blocks": 5,
+          "area_ha": 9.499
+        },
+        "Heart Community Watershed": {
+          "blocks": 4,
+          "area_ha": 28.937
+        },
+        "Brouse Community Watershed": {
+          "blocks": 4,
+          "area_ha": 12.729
+        },
+        "Mcnally Community Watershed": {
+          "blocks": 4,
+          "area_ha": 4.997
+        },
+        "Petersen Community Watershed": {
+          "blocks": 2,
+          "area_ha": 6.454
+        },
+        "Sitkum Community Watershed": {
+          "blocks": 2,
+          "area_ha": 3.542
+        },
+        "Angel Community Watershed": {
+          "blocks": 1,
+          "area_ha": 1.627
+        }
+      },
+      "register_key": "community_watershed",
+      "applied": false,
+      "not_applied_because": "the WS4 instance has no per-polygon alteration account and no green-up target; the constraint stays deferred"
+    }
+  ]
 }
