@@ -120,4 +120,14 @@ Newest entries last. Each milestone gets a dated entry.
   163,889,008 m3 and is not feasible, so the dataset cannot meet the published
   base case in every period.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parsed-profile rebuild ran over every TSA whose profile is
+  assembled. Of 31 profiles, 6 reproduce the base case the instance carries
+  (tsa-01, 02, 05, 08, 16, 30), 25 differ, and 8 cannot be met by the dataset at
+  all (tsa-03, 07, 14, 15, 25, 27, 29, 31). The differences run from -34 percent
+  (tsa-23) to +21 percent (tsa-12).
+- The parsed profiles are still incomplete for some TSAs: the parser places the
+  levels it can and extends the last step, so a missing later step shows up as a
+  difference. TSA 12 and TSA 23 are examples. Each difference therefore needs a
+  per-TSA review before it is read as an instance defect.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

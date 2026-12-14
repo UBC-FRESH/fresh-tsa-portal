@@ -1,0 +1,26 @@
+{
+  "tsa": "15",
+  "parsed_horizon_years": 200,
+  "schedule_horizon_years": 100,
+  "parsed_profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 635900
+    }
+  ],
+  "rebuilt": {
+    "scheduled_total_m3": 32558268.331,
+    "feasible": false,
+    "min_period_ratio": null,
+    "scheduled_blocks": 94359
+  },
+  "instance_base_case": {
+    "scheduled_total_m3": 31144306.006,
+    "feasible": true,
+    "min_period_ratio": 1.000031,
+    "scheduled_blocks": 28046
+  },
+  "scheduled_total_difference": 1413962.3249999993,
+  "matches": false
+}
