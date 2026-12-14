@@ -234,10 +234,10 @@ needs and what the local copy says.
 
 | TSA | Constraint | Required layer | Local status |
 |---|---|---|---|
-| 01 Arrow | Cutblock adjacency / patch size | Landscape unit and harvested-area tracking | no assembled TSA 01 LU/harvest layer |
-| 01 Arrow | Community / domestic watersheds | Community and domestic watershed polygons | no local TSA 01 watershed payload |
-| 01 Arrow | Visual quality objectives | Visual landscape inventory / VQO polygons | no local TSA 01 VQO payload |
-| 01 Arrow | Old / mature seral and connectivity | LU/BEC/NDT/BEO classification and OGMA polygons | OGMA is embedded in the official THLB; source polygons are not local |
+| 01 Arrow | Cutblock adjacency / patch size | Landscape unit and harvested-area tracking | landscape unit polygons acquired (Open Government Licence - British Columbia, 167 polygons); harvested-area tracking is not local |
+| 01 Arrow | Community / domestic watersheds | Community and domestic watershed polygons | community watershed polygons acquired (Open Government Licence - British Columbia, 75 polygons); domestic watersheds are not local |
+| 01 Arrow | Visual quality objectives | Visual landscape inventory / VQO polygons | payload acquired: Visual Landscape Inventory, Open Government Licence - British Columbia, 2156 polygons over the model universe; not applied - the WS4 instance has no per-polygon alteration account |
+| 01 Arrow | Old / mature seral and connectivity | LU/BEC/NDT/BEO classification and OGMA polygons | OGMA is embedded in the official THLB; landscape unit polygons acquired; the NDT and BEO classification is not local |
 | 01 Arrow | Ungulate winter range / mountain caribou / grizzly | UWR, caribou and grizzly WHA polygons | netdown is embedded in the official THLB; source polygons are not local |
 | 01 Arrow | Wildlife tree patches | WTP polygons and landscape unit mapping | no local TSA 01 WTP payload |
 | 01 Arrow | Riparian and ESA spatial verification | Riparian and ESA polygons | netdown is embedded in the official THLB; source polygons are not local |

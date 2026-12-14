@@ -1,0 +1,140 @@
+{
+  "tsa": "23",
+  "tsa_name": "100 Mile House",
+  "status": "tactical_plan_complete",
+  "region": "South",
+  "aac_m3_per_year": 967805,
+  "effective_date": "2018-11-07",
+  "aac_2013_2018_m3_per_year": 2000000,
+  "live_max_m3_per_year": 477707,
+  "dead_component_m3_per_year": 490098,
+  "tsa_area_ha": 1235978.57,
+  "aflb_ha": 839789.0,
+  "thlb_ha": 670372.0,
+  "model_blocks": 213750,
+  "adopted_assumptions": {
+    "mill_set": "BC-SAW-697 (100 Mile House), BC-SAW-810 (100 Mile House)",
+    "live_dead": "live plan only; the 490,098 m3/yr dead component is deferred because the compiled dataset has no dead volume",
+    "partitions": "477,707 m3/yr live maximum enforced; 490,098 m3/yr dead component deferred",
+    "horizon": "10-year first period, 2026-2035",
+    "aac_m3_per_year": 967805
+  },
+  "constraint_stack": {
+    "register_json": "runtime/industrial/tsa23_setup/constraint_register.json",
+    "register_md": "docs/TSA23_CONSTRAINTS.md",
+    "embedded_thlb_layers": 12,
+    "applied": [
+      "AAC",
+      "Live partition",
+      "Mill set",
+      "Ten-year live tactical plan",
+      "Native TSR harvest ages and utilization",
+      "Multi-mill route"
+    ],
+    "deferred_spatial": [
+      "Dead-volume component",
+      "OGMA verification",
+      "Riparian and lakeshore verification",
+      "UWR U-5-003",
+      "Visual quality objectives",
+      "Community watershed",
+      "Seral and old-growth targets",
+      "First Nations cultural areas",
+      "MPB dead pine salvage",
+      "Marginally economic forest types"
+    ],
+    "deferred_aspatial": [
+      "Non-recoverable losses (NRL)",
+      "Area-based tenures",
+      "MPB mortality estimates",
+      "Log grade / dead potential",
+      "Future road density",
+      "Site productivity and natural regeneration"
+    ],
+    "not_modelled": [
+      "Spatial harvest block patterns",
+      "Climate change",
+      "Partial harvesting / alternative silviculture",
+      "Future forest health"
+    ],
+    "data_availability": {
+      "tsa23_aac_rationale_2013": "present (23ts13ra.pdf and extracted text, November 2013)",
+      "tsa23_data_package_2012": "present (23tsdp12.pdf and extracted text)",
+      "tsa23_2018_aac_adjustment": "documented on the BC TSA page; no separate rationale fetched",
+      "tsa23_tsr_instance": "present (model universe, AFLB/LHLB checkpoints)",
+      "spatial_thlb": "present (official 2014 THLB layer, 670,372 ha)",
+      "dead_volume": "missing (compiled dataset has live volume only)",
+      "vqo": "missing",
+      "ogma": "missing",
+      "riparian": "missing (aspatial reduction embedded)",
+      "uwh": "missing",
+      "wildlife_tree_patches": "missing",
+      "community_watersheds": "missing",
+      "cultural_heritage": "missing"
+    },
+    "conclusion": "The TSA 23 land-base netdowns are embedded in the official THLB. Applied constraints are the 967,805 m3/yr AAC, the 477,707 m3/yr live maximum, the two-mill set, native TSR ages/utilization, the multi-mill route, and the 10-year FHOPS live tactical plan. The 490,098 m3/yr dead component is deferred because the compiled dataset has live volume only. OGMA, riparian/lakeshore, UWR, VQO, community watershed, seral, First Nations cultural areas, MPB dead pine and marginally economic types are deferred because the local payloads are missing. NRL, area-based tenures, MPB mortality, log grade, future roads and site productivity are deferred aspatial constraints; spatial block patterns, climate, partial harvesting and future forest health are not modelled."
+  },
+  "candidate_pool": {
+    "blocks": 20000,
+    "live_m3": 47450275.8,
+    "area_ha": 270952.6,
+    "full_pool_blocks": 31290,
+    "full_pool_live_m3": 74270000.0,
+    "full_pool_area_ha": 426120.0,
+    "scheduled_universe_blocks": 36010,
+    "source": "20,000-block random sample (seed 42) of the 31,290 scheduled blocks with positive live volume and geometry."
+  },
+  "route": {
+    "blocks": 20000,
+    "component_bridges": 1188,
+    "bridge_km_total": 291.6,
+    "bridge_km_max": 3.45,
+    "spur_km_total": 7782.5,
+    "component_count": 1190,
+    "mills": [
+      "BC-SAW-697",
+      "BC-SAW-810"
+    ],
+    "flag": "1,188 component bridges / 291.6 km are straight-line connectors costed as potential road, not surveyed bridges; the maximum single connector is 3.45 km. The 7,783 km of spurs reflects the dispersed block pattern. Route costs are indicative; transport is 14% of the objective."
+  },
+  "tactical_plan": {
+    "status": "optimal",
+    "planning_units": 20000,
+    "years": 10,
+    "live_m3_total": 4777070.0,
+    "live_m3_per_year": 477707.0,
+    "production_by_destination": {
+      "BC-SAW-697": 2123140.0,
+      "BC-SAW-810": 2653930.0
+    },
+    "mill_targets_per_year": {
+      "BC-SAW-697": 212314.0,
+      "BC-SAW-810": 265393.0
+    },
+    "objective_cad": 93278922.16,
+    "solve_time_s": 10.79,
+    "build_time_s": 277.74,
+    "annual_live_m3_min": 477707.0,
+    "annual_live_m3_max": 477707.0,
+    "annual_live_pct_aac_min": 49.36,
+    "annual_live_pct_aac_max": 49.36,
+    "max_closing_inventory_m3": 0.0,
+    "note": "10-year live total 4,777,070 m3 at exactly 477,707 m3/yr, which is 49.4% of the 967,805 m3/yr AAC. Mill consumption and destination totals match exactly every year; zero inventory carryover."
+  },
+  "pending_decisions": [],
+  "next_steps": [
+    "Add per-block dead volume and a 15-year shelf life so the 490,098 m3/yr dead component can be modelled.",
+    "Fetch the OGMA/riparian/lakeshore/UWR/VQO/community-watershed/seral/cultural payloads to apply the deferred spatial constraints.",
+    "Add NRL (15,000 m3/yr), area-based tenure (+22,000 m3/yr), MPB mortality (+20,000 m3/yr), log grade (+5%) and future-road adjustments to a full NDY/strategic run.",
+    "Confirm the two-mill set and the 292 km bridge estimate.",
+    "Start the next available TSA using the same runbook."
+  ],
+  "evidence": {
+    "setup_doc": "docs/TSA23_SETUP.md",
+    "constraints_doc": "docs/TSA23_CONSTRAINTS.md",
+    "aac_rationale_2013": "data/tsr_reference/tsa-23/100_mile_house_tsa_rationale.pdf",
+    "data_package_2012": "data/tsr_reference/tsa-23/23tsdp12.pdf",
+    "route_summary": "scenarios/industrial/tsa23_tactical/route_summary.json",
+    "plan_summary": "tsa-instances-consistent/tsa-23/ws4/build/tsa23_tactical/summary.json"
+  }
+}
