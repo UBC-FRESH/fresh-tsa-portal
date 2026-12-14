@@ -202,4 +202,16 @@ Newest entries last. Each milestone gets a dated entry.
   rationales still cannot be assembled: tsa-18 states no initial level and tsa-40
   states no duration and no later step.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P12.1: `scripts/run_harvest_level_scenario.py` adds a harvest-level axis. It
+  writes a profile of the AAC times the level on the instance's own horizon,
+  builds the schedule, plans the first period operationally and computes the cash
+  flows, then reports the scenarios side by side. For TSA 01 the base case
+  schedules 125,652,640 m3 and delivers 528,781 m3 in the first-period slice;
+  50 percent of the AAC schedules 50,202,678 m3 and delivers 299,281 m3; 75
+  percent schedules 75,152,156 m3 and delivers 377,903 m3. All three are feasible
+  at the strategic level. The net is unavailable for every scenario, because the
+  cash flow covers only the mills that have both a route and a value.
+- The operational builder now takes an external schedule and takes the period's
+  volume from the schedule it plans, so a scenario schedule and the instance's
+  own run are treated the same way.
 

@@ -1,0 +1,96 @@
+{
+  "tsa": "01",
+  "plan": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-01/level_75/plan",
+  "delivered_volume_m3": 377902.781,
+  "components": [
+    {
+      "component": "harvesting",
+      "available": true,
+      "value_cad": 3360974.67,
+      "basis": "1576 machine-days at the role's default rate times daily hours",
+      "source": "fhops.costing.machine_rates (fhops/data/machine_rates.json)"
+    },
+    {
+      "component": "hauling",
+      "available": true,
+      "value_cad": 3196534.2,
+      "volume_covered_m3": 207891.754,
+      "basis": "delivered volume times the route's haul cost per cubic metre",
+      "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
+      "detail": [
+        {
+          "mill_id": "MILL-626",
+          "volume_m3": 207891.75428247807,
+          "available": true,
+          "haul_cost_per_m3": 15.375954722350352,
+          "distance_km": 103.88906233776662,
+          "value_cad": 3196534.2,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        },
+        {
+          "mill_id": "MILL-188",
+          "volume_m3": 90466.3734570033,
+          "available": false,
+          "reason": "no route row for this TSA and facility"
+        },
+        {
+          "mill_id": "MILL-390",
+          "volume_m3": 79544.65326051864,
+          "available": false,
+          "reason": "no route row for this TSA and facility"
+        }
+      ],
+      "mills_without_a_route": [
+        "MILL-188",
+        "MILL-390"
+      ]
+    },
+    {
+      "component": "mill_gate_revenue",
+      "available": true,
+      "value_cad": 24231654.99,
+      "volume_covered_m3": 207891.754,
+      "basis": "delivered volume at the facility's sawlog value per cubic metre",
+      "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
+      "detail": [
+        {
+          "mill_id": "MILL-626",
+          "volume_m3": 207891.75428247807,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 24231654.99,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        },
+        {
+          "mill_id": "MILL-188",
+          "volume_m3": 90466.3734570033,
+          "available": false,
+          "reason": "no mill economics or willingness-to-pay row for this facility"
+        },
+        {
+          "mill_id": "MILL-390",
+          "volume_m3": 79544.65326051864,
+          "available": false,
+          "reason": "no mill economics or willingness-to-pay row for this facility"
+        }
+      ],
+      "mills_without_a_value": [
+        "MILL-188",
+        "MILL-390"
+      ]
+    },
+    {
+      "component": "stumpage",
+      "available": false,
+      "reason": "no stumpage source is committed in this repository"
+    }
+  ],
+  "revenue_cad": 24231654.99,
+  "cost_cad": 6557508.87,
+  "net_cad": null,
+  "net_reason": "the cash flow covers 207,892 of 377,903 m3, so no net is reported",
+  "covered_net_cad": 17674146.12,
+  "volume_covered_m3": 207891.754,
+  "complete": false
+}

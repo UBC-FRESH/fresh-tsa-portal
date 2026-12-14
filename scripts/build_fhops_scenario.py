@@ -383,6 +383,12 @@ def main() -> int:
     parser.add_argument("--solver", choices=("heur", "mip"), default="heur")
     parser.add_argument("--iters", type=int, default=2000)
     parser.add_argument("--instances", type=Path, default=None)
+    parser.add_argument(
+        "--schedule",
+        type=Path,
+        default=None,
+        help="schedule to plan from; defaults to the instance's own base-case run",
+    )
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
@@ -392,17 +398,16 @@ def main() -> int:
     dataset = instance_root / str(instance["ws4"]["dataset"])
     run_dir = instance_root / str(instance["ws4"]["run"])
 
-    schedule = pd.read_csv(run_dir / "schedule.csv")
+    schedule_path = args.schedule or (run_dir / "schedule.csv")
+    schedule = pd.read_csv(schedule_path)
     scheduled = schedule[schedule.offset == args.offset]
     period_ids = {int(value) for value in scheduled.block_id}
 
-    strategic = pd.read_csv(run_dir / "simulation" / "product_values.csv")
-    strategic_volume = float(
-        strategic[(strategic.offset == args.offset) & (strategic.account == TOTAL_LABEL)]["value"].sum()
-    )
-    annual_target = strategic_volume / max(args.period_years, 1)
-
     period_volumes = block_volumes(dataset, period_ids)
+    # The period's volume comes from the schedule being planned, so a scenario
+    # schedule and the instance's own run are treated the same way.
+    strategic_volume = float(period_volumes["volume_m3"].sum()) if not period_volumes.empty else 0.0
+    annual_target = strategic_volume / max(args.period_years, 1)
     if period_volumes.empty:
         print(f"no scheduled blocks at offset {args.offset} for TSA {args.tsa}")
         return 1

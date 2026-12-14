@@ -18,6 +18,7 @@ record; this file carries the phases.
 | P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
 | P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
 | P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
+| P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -285,3 +286,29 @@ Acceptance criteria:
 - The dashboard is green and the result is recorded in the changelog.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 11.
+
+## Phase 12: The harvest-level directive
+
+Parent issue: #29
+Branch: `feature/p12-harvest-level-directive`
+Status: active
+
+Goal: for every TSA the portal publishes three runs — the TSR base case, 50
+percent of the AAC and 75 percent of the AAC — each carried through the
+strategic schedule, the operational plan and the cash flows.
+
+- [ ] P12.1 Add a harvest-level axis and run one TSA at 50 and 75 percent
+  - [x] Scale the AAC on the instance's own horizon
+  - [x] Build the schedule, plan the first period and compute the cash flows
+  - [x] Report the three scenarios side by side with their inputs
+
+Acceptance criteria:
+
+- The scenario profile is the AAC scaled by the level, on the instance's own
+  horizon.
+- Each level is carried through the schedule, the operational plan and the cash
+  flows.
+- The three scenarios are reported side by side with their inputs.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 12.
