@@ -378,4 +378,16 @@ Newest entries last. Each milestone gets a dated entry.
   The checker now refuses a write into another repository unless the workflow
   declares it as an external lane with a reason, and both recipes declare it.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts were executed against their lanes,
+  into scratch roots. `reconstruct_tsa07_young_thlb.py` added 2,454 young stands
+  carrying 23,529 ha of THLB, imputed the middle site-index level for all of them
+  and left 227 columns empty, all recorded. `prepare_tsa07_existing_managed.py`
+  built a 34-analysis-unit bundle and moved 4,352 stands onto existing-managed
+  units, recording the level it imputed. `fix_tsa07_existing_managed_xml.py`
+  made 68 minimum-age changes and 7 analysis-unit transitions and wrote its
+  summary. `prepare_tsa08_thlb.py` filled the AFLB field on 266,147 polygons and
+  recorded it. `replace_curves_with_btc.py` replaced the managed curves from the
+  BTC bundle, which covers every managed track, and recorded the replacement in
+  the dataset manifest.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 
