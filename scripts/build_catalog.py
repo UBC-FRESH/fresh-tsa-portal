@@ -42,12 +42,43 @@ def _code(value: object) -> str:
     return str(value).strip().split(".")[0].zfill(2)
 
 
+def instance_status(instances: Path) -> dict[str, tuple[str, str]]:
+    """Return each TSA's model status and note from the instance bundle.
+
+    Parameters
+    ----------
+    instances : Path
+        Root of the consistent instance bundle.
+
+    Returns
+    -------
+    dict of str to tuple of str
+        TSA code to ``(model status, model note)``. Empty when the bundle is not
+        available, so the catalog can still be built from the AAC table alone.
+    """
+
+    statuses: dict[str, tuple[str, str]] = {}
+    if not instances.is_dir():
+        return statuses
+    for path in sorted(instances.glob("tsa-*/instance.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        code = _code(payload.get("tsa_code") or path.parent.name.split("-")[-1])
+        statuses[code] = (str(payload.get("model_status") or "screening"), str(payload.get("model_note") or ""))
+    return statuses
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--aac", type=Path, default=REPO_ROOT / "config" / "tsa_aac.csv")
     parser.add_argument("--boundary", type=Path, default=DEFAULT_BOUNDARY)
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "data" / "catalog")
     parser.add_argument("--simplify-m", type=float, default=1000.0)
+    parser.add_argument(
+        "--instances",
+        type=Path,
+        default=REPO_ROOT.parent / "tsa-instances-consistent",
+        help="consistent instance bundle; its status and note replace the defaults",
+    )
     args = parser.parse_args(argv)
 
     aac = pd.read_csv(args.aac, dtype={"tsa_code": str})
@@ -99,6 +130,15 @@ def main(argv: list[str] | None = None) -> int:
         "Screening instance: real TSA boundary, generic yield curve, "
         "deterministic grid. Not a calibrated timber supply analysis."
     )
+    statuses = instance_status(args.instances)
+    for code, (status, note) in statuses.items():
+        mask = catalog["tsa_code"] == code
+        if not mask.any():
+            continue
+        catalog.loc[mask, "model_status"] = status
+        if note:
+            catalog.loc[mask, "model_note"] = note
+
     catalog = catalog.sort_values("tsa_code").reset_index(drop=True)
 
     args.out.mkdir(parents=True, exist_ok=True)

@@ -11,6 +11,7 @@ record; this file carries the phases.
 | P2 Constraint-payload acquisition | #2 | `feature/p2-constraint-payloads` | active |
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
+| P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -99,3 +100,28 @@ Evidence for P4.1 and P4.2: on a clean checkout of `adfb9f4` next to the bundle,
 `tests/test_portal.py::test_tsr_cross_check_is_exposed` failed. Both fixes are
 landed here as the minimal equivalent change; the wider in-flight edits in a
 working tree stay uncommitted.
+
+## Phase 7: Cleanup and release repair
+
+Parent issue: #21
+Branch: `feature/p7-cleanup-and-release-repair`
+Status: active
+
+Goal: the repository says what it is. The catalog matches the instances, the
+published release is the corrected bundle, and the queue is mergeable in order.
+
+- [ ] P7.1 Regenerate the catalog from the instances
+  - [x] Read each instance's model status and note in `scripts/build_catalog.py`
+  - [x] Regenerate `data/catalog/tsa_catalog.csv` and `.json`
+- [ ] P7.2 Merge the queued pull requests in order
+- [ ] P7.3 Re-point or replace the `bc-scale-v1.6` tag and GitHub Release
+- [ ] P7.4 Record the stale femic branch and the instances repository's planning
+  surfaces as decisions
+
+Acceptance criteria:
+
+- The catalog's model status and note come from the instances.
+- The release verifies with the dataset pins checked.
+- The roadmap matches the repository.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 7.

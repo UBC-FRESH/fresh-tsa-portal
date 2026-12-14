@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-11-27T05:19:09+00:00",
+  "generated_utc": "2026-12-14T04:20:09+00:00",
   "tsa_count": 37,
   "aac_total_m3": 44372144,
   "area_total_ha": 104043904.19,
   "source": {
     "boundary": "/srv/shared-data/gep/ws4/femic/external/femic-public-data/data/bc/tsa/FADM_TSA.gdb",
-    "aac": "/srv/shared-data/gep/ws4/fresh-tsa-portal/config/tsa_aac.csv",
+    "aac": "/srv/shared-data/gep/ws4/.portal-p7/config/tsa_aac.csv",
     "aac_page": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/timber-supply-review-and-allowable-annual-cut/allowable-annual-cut-timber-supply-areas"
   },
   "tsas": [
@@ -20,8 +20,8 @@
       "centroid_lon": -117.718684,
       "centroid_lat": 49.855789,
       "slug": "tsa-01",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Corrected BTC curves with SI_c1=1.56 (TSR SI 15.7 -> BTC fd_si 24.5). 84,520 blocks, 501,246 ha CFMLB / 186,466 ha THLB. 200-year base case meets 125,560,000 m3: 125,652,640 m3, every period within 0.2% of target."
     },
     {
       "tsa_code": "02",
@@ -34,8 +34,8 @@
       "centroid_lon": -118.677793,
       "centroid_lat": 49.376326,
       "slug": "tsa-02",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Official TSR-landbase TSA 02 model: AFLB 406,433 ha / THLB 272,286 ha from the TSR benchmark; the FAIB grid is not used as the landbase target."
     },
     {
       "tsa_code": "03",
@@ -48,8 +48,8 @@
       "centroid_lon": -127.115068,
       "centroid_lat": 55.017684,
       "slug": "tsa-03",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "35-AU Bulkley model on the official 45,627-block THLB universe (500,034 ha AFLB / 283,510 ha THLB) with a spatial VRI BEC/moisture crosswalk, VDYP natural curves, and BTC Table 26 managed curves using the original base-case assumptions: OAF1 5% and Table 27 net genetic worth (7% Pli, 8% Sx). The 200-year TSR profile 802,470/752,400/881,290 is met in all 20 periods (162,617,002 m3 vs 162,580,800 m3; min period ratio 1.000015)."
     },
     {
       "tsa_code": "04",
@@ -62,8 +62,8 @@
       "centroid_lon": -131.450711,
       "centroid_lat": 58.625664,
       "slug": "tsa-04",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Official TSR-landbase TSA 04 model: 106,033 VRI stands, AFLB 2,504,089 ha, revised THLB 207,581 ha. The 3,023,269/210,681 FAIB mask values are not used as the landbase target."
     },
     {
       "tsa_code": "05",
@@ -76,8 +76,8 @@
       "centroid_lon": -115.35047,
       "centroid_lat": 49.559806,
       "slug": "tsa-05",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for TSA 05: 164,950,601 m3 vs 164,940,000 m3, all 20 periods met (min ratio 1.0)."
     },
     {
       "tsa_code": "07",
@@ -90,8 +90,8 @@
       "centroid_lon": -117.261051,
       "centroid_lat": 51.612522,
       "slug": "tsa-07",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Raw 2025 VRI stands rebuilt through the corrected FEMIC/WS4 workflow. The model uses true BTC curves with TSR OAF1 0.85 / OAF2 0.95 and genetic gains, the Golden TSR Appendix C existing-managed 500-series AUs, TSR Table 59 minimum operability ages, natural-origin natural curves, and the real VRI age 1-29 THLB cohort restored after the legacy PROJ_AGE_1 >= 30 filter. 67,528 blocks, AFLB 432,677 ha, THLB 141,530 ha (FAIB TSA 07 overlay; 10,715 ha / 7.6% no-VRI residual)."
     },
     {
       "tsa_code": "08",
@@ -104,8 +104,8 @@
       "centroid_lon": -124.030191,
       "centroid_lat": 59.028421,
       "slug": "tsa-08",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-08: 632,662,250 m3 vs 632,600,000 m3, all 20 periods met (min ratio 1.000001)."
     },
     {
       "tsa_code": "09",
@@ -118,8 +118,8 @@
       "centroid_lon": -116.047085,
       "centroid_lat": 50.478662,
       "slug": "tsa-09",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-09: 89,455,370 m3 vs 89,431,600 m3, all 20 periods met (min ratio 1.000009)."
     },
     {
       "tsa_code": "10",
@@ -132,8 +132,8 @@
       "centroid_lon": -128.614692,
       "centroid_lat": 54.289648,
       "slug": "tsa-10",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-10: 80,370,119 m3 vs 80,237,060 m3, all 20 periods met (min ratio 1.000035)."
     },
     {
       "tsa_code": "11",
@@ -146,8 +146,8 @@
       "centroid_lon": -120.054068,
       "centroid_lat": 51.50924,
       "slug": "tsa-11",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-11: 408,431,545 m3 vs 408,400,000 m3, all 20 periods met (min ratio 1.000008)."
     },
     {
       "tsa_code": "12",
@@ -160,8 +160,8 @@
       "centroid_lon": -127.884381,
       "centroid_lat": 55.548173,
       "slug": "tsa-12",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-12: 161,813,955 m3 vs 161,600,000 m3, all 20 periods met (min ratio 1.000014)."
     },
     {
       "tsa_code": "13",
@@ -174,8 +174,8 @@
       "centroid_lon": -116.843579,
       "centroid_lat": 49.844782,
       "slug": "tsa-13",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-13: 111,415,788 m3 vs 111,380,000 m3, all 20 periods met (min ratio 1.000012)."
     },
     {
       "tsa_code": "14",
@@ -188,8 +188,8 @@
       "centroid_lon": -125.948844,
       "centroid_lat": 53.827,
       "slug": "tsa-14",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-14: 157,803,894 m3 vs 157,750,000 m3, all 20 periods met (min ratio 1.000002)."
     },
     {
       "tsa_code": "15",
@@ -202,8 +202,8 @@
       "centroid_lon": -122.302389,
       "centroid_lat": 50.683371,
       "slug": "tsa-15",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful current 2023 base case for tsa-15: 31,144,306 m3 vs 31,135,900 m3 over 100 years, all 10 periods met (min ratio 1.000031)."
     },
     {
       "tsa_code": "16",
@@ -216,8 +216,8 @@
       "centroid_lon": -125.127143,
       "centroid_lat": 56.78712,
       "slug": "tsa-16",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-16: 585,764,060 m3 vs 585,700,000 m3, all 20 periods met (min ratio 1.000013)."
     },
     {
       "tsa_code": "17",
@@ -230,8 +230,8 @@
       "centroid_lon": -119.603773,
       "centroid_lat": 53.037869,
       "slug": "tsa-17",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-17: 69,036,911 m3 vs 68,350,000 m3, all 20 periods met (min ratio 1.000088)."
     },
     {
       "tsa_code": "18",
@@ -244,8 +244,8 @@
       "centroid_lon": -120.63493,
       "centroid_lat": 49.816646,
       "slug": "tsa-18",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-18: 278,248,640 m3 vs 278,200,000 m3, all 20 periods met (min ratio 1.000015)."
     },
     {
       "tsa_code": "20",
@@ -258,8 +258,8 @@
       "centroid_lon": -126.87535,
       "centroid_lat": 54.288005,
       "slug": "tsa-20",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-20: 373,259,300 m3 vs 373,225,000 m3, all 20 periods met (min ratio 1.000004)."
     },
     {
       "tsa_code": "22",
@@ -272,8 +272,8 @@
       "centroid_lon": -119.236526,
       "centroid_lat": 50.234041,
       "slug": "tsa-22",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-22: 497,058,513 m3 vs 496,966,000 m3, all 20 periods met (min ratio 1.000005)."
     },
     {
       "tsa_code": "23",
@@ -286,8 +286,8 @@
       "centroid_lon": -121.254997,
       "centroid_lat": 51.55214,
       "slug": "tsa-23",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-23: 281,657,983 m3 vs 281,620,000 m3, all 20 periods met (min ratio 1.000011)."
     },
     {
       "tsa_code": "24",
@@ -300,8 +300,8 @@
       "centroid_lon": -124.028807,
       "centroid_lat": 54.652768,
       "slug": "tsa-24",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-24: 1,759,582,641 m3 vs 1,759,500,000 m3, all 20 periods met (min ratio 1.000001)."
     },
     {
       "tsa_code": "25",
@@ -314,8 +314,8 @@
       "centroid_lon": -131.466961,
       "centroid_lat": 53.15072,
       "slug": "tsa-25",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Calibrated stand-level official-THLB model restored from the pre-rollout reconstruction. 425,714 blocks, 286,964 ha AFLB / 91,091 ha THLB. Current 200-year base case feasible at 96,391,954 m3 over 20 periods."
     },
     {
       "tsa_code": "26",
@@ -328,8 +328,8 @@
       "centroid_lon": -122.975067,
       "centroid_lat": 52.962824,
       "slug": "tsa-26",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-26: 403,225,772 m3 vs 403,175,000 m3, all 20 periods met (min ratio 1.000016)."
     },
     {
       "tsa_code": "27",
@@ -342,8 +342,8 @@
       "centroid_lon": -118.305327,
       "centroid_lat": 51.472168,
       "slug": "tsa-27",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-27: 42,436,285 m3 vs 42,388,000 m3, all 20 periods met (min ratio 1.000036)."
     },
     {
       "tsa_code": "29",
@@ -356,8 +356,8 @@
       "centroid_lon": -123.332615,
       "centroid_lat": 52.029405,
       "slug": "tsa-29",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-29: 524,224,214 m3 vs 524,185,000 m3, all 20 periods met (min ratio 1.000005)."
     },
     {
       "tsa_code": "30",
@@ -370,8 +370,8 @@
       "centroid_lon": -122.057062,
       "centroid_lat": 49.435752,
       "slug": "tsa-30",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "Official TSR-landbase TSA 30 model: AFLB 816,847 ha / THLB 250,405 ha from the TSR benchmark; the FAIB grid is not used as the landbase target."
     },
     {
       "tsa_code": "31",
@@ -384,8 +384,8 @@
       "centroid_lon": -123.03628,
       "centroid_lat": 50.1866,
       "slug": "tsa-31",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-31: 113,601,197 m3 vs 113,520,000 m3, all 20 periods met (min ratio 1.00005)."
     },
     {
       "tsa_code": "38",
@@ -398,8 +398,8 @@
       "centroid_lon": -124.580373,
       "centroid_lat": 49.000072,
       "slug": "tsa-38",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-38: 79,104,244 m3 vs 79,100,000 m3, all 20 periods met (min ratio 1.000009)."
     },
     {
       "tsa_code": "39",
@@ -412,8 +412,8 @@
       "centroid_lon": -124.338338,
       "centroid_lat": 50.28948,
       "slug": "tsa-39",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for TSA 39: 275,764,878 m3 vs 275,675,000 m3, all 20 periods met (min ratio 1.000001)."
     },
     {
       "tsa_code": "40",
@@ -426,8 +426,8 @@
       "centroid_lon": -121.691166,
       "centroid_lat": 57.174553,
       "slug": "tsa-40",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-40: 375,789,728 m3 vs 375,750,000 m3, all 20 periods met (min ratio 1.000017)."
     },
     {
       "tsa_code": "41",
@@ -440,8 +440,8 @@
       "centroid_lon": -121.213802,
       "centroid_lat": 55.380033,
       "slug": "tsa-41",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-41: 292,902,601 m3 vs 292,595,400 m3, all 20 periods met (min ratio 1.000054)."
     },
     {
       "tsa_code": "43",
@@ -454,8 +454,8 @@
       "centroid_lon": -129.200383,
       "centroid_lat": 56.34439,
       "slug": "tsa-43",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-43: 95,954,458 m3 vs 95,689,660 m3, all 20 periods met (min ratio 1.000267)."
     },
     {
       "tsa_code": "44",
@@ -468,8 +468,8 @@
       "centroid_lon": -127.345784,
       "centroid_lat": 52.283885,
       "slug": "tsa-44",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-44: 123,398,570 m3 vs 123,388,250 m3, all 20 periods met (min ratio 1.000003)."
     },
     {
       "tsa_code": "45",
@@ -482,8 +482,8 @@
       "centroid_lon": -121.691072,
       "centroid_lat": 52.267835,
       "slug": "tsa-45",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-45: 60,443,315 m3 vs 60,343,900 m3, all 20 periods met (min ratio 1.000035)."
     },
     {
       "tsa_code": "46",
@@ -497,7 +497,7 @@
       "centroid_lat": 52.85488,
       "slug": "tsa-46",
       "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_note": "Spatial VRI/FEMIC THLB reconstruction calibrated to the AAC/MAI target (176670.2784 ha). The per-block THLB pattern comes from the FEMIC thlb_calibrated_checkpoint joined to the full VRI fragments; ws4 compiles exact managed area. Screening-only, not a published TSR THLB."
     },
     {
       "tsa_code": "47",
@@ -511,7 +511,7 @@
       "centroid_lat": 51.032859,
       "slug": "tsa-47",
       "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_note": "Spatial VRI/FEMIC THLB reconstruction calibrated to the AAC/MAI target (182720.6304 ha). The per-block THLB pattern comes from the FEMIC thlb_calibrated_checkpoint joined to the full VRI fragments; ws4 compiles exact managed area. Screening-only, not a published TSR THLB."
     },
     {
       "tsa_code": "48",
@@ -524,8 +524,8 @@
       "centroid_lon": -126.864437,
       "centroid_lat": 50.246086,
       "slug": "tsa-48",
-      "model_status": "screening",
-      "model_note": "Screening instance: real TSA boundary, generic yield curve, deterministic grid. Not a calibrated timber supply analysis."
+      "model_status": "full",
+      "model_note": "TSR-faithful 200-year base case for tsa-48: 237,110,792 m3 vs 237,093,000 m3, all 20 periods met (min ratio 1.000006)."
     }
   ]
 }

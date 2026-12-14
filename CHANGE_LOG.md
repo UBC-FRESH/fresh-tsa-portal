@@ -58,4 +58,11 @@ Newest entries last. Each milestone gets a dated entry.
   `Official TSR cross-check` label. A clean checkout of `main` next to the bundle
   now passes `make ci`, `make verify`, and the dashboard with no environment
   variable set.
+## 2026-12-14
+
+- P7.1: `scripts/build_catalog.py` now reads each instance's model status and
+  note, so the catalog stops describing validated instances as screening. The
+  regenerated catalog reports 35 full and 2 screening instances, with the
+  instances' own notes. The boundary files are unchanged.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 
