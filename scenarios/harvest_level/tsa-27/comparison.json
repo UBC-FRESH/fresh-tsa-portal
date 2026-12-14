@@ -1,0 +1,63 @@
+{
+  "tsa": "27",
+  "aac_m3_per_year": 225000.0,
+  "scenarios": [
+    {
+      "scenario": "base_case",
+      "level": null,
+      "status": "ok",
+      "aac_m3_per_year": 225000.0,
+      "profile_m3_per_year": 207000.0,
+      "scheduled_total_m3": 42436284.742,
+      "feasible": true,
+      "min_period_ratio": null,
+      "blocks_scheduled": 4166,
+      "period_volume_m3": 2074405.9795637282,
+      "delivered_volume_m3": 193849.698,
+      "harvesting_cad": 1706078.51,
+      "hauling_cad": 2259867.18,
+      "mill_gate_revenue_cad": 22594926.95,
+      "net_cad": 18628981.26,
+      "covered_net_cad": 18628981.26,
+      "volume_covered_m3": 193849.698
+    },
+    {
+      "scenario": "level_50",
+      "level": 0.5,
+      "status": "ok",
+      "aac_m3_per_year": 225000.0,
+      "profile_m3_per_year": 112500.0,
+      "scheduled_total_m3": 22634382.695,
+      "feasible": true,
+      "min_period_ratio": null,
+      "blocks_scheduled": 877,
+      "period_volume_m3": 1132129.4172591856,
+      "delivered_volume_m3": 120204.767,
+      "harvesting_cad": 1049238.29,
+      "hauling_cad": 1446808.69,
+      "mill_gate_revenue_cad": 14010947.44,
+      "net_cad": 11514900.46,
+      "covered_net_cad": 11514900.46,
+      "volume_covered_m3": 120204.767
+    },
+    {
+      "scenario": "level_75",
+      "level": 0.75,
+      "status": "ok",
+      "aac_m3_per_year": 225000.0,
+      "profile_m3_per_year": 168750.0,
+      "scheduled_total_m3": 33814924.584,
+      "feasible": true,
+      "min_period_ratio": null,
+      "blocks_scheduled": 1866,
+      "period_volume_m3": 1691772.362161525,
+      "delivered_volume_m3": 153638.092,
+      "harvesting_cad": 1347802.03,
+      "hauling_cad": 1880718.89,
+      "mill_gate_revenue_cad": 17907902.37,
+      "net_cad": 14679381.45,
+      "covered_net_cad": 14679381.45,
+      "volume_covered_m3": 153638.092
+    }
+  ]
+}

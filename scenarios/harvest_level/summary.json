@@ -1,0 +1,1669 @@
+{
+  "rows": [
+    {
+      "tsa": "01",
+      "aac_m3_per_year": 500000.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 506000.0,
+          "feasible": true,
+          "delivered_volume_m3": 516276.41,
+          "net_cad": 46230051.65
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 250000.0,
+          "feasible": true,
+          "delivered_volume_m3": 256191.17,
+          "net_cad": 23038170.69
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 375000.0,
+          "feasible": true,
+          "delivered_volume_m3": 377902.781,
+          "net_cad": 34252901.51
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "02",
+      "aac_m3_per_year": 619746.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 700000.0,
+          "feasible": true,
+          "delivered_volume_m3": 700727.675,
+          "net_cad": 66791280.11
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 309873.0,
+          "feasible": true,
+          "delivered_volume_m3": 316984.762,
+          "net_cad": 30296297.38
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 464809.5,
+          "feasible": true,
+          "delivered_volume_m3": 471175.575,
+          "net_cad": 44933321.95
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "03",
+      "aac_m3_per_year": 833268.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": 0.7822099034130934
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 849000.0,
+          "feasible": false,
+          "delivered_volume_m3": 850735.818,
+          "net_cad": 80830692.25
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 416634.0,
+          "feasible": true,
+          "delivered_volume_m3": 423476.414,
+          "net_cad": 39313890.84
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 624951.0,
+          "feasible": true,
+          "delivered_volume_m3": 628846.432,
+          "net_cad": 59261941.07
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "04",
+      "aac_m3_per_year": 119791.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 196000.0,
+          "feasible": true,
+          "delivered_volume_m3": 208524.725,
+          "net_cad": 11626971.89
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 59895.5,
+          "feasible": true,
+          "delivered_volume_m3": 74680.35,
+          "net_cad": 4165825.26
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 89843.25,
+          "feasible": true,
+          "delivered_volume_m3": 104552.49,
+          "net_cad": 5832155.35
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "05",
+      "aac_m3_per_year": 808000.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 824700.0,
+          "feasible": true,
+          "delivered_volume_m3": 829018.78,
+          "net_cad": 56831191.45
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 404000.0,
+          "feasible": true,
+          "delivered_volume_m3": 404535.895,
+          "net_cad": 29735801.66
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 606000.0,
+          "feasible": true,
+          "delivered_volume_m3": 615822.554,
+          "net_cad": 42214601.4
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "07",
+      "aac_m3_per_year": 485000.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 513000.0,
+          "feasible": false,
+          "delivered_volume_m3": 526313.78,
+          "net_cad": 44956374.84
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 242500.0,
+          "feasible": true,
+          "delivered_volume_m3": 253412.453,
+          "net_cad": 18033461.87
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 363750.0,
+          "feasible": true,
+          "delivered_volume_m3": 368132.978,
+          "net_cad": 29349494.09
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "08",
+      "aac_m3_per_year": 2582350.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 3163000.0,
+          "feasible": true,
+          "delivered_volume_m3": 3169162.451,
+          "net_cad": 152354372.78
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1291175.0,
+          "feasible": true,
+          "delivered_volume_m3": 1307404.008,
+          "net_cad": 62909542.13
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1936762.5,
+          "feasible": true,
+          "delivered_volume_m3": 1949922.77,
+          "net_cad": 93712821.7
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "09",
+      "aac_m3_per_year": 424800.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 447158.0,
+          "feasible": true,
+          "delivered_volume_m3": 448777.622,
+          "net_cad": 3211392.67
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 212400.0,
+          "feasible": true,
+          "delivered_volume_m3": 218846.281,
+          "net_cad": -828082.85
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 318600.0,
+          "feasible": true,
+          "delivered_volume_m3": 321330.622,
+          "net_cad": 2229189.63
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "10",
+      "aac_m3_per_year": 329024.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -0.5007572033897296
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 436884.0,
+          "feasible": true,
+          "delivered_volume_m3": 450444.081,
+          "net_cad": 43879059.02
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 164512.0,
+          "feasible": true,
+          "delivered_volume_m3": 173847.108,
+          "net_cad": 16933159.13
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 246768.0,
+          "feasible": true,
+          "delivered_volume_m3": 260770.662,
+          "net_cad": 25399738.7
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "11",
+      "aac_m3_per_year": 2100000.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -4.064673397342166
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 2500000.0,
+          "feasible": true,
+          "delivered_volume_m3": 2515552.957,
+          "net_cad": 185601885.17
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1050000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1061590.044,
+          "net_cad": 81548641.74
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1575000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1575869.277,
+          "net_cad": 115991447.03
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "12",
+      "aac_m3_per_year": 496000.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": 13.990620811234217
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 977000.0,
+          "feasible": true,
+          "delivered_volume_m3": 985661.424,
+          "net_cad": 98417786.37
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 248000.0,
+          "feasible": true,
+          "delivered_volume_m3": 268816.752,
+          "net_cad": 26841214.47
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 372000.0,
+          "feasible": true,
+          "delivered_volume_m3": 388290.864,
+          "net_cad": 38770643.12
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "13",
+      "aac_m3_per_year": 550000.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 645000.0,
+          "feasible": true,
+          "delivered_volume_m3": 656409.856,
+          "net_cad": 62594439.08
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 275000.0,
+          "feasible": true,
+          "delivered_volume_m3": 282312.26,
+          "net_cad": 26911195.02
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 412500.0,
+          "feasible": true,
+          "delivered_volume_m3": 418673.216,
+          "net_cad": 39932380.11
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "14",
+      "aac_m3_per_year": 970000.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -4.8810764473357136
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 800000.0,
+          "feasible": true,
+          "delivered_volume_m3": 814847.697,
+          "net_cad": 78764700.73
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 485000.0,
+          "feasible": true,
+          "delivered_volume_m3": 486675.255,
+          "net_cad": 47023650.56
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 727500.0,
+          "feasible": true,
+          "delivered_volume_m3": 739945.812,
+          "net_cad": 71517420.88
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "15",
+      "aac_m3_per_year": 375000.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": 4.5400347810851756
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 311359.0,
+          "feasible": true,
+          "delivered_volume_m3": 313081.048,
+          "net_cad": 8338930.65
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 187500.0,
+          "feasible": true,
+          "delivered_volume_m3": 194838.312,
+          "net_cad": 8860560.52
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 281250.0,
+          "feasible": true,
+          "delivered_volume_m3": 285305.229,
+          "net_cad": 8871737.37
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "16",
+      "aac_m3_per_year": 2321476.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 3050000.0,
+          "feasible": true,
+          "delivered_volume_m3": 3053385.112,
+          "net_cad": 280287311.71
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1160738.0,
+          "feasible": true,
+          "delivered_volume_m3": 1168323.435,
+          "net_cad": 105781907.64
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1741107.0,
+          "feasible": true,
+          "delivered_volume_m3": 1754555.396,
+          "net_cad": 161423777.24
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "17",
+      "aac_m3_per_year": 337574.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -0.5041997915622762
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 480000.0,
+          "feasible": true,
+          "delivered_volume_m3": 489272.916,
+          "net_cad": 44886372.79
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 168787.0,
+          "feasible": true,
+          "delivered_volume_m3": 177917.424,
+          "net_cad": 16322317.37
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 253180.5,
+          "feasible": true,
+          "delivered_volume_m3": 266876.136,
+          "net_cad": 24483476.07
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "18",
+      "aac_m3_per_year": 1200000.0,
+      "tsr": {
+        "state": "no parsed profile",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 1160000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1171307.102,
+          "net_cad": 111030152.07
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 600000.0,
+          "feasible": true,
+          "delivered_volume_m3": 607347.746,
+          "net_cad": 57174820.79
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 900000.0,
+          "feasible": true,
+          "delivered_volume_m3": 911182.155,
+          "net_cad": 86245652.16
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "20",
+      "aac_m3_per_year": 1395081.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 2165000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1895097.789,
+          "net_cad": 177825463.59
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 697540.5,
+          "feasible": true,
+          "delivered_volume_m3": 700093.399,
+          "net_cad": 65577321.49
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1046310.75,
+          "feasible": true,
+          "delivered_volume_m3": 1057897.775,
+          "net_cad": 98837096.95
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "22",
+      "aac_m3_per_year": 2462800.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -3.2511213633706197
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.998
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 3355000.0,
+          "feasible": true,
+          "delivered_volume_m3": 3357004.553,
+          "net_cad": 297607174.02
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1231400.0,
+          "feasible": true,
+          "delivered_volume_m3": 1243860.439,
+          "net_cad": 101398043.79
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1847100.0,
+          "feasible": true,
+          "delivered_volume_m3": 1849576.201,
+          "net_cad": 160216053.19
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "23",
+      "aac_m3_per_year": 967805.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": 2.519312484491829
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 2000000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1670760.557,
+          "net_cad": 144501901.35
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 483902.5,
+          "feasible": true,
+          "delivered_volume_m3": 499133.04,
+          "net_cad": 49951802.58
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 725853.75,
+          "feasible": true,
+          "delivered_volume_m3": 731584.596,
+          "net_cad": 62957855.39
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "24",
+      "aac_m3_per_year": 6917231,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_50": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_75": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [],
+      "complete": false,
+      "plan_from_own_schedule": false,
+      "run_status": "did not finish inside the run budget"
+    },
+    {
+      "tsa": "25",
+      "aac_m3_per_year": 272061.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": -0.43080421876098907
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 452200.0,
+          "feasible": true,
+          "delivered_volume_m3": 461477.315,
+          "net_cad": 46180378.11
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 136030.5,
+          "feasible": true,
+          "delivered_volume_m3": 148863.65,
+          "net_cad": 14896896.16
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 204045.75,
+          "feasible": true,
+          "delivered_volume_m3": 223295.475,
+          "net_cad": 22345344.25
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "26",
+      "aac_m3_per_year": 2537081.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": 8.410086771761206
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 4000000.0,
+          "feasible": true,
+          "delivered_volume_m3": 2819711.993,
+          "net_cad": 14964956.33
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1268540.5,
+          "feasible": true,
+          "delivered_volume_m3": 1276083.745,
+          "net_cad": 14584455.17
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1902810.75,
+          "feasible": true,
+          "delivered_volume_m3": 1910980.464,
+          "net_cad": 6878128.12
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "27",
+      "aac_m3_per_year": 225000.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": 7.665178900028979
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.998
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 207000.0,
+          "feasible": true,
+          "delivered_volume_m3": 193849.698,
+          "net_cad": 18628981.26
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 112500.0,
+          "feasible": true,
+          "delivered_volume_m3": 120204.767,
+          "net_cad": 11514900.46
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 168750.0,
+          "feasible": true,
+          "delivered_volume_m3": 153638.092,
+          "net_cad": 14679381.45
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "29",
+      "aac_m3_per_year": 2937509.0,
+      "tsr": {
+        "state": "not feasible",
+        "difference_percent": 11.51604062404001
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 3400000.0,
+          "feasible": true,
+          "delivered_volume_m3": 3402594.332,
+          "net_cad": 216535903.14
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1468754.5,
+          "feasible": true,
+          "delivered_volume_m3": 1482362.405,
+          "net_cad": 92109276.64
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 2203131.75,
+          "feasible": true,
+          "delivered_volume_m3": 2206456.193,
+          "net_cad": 144626117.55
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "30",
+      "aac_m3_per_year": 1220808.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 1260000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1272001.578,
+          "net_cad": 115625581.04
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 610404.0,
+          "feasible": true,
+          "delivered_volume_m3": 621207.144,
+          "net_cad": 56922736.75
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 915606.0,
+          "feasible": true,
+          "delivered_volume_m3": 924828.702,
+          "net_cad": 84649503.57
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "31",
+      "aac_m3_per_year": 368276.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": 1.789217489747501
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 503000.0,
+          "feasible": true,
+          "delivered_volume_m3": 510142.071,
+          "net_cad": 47234027.34
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 184138.0,
+          "feasible": true,
+          "delivered_volume_m3": 206861.27,
+          "net_cad": 19022806.21
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 276207.0,
+          "feasible": true,
+          "delivered_volume_m3": 294798.62,
+          "net_cad": 27167655.2
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "38",
+      "aac_m3_per_year": 272911.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -0.5314077983111585
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 420000.0,
+          "feasible": true,
+          "delivered_volume_m3": 420468.745,
+          "net_cad": 30266833.3
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 136455.5,
+          "feasible": true,
+          "delivered_volume_m3": 136849.789,
+          "net_cad": 9401289.33
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 204683.25,
+          "feasible": true,
+          "delivered_volume_m3": 205471.593,
+          "net_cad": 14988826.95
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "39",
+      "aac_m3_per_year": 1050000.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": 0.37125104203263054
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 1363000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1372176.082,
+          "net_cad": 112648446.98
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 525000.0,
+          "feasible": true,
+          "delivered_volume_m3": 531827.089,
+          "net_cad": 49826744.61
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 787500.0,
+          "feasible": true,
+          "delivered_volume_m3": 792835.81,
+          "net_cad": 58623876.65
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "40",
+      "aac_m3_per_year": 2115000.0,
+      "tsr": {
+        "state": "no parsed profile",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 119999.999
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 2115000.0,
+          "feasible": true,
+          "delivered_volume_m3": 2123866.002,
+          "net_cad": 173506594.86
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 1057500.0,
+          "feasible": true,
+          "delivered_volume_m3": 1063842.712,
+          "net_cad": 88512133.1
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1586250.0,
+          "feasible": true,
+          "delivered_volume_m3": 1587117.713,
+          "net_cad": 128968185.84
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "41",
+      "aac_m3_per_year": 1791846.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -2.8591208675100734
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 1860000.0,
+          "feasible": true,
+          "delivered_volume_m3": 1889911.869,
+          "net_cad": 174945997.98
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 895923.0,
+          "feasible": true,
+          "delivered_volume_m3": 911646.647,
+          "net_cad": 84320987.95
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 1343884.5,
+          "feasible": true,
+          "delivered_volume_m3": 1374942.484,
+          "net_cad": 127172637.56
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "43",
+      "aac_m3_per_year": 865000.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -10.535339589616765
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 820000.0,
+          "feasible": true,
+          "delivered_volume_m3": 832380.839,
+          "net_cad": 68403100.21
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 432500.0,
+          "feasible": true,
+          "delivered_volume_m3": 443309.526,
+          "net_cad": 36475823.66
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 648750.0,
+          "feasible": false,
+          "delivered_volume_m3": 661987.151,
+          "net_cad": 54442995.01
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "44",
+      "aac_m3_per_year": 845286.0,
+      "tsr": {
+        "state": "reproduces",
+        "difference_percent": 0.0
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.001
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 688245.0,
+          "feasible": true,
+          "delivered_volume_m3": 690546.361,
+          "net_cad": 49441252.04
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 422643.0,
+          "feasible": true,
+          "delivered_volume_m3": 427239.86,
+          "net_cad": 28137021.09
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 633964.5,
+          "feasible": true,
+          "delivered_volume_m3": 644804.51,
+          "net_cad": 45787840.0
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "45",
+      "aac_m3_per_year": 346920.0,
+      "tsr": {
+        "state": "differs",
+        "difference_percent": -68.73957255022589
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 342025.0,
+          "feasible": true,
+          "delivered_volume_m3": 347313.786,
+          "net_cad": 28307728.8
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 173460.0,
+          "feasible": true,
+          "delivered_volume_m3": 175493.9,
+          "net_cad": 14078683.15
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 260190.0,
+          "feasible": true,
+          "delivered_volume_m3": 264243.256,
+          "net_cad": 21407470.07
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    },
+    {
+      "tsa": "46",
+      "aac_m3_per_year": 803000,
+      "tsr": {
+        "state": "no parsed profile",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_50": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_75": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [],
+      "complete": false,
+      "plan_from_own_schedule": false,
+      "run_status": "no base-case profile in the instance"
+    },
+    {
+      "tsa": "47",
+      "aac_m3_per_year": 830500,
+      "tsr": {
+        "state": "no parsed profile",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_50": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        },
+        "level_75": {
+          "status": "missing",
+          "profile_m3_per_year": null,
+          "feasible": null,
+          "delivered_volume_m3": null,
+          "net_cad": null
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [],
+      "complete": false,
+      "plan_from_own_schedule": false,
+      "run_status": "no base-case profile in the instance"
+    },
+    {
+      "tsa": "48",
+      "aac_m3_per_year": 1096000.0,
+      "tsr": {
+        "state": "no parsed profile",
+        "difference_percent": null
+      },
+      "pilot": {
+        "blocks": 8,
+        "target_volume_m3": 120000.0
+      },
+      "scenarios": {
+        "base_case": {
+          "status": "ok",
+          "profile_m3_per_year": 1323100.0,
+          "feasible": true,
+          "delivered_volume_m3": 1328917.938,
+          "net_cad": 115371179.54
+        },
+        "level_50": {
+          "status": "ok",
+          "profile_m3_per_year": 548000.0,
+          "feasible": true,
+          "delivered_volume_m3": 557419.505,
+          "net_cad": 47455992.1
+        },
+        "level_75": {
+          "status": "ok",
+          "profile_m3_per_year": 822000.0,
+          "feasible": true,
+          "delivered_volume_m3": 827635.333,
+          "net_cad": 71347633.45
+        }
+      },
+      "cash_flow_complete": false,
+      "unavailable": [
+        {
+          "component": "stumpage",
+          "reason": "no stumpage source is committed in this repository"
+        }
+      ],
+      "complete": true,
+      "plan_from_own_schedule": true,
+      "run_status": "ok"
+    }
+  ],
+  "totals": {
+    "tsas": 34,
+    "base_case": {
+      "delivered_volume_m3": 42287720.962,
+      "net_cad": 3208628465.12
+    },
+    "level_50": {
+      "delivered_volume_m3": 18223498.556,
+      "net_cad": 1378249288.46
+    },
+    "level_75": {
+      "delivered_volume_m3": 27151248.917,
+      "net_cad": 2029519300.58
+    }
+  }
+}

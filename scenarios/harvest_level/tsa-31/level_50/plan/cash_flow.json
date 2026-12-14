@@ -1,0 +1,66 @@
+{
+  "tsa": "31",
+  "plan": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-31/level_50/plan",
+  "delivered_volume_m3": 206861.27,
+  "components": [
+    {
+      "component": "harvesting",
+      "available": true,
+      "value_cad": 1791382.44,
+      "basis": "840 machine-days at the role's default rate times daily hours",
+      "source": "fhops.costing.machine_rates (fhops/data/machine_rates.json)"
+    },
+    {
+      "component": "hauling",
+      "available": true,
+      "value_cad": 3297354.12,
+      "volume_covered_m3": 206861.27,
+      "basis": "delivered volume times the route's haul cost per cubic metre",
+      "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-718",
+          "volume_m3": 206861.27,
+          "available": true,
+          "haul_cost_per_m3": 15.939929782525674,
+          "distance_km": 107.1957002292042,
+          "value_cad": 3297354.12,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        }
+      ],
+      "mills_without_a_route": []
+    },
+    {
+      "component": "mill_gate_revenue",
+      "available": true,
+      "value_cad": 24111542.77,
+      "volume_covered_m3": 206861.27,
+      "basis": "delivered volume at the facility's sawlog value per cubic metre",
+      "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-718",
+          "volume_m3": 206861.27,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 24111542.77,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        }
+      ],
+      "mills_without_a_value": []
+    },
+    {
+      "component": "stumpage",
+      "available": false,
+      "reason": "no stumpage source is committed in this repository"
+    }
+  ],
+  "revenue_cad": 24111542.77,
+  "cost_cad": 5088736.56,
+  "net_cad": 19022806.21,
+  "net_reason": null,
+  "covered_net_cad": 19022806.21,
+  "volume_covered_m3": 206861.27,
+  "complete": false
+}

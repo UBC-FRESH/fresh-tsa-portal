@@ -202,4 +202,59 @@ Newest entries last. Each milestone gets a dated entry.
   rationales still cannot be assembled: tsa-18 states no initial level and tsa-40
   states no duration and no later step.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P12.1: `scripts/run_harvest_level_scenario.py` adds a harvest-level axis. It
+  writes a profile of the AAC times the level on the instance's own horizon,
+  builds the schedule, plans the first period operationally and computes the cash
+  flows, then reports the scenarios side by side. For TSA 01 the base case
+  schedules 125,652,640 m3 and delivers 528,781 m3 in the first-period slice;
+  50 percent of the AAC schedules 50,202,678 m3 and delivers 299,281 m3; 75
+  percent schedules 75,152,156 m3 and delivers 377,903 m3. All three are feasible
+  at the strategic level. The net is unavailable for every scenario, because the
+  cash flow covers only the mills that have both a route and a value.
+- The operational builder now takes an external schedule and takes the period's
+  volume from the schedule it plans, so a scenario schedule and the instance's
+  own run are treated the same way.
+- P12.1 follow-up: the cash flow now covers the whole delivered volume. The
+  operational plan assigns each block to the nearest facility in the TSA's own
+  route table, where every facility carries a road distance, a haul cost and a
+  mill value, instead of the nearest facility in the province-wide table. The
+  cash-flow builder reads that facility directly. For TSA 01 the coverage is
+  528,781 of 528,781 m3 and the net is reported for every scenario.
+- P12.1 follow-up: the harvest-level run covers three TSAs. Net cash flow for
+  the first-period slice: TSA 01 47,384,415 CAD at the base case, 27,014,288 CAD
+  at 50 percent and 34,252,902 CAD at 75 percent; TSA 02 67,530,418, 30,296,297
+  and 44,933,322 CAD; TSA 05 58,080,508, 32,234,435 and 42,214,601 CAD. Every
+  scenario is feasible at the strategic level and every delivered cubic metre is
+  covered by a route and a mill value.
+- P12.1 follow-up: TSA 08 (1,131,884 blocks) completes its base case — 632,662,250 m3
+  scheduled over 170,385 blocks and 3,243,721 m3 delivered in the first-period
+  slice — but the 50 and 75 percent scenarios did not finish inside a 28-minute
+  run budget, so the TSA is not published. The largest TSAs need a longer budget
+  or a coarser operational slice; that is a limit of the current increment, not
+  of the model.
+- P12.2: the operational slice now covers the year's target with operational
+  units rather than whole stands, so a stand larger than the year is not carried
+  whole into the plan and two harvest levels do not collapse onto the same slice.
+  A landing's machines are sized against that landing's own volume, so the fleet
+  grows with the work and not with the number of landings. A scheduled block with
+  no centroid is left out of the plan and reported instead of crashing the build.
+  `scripts/summarise_harvest_level.py` reads every run and writes the
+  province-wide table.
+- P12.2: the base case, 50 percent and 75 percent runs now cover 34 of the 37
+  TSAs in the bundle, each with its schedule, operational plan and cash flows,
+  and `scenarios/harvest_level/SUMMARY.md` carries the province-wide table. Over
+  those 34 TSAs the first-year slice delivers 42,287,721 m3 and nets
+  3,208,628,465 CAD at the base case, 18,223,499 m3 and 1,378,249,288 CAD at 50
+  percent, and 27,151,249 m3 and 2,029,519,301 CAD at 75 percent. Stumpage has no
+  source in the repository, so the nets are before stumpage.
+- Three TSAs are reported rather than published: tsa-24's heuristic solve did not
+  finish inside a 60-minute budget, and tsa-46 and tsa-47 carry no base-case
+  profile in the instance. tsa-27's plan leaves out one block with no centroid
+  and reports it.
+- P12.2 follow-up: `scripts/run_harvest_level_scenario.py` now passes the
+  instance root to the operational builder. A run against another bundle built
+  its schedule on that bundle and then planned it against the default bundle's
+  dataset and geometry, which delivered 654 m3 instead of 657,535 m3 when the
+  rebuilt TSA 13 was checked.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

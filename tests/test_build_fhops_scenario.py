@@ -119,3 +119,60 @@ def test_the_scenario_bundle_is_written(tmp_path: Path) -> None:
         assert (path.parent / payload["data"][table]).is_file()
     blocks = pd.read_csv(path.parent / "data" / "blocks.csv")
     assert blocks.iloc[0]["work_required"] == 1000.0
+
+
+def test_the_slice_stops_at_the_year_target() -> None:
+    """A stand larger than the year's target is not carried whole into the plan."""
+
+    units = [
+        {"id": "BLK-1-1", "volume_m3": 400_000.0},
+        {"id": "BLK-1-2", "volume_m3": 400_000.0},
+        {"id": "BLK-2-1", "volume_m3": 400_000.0},
+    ]
+    kept = builder.slice_units(units, 250_000.0)
+    assert [unit["id"] for unit in kept] == ["BLK-1-1"]
+    assert sum(unit["volume_m3"] for unit in kept) == 400_000.0
+
+
+def test_the_slice_covers_the_target_when_units_are_small() -> None:
+    """Units are taken in schedule order until the target is covered."""
+
+    units = [{"id": f"BLK-1-{index}", "volume_m3": 10_000.0} for index in range(1, 11)]
+    kept = builder.slice_units(units, 45_000.0)
+    assert len(kept) == 5
+    assert sum(unit["volume_m3"] for unit in kept) == 50_000.0
+
+
+def test_an_empty_slice_stays_empty() -> None:
+    """No units give no slice."""
+
+    assert builder.slice_units([], 100_000.0) == []
+
+
+def test_a_landing_is_worked_by_machines_sized_to_its_own_volume() -> None:
+    """The fleet grows with the work, not with the number of landings."""
+
+    volumes = pd.DataFrame(
+        [
+            {"id": "BLK-1-1", "parent_id": 1, "volume_m3": 60_000.0},
+            {"id": "BLK-2-1", "parent_id": 2, "volume_m3": 60_000.0},
+        ]
+    )
+    landing_of = {"BLK-1-1": "L1", "BLK-2-1": "L2"}
+    fleet = builder.size_fleet(volumes, landing_of, num_days=130, rate=1000.0)
+    machines = [machine for machine in fleet if machine["role"] == "feller_buncher"]
+    assert len(machines) == 2
+    assert {machine["landing_id"] for machine in machines} == {"L1", "L2"}
+
+
+def test_a_single_landing_keeps_the_whole_workload() -> None:
+    """One landing carries every machine the workload needs."""
+
+    volumes = pd.DataFrame(
+        [{"id": f"BLK-1-{index}", "parent_id": 1, "volume_m3": 20_000.0} for index in range(1, 6)]
+    )
+    landing_of = {f"BLK-1-{index}": "L1" for index in range(1, 6)}
+    fleet = builder.size_fleet(volumes, landing_of, num_days=130, rate=1000.0)
+    machines = [machine for machine in fleet if machine["role"] == "feller_buncher"]
+    # 100,000 m3 at 1,000 m3 a machine-day over half of 130 days needs two machines.
+    assert len(machines) == 2

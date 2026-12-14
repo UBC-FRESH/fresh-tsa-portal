@@ -1,0 +1,66 @@
+{
+  "tsa": "13",
+  "plan": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-13/base_case/plan",
+  "delivered_volume_m3": 656409.856,
+  "components": [
+    {
+      "component": "harvesting",
+      "available": true,
+      "value_cad": 5630059.1,
+      "basis": "2640 machine-days at the role's default rate times daily hours",
+      "source": "fhops.costing.machine_rates (fhops/data/machine_rates.json)"
+    },
+    {
+      "component": "hauling",
+      "available": true,
+      "value_cad": 8285978.23,
+      "volume_covered_m3": 656409.856,
+      "basis": "delivered volume times the route's haul cost per cubic metre",
+      "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-904",
+          "volume_m3": 656409.8559999999,
+          "available": true,
+          "haul_cost_per_m3": 12.623177660259138,
+          "distance_km": 83.14905684409739,
+          "value_cad": 8285978.23,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        }
+      ],
+      "mills_without_a_route": []
+    },
+    {
+      "component": "mill_gate_revenue",
+      "available": true,
+      "value_cad": 76510476.41,
+      "volume_covered_m3": 656409.856,
+      "basis": "delivered volume at the facility's sawlog value per cubic metre",
+      "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-904",
+          "volume_m3": 656409.8559999999,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 76510476.41,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        }
+      ],
+      "mills_without_a_value": []
+    },
+    {
+      "component": "stumpage",
+      "available": false,
+      "reason": "no stumpage source is committed in this repository"
+    }
+  ],
+  "revenue_cad": 76510476.41,
+  "cost_cad": 13916037.33,
+  "net_cad": 62594439.08,
+  "net_reason": null,
+  "covered_net_cad": 62594439.08,
+  "volume_covered_m3": 656409.856,
+  "complete": false
+}
