@@ -276,9 +276,7 @@
     {
       "slug": "tsa-13",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.ICH_SE_M', 'feature.Area.og2.ICH_SE_M']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -353,9 +351,7 @@
     {
       "slug": "tsa-16",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.BWBS_PL_AT_H', 'feature.Area.og1.BWBS_PL_AT_M', 'feature.Area.og1.SBS_AT_SX_H', 'feature.Area.og1.SBS_AT_SX_L', 'feature.Area.og1.SBS_AT_SX_M']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -505,9 +501,7 @@
     {
       "slug": "tsa-24",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.SBS_SX_AT_H', 'feature.Area.og1.SBS_SX_AT_L', 'feature.Area.og1.SBS_SX_AT_M', 'feature.Area.og2.SBS_SX_AT_H', 'feature.Area.og2.SBS_SX_AT_L']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -657,9 +651,7 @@
     {
       "slug": "tsa-31",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.MH_B_M', 'feature.Area.og2.MH_B_M']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -759,9 +751,7 @@
     {
       "slug": "tsa-41",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.BWBS_AT_SW_H', 'feature.Area.og1.BWBS_AT_SW_L', 'feature.Area.og1.BWBS_AT_SW_M', 'feature.Area.og1.BWBS_SW_AT_H', 'feature.Area.og1.BWBS_SW_AT_L']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -861,9 +851,7 @@
     {
       "slug": "tsa-46",
       "dataset": "ws4/build/compiled-reconstructed",
-      "violations": [
-        "the instance does not declare a curve source"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -888,9 +876,7 @@
     {
       "slug": "tsa-47",
       "dataset": "ws4/build/compiled-reconstructed",
-      "violations": [
-        "the instance does not declare a curve source"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -915,9 +901,7 @@
     {
       "slug": "tsa-48",
       "dataset": "ws4/build/compiled-tsr",
-      "violations": [
-        "accounts name attributes the dataset does not carry: ['feature.Area.og1.MH_HW_M', 'feature.Area.og2.MH_HW_M']"
-      ],
+      "violations": [],
       "vocabulary": {
         "track_tokens": [
           "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
@@ -978,7 +962,7 @@
   },
   "summary": {
     "instances": 37,
-    "with_violations": 8,
-    "violations": 8
+    "with_violations": 0,
+    "violations": 0
   }
 }
