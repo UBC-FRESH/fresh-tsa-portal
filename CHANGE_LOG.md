@@ -395,5 +395,9 @@ Newest entries last. Each milestone gets a dated entry.
   rewritten ones - what changed, what was executed, and what the phase does not
   claim. `apply_faib_thlb.py`'s docstring named the flag `--max-shortfall-pct`,
   which no longer exists; it names `--max-deviation-pct`.
-- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.- P14 close-out, recorded limit: the machine-path rule covers the recipes and
+  the scripts they call, not the whole repository. 503 tracked files still carry
+  an absolute machine path (59 under `scripts/`, 4 under `data/`, 440 generated
+  scenario and instance records); none is in the build path. The report proposes
+  ratcheting the rule to every tracked script in the next phase.
 

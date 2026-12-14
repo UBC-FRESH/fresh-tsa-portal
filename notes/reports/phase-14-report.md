@@ -139,6 +139,29 @@ The five bespoke scripts the recipes call were read in full:
 - The upstream run covered TSA 13 only.
 - The road and route scripts carry block caps and sample shortcuts. No recipe
   calls them, so they are outside the build path and untouched.
+- The machine-path rule covers the recipes and the scripts they call. It does
+  not cover the rest of the repository: 503 tracked files still carry an
+  absolute machine path - 59 under `scripts/`, 4 under `data/` and 440
+  generated scenario and instance records.
+
+  ```bash
+  git ls-files -z | xargs -0 grep -lI -E "/srv/shared-data|/home/gep|/Users/" | wc -l
+  ```
+
+  Most of the 59 are one-off scripts from earlier phases that open with
+  `ROOT = Path("/srv/shared-data/gep/ws4")`; the rest point at data outside the
+  repository. None is in the build path, and changing them without running them
+  would be an unverified edit to tools that still work.
+
+## What the next phase should do
+
+- Ratchet the machine-path rule to every tracked script: the checker scans
+  `scripts/` and `workflows/`, and a file that carries an absolute path has to
+  be listed in an explicit allowlist with a reason, so the list can only shrink.
+  Then work the 59 files off it.
+- Rebuild the other 36 instances on real VRI stands, the way TSA 13 was rebuilt,
+  and add a geometry/dataset alignment check to the dataset validator, so an
+  instance whose blocks have no centroid cannot be published.
 
 ## Approval the workflow requires
 
