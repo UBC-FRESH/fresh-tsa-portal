@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path("/srv/shared-data/gep/ws4")
+ROOT = Path(__file__).resolve().parents[2]
 PORTAL = ROOT / "fresh-tsa-portal"
 INSTANCES = ROOT / "tsa-instances-consistent"
 RESULTS = Path("/tmp/tsa_official_fixed_results.json")

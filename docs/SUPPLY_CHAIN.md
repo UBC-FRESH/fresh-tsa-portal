@@ -379,6 +379,7 @@ changing the model structure.
 ## Run order
 
 ```bash
+export CLEWS_ROOT=/path/to/clews-c2070-fresh  # the CLEWs project is not in this repository
 python scripts/build_supply_chain_facilities.py
 python scripts/build_supply_chain_sorts.py
 python scripts/build_tsa27_industrial_scenario.py --demand-fraction 0.5 --max-blocks 40

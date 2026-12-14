@@ -11,7 +11,7 @@ the workspace keeps the payload.
 
 Usage:
     python scripts/acquire_constraint_payload.py --layer vli --tsa 01
-    python scripts/acquire_constraint_payload.py --layer lu --tsa 01 --out /data/payloads
+    python scripts/acquire_constraint_payload.py --layer lu --tsa 01 --out data/payloads
 """
 
 from __future__ import annotations

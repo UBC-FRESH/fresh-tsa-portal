@@ -9,11 +9,12 @@ workflow:
   external_lanes:
     - path: femic/external/femic-tsa27-instance
       reason: >
-        The TSA 27 lane was built inside the FEMIC repository's external area and
-        its config, data and outputs live there. The area is ignored by that
-        repository, but it is another repository's tree; moving the lane into
-        fresh-tsa-portal/full-builds is a separate decision and is declared here
-        rather than hidden.
+        The TSA 27 lane is its own repository, which the FEMIC repository
+        declares as a submodule at this path and checks out inside its working
+        tree. The recipe writes into that repository's checkout, not into FEMIC's
+        own files. Moving the lane under fresh-tsa-portal/full-builds would change
+        FEMIC's submodule declarations and the four portal scripts that read the
+        lane, so it is a separate decision and is declared here rather than hidden.
 nodes:
   - id: patchworks_export
     provider: femic.export_patchworks

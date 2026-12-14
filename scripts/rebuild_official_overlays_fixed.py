@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path("/srv/shared-data/gep/ws4")
+ROOT = Path(__file__).resolve().parents[2]
 PORTAL = ROOT / "fresh-tsa-portal"
 PY = os.environ.get("FEMIC_PYTHON", sys.executable)
 

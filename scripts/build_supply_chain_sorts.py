@@ -16,12 +16,22 @@ Outputs
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-CLEWS = Path("/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh")
+def clews_root() -> Path:
+    """Return the CLEWs project directory, which lives outside this repository."""
+
+    root = os.environ.get("CLEWS_ROOT")
+    if not root:
+        raise SystemExit(
+            "set CLEWS_ROOT to the CLEWs project directory; it is not part of this "
+            "repository and is not derived from it"
+        )
+    return Path(root)
 TSA27 = ROOT.parent / "femic/external/femic-tsa27-instance/runtime/operational_pilot/cost_assumptions.csv"
 OUT = ROOT / "data/supply_chain/sorts"
 
@@ -37,7 +47,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     costs = pd.read_csv(TSA27).set_index("category")["value_cad_2026"]
     market = pd.read_csv(
-        CLEWS / "metadata/ffcm-archive/prototype-inputs/bc-mini/market.csv"
+        clews_root() / "metadata/ffcm-archive/prototype-inputs/bc-mini/market.csv"
     ).set_index("product_commodity_id")
 
     sorts = pd.DataFrame(

@@ -12,7 +12,8 @@
 set -euo pipefail
 
 CODE="${1:?tsa code, e.g. 23}"
-ROOT="/srv/shared-data/gep/ws4"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 INST="$ROOT/tsa-instances-consistent/tsa-$CODE"
 DATASET="$INST/ws4/build/compiled-tsr"
 TARGETS="$INST/ws4/targets/base_case_ndy_stock.yaml"

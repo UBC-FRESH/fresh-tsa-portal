@@ -18,7 +18,7 @@ from pathlib import Path
 import pandas as pd
 from femic.pipeline.tipsy import run_btc_cli
 
-ROOT = Path("/srv/shared-data/gep/ws4")
+ROOT = Path(__file__).resolve().parents[2]
 PORTAL = ROOT / "fresh-tsa-portal"
 BUILDS = PORTAL / "full-builds"
 INSTALL = BUILDS / "tsa-07/tipsy_io/scratch/tsa07_one/btc_install"

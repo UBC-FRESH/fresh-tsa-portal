@@ -20,6 +20,7 @@ record; this file carries the phases.
 | P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
 | P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
 | P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | active |
+| P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -346,3 +347,29 @@ Acceptance criteria:
   stand and the geometry can be built from the same fragments.
 - A checker fails on a recipe that breaks any of the above, and the dashboard
   runs it.
+
+## Phase 15: Machine-path ratchet
+
+Parent issue: #35
+Branch: `feature/p15-machine-path-ratchet`
+Status: active
+
+Goal: no tracked code carries an absolute machine path, and a gate refuses a new
+one.
+
+- [x] P15.1 Derive every workspace path from the repository's own location
+  - [x] The 50 scripts that wrote the workspace root out in full derive it from their own location
+  - [x] The four scripts and three shell scripts that pointed at a sibling directory derive it from the repository
+  - [x] The three scripts that read the CLEWs project take `CLEWS_ROOT` or `--clews-root` and stop when it is not set
+- [x] P15.2 Add a gate over every tracked script, with an allowlist that can only shrink
+  - [x] `scripts/check_machine_paths.py` scans `scripts`, `workflows`, `portal` and `tests`
+  - [x] `workflows/machine_path_allowlist.yaml` records an exception with a reason, and a stale entry is a finding
+  - [x] The dashboard runs it as the `paths` gate and eight tests cover it
+
+Acceptance criteria:
+
+- No tracked file under `scripts`, `workflows`, `portal` or `tests` carries an
+  absolute machine path.
+- A file that has to carry one is listed in `workflows/machine_path_allowlist.yaml`
+  with a reason, and an entry whose file no longer carries a path is a finding.
+- The dashboard runs the gate and the test suite covers it.

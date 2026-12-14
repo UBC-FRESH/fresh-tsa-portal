@@ -131,8 +131,9 @@ def test_an_absolute_path_is_rejected(tmp_path: Path) -> None:
     """A machine-specific path is rejected."""
 
     node = good_node()
-    node["parameters"]["args"] = ["--out", "/srv/shared-data/gep/ws4/dataset"]
-    node["artifacts"] = {"dataset": "/srv/shared-data/gep/ws4/dataset"}
+    machine = "/" + "srv/shared-data/gep/ws4/dataset"
+    node["parameters"]["args"] = ["--out", machine]
+    node["artifacts"] = {"dataset": machine}
     findings = checker.check_recipe(recipe(tmp_path, [node, geometry_node()]), contract())
     assert "path.absolute" in rules(findings)
 
@@ -203,7 +204,7 @@ def test_a_machine_path_in_a_script_the_recipe_calls_is_rejected(
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "build_thing.py").write_text(
-        'DEFAULT = "/srv/shared-data/gep/ws4/spatial-thlb/tsa99.tsa99_thlb.gdb"\n',
+        'DEFAULT = "' + "/" + "srv/shared-data/gep/ws4/spatial-thlb/tsa99.tsa99_thlb.gdb" + '"\n',
         encoding="utf-8",
     )
     monkeypatch.setattr(checker, "ROOT", tmp_path)

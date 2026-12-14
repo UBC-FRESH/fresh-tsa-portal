@@ -16,10 +16,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INSTANCES = Path(
-    "/srv/shared-data/gep/ws4/tsa-instances-consistent"
-)
-DEFAULT_SPATIAL = Path("/srv/shared-data/gep/ws4/spatial-thlb")
+WORKSPACE = ROOT.parent
+DEFAULT_INSTANCES = WORKSPACE / "tsa-instances-consistent"
+DEFAULT_SPATIAL = WORKSPACE / "spatial-thlb"
 
 
 def _load(path: Path, default):

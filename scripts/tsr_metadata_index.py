@@ -17,12 +17,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORPUS = Path("/srv/shared-data/gep/ws4/tsr-quesnel/corpus")
-DEFAULT_DOCUMENTS = Path("/srv/shared-data/gep/ws4/tsr-quesnel/metadata/tsa_documents.json")
-DEFAULT_CANDIDATES = Path(
-    "/srv/shared-data/gep/ws4/tsr-quesnel/metadata/tsa_candidate_facts.json"
-)
-DEFAULT_SCAN = Path("/srv/shared-data/gep/ws4/tsr-quesnel/text")
+WORKSPACE = ROOT.parent
+QUESNEL = WORKSPACE / "tsr-quesnel"
+DEFAULT_CORPUS = QUESNEL / "corpus"
+DEFAULT_DOCUMENTS = QUESNEL / "metadata" / "tsa_documents.json"
+DEFAULT_CANDIDATES = QUESNEL / "metadata" / "tsa_candidate_facts.json"
+DEFAULT_SCAN = QUESNEL / "text"
 
 NUM = r"[\d][\d\s\u00a0,]*"
 

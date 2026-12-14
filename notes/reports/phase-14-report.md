@@ -206,3 +206,11 @@ No settings change, external account, tag or release was created in this phase.
 ## Dashboard
 
 GREEN on validator, tests, recipes, provenance, release and verify.
+
+## Correction
+
+This report says the TSA 27 and TSA 08 lanes "live inside the FEMIC repository's
+tree, in an area that repository ignores". That is wrong: each lane is its own
+repository, which FEMIC declares as a submodule and checks out inside its working
+tree. The recipes' `external_lanes` reason was corrected in P15; the rest of the
+report stands.

@@ -23,13 +23,23 @@ flexible calibration parameter.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-CLEWS = Path("/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh")
+def clews_root() -> Path:
+    """Return the CLEWs project directory, which lives outside this repository."""
+
+    root = os.environ.get("CLEWS_ROOT")
+    if not root:
+        raise SystemExit(
+            "set CLEWS_ROOT to the CLEWs project directory; it is not part of this "
+            "repository and is not derived from it"
+        )
+    return Path(root)
 SPECS = ROOT / "data/supply_chain/facilities/clews_bc_facility_specs.csv"
 PRICES = ROOT / "data/supply_chain/sorts/product_prices.csv"
 OUT = ROOT / "data/supply_chain/facilities"
@@ -81,7 +91,7 @@ def main() -> int:
         Process exit status.
     """
     prices = pd.read_csv(PRICES).set_index("product_id")["price"].to_dict()
-    lines = pd.read_csv(CLEWS / "metadata/ffcm-archive/parsed/processing_lines.csv")
+    lines = pd.read_csv(clews_root() / "metadata/ffcm-archive/parsed/processing_lines.csv")
     lines = lines[lines["facility"].str.startswith("BC-")].copy()
     lines["cost_per_m3"] = lines.apply(_cost_per_m3, axis=1)
     lines = lines.dropna(subset=["cost_per_m3"])

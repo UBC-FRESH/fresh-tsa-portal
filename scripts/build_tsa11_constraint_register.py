@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-WS4 = Path("/srv/shared-data/gep/ws4")
+WS4 = Path(__file__).resolve().parents[2]
 OUT_JSON = WS4 / "fresh-tsa-portal/runtime/industrial/tsa11_setup/constraint_register.json"
 OUT_MD = WS4 / "fresh-tsa-portal/docs/TSA11_CONSTRAINTS.md"
 PARTITION_RESULT = WS4 / "tsa-instances-consistent/tsa-11/ws4/build/tsa11_tactical_partition/out/result.json"

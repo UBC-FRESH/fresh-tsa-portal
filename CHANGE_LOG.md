@@ -395,9 +395,26 @@ Newest entries last. Each milestone gets a dated entry.
   rewritten ones - what changed, what was executed, and what the phase does not
   claim. `apply_faib_thlb.py`'s docstring named the flag `--max-shortfall-pct`,
   which no longer exists; it names `--max-deviation-pct`.
-- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.- P14 close-out, recorded limit: the machine-path rule covers the recipes and
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14 close-out, recorded limit: the machine-path rule covers the recipes and
   the scripts they call, not the whole repository. 503 tracked files still carry
   an absolute machine path (59 under `scripts/`, 4 under `data/`, 440 generated
   scenario and instance records); none is in the build path. The report proposes
   ratcheting the rule to every tracked script in the next phase.
-
+- P15: the machine-path rule now covers every tracked script, not only the ones
+  a recipe calls. `scripts/check_machine_paths.py` scans `scripts`, `workflows`,
+  `portal` and `tests` and refuses a file that carries an absolute machine path
+  unless `workflows/machine_path_allowlist.yaml` lists it with a reason; an
+  entry whose file no longer carries a path is itself a finding, so the list can
+  only shrink. The dashboard runs it as the `paths` gate and eight tests cover
+  it. The allowlist is empty.
+- P15: the 61 files under `scripts/` that carried a machine path no longer do -
+  the 59 that were there when the phase started and the two the P2 merge brought
+  in. The 50 that wrote the workspace root out in full derive it from their own
+  location, the four that pointed at a sibling directory derive it from the
+  repository, the three shell scripts resolve it from `BASH_SOURCE`, and the
+  three that read the CLEWs project take `CLEWS_ROOT` or `--clews-root` and stop
+  when it is not set. `rebuild_tsa07_existing_managed.sh` now passes the THLB
+  layer the reconstruction requires, and the README examples are relative.
+- Dashboard: GREEN on validator, tests, recipes, paths, provenance, release and
+  verify.

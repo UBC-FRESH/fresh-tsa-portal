@@ -14,7 +14,8 @@
 
 set -euo pipefail
 
-ROOT="/srv/shared-data/gep/ws4"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 DATASET="$ROOT/fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-v2"
 TARGETS="$ROOT/tsa-instances-consistent/tsa-07/ws4/targets/base_case.yaml"
 SEED="$ROOT/fresh-tsa-portal/full-builds/tsa-07/schedules/base_case_seed_faib.csv"

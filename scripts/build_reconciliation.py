@@ -17,8 +17,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = ROOT.parent
 DEFAULT_INSTANCES = Path(
-    os.environ.get("TSA_INSTANCES_ROOT", "/srv/shared-data/gep/ws4/tsa-instances-consistent")
+    os.environ.get("TSA_INSTANCES_ROOT", str(WORKSPACE / "tsa-instances-consistent"))
 )
 
 
