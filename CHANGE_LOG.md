@@ -86,3 +86,10 @@ Newest entries last. Each milestone gets a dated entry.
   approval the workflow requires; the decision is P5.2, issue #8.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
 \n
+- Wrote `notes/plan/0001-target-state.md`: the path from the repository as it
+  stands to a portal that can simulate a harvest-level directive for all 37
+  TSAs. It records the four compilation lineages, the base-case targets that run
+  from 0.81 to 1.97 times the AAC, the FHOPS pilot that is identical in all 37
+  instances, the economics prototype that exists for one TSA, and the phases
+  (7 to 13) that close those gaps.
+

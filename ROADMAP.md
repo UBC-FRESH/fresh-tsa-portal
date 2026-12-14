@@ -12,6 +12,7 @@ record; this file carries the phases.
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
 | P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
+| P6 Target-state plan | #15 | `feature/p6-target-state-plan` | active |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
 
 ## Phase 1: Instances repository hygiene
@@ -132,6 +133,30 @@ Acceptance criteria:
 - The tag and the release are either approved or removed, and the decision is
   recorded.
 - The dashboard is green and the result is recorded in the changelog.
+
+## Phase 6: Target-state plan
+
+Parent issue: #15
+Branch: `feature/p6-target-state-plan`
+Status: active
+
+Goal: write the plan that maps the path from the repository as it stands to a
+portal that can simulate a harvest-level directive for all 37 TSAs, and name the
+phases that path needs.
+
+- [ ] P6.1 Write `notes/plan/0001-target-state.md`
+  - [x] Record what exists and what is wrong, with evidence
+  - [x] State the target so that it can fail
+  - [x] Name the phases, their acceptance and their stop conditions
+  - [x] Name the data the plan depends on and the fallback for each
+
+Acceptance criteria:
+
+- The plan exists, cites the repository state it starts from, and every phase in
+  it has an acceptance test that can fail.
+- The phases are queued as roadmap entries with parent issues when each launches.
+
+Detailed plan: `notes/plan/0001-target-state.md`.
 ## Phase 7: Cleanup and release repair
 
 Parent issue: #21
