@@ -226,4 +226,10 @@ Newest entries last. Each milestone gets a dated entry.
   and 44,933,322 CAD; TSA 05 58,080,508, 32,234,435 and 42,214,601 CAD. Every
   scenario is feasible at the strategic level and every delivered cubic metre is
   covered by a route and a mill value.
+- P12.1 follow-up: TSA 08 (1,131,884 blocks) completes its base case — 632,662,250 m3
+  scheduled over 170,385 blocks and 3,243,721 m3 delivered in the first-period
+  slice — but the 50 and 75 percent scenarios did not finish inside a 28-minute
+  run budget, so the TSA is not published. The largest TSAs need a longer budget
+  or a coarser operational slice; that is a limit of the current increment, not
+  of the model.
 
