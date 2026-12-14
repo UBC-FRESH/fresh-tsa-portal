@@ -13,7 +13,10 @@ nodes:
     name: Replace the managed curves with the BTC bundle
     description: >
       Reads the calibrated dataset and writes a new dataset whose managed yield
-      curves are the BTC bundle's. The dataset it reads is not modified.
+      curves are the BTC bundle's. The dataset it reads is not modified. A bundle
+      that does not cover every managed track fails the stage unless
+      --allow-partial is passed, and the manifest's curve_replacement block
+      records every curve the bundle replaced.
     outputs:
       script_result: tsa01_btc_dataset
     artifacts:

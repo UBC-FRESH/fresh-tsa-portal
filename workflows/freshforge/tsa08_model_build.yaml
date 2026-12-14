@@ -25,7 +25,7 @@ nodes:
         - source_layer_untouched
         - gap_declared
       evidence:
-        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/prepare_tsa08_thlb.py
       args:

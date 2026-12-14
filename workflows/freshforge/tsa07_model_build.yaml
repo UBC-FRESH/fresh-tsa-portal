@@ -21,14 +21,15 @@ nodes:
       script_result: tsa07_young_checkpoint
     artifacts:
       checkpoint: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.feather
+      summary: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.summary.json
     provenance:
-      stage: vri_checkpoint
+      stage: reconstruct_young_cohort
       invariants:
-        - vri_geometry
-        - no_stand_overlap
-        - no_attribute_imputation
+        - thlb_fraction_from_the_layer
+        - imputations_recorded
+        - writes_inside_the_instance_root
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.feather
+        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.summary.json
       writes_under: fresh-tsa-portal/full-builds/tsa-07
     parameters:
       script: fresh-tsa-portal/scripts/reconstruct_tsa07_young_thlb.py
@@ -37,6 +38,8 @@ nodes:
         - fresh-tsa-portal/full-builds/tsa-07
         - --checkpoint
         - data/vri_vclr1p_checkpoint7.feather
+        - --thlb
+        - spatial-thlb/tsa07/tsa07_thlb.gdb
         - --out
         - data/vri_vclr1p_checkpoint7_em_young.feather
 
@@ -55,15 +58,16 @@ nodes:
       script_result: tsa07_existing_managed_bundle
     artifacts:
       checkpoint: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.feather
+      summary: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.summary.json
       bundle: fresh-tsa-portal/full-builds/tsa-07/data/model_input_bundle_em
     provenance:
-      stage: vri_checkpoint
+      stage: prepare_existing_managed
       invariants:
-        - vri_geometry
-        - no_stand_overlap
-        - no_attribute_imputation
+        - au_assignment_declared
+        - imputations_recorded
+        - writes_inside_the_instance_root
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.feather
+        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.summary.json
       writes_under: fresh-tsa-portal/full-builds/tsa-07
     parameters:
       script: fresh-tsa-portal/scripts/prepare_tsa07_existing_managed.py
@@ -128,7 +132,7 @@ nodes:
         - repair_declared
         - original_export_kept
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/fix_tsa07_existing_managed_xml.py
       args:

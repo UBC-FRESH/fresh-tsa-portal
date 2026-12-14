@@ -74,6 +74,55 @@ stages:
     evidence:
       - the provenance sidecar, with the borrowed and clamped counts
 
+  - id: reconstruct_young_cohort
+    name: Reconstruct the young cohort
+    purpose: >
+      The legacy checkpoint filter keeps only stands aged 30 and older, so the
+      young existing-managed cohort the TSR models is missing. This stage reads
+      the VRI, keeps the productive conifer stands aged 1 to 29 inside the FAIB
+      THLB, assigns them to the existing-managed analysis units and appends them
+      to the checkpoint.
+    consumes:
+      - the VRI layer
+      - the FAIB THLB layer
+      - the prepared checkpoint
+    produces:
+      - the checkpoint with the young cohort
+      - the reconstruction summary
+    invariants:
+      - id: thlb_fraction_from_the_layer
+        statement: a young stand's THLB share comes from its intersection with the FAIB layer
+      - id: imputations_recorded
+        statement: the site-index level and ecozone the stage assigns are counted in its summary
+      - id: writes_inside_the_instance_root
+        statement: the stage writes only under the instance root
+    evidence:
+      - the reconstruction summary, with the stands added and the imputations counted
+
+  - id: prepare_existing_managed
+    name: Prepare the existing-managed analysis units
+    purpose: >
+      The TSR models existing managed stands on their own analysis units. This
+      stage adds those units and their curves to the model-input bundle and
+      moves the eligible stands onto them.
+    consumes:
+      - the model-input bundle
+      - the TSR curve appendix
+      - the checkpoint
+    produces:
+      - the bundle with the existing-managed analysis units
+      - the checkpoint with the reassigned stands
+      - the preparation summary
+    invariants:
+      - id: au_assignment_declared
+        statement: the species and BEC rules that move a stand to an existing-managed analysis unit are declared
+      - id: imputations_recorded
+        statement: the site-index level the stage assigns is counted in its summary
+      - id: writes_inside_the_instance_root
+        statement: the stage writes only under the instance root
+    evidence:
+      - the preparation summary, with the analysis units and the imputations counted
+
   - id: patchworks_export
     name: Patchworks export
     purpose: >

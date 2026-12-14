@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 import check_workflow_recipes as checker
@@ -192,3 +193,40 @@ def test_a_path_naming_another_tsa_is_rejected(tmp_path: Path) -> None:
     node["parameters"]["args"] = ["--out", "build/tsa-07/ws4/build/compiled-tsr"]
     findings = checker.check_recipe(recipe(tmp_path, [node, geometry_node()]), contract())
     assert "path.tsa_mismatch" in rules(findings)
+
+
+def test_a_machine_path_in_a_script_the_recipe_calls_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The scripts a recipe calls are scanned for absolute machine paths."""
+
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    (scripts / "build_thing.py").write_text(
+        'DEFAULT = "/srv/shared-data/gep/ws4/spatial-thlb/tsa99.tsa99_thlb.gdb"\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(checker, "ROOT", tmp_path)
+    node = good_node()
+    node["id"] = "thlb_overlay"
+    node["provenance"]["stage"] = "thlb_overlay"
+    node["provenance"]["invariants"] = ["source_identity_preserved"]
+    node["parameters"] = {
+        "script": "scripts/build_thing.py",
+        "args": [
+            "--fragments",
+            "build/tsa-99/fragments.shp",
+            "--thlb",
+            "spatial-thlb/tsa99.tsa99_thlb.gdb",
+            "--target-aflb-ha",
+            "100",
+            "--target-thlb-ha",
+            "50",
+            "--out",
+            "build/tsa-99/fragments.parquet",
+        ],
+    }
+    node["artifacts"] = {"fragments": "build/tsa-99/fragments.parquet"}
+    findings = checker.check_recipe(recipe(tmp_path, [node, geometry_node()]), contract())
+    assert "script.machine_path" in rules(findings)
+

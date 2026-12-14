@@ -16,6 +16,7 @@ Outputs, relative to the instance root:
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -91,11 +92,10 @@ def build_bundle(source: Path, target: Path, appendix_c: Path) -> pd.DataFrame:
     return au
 
 
-def build_checkpoint(source: Path, target: Path) -> pd.DataFrame:
+def build_checkpoint(source: Path, target: Path) -> tuple[pd.DataFrame, int]:
     frame = pd.read_feather(source)
     area = pd.to_numeric(frame["POLYGON_AREA"], errors="coerce")
     shape_area = pd.to_numeric(frame["Shape_Area"], errors="coerce") / 10_000.0
-    frame["_area_ha"] = area.fillna(shape_area)
     age = pd.to_numeric(frame["PROJ_AGE_1"], errors="coerce")
     thlb = pd.to_numeric(frame["thlb_raw"], errors="coerce").fillna(0.0)
     eligible = (age <= 60) & (thlb > 0)
@@ -112,12 +112,12 @@ def build_checkpoint(source: Path, target: Path) -> pd.DataFrame:
     new_au[eligible & (species == "PLI")] = 715007
 
     frame["au"] = new_au.fillna(frame["au"]).astype(frame["au"].dtype)
+    imputed = int(new_au.notna().sum())
     frame.loc[new_au.notna(), "si_level"] = "M"
     for au_id, stratum, _canfi, _tsr_au in EM_AUS:
         frame.loc[new_au == au_id, "stratum"] = stratum
-    frame.drop(columns=["_area_ha"], inplace=True)
     frame.to_feather(target)
-    return frame
+    return frame, imputed
 
 
 def main() -> int:
@@ -132,9 +132,23 @@ def main() -> int:
 
     root = args.instance_root.resolve()
     au = build_bundle(root / args.bundle, root / args.bundle_out, root / args.appendix_c)
-    frame = build_checkpoint(root / args.checkpoint, root / args.checkpoint_out)
-    print(f"wrote {root / args.bundle_out} ({len(au)} AUs)")
-    print(f"wrote {root / args.checkpoint_out} ({len(frame)} stands)")
+    frame, imputed = build_checkpoint(root / args.checkpoint, root / args.checkpoint_out)
+    summary = {
+        "analysis_units": int(len(au)),
+        "stands": int(len(frame)),
+        "imputed_si_level": {
+            "value": "M",
+            "features": imputed,
+            "reason": "a stand moved to an existing-managed analysis unit has no "
+            "site-index level of its own",
+        },
+        "bundle": str(root / args.bundle_out),
+        "checkpoint": str(root / args.checkpoint_out),
+    }
+    (root / args.checkpoint_out).with_suffix(".summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2))
     return 0
 
 

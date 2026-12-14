@@ -327,4 +327,25 @@ Newest entries last. Each milestone gets a dated entry.
   `FRESH_TIPSY_SOURCE` or `--tipsy-source`, and the driver refuses to run
   without it.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts the recipes call were read in full.
+  `reconstruct_tsa07_young_thlb.py` gave every young stand the middle site-index
+  level and filled a missing ecozone with 14, and carried an absolute machine path
+  as the default THLB layer that the recipe relied on.
+  `prepare_tsa07_existing_managed.py` gave every stand it moved to an
+  existing-managed analysis unit the middle site-index level, silently.
+  `fix_tsa07_existing_managed_xml.py` recorded its edits only on the console.
+  `replace_curves_with_btc.py` skipped a track whose analysis unit was missing
+  from the bundle and a bundle curve with no points, and left the dataset manifest
+  untouched. `prepare_tsa08_thlb.py` filled `area_ha` from the geometry silently
+  and carried the same absolute default.
+- All five now write a summary beside their output that counts what they imputed
+  or filled, the two machine defaults are gone (`--thlb` is required), and the
+  curve replacement fails when the bundle does not cover every managed track
+  unless `--allow-partial` is passed, and records the replacement in the dataset
+  manifest.
+- `reconstruct_young_cohort` and `prepare_existing_managed` are declared stages
+  with their invariants and evidence, the TSA 07, 08 and 01 recipes name the new
+  evidence, and the checker now scans every script a recipe calls for absolute
+  machine paths.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

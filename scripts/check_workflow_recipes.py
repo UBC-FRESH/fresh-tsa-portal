@@ -43,6 +43,7 @@ WRITE_ARGUMENTS = {
 DATASET_SEGMENTS = ("ws4/build", "ws4_matrix")
 BUNDLE_SEGMENT = "tsa-instances-consistent"
 TSA_PATTERN = re.compile(r"tsa[-_]?(\d{2})")
+MACHINE_PATH = re.compile(r"""["'](/(?:srv|home|Users|mnt|opt|data)/[^"']*)["']""")
 
 
 def _strings(value: Any) -> list[str]:
@@ -224,6 +225,17 @@ def check_recipe(path: Path, contract: dict) -> list[dict]:
                     f"{flag} writes inside a compiled dataset directory: {value}",
                     node_id,
                 )
+
+        script = (node.get("parameters") or {}).get("script")
+        if isinstance(script, str):
+            script_path = ROOT / script
+            if script_path.is_file():
+                for match in MACHINE_PATH.finditer(script_path.read_text(encoding="utf-8")):
+                    finding(
+                        "script.machine_path",
+                        f"{script} carries the absolute path '{match.group(1)}'",
+                        node_id,
+                    )
 
         if stage_id == "thlb_overlay":
             flags = {flag for flag, _value in arguments}
