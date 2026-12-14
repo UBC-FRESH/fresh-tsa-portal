@@ -311,4 +311,20 @@ Newest entries last. Each milestone gets a dated entry.
   release and the TSR comparison read, from the seed schedule and the
   simulation, and the four recipes gained a `base_case_summary` stage for it.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: `fresh-community-forests/scripts/tipsy_bridge.py`, the one
+  script the upstream stage runs that had not been read, was reviewed. It writes
+  only under the instance root and records the table, its digest and the
+  requested and used site index per feature, but it also borrowed a site index
+  from another species when the feature's own was missing, and clamped a feature
+  with no site index into the selected table's range. Both were silent. The
+  bridge now records the column each site index came from, counts the borrowed
+  and clamped features in its sidecar and reports them on the console; on the
+  TSA 13 lane input that is 9 borrowed and 1 clamped of 30 features.
+- The bridge is now a declared stage: `tipsy_bridge` in the stage contract, with
+  its invariants and evidence, covered by the TSA 38 recipe's upstream node.
+- `scripts/build_full_batch.py` no longer carries the absolute path of a TIPSY
+  database in another user's directory; the location comes from
+  `FRESH_TIPSY_SOURCE` or `--tipsy-source`, and the driver refuses to run
+  without it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

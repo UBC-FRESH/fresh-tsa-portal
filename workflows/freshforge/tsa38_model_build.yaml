@@ -25,14 +25,21 @@ nodes:
     provenance:
       stage: vri_checkpoint
       covers:
+        - tipsy_bridge
         - patchworks_export
       invariants:
         - vri_geometry
         - no_stand_overlap
         - no_attribute_imputation
+        - site_index_source_recorded
+        - table_selection_recorded
+        - writes_inside_the_instance_root
         - fragments_are_stands
       evidence:
         - fresh-tsa-portal/full-builds/tsa-38/build.log
+        - fresh-tsa-portal/full-builds/tsa-38/data/04_output-tsa38.provenance.json
+      environment:
+        - FRESH_TIPSY_SOURCE
       writes_under: fresh-tsa-portal/full-builds/tsa-38
     parameters:
       script: fresh-tsa-portal/scripts/build_full_batch.py

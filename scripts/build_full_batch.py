@@ -35,7 +35,9 @@ BOUNDARIES = ROOT / "data" / "catalog" / "tsa_boundaries.gpkg"
 BUILD_ROOT = ROOT / "full-builds"
 SHARED_DATA = WORKSPACE / "femic" / "external" / "femic-public-data" / "data"
 PROXY_THLB = WORKSPACE / "fresh-community-forests" / "data" / "downloads" / "proxy_thlb" / "provincial_pthlb.gdb"
-TIPSY_SOURCE = Path("/srv/shared-data/gep/iversen-jamie-msc-thesis/btc_install_wine/Database")
+# The TIPSY database is a licensed install outside this repository, so its
+# location comes from the environment rather than from a path in the source.
+TIPSY_SOURCE_ENV = "FRESH_TIPSY_SOURCE"
 TIPSY_CATALOG = WORKSPACE / "fresh-community-forests" / "data" / "tipsy" / "manifest.json"
 
 VRI_REL = Path("bc/vri/2025/VEG_COMP_LYR_R1_POLY_2025.gdb")
@@ -315,6 +317,7 @@ def build_one(
     target_strata: int,
     legacy: bool = False,
     instance_root: Path | None = None,
+    tipsy_source: Path | None = None,
 ) -> dict[str, object]:
     slug = str(row["slug"])
     code = str(row["tsa_code"]).zfill(2)
@@ -351,13 +354,19 @@ def build_one(
         log=log,
         env=env,
     )
+    tipsy_source = tipsy_source or os.environ.get(TIPSY_SOURCE_ENV)
+    if not tipsy_source:
+        raise RuntimeError(
+            f"the TIPSY database is not set: export {TIPSY_SOURCE_ENV} or pass "
+            "--tipsy-source"
+        )
     _run(
         [
             sys.executable,
             str(WORKSPACE / "fresh-community-forests" / "scripts" / "tipsy_bridge.py"),
             "--instance-root", ".",
             "--tsa", code,
-            "--source", str(TIPSY_SOURCE),
+            "--source", str(tipsy_source),
             "--catalog", str(TIPSY_CATALOG),
             "--overrides", "config/species_overrides.yaml",
         ],
@@ -427,6 +436,12 @@ def main(argv: list[str] | None = None) -> int:
         help="where the instance is built; defaults to full-builds/<slug>",
     )
     parser.add_argument(
+        "--tipsy-source",
+        type=Path,
+        default=None,
+        help=f"the TIPSY database directory; defaults to ${TIPSY_SOURCE_ENV}",
+    )
+    parser.add_argument(
         "--legacy",
         action="store_true",
         help=(
@@ -446,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     failures = []
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split, target_strata=args.strata, legacy=args.legacy, instance_root=args.instance_root): row for row in rows}
+        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split, target_strata=args.strata, legacy=args.legacy, instance_root=args.instance_root, tipsy_source=args.tipsy_source): row for row in rows}
         for future in as_completed(futures):
             row = futures[future]
             try:

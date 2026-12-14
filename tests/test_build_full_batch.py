@@ -56,6 +56,7 @@ def test_the_driver_stops_at_the_patchworks_export(
         thlb_split=False,
         target_strata=8,
         instance_root=tmp_path / "tsa-99",
+        tipsy_source=tmp_path / "tipsy-database",
     )
 
     assert result["status"] == "upstream_built"
@@ -80,9 +81,28 @@ def test_the_legacy_flag_restores_the_second_dataset_and_the_import(
         target_strata=8,
         legacy=True,
         instance_root=tmp_path / "tsa-99",
+        tipsy_source=tmp_path / "tipsy-database",
     )
 
     assert result["status"] == "built"
     flat = [" ".join(command) for command in commands]
     assert any(text.startswith("ws4 build") for text in flat)
     assert any("import_built_full_instance" in text for text in flat)
+
+
+def test_the_driver_refuses_to_run_without_the_tipsy_database(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The TIPSY database is a licensed install; its location is never assumed."""
+
+    _stub(monkeypatch, tmp_path)
+    monkeypatch.delenv(batch.TIPSY_SOURCE_ENV, raising=False)
+    with pytest.raises(RuntimeError, match="TIPSY database"):
+        batch.build_one(
+            ROW,
+            vri_rows=None,
+            force=False,
+            thlb_split=False,
+            target_strata=8,
+            instance_root=tmp_path / "tsa-99",
+        )

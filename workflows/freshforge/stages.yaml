@@ -50,6 +50,30 @@ stages:
     evidence:
       - the checkpoint summary records the stand count, the area and the number of stands with no site index
 
+  - id: tipsy_bridge
+    name: TIPSY curve bridge
+    purpose: >
+      The managed curve stage runs the public fresh-tipsy table engine instead
+      of a Windows TIPSY process: it reads FEMIC's 03_input, selects a table per
+      feature, interpolates the curve at ten-year ages and writes the 04_output
+      the post-TIPSY parser reads.
+    consumes:
+      - FEMIC's 03_input table
+      - the TIPSY table catalog and database
+      - the species-code overrides
+    produces:
+      - the 04_output table
+      - the per-feature provenance sidecar
+    invariants:
+      - id: site_index_source_recorded
+        statement: every feature records the column its site index came from, and a borrowed or clamped one is counted in the sidecar and reported
+      - id: table_selection_recorded
+        statement: every feature records the table, its digest, and the requested and used site index
+      - id: writes_inside_the_instance_root
+        statement: the bridge writes only under the instance root
+    evidence:
+      - the provenance sidecar, with the borrowed and clamped counts
+
   - id: patchworks_export
     name: Patchworks export
     purpose: >
