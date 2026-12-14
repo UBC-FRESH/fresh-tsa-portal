@@ -11,6 +11,7 @@
       "sentence": "he base case presented in the Soo TSA Timber Supply Review: Public Discussion Paper (2010) showed that an initial harvest level of 503 000 cubic metres per year \u2013 the level of the current AAC \u2013 could be maintained for 30 years, before increasing to 591 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 503000,
       "duration_years": 30,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "The harvest level increased at year 75 to 676 000 cubic metres per year; at year 100 to 726 000 cubic metres per year; and finally at year 130 to the long-term harvest level of 801 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 801000,
       "duration_years": 30,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "In the revised projection, the increase from the initial harvest level of 503 000 cubic metres per year to a mid-term level 24 percent lower than in the base case occurred at year 60 \u2013 30 years later than the first increase in the base case.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 503000,
       "duration_years": 30,
       "starts_after_years": null
@@ -38,6 +41,7 @@
       "sentence": "Furthermore, the long-term harvest level in the revised base case was 24 percent lower \u2013 612 000 cubic metres per year \u2013 than the base case long-term harvest level of 801 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 801000,
       "duration_years": null,
       "starts_after_years": null
@@ -47,6 +51,7 @@
       "sentence": "In the 1999 analysis, which supported the last AAC determination in 2000, the base case harvest forecast presented a non-declining even-flow harvest level of 506 000 cubic metres per year for the entire forecast.",
       "context": "base-case",
       "role": "even-flow",
+      "annual": true,
       "annual_m3": 506000,
       "duration_years": null,
       "starts_after_years": null
@@ -56,6 +61,7 @@
       "sentence": "he following discussion relates to the revised base case, which projected an initial harvest level of 503 000 cubic metres per year \u2013 the level of the current AAC \u2013 could be maintained until year 60 before increasing to 555 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 503000,
       "duration_years": null,
       "starts_after_years": null
@@ -65,6 +71,7 @@
       "sentence": "The long-term harvest level of 612 000 cubic metres per year was reached at year 130.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 612000,
       "duration_years": null,
       "starts_after_years": null

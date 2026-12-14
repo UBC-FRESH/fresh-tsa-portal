@@ -4,13 +4,24 @@
   "cycle": "TSR_2017",
   "source_file": "09ts2017ra.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Invermere_09/TSR_2017/AAC_Rationale_2017/09ts2017ra.pdf",
-  "horizon_years": 100,
+  "horizon_years": 250,
   "statements": [
     {
       "page": 12,
       "sentence": "The base case begins in 2014 and maintains a harvest level of 447 158 cubic metres per year through the entire 100-year forecast.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
+      "annual_m3": 447158,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 36,
+      "sentence": "The base case suggests that a harvest level of 447 158 cubic metres per year could be sustained for the entire 250-year forecast.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
       "annual_m3": 447158,
       "duration_years": null,
       "starts_after_years": null

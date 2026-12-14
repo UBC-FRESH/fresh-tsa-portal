@@ -8,11 +8,32 @@
   "statements": [
     {
       "page": 10,
+      "sentence": "n the base case, the initial harvest rate of 3 355 000 cubic metres per year, which represents the current AAC of 3 375 000 cubic metres, less the 20 000 cubic-metre deciduous partition (deciduous stands were excluded from harvesting in the base case), can be maintained for 10 years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 3355000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 10,
       "sentence": "Beginning in the sixth decade, the harvest level increases to a stable, long-term level of 2 469 400 cubic metres per year for the remainder of the forecast.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 2469400,
       "duration_years": 15,
+      "starts_after_years": 50
+    },
+    {
+      "page": 25,
+      "sentence": "n the base case, the initial harvest rate of 3 355 000 cubic metres per year, which represents the current AAC of 3 375 000 cubic metres, less the 20 000 cubic-metre deciduous partition, can be maintained for 10 years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 3355000,
+      "duration_years": 10,
       "starts_after_years": null
     },
     {
@@ -20,15 +41,31 @@
       "sentence": "Beginning in the sixth decade, the harvest level increases to a non-declining, long-term level of 2 469 400 cubic metres per year for the remainder of the forecast.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 2469400,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 50
     }
   ],
-  "profile": [],
-  "assembled": false,
-  "reason": "no initial harvest level found",
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 50,
+      "annual_m3": 3355000
+    },
+    {
+      "from_year": 50,
+      "to_year": 200,
+      "annual_m3": 2469400
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 3355000.0,
+    "instance_first_year_m3": 3355000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

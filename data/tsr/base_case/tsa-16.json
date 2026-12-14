@@ -11,6 +11,7 @@
       "sentence": "In the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": 15,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "In the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 2510000,
       "duration_years": 60,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
       "starts_after_years": 60
@@ -38,6 +41,7 @@
       "sentence": "Consequently, the base case initial harvest level is 30 000 cubic metres per year or about one percent higher than the current effective AAC of the Mackenzie TSA.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 30000,
       "duration_years": null,
       "starts_after_years": null
@@ -47,6 +51,7 @@
       "sentence": "In the first, increasing the minimum average volume per hectare from 200 cubic metres per hectare to 250 cubic metres per hectare, while maintaining the minimum stand volume limit at 151 cubic metres per hectare, resulted in a mid-term harvest level of 1 810 000 cubic metres per year.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": false,
       "annual_m3": 1810000,
       "duration_years": null,
       "starts_after_years": null
@@ -56,6 +61,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 3 050 000 cubic metres per year, which is the same as in the base case, could be sustained for the entire forecast period.",
       "context": "base-case",
       "role": "initial",
+      "annual": false,
       "annual_m3": 3050000,
       "duration_years": null,
       "starts_after_years": null
@@ -65,6 +71,7 @@
       "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": 15,
       "starts_after_years": null
@@ -74,6 +81,7 @@
       "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 198500,
       "duration_years": null,
       "starts_after_years": null
@@ -83,7 +91,28 @@
       "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 225500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 33,
+      "sentence": "Hence, of the base case initial harvest of 3.05 million cubic metres per year, about 2 million cubic metres per year and 1 million cubic metres per year are attributable to pine-leading and non-pine leading stands, respectively.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 33,
+      "sentence": "Two sensitivity analyses were prepared to examine the effect of immediately abandoning the salvage of dead pine - the first at the base case initial harvest level and the second at an initial harvest level of 5.5 million cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 5500000,
       "duration_years": null,
       "starts_after_years": null
     },
@@ -92,6 +121,7 @@
       "sentence": "n the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": 15,
       "starts_after_years": null
@@ -101,6 +131,7 @@
       "sentence": "n the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 2510000,
       "duration_years": 60,
       "starts_after_years": null
@@ -110,6 +141,7 @@
       "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
       "starts_after_years": 60
@@ -119,6 +151,7 @@
       "sentence": "However, at an initial harvest level of 3 050 000 cubic metres per year - the level of the current AAC \u2013 73 million cubic metres of dead pine remain unsalvaged at the end of the salvage period.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
       "starts_after_years": null
@@ -128,6 +161,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 3 050 000 cubic metres per year, which is the same as in the base case, could be sustained for the entire forecast period.",
       "context": "base-case",
       "role": "initial",
+      "annual": false,
       "annual_m3": 3050000,
       "duration_years": null,
       "starts_after_years": null

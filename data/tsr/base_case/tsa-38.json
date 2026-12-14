@@ -11,6 +11,7 @@
       "sentence": "Assumptions used in the base case harvest projection included: achieving the current AAC if possible with the immediate concern of achieving social economic objectives and maintaining non-timber values in the short term (first decade), managing the transition to regenerated forest without falling below the even-flow harvest level of 392 000 cubic metres per year in the mid term (decades two to eight), and maintaining a sustainable long-term harvest level with the goal of a level growing stock for the long term (decades 9 to 25).",
       "context": "other",
       "role": "even-flow",
+      "annual": true,
       "annual_m3": 392000,
       "duration_years": null,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "In the 2016 base case projection, an initial harvest level of 420 000 cubic metres per year was maintained for one decade before declining to 392 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 420000,
       "duration_years": 10,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 420000,
       "duration_years": 10,
       "starts_after_years": null
@@ -38,6 +41,7 @@
       "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 392000,
       "duration_years": 130,
       "starts_after_years": null
@@ -47,6 +51,7 @@
       "sentence": "Decreasing the base case initial harvest level by this amount results in an initial harvest level of 348 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 348000,
       "duration_years": null,
       "starts_after_years": null

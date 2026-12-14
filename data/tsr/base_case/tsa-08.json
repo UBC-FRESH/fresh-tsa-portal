@@ -5,11 +5,52 @@
   "source_file": "08ts06ra.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fort_Nelson_08/TSR_2006/AAC_Rationale/08ts06ra.pdf",
   "horizon_years": 250,
-  "statements": [],
-  "profile": [],
-  "assembled": false,
-  "reason": "no initial harvest level found",
+  "statements": [
+    {
+      "page": 45,
+      "sentence": "This level could be maintained for 55 years, after which the harvest declined by 10 percent per decade to a sustainable, long-term harvest of 3 162 000 cubic metres, reached 75 years from now.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 3162000,
+      "duration_years": 75,
+      "starts_after_years": null
+    },
+    {
+      "page": 45,
+      "sentence": "In the second alternative forecast, the initial harvest level was increased to 3 941 000 cubic metres per year, 24.6 percent above the base case, for the first 60 years, followed by a decline of 10 percent per decade to a sustainable, long-term harvest of 3 161 000 cubic metres per year, reached 85 years from now.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 3161000,
+      "duration_years": 85,
+      "starts_after_years": null
+    },
+    {
+      "page": 49,
+      "sentence": "The DFAM licensee group found in its 2005 timber supply analysis for the TSA that all specified harvest flow objectives could be met in a base case forecast with an initial harvest rate set at 3 163 000 cubic metres per year and maintained indefinitely with a stabilized growing stock projected for 550 years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 3163000,
+      "duration_years": 550,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 250,
+      "annual_m3": 3163000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 3163000.0,
+    "instance_first_year_m3": 3163000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

@@ -4,13 +4,14 @@
   "cycle": "TSR_2013",
   "source_file": "20ts15ra.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Morice_20/TSR_2013/Rationale_2015/20ts15ra.pdf",
-  "horizon_years": 10,
+  "horizon_years": 200,
   "statements": [
     {
       "page": 14,
       "sentence": "After 2018, the harvest level decreases to 1 600 000 cubic metres per year and remains at this level for 55 years (2073), thereafter it increases to the long-term sustainable level of 1 960 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1600000,
       "duration_years": 55,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "Consequently, the harvest level declines from 2 165 000 cubic metres per year to the mid-term harvest level of 1 600 000 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 1600000,
       "duration_years": null,
       "starts_after_years": null
@@ -29,7 +31,18 @@
       "sentence": "By year 30, older existing plantations start to become merchantable, and by year 60, there is enough managed stand volume available to support an increase to the long-term level of 1 960 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1960000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 28,
+      "sentence": "n the most restrictive scenario, the initial harvest level was 2.0 million cubic metres per year, which is 165 000 cubic metres per year lower than in the base case.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 2000000,
       "duration_years": null,
       "starts_after_years": null
     },
@@ -37,7 +50,18 @@
       "page": 39,
       "sentence": "The results indicate that an initial harvest level of 1 900 000 cubic metres can be maintained for five years before decreasing to a mid-term level of 1 730 000 cubic metres per year, or 130 000 cubic metres per year higher than in the base case.",
       "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 1900000,
+      "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 39,
+      "sentence": "The results indicate that an initial harvest level of 1 900 000 cubic metres can be maintained for five years before decreasing to a mid-term level of 1 730 000 cubic metres per year, or 130 000 cubic metres per year higher than in the base case.",
+      "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 1730000,
       "duration_years": 15,
       "starts_after_years": null
@@ -47,8 +71,29 @@
       "sentence": "The results show that decreasing the shelf life from 15 years to 10 years and maintaining the base case initial harvest level of 2 165 000 cubic metres per year for five years reduces the mid-term harvest level from 1 600 000 cubic metres to 1 480 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 2165000,
       "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 40,
+      "sentence": "After five years, in 2018, the harvest level decreases to 1.6 million cubic metres per year and remains at this mid-term level for 55 years until 2073, after which it increases to the long-term sustainable level of 1.96 million cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": 55,
+      "starts_after_years": 5
+    },
+    {
+      "page": 41,
+      "sentence": "It is for this reason, that I am disinclined to lower the AAC immediately to the mid-term level of 1 600 000 cubic metres.",
+      "context": "other",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": null,
       "starts_after_years": null
     }
   ],
@@ -56,11 +101,11 @@
     {
       "from_year": 0,
       "to_year": 5,
-      "annual_m3": 2165000
+      "annual_m3": 1900000
     },
     {
       "from_year": 5,
-      "to_year": 10,
+      "to_year": 200,
       "annual_m3": 1600000
     }
   ],
@@ -68,9 +113,9 @@
   "reason": "",
   "comparison": {
     "compared": true,
-    "parsed_first_year_m3": 2165000.0,
+    "parsed_first_year_m3": 1900000.0,
     "instance_first_year_m3": 2165000.0,
-    "first_year_difference": 0.0,
-    "instance_carries_every_parsed_level": true
+    "first_year_difference": 0.1395,
+    "instance_carries_every_parsed_level": false
   }
 }

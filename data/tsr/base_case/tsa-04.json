@@ -5,11 +5,92 @@
   "source_file": "04tsra15.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Cassiar_04/TSR_2013/2015_Rationale/04tsra15.pdf",
   "horizon_years": 250,
-  "statements": [],
-  "profile": [],
-  "assembled": false,
-  "reason": "no initial harvest level found",
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "In the original base presented in the Cassiar TSA Public Discussion Paper (September 2013), an even-flow harvest of 329 000 cubic metres per year is maintained for the entire 250-year forecast.",
+      "context": "other",
+      "role": "even-flow",
+      "annual": true,
+      "annual_m3": 329000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "AC Rationale for Cassiar TSA, March 2015 Page 10 In the resultant revised base case, an initial harvest of 196 000 cubic metres per year is maintained for 10 years before decreasing to 164 000 cubic metres per year for the remainder of the 250-year forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 196000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 80000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "For the Iskut \u201cA\u201d pulpwood sub-block the even-flow harvest is 6000 cubic metres per year.",
+      "context": "other",
+      "role": "even-flow",
+      "annual": true,
+      "annual_m3": 6000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 27,
+      "sentence": "n the base case, an initial harvest of 196 000 cubic metres per year is maintained for 10 years before decreasing to 164 000 cubic metres per year for the remainder of the 250-year forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 196000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 27,
+      "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 80000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 27,
+      "sentence": "For the Iskut \u201cA\u201d pulpwood sub-block the even-flow harvest is 6000 cubic metres per year.",
+      "context": "other",
+      "role": "even-flow",
+      "annual": true,
+      "annual_m3": 6000,
+      "duration_years": null,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 250,
+      "annual_m3": 196000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 196000.0,
+    "instance_first_year_m3": 196000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

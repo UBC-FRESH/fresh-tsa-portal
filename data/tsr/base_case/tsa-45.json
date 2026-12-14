@@ -4,13 +4,14 @@
   "cycle": "AAC_Rationale",
   "source_file": "45tsra_2020.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Cascadia_45/AAC_Rationale/45tsra_2020.pdf",
-  "horizon_years": 15,
+  "horizon_years": 200,
   "statements": [
     {
       "page": 10,
       "sentence": "In the TKO base case, the initial harvest level of 101 420 cubic metres per year, which is about 10 percent lower than the AAC allocated to this business area (112 650 cubic metres), is maintained for two decades.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 101420,
       "duration_years": 20,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "Thereafter, the harvest level declines to 91 570 cubic metres per year at year 21, to 82 440 cubic metres per year at year 41 and to the mid-term harvest level of 76 000 cubic metres per year at year 61.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 76000,
       "duration_years": 135,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "The mid-term level is maintained for 135 years before increasing to the long-term harvest level of 78 470 cubic metres per year at year 196.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 78470,
       "duration_years": null,
       "starts_after_years": null
@@ -38,6 +41,7 @@
       "sentence": "In the TOC base case, the initial harvest level of 59 345 cubic metres per year, which is about 11 percent lower than the AAC allocated to this business area (66 566 cubic metres), is maintained for 150 years before increasing to the long-term harvest level of 61 130 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 59345,
       "duration_years": 150,
       "starts_after_years": null
@@ -47,6 +51,7 @@
       "sentence": "In the TOC base case, the initial harvest level of 59 345 cubic metres per year, which is about 11 percent lower than the AAC allocated to this business area (66 566 cubic metres), is maintained for 150 years before increasing to the long-term harvest level of 61 130 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 61130,
       "duration_years": 170,
       "starts_after_years": null
@@ -56,6 +61,7 @@
       "sentence": "In the TCC base case, the initial harvest level of 55 190 cubic metres per year, which is about 28 percent lower than the AAC allocated to this business area (76 986 cubic metres), is maintained for 170 years before increasing to the long-term harvest level 58 790 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 55190,
       "duration_years": 170,
       "starts_after_years": null
@@ -65,6 +71,7 @@
       "sentence": "In the TSK base case, the initial harvest level of 126 070 cubic metres per year, which is 11 percent lower than the AAC allocated to this business area (141 616 cubic metres), is maintained for 15 years before declining to the mid-term level of 113 770 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 126070,
       "duration_years": 15,
       "starts_after_years": null
@@ -74,6 +81,7 @@
       "sentence": "In the TSK base case, the initial harvest level of 126 070 cubic metres per year, which is 11 percent lower than the AAC allocated to this business area (141 616 cubic metres), is maintained for 15 years before declining to the mid-term level of 113 770 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 113770,
       "duration_years": 15,
       "starts_after_years": null
@@ -83,6 +91,7 @@
       "sentence": "The mid-term level is maintained for 15 years before increasing to the long-term harvest level of 102 830 cubic metres per year at year 31.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 102830,
       "duration_years": null,
       "starts_after_years": null
@@ -92,6 +101,7 @@
       "sentence": "n this forecast, the initial harvest level was 9310 cubic metres per year (7.4 percent) lower than in the TSK base case for the first 15 years, 6920 cubic metres per year (6.1 percent) lower for the next 15 years and 5020 cubic metres per year (4.9 percent) lower for the remainder of the forecast period.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 9310,
       "duration_years": 15,
       "starts_after_years": null
@@ -101,6 +111,7 @@
       "sentence": "This level is maintained for 10 years before decreasing in three steps to the mid-term harvest level of 72 460 cubic metres per year, which is 4.7 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 72460,
       "duration_years": null,
       "starts_after_years": null
@@ -110,6 +121,7 @@
       "sentence": "This level is maintained for 15 years before decreasing by 12.7 percent to the mid-term level of 58 125 cubic metres per year, which is 2.1 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 58125,
       "duration_years": null,
       "starts_after_years": null
@@ -119,6 +131,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 63 000 cubic metres per year is maintained for 10 years before decreasing in one step to the mid-term level of 58 100 cubic metres per year, which is 2.1 percent lower than in the base case.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 63000,
       "duration_years": 10,
       "starts_after_years": null
@@ -128,6 +141,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 63 000 cubic metres per year is maintained for 10 years before decreasing in one step to the mid-term level of 58 100 cubic metres per year, which is 2.1 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 58100,
       "duration_years": null,
       "starts_after_years": null
@@ -137,6 +151,7 @@
       "sentence": "The long-term harvest level is 60 100 cubic metres per year, which is 1.7 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 60100,
       "duration_years": null,
       "starts_after_years": null
@@ -146,6 +161,7 @@
       "sentence": "This level was maintained for 10 years before decreasing in three steps to the mid-term level of 52 790 cubic metres per year, 4.3 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 52790,
       "duration_years": 45,
       "starts_after_years": null
@@ -155,6 +171,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 65 740 cubic metres per year, 19.1 percent higher than in the base case is maintained for 10 years, before decreasing to 60 025 cubic metres per year in year 11 and to the mid-term level of 54 115 cubic metres per year in year 21.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 65740,
       "duration_years": 10,
       "starts_after_years": null
@@ -164,6 +181,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 65 740 cubic metres per year, 19.1 percent higher than in the base case is maintained for 10 years, before decreasing to 60 025 cubic metres per year in year 11 and to the mid-term level of 54 115 cubic metres per year in year 21.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 54115,
       "duration_years": null,
       "starts_after_years": null
@@ -173,6 +191,7 @@
       "sentence": "The long-term harvest level of 58 790 cubic metres per year occurs at year 171, as in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 58790,
       "duration_years": null,
       "starts_after_years": null
@@ -182,6 +201,7 @@
       "sentence": "- TSK alternative harvest forecasts In the first alternative forecast, the initial harvest level was set at the current TSK AAC allocation of 141 616 cubic metres per year, which is 12.3 percent higher than the base case initial harvest level of 126 070 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 126070,
       "duration_years": 10,
       "starts_after_years": null
@@ -191,6 +211,7 @@
       "sentence": "C Timber Sales Kootenay Business Area (TKO): In the TKO base case, an initial harvest level of 101 420 cubic metres per year, which is about 10 percent lower than the TKO AAC allocation of 112 650 cubic metres per year, is maintained for two decades.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 101420,
       "duration_years": 20,
       "starts_after_years": null
@@ -200,6 +221,7 @@
       "sentence": "Thereafter, the harvest level decreases to 91 570 cubic metres per year at year 21, to 82 440 cubic metres per year at year 41 and to the mid-term harvest level of 76 000 cubic metres per year at year 61.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 91570,
       "duration_years": 135,
       "starts_after_years": null
@@ -209,6 +231,7 @@
       "sentence": "Thereafter, the harvest level decreases to 91 570 cubic metres per year at year 21, to 82 440 cubic metres per year at year 41 and to the mid-term harvest level of 76 000 cubic metres per year at year 61.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 76000,
       "duration_years": 135,
       "starts_after_years": null
@@ -218,6 +241,7 @@
       "sentence": "The mid-term level is maintained for 135 years before increasing to the long-term harvest level of 78 470 cubic metres per year at year 196.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 78470,
       "duration_years": null,
       "starts_after_years": null
@@ -227,6 +251,7 @@
       "sentence": "AC Rationale for Cascadia TSA, January 2020 30 BC Timber Sales Okanagan-Columbia Business Area (TOC): In the TOC base case, the initial harvest level of 59 345 cubic metres per year, which is about 11 percent lower than the TOC AAC allocation of 66 566 cubic metres, is maintained for 150 years before increasing to the long-term harvest level of 61 130 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 59345,
       "duration_years": 150,
       "starts_after_years": null
@@ -236,6 +261,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 63 000 cubic metres per year is maintained for 10 years before decreasing in one step to the mid-term level of 58 100 cubic metres per year, which is 2.1 percent lower than in the base case.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 63000,
       "duration_years": 10,
       "starts_after_years": null
@@ -245,6 +271,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 63 000 cubic metres per year is maintained for 10 years before decreasing in one step to the mid-term level of 58 100 cubic metres per year, which is 2.1 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 58100,
       "duration_years": null,
       "starts_after_years": null
@@ -254,6 +281,7 @@
       "sentence": "The long-term harvest level is 60 100 cubic metres per year, which is 1.7 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 60100,
       "duration_years": null,
       "starts_after_years": null
@@ -263,6 +291,7 @@
       "sentence": "These forecasts show that although harvest levels are projected to decline to a mid-term level of 59 345 cubic metres per year, it is possible to maintain a higher harvest level for the next decade without reducing the mid-term harvest level by more than two percent.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 59345,
       "duration_years": null,
       "starts_after_years": null
@@ -272,6 +301,7 @@
       "sentence": "BC Timber Sales Cariboo-Chilcotin Business Area (TCC): In the TCC base case, the initial harvest level of 55 190 cubic metres per year, which is about 28 percent lower than the TCC AAC allocation of 76 986 cubic metres per year, is maintained for 170 years before increasing to the long-term harvest level 58 790 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 55190,
       "duration_years": 170,
       "starts_after_years": null
@@ -281,6 +311,7 @@
       "sentence": "This level was maintained for 10 years before decreasing in three steps to the mid-term level of 52 790 cubic metres per year, 4.3 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 52790,
       "duration_years": 45,
       "starts_after_years": null
@@ -290,6 +321,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 65 740 cubic metres per year, 19.1 percent higher than in the base case is maintained for 10 years, before decreasing to 60 025 cubic metres per year in year 11 and to the mid-term level of 54 115 cubic metres per year in year 21.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 65740,
       "duration_years": 10,
       "starts_after_years": null
@@ -299,6 +331,7 @@
       "sentence": "In the resultant forecast, an initial harvest level of 65 740 cubic metres per year, 19.1 percent higher than in the base case is maintained for 10 years, before decreasing to 60 025 cubic metres per year in year 11 and to the mid-term level of 54 115 cubic metres per year in year 21.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 54115,
       "duration_years": null,
       "starts_after_years": null
@@ -308,6 +341,7 @@
       "sentence": "The long-term harvest level of 58 790 cubic metres per year occurs at year 171, as in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 58790,
       "duration_years": null,
       "starts_after_years": null
@@ -317,6 +351,7 @@
       "sentence": "The mid-term harvest level of 54 115 cubic metres per year is 1.9 percent lower than in the base case.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 54115,
       "duration_years": null,
       "starts_after_years": null
@@ -326,6 +361,7 @@
       "sentence": "BC Timber Sales Skeena Business Area (TSK) In the TSK base case, the initial harvest level of 126 070 cubic metres per year, which is about 11 percent lower than the TSK AAC allocation of 141 616 cubic metres per year, is maintained for 15 years before declining to the mid-term level of 113 770 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 126070,
       "duration_years": 15,
       "starts_after_years": null
@@ -335,6 +371,7 @@
       "sentence": "BC Timber Sales Skeena Business Area (TSK) In the TSK base case, the initial harvest level of 126 070 cubic metres per year, which is about 11 percent lower than the TSK AAC allocation of 141 616 cubic metres per year, is maintained for 15 years before declining to the mid-term level of 113 770 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 113770,
       "duration_years": 15,
       "starts_after_years": null
@@ -344,6 +381,7 @@
       "sentence": "The mid-term level is maintained for 15 years before increasing to the long-term harvest level of 102 830 cubic metres per year at year 31.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 102830,
       "duration_years": 10,
       "starts_after_years": null
@@ -353,6 +391,7 @@
       "sentence": "In this forecast the initial harvest level of 141 616 cubic metres per year is maintained for 10 years before decreasing by 27.3 percent in one step to 102 830 cubic metres per year, the highest even-flow level, for the remainder of the forecast period.",
       "context": "other",
       "role": "initial",
+      "annual": true,
       "annual_m3": 141616,
       "duration_years": 10,
       "starts_after_years": null
@@ -361,8 +400,13 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 15,
+      "to_year": 20,
       "annual_m3": 101420
+    },
+    {
+      "from_year": 20,
+      "to_year": 200,
+      "annual_m3": 78470
     }
   ],
   "assembled": true,

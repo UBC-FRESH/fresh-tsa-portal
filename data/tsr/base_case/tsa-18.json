@@ -5,7 +5,38 @@
   "source_file": "merritt_tsa_rationale.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Merritt_18/TSR_2015/AAC_Rationale_2016/merritt_tsa_rationale.pdf",
   "horizon_years": 200,
-  "statements": [],
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "The long-term harvest level of 1.5 million cubic metres per year is reached 80 years from the beginning of the forecast period.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1500000,
+      "duration_years": 80,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "In 2030, the total growing stock reaches a low of about 50 million cubic metres before it begins to increase to the long-term level of 61 million cubic metres.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 61000000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 31,
+      "sentence": "The long-term harvest level of 1.5 million cubic metres per year was reached in 2094, which is eight decades from the beginning of the forecast period.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1500000,
+      "duration_years": 80,
+      "starts_after_years": null
+    }
+  ],
   "profile": [],
   "assembled": false,
   "reason": "no initial harvest level found",

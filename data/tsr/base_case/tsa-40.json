@@ -8,9 +8,20 @@
   "statements": [
     {
       "page": 13,
+      "sentence": "ohn TSA, May 2018 Page 10 In the base case, the initial harvest level was set at 2 117 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 2117000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 13,
       "sentence": "Seventy years into the forecast, the harvest of deciduous-leading stands reaches a long-term harvest level of 600 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 600000,
       "duration_years": null,
       "starts_after_years": null
@@ -20,6 +31,7 @@
       "sentence": "ohn TSA Timber Supply Analysis Discussion Paper (revised November 2016) showed an initial harvest level of 2 115 000 cubic metres per year composed of 1 200 000 cubic metres per year from coniferous-leading stands and 915 000 cubic metres per year from deciduous-leading stands.",
       "context": "other",
       "role": "initial",
+      "annual": true,
       "annual_m3": 2115000,
       "duration_years": null,
       "starts_after_years": null

@@ -29,7 +29,7 @@ def test_a_two_step_projection_is_assembled() -> None:
             "period."
         ]
     )
-    found = parser.mentions(source)
+    found = parser.mentions(source, parser.horizon(source))
     result = parser.assemble(found, parser.horizon(source))
     assert result["assembled"] is True
     assert result["profile"] == [
@@ -48,7 +48,7 @@ def test_a_three_step_projection_uses_the_stated_starts() -> None:
         "After eight decades, the harvest level starts to increase to the long-term "
         "harvest level of 806 000 cubic metres per year.",
     ]
-    found = parser.mentions(record(sentences, page=12))
+    found = parser.mentions(record(sentences, page=12), 200)
     result = parser.assemble(found, 200)
     assert result["assembled"] is True
     assert result["profile"] == [
@@ -67,7 +67,8 @@ def test_a_level_without_a_duration_is_not_assembled() -> None:
                 "In the base case the initial harvest level of 500 000 cubic metres per "
                 "year is reported."
             ]
-        )
+        ),
+        200,
     )
     result = parser.assemble(found, 200)
     assert result["assembled"] is False
@@ -85,7 +86,8 @@ def test_an_alternative_rate_is_not_taken_for_the_base_case() -> None:
                 "decreased to a mid-term harvest level of 480 000 cubic metres per year."
             ],
             page=28,
-        )
+        ),
+        200,
     )
     assert found == []
 
@@ -93,7 +95,7 @@ def test_an_alternative_rate_is_not_taken_for_the_base_case() -> None:
 def test_a_sentence_without_a_volume_yields_nothing() -> None:
     """Prose that names no level produces no mention."""
 
-    assert parser.mentions(record(["The base case reflects current management."])) == []
+    assert parser.mentions(record(["The base case reflects current management."]), 200) == []
 
 
 def test_the_horizon_is_read_from_the_text() -> None:
@@ -107,6 +109,67 @@ def test_volumes_keep_their_thousands_separators() -> None:
     """A volume written with spaces is read as one number."""
 
     found = parser.mentions(
-        record(["In the base case the initial harvest level of 1 234 567 cubic metres per year."])
+        record(["In the base case the initial harvest level of 1 234 567 cubic metres per year."]),
+        200,
     )
     assert [item["annual_m3"] for item in found] == [1234567]
+
+
+def test_a_per_hectare_figure_is_not_a_level() -> None:
+    """A volume per hectare is not a harvest level."""
+
+    found = parser.mentions(
+        record(
+            [
+                "In the long term the mean harvest age decreases to 85 years; the average "
+                "volume of harvested stands increases to 301 cubic metres per hectare."
+            ]
+        ),
+        200,
+    )
+    assert all(item["annual"] for item in found)
+
+
+def test_a_volume_in_millions_is_read() -> None:
+    """A volume written in millions keeps its scale."""
+
+    found = parser.mentions(
+        record(
+            [
+                "In the base case, an initial harvest level of 2.5 million cubic metres "
+                "per year could be maintained for one decade."
+            ]
+        ),
+        200,
+    )
+    assert [item["annual_m3"] for item in found] == [2_500_000]
+
+
+def test_a_level_that_was_set_at_is_read() -> None:
+    """The "was set at" phrasing is parsed."""
+
+    found = parser.mentions(
+        record(
+            [
+                "In the base case, the initial harvest level was set at 2 117 000 cubic "
+                "metres per year."
+            ]
+        ),
+        200,
+    )
+    assert [item["annual_m3"] for item in found] == [2_117_000]
+
+
+def test_through_the_forecast_covers_the_horizon() -> None:
+    """A level held through the forecast runs to the horizon."""
+
+    source = record(
+        [
+            "The base case begins in 2014 and maintains a harvest level of 824 700 cubic "
+            "metres per year through the entire forecast."
+        ]
+    )
+    found = parser.mentions(source, 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [{"from_year": 0, "to_year": 200, "annual_m3": 824700}]

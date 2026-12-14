@@ -5,11 +5,52 @@
   "source_file": "07ts10ra.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Golden_07/TSR_2009/AAC_Rationale/07ts10ra.pdf",
   "horizon_years": 250,
-  "statements": [],
-  "profile": [],
-  "assembled": false,
-  "reason": "no initial harvest level found",
+  "statements": [
+    {
+      "page": 10,
+      "sentence": "The resulting projection showed that a harvest rate of 513 000 cubic metres per year could be sustained over the 250-year time horizon.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": 250,
+      "starts_after_years": null
+    },
+    {
+      "page": 24,
+      "sentence": "n the analysis, the base case projected a stable harvest level of 513 000 cubic metres per year over the 250-year forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": 250,
+      "starts_after_years": null
+    },
+    {
+      "page": 24,
+      "sentence": "n the analysis, the base case projected a stable harvest level of 513 000 cubic metres per year over the 250-year forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": 250,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 250,
+      "annual_m3": 513000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 513000.0,
+    "instance_first_year_m3": 513000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

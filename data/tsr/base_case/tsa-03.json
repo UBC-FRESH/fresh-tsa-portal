@@ -11,6 +11,7 @@
       "sentence": "ase case for the Bulkley TSA - original base case The base case proposed in the Bulkley TSA Timber Supply Analysis Public Discussion Paper (November 2012), indicates that starting in 2009, an initial harvest level of 802 470 cubic metres per year, which is about six percent lower than the current AAC of 852 000 cubic metres, can be maintained for one decade.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 802470,
       "duration_years": 10,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "After 11 decades, the harvest level increases by 17 percent to the long-term level of 881 290 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 881290,
       "duration_years": null,
       "starts_after_years": 110
@@ -29,6 +31,27 @@
       "sentence": "AC Rationale for Bulkley TSA, January 2014 Page 11 In the revised base case, which starts in 2009, an initial harvest level of 849 000 cubic metres per year can be maintained for one decade.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
+      "annual_m3": 849000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 41,
+      "sentence": "n the base case, a harvest level of 849 000 cubic metres per year is maintained for one decade before decreasing by four percent to 813 480 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 849000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 42,
+      "sentence": "Given that the base case harvest forecast demonstrated that a harvest level of 849 000 cubic metres can be maintained for the first decade while still maintaining a harvest that consists of 59 percent for sawlog stands and 41 percent for marginal sawlog and pulpwood stands, and that a possible nine percent underestimation of timber supply was not accounted for in the base case, I conclude that it is possible to maintain the current AAC of 852 000 cubic metres without impacting mid- and long-term timber supply.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
       "annual_m3": 849000,
       "duration_years": 10,
       "starts_after_years": null

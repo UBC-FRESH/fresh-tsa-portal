@@ -11,8 +11,9 @@
       "sentence": "The base case forecast for the Nass TSA projected an initial harvest level of 820 000 cubic metres per year for the first decade, followed by a series of 10 percent per decade declines prior to reaching the steady long-term harvest level of 407 000 cubic metres per year in the eighth decade.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 820000,
-      "duration_years": null,
+      "duration_years": 10,
       "starts_after_years": null
     },
     {
@@ -20,6 +21,7 @@
       "sentence": "The base case forecast for the Nass TSA projected an initial harvest level of 820 000 cubic metres per year for the first decade, followed by a series of 10 percent per decade declines prior to reaching the steady long-term harvest level of 407 000 cubic metres per year in the eighth decade.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 407000,
       "duration_years": null,
       "starts_after_years": null
@@ -27,8 +29,19 @@
     {
       "page": 13,
       "sentence": "In the previous (1993) timber supply analysis, the base case forecast showed that an initial harvest level of 1 250 000 cubic metres could be maintained for one decade followed by a series of 9.5 percent per decade declines for 11 decades prior to reaching the steady long-term harvest level of 385 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 1250000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 13,
+      "sentence": "In the previous (1993) timber supply analysis, the base case forecast showed that an initial harvest level of 1 250 000 cubic metres could be maintained for one decade followed by a series of 9.5 percent per decade declines for 11 decades prior to reaching the steady long-term harvest level of 385 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 385000,
       "duration_years": null,
       "starts_after_years": null
@@ -38,6 +51,7 @@
       "sentence": "On this area, the minimum harvestable age was increased to a minimum of 200 years and resulted in decreased timber supply of 3000 cubic metres per year for the first decade, followed by similar declines as in the base case before reaching a long-term harvest level of 404 000 cubic metres per year, which is 3000 cubic metres per year below the base case long-term level.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 404000,
       "duration_years": null,
       "starts_after_years": null
@@ -47,6 +61,7 @@
       "sentence": "he timber supply analysis for the Nass TSA indicated that an initial harvest level of 820 000 cubic metres per year could be maintained for one decade, prior to decreasing by 10 percent in each of the subsequent six decades to the long-term harvest level of 407 000 cubic metres per year.",
       "context": "other",
       "role": "initial",
+      "annual": true,
       "annual_m3": 820000,
       "duration_years": 10,
       "starts_after_years": null
@@ -56,15 +71,31 @@
       "sentence": "he timber supply analysis for the Nass TSA indicated that an initial harvest level of 820 000 cubic metres per year could be maintained for one decade, prior to decreasing by 10 percent in each of the subsequent six decades to the long-term harvest level of 407 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 407000,
       "duration_years": null,
       "starts_after_years": null
     }
   ],
-  "profile": [],
-  "assembled": false,
-  "reason": "the initial level has no stated duration and no later step starts",
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 10,
+      "annual_m3": 820000
+    },
+    {
+      "from_year": 10,
+      "to_year": 200,
+      "annual_m3": 407000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 820000.0,
+    "instance_first_year_m3": 820000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

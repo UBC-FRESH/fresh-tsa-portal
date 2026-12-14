@@ -11,15 +11,17 @@
       "sentence": "eginning in the sixth decade, the harvest level increased each decade for five decades to a long-term level of 240 500 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": false,
       "annual_m3": 240500,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 50
     },
     {
       "page": 11,
       "sentence": "This increase in the average annual harvest area occurs despite the shift to harvesting higher volume managed stands because more total area is required to meet the higher long-term harvest level of 240 500 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 240500,
       "duration_years": null,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "n the base case an initial harvest level of 207 000 cubic metres per year \u2014 about 10 percent lower than the current AAC of 230 000 cubic metres \u2014 was maintained for one decade before declining by 10 percent per decade for the next four decades.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 207000,
       "duration_years": 10,
       "starts_after_years": null
@@ -38,9 +41,10 @@
       "sentence": "Beginning in the sixth decade, the harvest level increased each decade for five decades to a long-term level of 240 500 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 240500,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 50
     }
   ],
   "profile": [

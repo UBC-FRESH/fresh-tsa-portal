@@ -9,8 +9,19 @@
     {
       "page": 10,
       "sentence": "AC Rationale for Kalum TSA, February 2011 Page 8 In the base case, an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 436884,
+      "duration_years": 20,
+      "starts_after_years": null
+    },
+    {
+      "page": 10,
+      "sentence": "AC Rationale for Kalum TSA, February 2011 Page 8 In the base case, an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": false,
       "annual_m3": 353876,
       "duration_years": 20,
       "starts_after_years": null
@@ -20,7 +31,18 @@
       "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": false,
       "annual_m3": 421226,
+      "duration_years": 20,
+      "starts_after_years": 90
+    },
+    {
+      "page": 26,
+      "sentence": "he March 2010 base case forecast projected that an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 436884,
       "duration_years": 20,
       "starts_after_years": null
     },
@@ -29,6 +51,7 @@
       "sentence": "he March 2010 base case forecast projected that an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 353876,
       "duration_years": null,
       "starts_after_years": null
@@ -38,15 +61,36 @@
       "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 421226,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 90
     }
   ],
-  "profile": [],
-  "assembled": false,
-  "reason": "no initial harvest level found",
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 20,
+      "annual_m3": 436884
+    },
+    {
+      "from_year": 20,
+      "to_year": 90,
+      "annual_m3": 353876
+    },
+    {
+      "from_year": 90,
+      "to_year": 200,
+      "annual_m3": 421226
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 436884.0,
+    "instance_first_year_m3": 436884.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

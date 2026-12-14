@@ -4,13 +4,14 @@
   "cycle": "TSR_2019",
   "source_file": "HG_MU_ra_2020.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Haida_Gwaii_(Queen_Charlotte)_25/TSR_2019/2020_Rationale_Final/HG_MU_ra_2020.pdf",
-  "horizon_years": 10,
+  "horizon_years": 200,
   "statements": [
     {
       "page": 12,
       "sentence": "The base cases for each management unit area as follows: \u2022 For TSA 25, the projected harvest level is initially 452 200 cubic metres per year, which is maintained for the first 90 years of the forecast, and then increases to 503 300 cubic metres per year until year 240.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 503300,
       "duration_years": 60,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "The long-term harvest level is 516 400 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 516400,
       "duration_years": 60,
       "starts_after_years": null
@@ -29,6 +31,7 @@
       "sentence": "The harvest then increases to 318 500 cubic metres per year until year 100.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 318500,
       "duration_years": null,
       "starts_after_years": null
@@ -38,8 +41,19 @@
       "sentence": "The long-term harvest level is 331 200 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 331200,
       "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "These forecasts combine to a base case forecast for the Haida Gwaii Management Area with an initial harvest rate of 842 600 cubic metres per year for the first 60 years, followed by gradual increases to the sustainable long-term harvest level of 939 700 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 842600,
+      "duration_years": 60,
       "starts_after_years": null
     },
     {
@@ -47,6 +61,7 @@
       "sentence": "I note that the base case harvest forecast showed an initial harvest level of 842 600 cubic metres per year for the first 60 years, followed by gradual increases to the sustainable long-term harvest level of 939 700 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 842600,
       "duration_years": 60,
       "starts_after_years": null
@@ -56,6 +71,7 @@
       "sentence": "I note that the base case harvest forecast showed an initial harvest level of 842 600 cubic metres per year for the first 60 years, followed by gradual increases to the sustainable long-term harvest level of 939 700 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 939700,
       "duration_years": null,
       "starts_after_years": null
@@ -64,8 +80,13 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 10,
+      "to_year": 60,
       "annual_m3": 842600
+    },
+    {
+      "from_year": 60,
+      "to_year": 200,
+      "annual_m3": 331200
     }
   ],
   "assembled": true,

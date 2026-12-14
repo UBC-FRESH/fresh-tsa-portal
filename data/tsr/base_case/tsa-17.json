@@ -4,13 +4,14 @@
   "cycle": "TSR_2012",
   "source_file": "17tsra14.pdf",
   "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Robson_Valley_17/TSR_2012/Rationale_2014/17tsra14.pdf",
-  "horizon_years": 10,
+  "horizon_years": 200,
   "statements": [
     {
       "page": 12,
       "sentence": "In the base case, the initial harvest level of 480 000 cubic metres per year can be maintained for five years.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 480000,
       "duration_years": 5,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "After five years the harvest level decreases by about 10 percent per five-year period for 20 years before reaching a mid-term harvest level of 290 000 cubic metres per year (about 60 percent of the initial harvest level) which can be maintained for 30 years.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 290000,
       "duration_years": 30,
       "starts_after_years": 5
@@ -29,6 +31,7 @@
       "sentence": "After that, in year 50, the harvest level increases over five decades until it reaches a long-term level of 350 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 350000,
       "duration_years": null,
       "starts_after_years": null
@@ -38,6 +41,7 @@
       "sentence": "One of these supplementary forecasts starts at 400 000 cubic metres per year which can be maintained for 10 years before declining at 10 percent per decade to a mid-term level of 300 000 cubic metres per year after 30 years.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 300000,
       "duration_years": 30,
       "starts_after_years": null
@@ -47,6 +51,7 @@
       "sentence": "The supplementary forecasts, including the one with an initial harvest level of 400 000 cubic metres per year, suggest that the slightly expanded timber harvesting land base combined with a lower initial harvest level allows for a slower and more gradual transition to the mid-term relative to the base case.",
       "context": "other",
       "role": "initial",
+      "annual": true,
       "annual_m3": 400000,
       "duration_years": null,
       "starts_after_years": 30
@@ -56,6 +61,7 @@
       "sentence": "The base case presented in the Robson Valley TSA Timber Supply Analysis Public Discussion Paper (December 2013) showed that an initial harvest level of 480 000 cubic metres per year can be maintained for five years before stepping down approximately 10 percent each five-year period for 20 years to a mid-term level of 290 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 480000,
       "duration_years": 5,
       "starts_after_years": null
@@ -65,6 +71,7 @@
       "sentence": "The base case presented in the Robson Valley TSA Timber Supply Analysis Public Discussion Paper (December 2013) showed that an initial harvest level of 480 000 cubic metres per year can be maintained for five years before stepping down approximately 10 percent each five-year period for 20 years to a mid-term level of 290 000 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 290000,
       "duration_years": 30,
       "starts_after_years": null
@@ -74,6 +81,7 @@
       "sentence": "After three decades the harvest level gradually steps up to a long-term harvest level of 350 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 350000,
       "duration_years": null,
       "starts_after_years": 30
@@ -87,7 +95,7 @@
     },
     {
       "from_year": 5,
-      "to_year": 10,
+      "to_year": 200,
       "annual_m3": 350000
     }
   ],

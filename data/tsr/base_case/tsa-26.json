@@ -8,9 +8,20 @@
   "statements": [
     {
       "page": 13,
+      "sentence": "In the base case, which starts in 2015, the initial harvest level was set at 4 000 000 cubic metres per year, which is the level of the current AAC.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 4000000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 13,
       "sentence": "After five years, when the dead pine was assumed to no longer be a commercially-viable source of timber, the harvest level decreased to the mid-term level of 1 617 000 cubic metres per year, including 127 000 cubic metres per year of deciduous-leading stand volume.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 1617000,
       "duration_years": null,
       "starts_after_years": 5
@@ -20,6 +31,7 @@
       "sentence": "am aware that in the base case, an initial harvest level of 4 000 000 cubic metres per year was maintained for five years, and was comprised of 3 280 000 cubic metres of salvage volume from dead pine stands as well as a 720 000 cubic metres per year harvest of live volume (\u2018live volume bycatch\u2019).",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 4000000,
       "duration_years": 5,
       "starts_after_years": null
@@ -29,6 +41,7 @@
       "sentence": "The temporary uplift for salvage was then removed and dead pine stands were no longer prioritized for harvest, resulting in the harvest declining to the mid-term harvest level of 1 617 000 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 1617000,
       "duration_years": null,
       "starts_after_years": null
@@ -38,6 +51,7 @@
       "sentence": "The transition from the mid term to the long term was delayed by one decade and the long-term harvest level was 2 005 000 cubic metres per year, which is 6.3 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 2005000,
       "duration_years": null,
       "starts_after_years": null
@@ -47,8 +61,29 @@
       "sentence": "he transition from the mid term to the long term was also delayed by one decade and the long-term harvest level was 2 034 189 cubic metres per year which is 4.9 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 2034189,
       "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 40,
+      "sentence": "In this scenario, the initial harvest level of 4.0 million cubic metres per year could be maintained for an additional five years beyond what was projected in the base case.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 4000000,
+      "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 42,
+      "sentence": "n the base case, which starts in 2015, the initial harvest level was set at 4 000 000 cubic metres per year, which is the level of the current AAC.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 4000000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -56,6 +91,7 @@
       "sentence": "This level is maintained until decade seven, when enough of the stands established since the start of the MPB outbreak become eligible for harvest, at which point the harvest level increases to the long-term level of 2 139 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 2139000,
       "duration_years": null,
       "starts_after_years": null
@@ -65,6 +101,7 @@
       "sentence": "s evidenced by the alternative harvest forecasts, if dead pine is no longer a commercially-viable source of wood fibre, and the stands with the largest dead volumes are no longer prioritized for harvest the initial harvest level immediately decreases to 1 490 000 cubic metres per year, which is 7.9 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1490000,
       "duration_years": 10,
       "starts_after_years": null

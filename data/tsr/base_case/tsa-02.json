@@ -11,6 +11,7 @@
       "sentence": "In the base case an initial harvest flow of 700 000 cubic metres per year could be maintained for one decade before decreasing in two steps to a mid-term harvest level of 596 000 cubic metres per year, which is about 15 percent lower than the current AAC.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 700000,
       "duration_years": 10,
       "starts_after_years": null
@@ -20,6 +21,7 @@
       "sentence": "In the base case an initial harvest flow of 700 000 cubic metres per year could be maintained for one decade before decreasing in two steps to a mid-term harvest level of 596 000 cubic metres per year, which is about 15 percent lower than the current AAC.",
       "context": "base-case",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 596000,
       "duration_years": 80,
       "starts_after_years": null
@@ -29,15 +31,37 @@
       "sentence": "After eight decades, the harvest level starts to increase to the long-term harvest level of 806 000 cubic metres per year, which is about 15 percent higher than the current AAC.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
       "starts_after_years": 80
+    },
+    {
+      "page": 13,
+      "sentence": "In the long term the mean harvest age decreases to 85 years; however, the average volume of harvested stands increases to 301 cubic metres per hectare.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": false,
+      "annual_m3": 301,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "n the base case, the initial harvest of 700 000 cubic metres per year, which is the level of the current AAC, can be maintained for one decade before decreasing in two decadal steps to a mid-term level of 596 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 700000,
+      "duration_years": 10,
+      "starts_after_years": null
     },
     {
       "page": 38,
       "sentence": "n the base case, the initial harvest of 700 000 cubic metres per year, which is the level of the current AAC, can be maintained for one decade before decreasing in two decadal steps to a mid-term level of 596 000 cubic metres per year.",
       "context": "other",
       "role": "mid-term",
+      "annual": true,
       "annual_m3": 596000,
       "duration_years": 80,
       "starts_after_years": null
@@ -47,6 +71,7 @@
       "sentence": "After eight decades, the harvest level begins to increase to the stable, long-term level of 806 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
       "starts_after_years": 80

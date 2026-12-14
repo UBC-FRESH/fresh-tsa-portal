@@ -100,4 +100,15 @@ Newest entries last. Each milestone gets a dated entry.
   03 differs by 5.8 percent in the first year and does not carry the parsed
   long-term level.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now reads levels written in millions, the "was set
+  at" and "initial harvest of" phrasings, durations stated as "the first
+  decade", "a decade", "through the entire forecast" or "over the N-year
+  forecast", and later steps that start "after an additional N decades", "in
+  decade N", "N years into the forecast" or "beginning in the Nth decade". A
+  figure per hectare is not taken for a level, and the horizon is the longest
+  forecast period the rationale names. 33 of 34 rationales now yield an initial
+  harvest level and 31 assemble a profile; tsa-18 states no initial level in the
+  extracted text, and tsa-09 and tsa-40 state no duration. Eleven tests cover the
+  parser.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

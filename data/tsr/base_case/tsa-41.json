@@ -11,6 +11,17 @@
       "sentence": "ase case for the Dawson Creek TSA In the base case for the Dawson Creek TSA, an initial harvest level of 1 860 000 cubic metres per year, the level of the AAC determined in 2003, can be maintained for six decades.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
+      "annual_m3": 1860000,
+      "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 32,
+      "sentence": "n the base case, a harvest level of 1 860 000 cubic metres per year, the level of the 2003 AAC, is maintained for six decades before decreasing by ten percent per decade until the long-term harvest level of 1 233 000 cubic metres per year is reached in decade nine.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
       "annual_m3": 1860000,
       "duration_years": 60,
       "starts_after_years": null
@@ -20,6 +31,7 @@
       "sentence": "n the base case, a harvest level of 1 860 000 cubic metres per year, the level of the 2003 AAC, is maintained for six decades before decreasing by ten percent per decade until the long-term harvest level of 1 233 000 cubic metres per year is reached in decade nine.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1233000,
       "duration_years": null,
       "starts_after_years": null

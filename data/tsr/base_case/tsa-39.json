@@ -11,6 +11,7 @@
       "sentence": "The base case shows that an initial harvest level of 1 363 000 cubic metres per year can be maintained for 100 years before increasing over 50 years to a non-declining, long-term level of 1 404 000 cubic metres per year.",
       "context": "base-case",
       "role": "initial",
+      "annual": true,
       "annual_m3": 1363000,
       "duration_years": 100,
       "starts_after_years": null
@@ -20,8 +21,29 @@
       "sentence": "The base case shows that an initial harvest level of 1 363 000 cubic metres per year can be maintained for 100 years before increasing over 50 years to a non-declining, long-term level of 1 404 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1404000,
       "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "Total growing stock on the THLB starts at 72.2 million cubic metres and then gradually rises to 93.6 million cubic metres over the course of the forecast period.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 93600000,
+      "duration_years": 80,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "Available growing stock during the first 80 years decreases from 51.5 million cubic metres to 18.6 cubic metres and then increases to 38.1 million cubic metres over the forecast period.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 38100000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -29,6 +51,7 @@
       "sentence": "In the base case, harvesting of deciduous-leading stands is maintained at 98 000 cubic metres per year for the first 10 years of the forecast, and then declines over 70 years to a non-declining long-term level of 42 000 cubic metres per year.",
       "context": "other",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 42000,
       "duration_years": null,
       "starts_after_years": null
@@ -38,6 +61,7 @@
       "sentence": "he base case, presented in the revised Sunshine Coast TSA Timber Supply Review Timber Supply Analysis Public Discussion Paper (September 23, 2011), shows that an initial harvest level of 1 363 000 cubic metres per year can be maintained for 100 years before increasing over 50 years to a non-declining, long-term level of 1 404 000 cubic metres per year.",
       "context": "other",
       "role": "initial",
+      "annual": true,
       "annual_m3": 1363000,
       "duration_years": 100,
       "starts_after_years": null
@@ -47,6 +71,7 @@
       "sentence": "he base case, presented in the revised Sunshine Coast TSA Timber Supply Review Timber Supply Analysis Public Discussion Paper (September 23, 2011), shows that an initial harvest level of 1 363 000 cubic metres per year can be maintained for 100 years before increasing over 50 years to a non-declining, long-term level of 1 404 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
+      "annual": true,
       "annual_m3": 1404000,
       "duration_years": 10,
       "starts_after_years": null
