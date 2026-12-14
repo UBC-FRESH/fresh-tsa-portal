@@ -5,16 +5,18 @@ The legacy FEMIC checkpoint2 filter keeps only ``PROJ_AGE_1 >= 30`` (and also
 requires basal area >= 5 and live volume >= 1). That removes the young existing
 managed cohort that the Golden TSR models on the 500-series curves. This script
 reads the full 2025 VRI, keeps the productive conifer stands aged 1-29 inside the
-official FAIB THLB, assigns them to the seven TSA 07 existing-managed AUs, and
-appends them to the prepared checkpoint.
+official FAIB THLB, assigns them to the seven TSA 07 existing-managed AUs by
+leading species, and appends them to the prepared checkpoint.
 
-The FAIB overlay still calibrates the total THLB to 141,530 ha; this script only
-restores the real young stand geometry that was being replaced by area scaling.
+The young cohort carries no site-index level of its own, so every stand it adds
+is given the middle level, and a missing ecozone is filled with 14. Both are
+imputations, so both are counted in the summary the script writes.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import geopandas as gpd
@@ -94,7 +96,7 @@ def main() -> int:
     parser.add_argument("--instance-root", type=Path, required=True)
     parser.add_argument("--checkpoint", default="data/vri_vclr1p_checkpoint7.feather")
     parser.add_argument("--vri", default="data/external/bc/vri/2025/VEG_COMP_LYR_R1_POLY_2025.gpkg")
-    parser.add_argument("--thlb", default="/srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb")
+    parser.add_argument("--thlb", required=True, help="the FAIB THLB layer for the TSA")
     parser.add_argument("--thlb-layer", default="tsa07_thlb")
     parser.add_argument("--out", default="data/vri_vclr1p_checkpoint7_em_young.feather")
     args = parser.parse_args()
@@ -181,6 +183,28 @@ def main() -> int:
     combined.index.name = "FEATURE_ID"
     out = root / args.out
     combined.to_feather(out)
+
+    empty_columns = [column for column in checkpoint.columns if rows[column].isna().all()]
+    summary = {
+        "stands_added": int(len(rows)),
+        "thlb_area_added_ha": round(float((young.POLYGON_AREA * young.THLB_FRAC).sum()), 3),
+        "imputed_si_level": {
+            "value": "M",
+            "features": int(len(rows)),
+            "reason": "the young cohort carries no site-index level of its own",
+        },
+        "filled_eco_zone": {
+            "value": 14,
+            "features": int((young["CFS_ECOZONE"].isna()).sum()),
+        },
+        "columns_left_empty": empty_columns,
+        "au_assignment": "leading species only; the BEC zone is not used",
+        "output": str(out),
+    }
+    out.with_suffix(".summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2))
     print(f"wrote {out} ({len(combined):,} stands)")
     return 0
 

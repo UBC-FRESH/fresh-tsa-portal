@@ -19,6 +19,7 @@ record; this file carries the phases.
 | P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
 | P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
 | P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
+| P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -312,3 +313,36 @@ Acceptance criteria:
 - The dashboard is green and the result is recorded in the changelog.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 12.
+
+## Phase 14: Build workflow hygiene
+
+Parent issue: #33
+Branch: `feature/p14-build-workflow-hygiene`
+Status: active
+
+Goal: the instance-build recipes say what each stage consumes, produces and must
+satisfy, and a checker refuses a recipe that hides it.
+
+- [x] P14.1 Define the build stages and rewrite the recipes to them
+  - [x] Publish the stage contract in `workflows/freshforge/stages.yaml`
+  - [x] Rewrite the five recipes with declared stages, artifacts, invariants and evidence
+  - [x] Purge the writes into a compiled dataset directory, the writes into the shared bundle, the absolute machine paths and the generic recipe that hard-coded one TSA
+- [x] P14.2 Keep the source stand identity through the THLB overlay
+  - [x] Replace the raster fractions and the scale factors with an exact area-weighted allocation
+  - [x] Carry the source fragment and write the stand geometry beside the fragments
+  - [x] Report the allocated land base against the published targets and fail on a declared shortfall
+- [x] P14.3 Add a checker that enforces the stage metadata
+  - [x] `scripts/check_workflow_recipes.py` checks stages, artifacts, invariants, paths and the geometry stage
+  - [x] The dashboard runs it as a gate
+  - [x] The import no longer invents a diagnostic schedule or an FHOPS pilot
+
+Acceptance criteria:
+
+- Every recipe declares, for every stage, what it consumes, what it produces,
+  the invariants that must hold and the evidence it leaves.
+- No recipe writes into a compiled dataset directory or into the shared instance
+  bundle outside the import stage, and none carries an absolute machine path.
+- The THLB overlay keeps the source stand id, so a block can be traced to its
+  stand and the geometry can be built from the same fragments.
+- A checker fails on a recipe that breaks any of the above, and the dashboard
+  runs it.

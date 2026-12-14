@@ -1,0 +1,306 @@
+schema_version: 1
+description: >
+  The stages an instance build may contain, in the order they must run. Every
+  node in a recipe declares the stage it implements under `provenance.stage`,
+  the artifacts it produces under `artifacts`, and the invariants it must
+  satisfy under `provenance.invariants`. A recipe that runs a stage without
+  declaring it, or that declares an invariant it does not check, is rejected by
+  `scripts/check_workflow_recipes.py`.
+
+  The stages exist because each one has a failure mode that has already happened
+  in this repository: a stand universe that was not VRI geometry, an overlay
+  that dropped the stand identity, a geometry that was built from another lane
+  than the dataset, a base case written into a compiled dataset directory.
+
+stages:
+  - id: prepare_thlb_layer
+    name: Prepare the THLB layer
+    purpose: >
+      A documented gap in the FAIB layer is filled in a local copy. The source
+      layer is never modified, and the recipe says which field was filled and
+      from what.
+    consumes:
+      - the FAIB THLB layer
+    produces:
+      - a local copy of the layer with the gap filled
+    invariants:
+      - id: source_layer_untouched
+        statement: the FAIB layer on disk is not modified
+      - id: gap_declared
+        statement: the recipe states which field was filled and from what
+    evidence:
+      - the local layer and the field it filled
+
+  - id: vri_checkpoint
+    name: VRI stand universe
+    purpose: >
+      The stand universe is the VRI polygons, with their own BEC zone, species,
+      site index, age and analysis unit. No other layer may stand in for it.
+    consumes:
+      - the provincial VRI layer for the TSA
+      - the TSA boundary catalogue, built by `scripts/build_catalog.py` from the public FADM_TSA layer
+    produces:
+      - the stand checkpoint
+    invariants:
+      - id: boundary_catalogue_present
+        statement: the build stops with the command that builds the boundary layer when it is missing
+      - id: vri_geometry
+        statement: every stand is a VRI polygon; no other layer supplies the stand universe
+      - id: no_stand_overlap
+        statement: the stands' areas sum to their union, so no ground is counted twice
+      - id: no_attribute_imputation
+        statement: a stand with no site index is reported, never filled with a stratum median
+    evidence:
+      - the checkpoint summary records the stand count, the area and the number of stands with no site index
+
+  - id: tipsy_bridge
+    name: TIPSY curve bridge
+    purpose: >
+      The managed curve stage runs the public fresh-tipsy table engine instead
+      of a Windows TIPSY process: it reads FEMIC's 03_input, selects a table per
+      feature, interpolates the curve at ten-year ages and writes the 04_output
+      the post-TIPSY parser reads.
+    consumes:
+      - FEMIC's 03_input table
+      - the TIPSY table catalog and database
+      - the species-code overrides
+    produces:
+      - the 04_output table
+      - the per-feature provenance sidecar
+    invariants:
+      - id: site_index_source_recorded
+        statement: every feature records the column its site index came from, and a borrowed or clamped one is counted in the sidecar and reported
+      - id: table_selection_recorded
+        statement: every feature records the table, its digest, and the requested and used site index
+      - id: writes_inside_the_instance_root
+        statement: the bridge writes only under the instance root
+    evidence:
+      - the provenance sidecar, with the borrowed and clamped counts
+
+  - id: reconstruct_young_cohort
+    name: Reconstruct the young cohort
+    purpose: >
+      The legacy checkpoint filter keeps only stands aged 30 and older, so the
+      young existing-managed cohort the TSR models is missing. This stage reads
+      the VRI, keeps the productive conifer stands aged 1 to 29 inside the FAIB
+      THLB, assigns them to the existing-managed analysis units and appends them
+      to the checkpoint.
+    consumes:
+      - the VRI layer
+      - the FAIB THLB layer
+      - the prepared checkpoint
+    produces:
+      - the checkpoint with the young cohort
+      - the reconstruction summary
+    invariants:
+      - id: thlb_fraction_from_the_layer
+        statement: a young stand's THLB share comes from its intersection with the FAIB layer
+      - id: imputations_recorded
+        statement: the site-index level and ecozone the stage assigns are counted in its summary
+      - id: writes_inside_the_instance_root
+        statement: the stage writes only under the instance root
+    evidence:
+      - the reconstruction summary, with the stands added and the imputations counted
+
+  - id: prepare_existing_managed
+    name: Prepare the existing-managed analysis units
+    purpose: >
+      The TSR models existing managed stands on their own analysis units. This
+      stage adds those units and their curves to the model-input bundle and
+      moves the eligible stands onto them.
+    consumes:
+      - the model-input bundle
+      - the TSR curve appendix
+      - the checkpoint
+    produces:
+      - the bundle with the existing-managed analysis units
+      - the checkpoint with the reassigned stands
+      - the preparation summary
+    invariants:
+      - id: au_assignment_declared
+        statement: the species and BEC rules that move a stand to an existing-managed analysis unit are declared
+      - id: imputations_recorded
+        statement: the site-index level the stage assigns is counted in its summary
+      - id: writes_inside_the_instance_root
+        statement: the stage writes only under the instance root
+    evidence:
+      - the preparation summary, with the analysis units and the imputations counted
+
+  - id: patchworks_export
+    name: Patchworks export
+    purpose: >
+      The FEMIC export turns the stand checkpoint and the model-input bundle into
+      the recipe XML and the stand fragments.
+    consumes:
+      - the stand checkpoint
+      - the model-input bundle
+    produces:
+      - the recipe XML
+      - the stand fragments
+    invariants:
+      - id: fragments_are_stands
+        statement: one fragment row per stand, carrying that stand's analysis unit, origin and age
+    evidence:
+      - the export manifest records the fragment count and the analysis units
+
+  - id: repair_recipe_xml
+    name: Repair the exported recipe
+    purpose: >
+      A TSA rule the generic exporter does not carry is applied to the exported
+      recipe XML, in a new file. The original export is kept, and the recipe
+      says what the repair does.
+    consumes:
+      - the exported recipe XML
+    produces:
+      - the repaired recipe XML
+    invariants:
+      - id: repair_declared
+        statement: the recipe states what the repair changes and why
+      - id: original_export_kept
+        statement: the exported recipe is kept beside the repaired one
+    evidence:
+      - the repaired XML and the original sit side by side
+
+  - id: thlb_overlay
+    name: THLB overlay
+    purpose: >
+      The FAIB THLB layer is an area-accounting layer. It is mapped onto the
+      stand fragments; it never becomes the stand universe.
+    consumes:
+      - the stand fragments
+      - the FAIB THLB layer
+    produces:
+      - the split fragments
+      - the stand-to-block geometry mapping
+      - the overlay summary
+    invariants:
+      - id: source_identity_preserved
+        statement: every fragment row carries the source stand it came from, so a block can be traced to its stand
+      - id: land_base_totals_reported
+        statement: the allocated AFLB and THLB are reported against the published targets, with the share of the layer the stands cover
+      - id: no_attribute_imputation
+        statement: the overlay adds area only; it never fills a missing site index or species
+    evidence:
+      - the overlay summary records the raw and allocated AFLB and THLB, the coverage of the layer and the stands with no THLB
+
+  - id: compile_dataset
+    name: Compile the WS4 dataset
+    purpose: >
+      `ws4 build` compiles the recipe XML and the split fragments into the
+      canonical dataset.
+    consumes:
+      - the recipe XML
+      - the split fragments
+    produces:
+      - the compiled dataset
+    invariants:
+      - id: every_fragment_compiled
+        statement: every fragment row becomes a block; a dropped fragment is reported
+    evidence:
+      - the dataset manifest records the sources and their digests
+
+  - id: replace_curves
+    name: Replace the managed curves
+    purpose: >
+      A compiled dataset's managed yield curves are replaced with a bundle's, in
+      a new dataset. The source dataset is not modified.
+    consumes:
+      - the source dataset
+      - the model-input bundle
+    produces:
+      - the dataset with the bundle's curves
+    invariants:
+      - id: source_dataset_untouched
+        statement: the dataset the curves were read from is not modified
+      - id: curves_from_the_bundle
+        statement: every replaced curve equals the bundle's curve for its analysis unit
+    evidence:
+      - the dataset manifest records the curve replacement
+
+  - id: validate_dataset
+    name: Validate the dataset
+    purpose: >
+      `ws4 validate` checks the compiled dataset before anything is run on it.
+    consumes:
+      - the compiled dataset
+    produces:
+      - the validation result
+    invariants:
+      - id: dataset_valid
+        statement: the dataset validates
+    evidence:
+      - the validation output is recorded
+
+  - id: base_case
+    name: Base case
+    purpose: >
+      The published base-case profile is scheduled on the dataset and simulated.
+      Its outputs are written beside the dataset, never inside it.
+    consumes:
+      - the compiled dataset
+      - the published base-case profile
+    produces:
+      - the seed schedule
+      - the simulation
+      - the run summary
+    invariants:
+      - id: outputs_outside_the_dataset
+        statement: the schedule, the summary and the simulation are written outside the compiled dataset directory
+      - id: profile_is_the_published_one
+        statement: the profile is the published base case, not one invented by the workflow
+    evidence:
+      - the run summary records the scheduled and simulated totals and the period ratios
+
+  - id: instance_geometry
+    name: Instance geometry
+    purpose: >
+      The block centroids are written from the same fragments the dataset was
+      compiled from, so every block has a centroid that belongs to it.
+    consumes:
+      - the stand-to-block geometry mapping
+    produces:
+      - the block centroid file
+    invariants:
+      - id: geometry_covers_every_block
+        statement: the centroid file has one feature per dataset block, keyed by that block's id
+    evidence:
+      - the geometry summary records the feature count and the blocks without a centroid
+
+  - id: import_instance
+    name: Import the instance
+    purpose: >
+      The built instance is published into the shared bundle. This is the only
+      stage that writes there, and it writes what the earlier stages produced:
+      no placeholder schedule and no pilot unless the recipe asks for them.
+    consumes:
+      - the compiled dataset
+      - the base-case run
+      - the block centroids
+    produces:
+      - the bundle instance
+    invariants:
+      - id: no_placeholder_schedule
+        statement: the instance's harvest series is the base-case run, unless the recipe declares a diagnostic schedule on purpose
+      - id: no_placeholder_pilot
+        statement: the instance carries no FHOPS pilot unless the recipe asks for one
+    evidence:
+      - the instance record states which placeholders, if any, were written
+
+  - id: instance_metadata
+    name: Instance metadata
+    purpose: >
+      The instance record is written from the artifacts the build produced, so
+      it describes what was actually built.
+    consumes:
+      - the overlay summary
+      - the run summary
+      - the dataset
+    produces:
+      - the instance record
+    invariants:
+      - id: metadata_from_artifacts
+        statement: every land-base and run number in the instance record comes from a build artifact
+      - id: land_base_method_recorded
+        statement: the instance records the stand source, the THLB layer and how the area was allocated
+    evidence:
+      - the instance record carries the land base, the limits and the run summary

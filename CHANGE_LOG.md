@@ -257,4 +257,147 @@ Newest entries last. Each milestone gets a dated entry.
   dataset and geometry, which delivered 654 m3 instead of 657,535 m3 when the
   rebuilt TSA 13 was checked.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P14.1: `workflows/freshforge/stages.yaml` is the build-stage contract, and the
+  five recipes were rewritten to it. Every node now declares the stage it
+  implements, the artifacts it produces, the invariants that must hold and the
+  evidence it leaves. Purged: the "generic" recipe that hard-coded TSA 38, the
+  seed schedules written inside compiled dataset directories, the recipe that
+  wrote its dataset and run into the shared instance bundle, and the absolute
+  machine paths in two recipes.
+- P14.2: `scripts/apply_faib_thlb.py` no longer rasterises the layer at 20 m and
+  scales the totals to the targets. It maps each FAIB polygon onto the stand
+  fragments by exact intersection, so the land base totals the layer's own AFLB
+  and THLB; it carries the source fragment on every row, writes the stand
+  geometry beside the fragments, and reports the allocated area against the
+  published targets. A recipe that accepts a shortfall declares it with
+  `--max-shortfall-pct`.
+- P14.3: `scripts/check_workflow_recipes.py` rejects a recipe that runs a stage
+  without declaring it, declares an artifact its command does not write, writes
+  into a dataset directory or the shared bundle, carries an absolute path, points
+  at another TSA, or compiles or imports a dataset without building the geometry
+  that belongs to it. The dashboard runs it as a gate, and ten tests cover the
+  rules. `scripts/import_built_full_instance.py` no longer invents a diagnostic
+  sample schedule or an 8-block FHOPS pilot: both are opt-in, and the import
+  takes the base-case run the workflow produced.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the rewritten recipes were loaded by the FreshForge engine
+  itself, not only by the portal checker. All five load, validate against the
+  FEMIC provider registry and plan with no errors.
+- The import was exercised against the rebuilt TSA 13 instance: with `--run` it
+  copies the base-case run into the instance and points the record at it, copies
+  the block centroids, writes no FHOPS pilot and records which placeholders were
+  written. Without `--run` or `--allow-diagnostic-schedule`, and without
+  `--geometry` or `--allow-missing-geometry`, it refuses to publish.
+- The import record no longer lies: it points at the run it imported, takes the
+  scheduled volume from that run, and its note says whether a pilot or a
+  diagnostic schedule was written.
+- `scripts/build_full_batch.py` is covered by two tests: the default build stops
+  at the Patchworks export and runs neither a second dataset nor an import, and
+  `--legacy` still reaches the old lineage.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 recipe's chain was run end to end through the
+  FreshForge engine on the lane's own fragments. `thlb_overlay`,
+  `compile_dataset`, `validate_dataset`, `base_case_seed`, `base_case_simulate`,
+  `base_case_summary`, `instance_geometry` and `import_instance` all succeeded in
+  38 seconds, and the imported instance carries the run, the geometry and no
+  placeholder.
+- The run exposed two things the old pipeline hid. The TSA 27 FAIB layer totals
+  236,125 ha AFLB and 57,908 ha THLB against the recipe's published targets of
+  216,217 and 51,454, so the overlay now fails on a two-sided tolerance instead
+  of scaling the difference away. And the land base cannot meet the published
+  base case: the run schedules 35,974,778 of 42,388,000 m3 with a minimum period
+  ratio of 0.353, which the old diagnostic sample schedule never tested.
+- `scripts/summarise_base_case_run.py` writes the run summary the instance, the
+  release and the TSR comparison read, from the seed schedule and the
+  simulation, and the four recipes gained a `base_case_summary` stage for it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: `fresh-community-forests/scripts/tipsy_bridge.py`, the one
+  script the upstream stage runs that had not been read, was reviewed. It writes
+  only under the instance root and records the table, its digest and the
+  requested and used site index per feature, but it also borrowed a site index
+  from another species when the feature's own was missing, and clamped a feature
+  with no site index into the selected table's range. Both were silent. The
+  bridge now records the column each site index came from, counts the borrowed
+  and clamped features in its sidecar and reports them on the console; on the
+  TSA 13 lane input that is 9 borrowed and 1 clamped of 30 features.
+- The bridge is now a declared stage: `tipsy_bridge` in the stage contract, with
+  its invariants and evidence, covered by the TSA 38 recipe's upstream node.
+- `scripts/build_full_batch.py` no longer carries the absolute path of a TIPSY
+  database in another user's directory; the location comes from
+  `FRESH_TIPSY_SOURCE` or `--tipsy-source`, and the driver refuses to run
+  without it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts the recipes call were read in full.
+  `reconstruct_tsa07_young_thlb.py` gave every young stand the middle site-index
+  level and filled a missing ecozone with 14, and carried an absolute machine path
+  as the default THLB layer that the recipe relied on.
+  `prepare_tsa07_existing_managed.py` gave every stand it moved to an
+  existing-managed analysis unit the middle site-index level, silently.
+  `fix_tsa07_existing_managed_xml.py` recorded its edits only on the console.
+  `replace_curves_with_btc.py` skipped a track whose analysis unit was missing
+  from the bundle and a bundle curve with no points, and left the dataset manifest
+  untouched. `prepare_tsa08_thlb.py` filled `area_ha` from the geometry silently
+  and carried the same absolute default.
+- All five now write a summary beside their output that counts what they imputed
+  or filled, the two machine defaults are gone (`--thlb` is required), and the
+  curve replacement fails when the bundle does not cover every managed track
+  unless `--allow-partial` is passed, and records the replacement in the dataset
+  manifest.
+- `reconstruct_young_cohort` and `prepare_existing_managed` are declared stages
+  with their invariants and evidence, the TSA 07, 08 and 01 recipes name the new
+  evidence, and the checker now scans every script a recipe calls for absolute
+  machine paths.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: a scan of the build path for block caps and sample shortcuts
+  (`MAX_BLOCKS`, `max_blocks`, `max-blocks`, "40 blocks", `sample_schedule`,
+  "linkage sample") was read against the recipes. No recipe calls any of the
+  scripts that carry those patterns: they build the supply-chain and road layers,
+  not the instances. The only hits inside the build path were the helpers
+  `import_built_full_instance.py` pulls from `promote_full_instances.py`:
+  `_sample_schedule` is reachable only through `--allow-diagnostic-schedule`,
+  `_parse_run`'s account fallbacks run only on the legacy import path, and
+  `_full_map`'s boundary fallback is guarded.
+- The upstream stage depends on `data/catalog/tsa_boundaries.gpkg`, which is
+  generated and untracked, so a clean clone cannot run it. `build_full_batch.py`
+  and `build_screening_instance.py` now stop with the command that builds the
+  layer, and the stage contract names the catalogue and the invariant.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the upstream stage was run end to end against a scratch lane.
+  `build_full_batch.py --only tsa-13 --force --instance-root <scratch>` ran the
+  VRI clip, `femic run`, the TIPSY bridge, `femic tsa post-tipsy` and the
+  Patchworks export and stopped there, as the purge intends. It produced 65,532
+  stands in the checkpoint, 30 analysis units in the bundle and 65,532 exported
+  fragments with the recipe XML - the same counts the lane carries - and the
+  bridge recorded 9 borrowed and 1 clamped site index in its sidecar. The
+  upstream stage therefore runs with the purged driver.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 and TSA 08 recipes build into
+  `femic/external/femic-tsa27-instance` (22 GB) and
+  `femic/external/femic-tsa08-instance` (21 GB) - another repository's tree, in
+  an area that repository ignores, and a checkout that carries uncommitted work.
+  The checker now refuses a write into another repository unless the workflow
+  declares it as an external lane with a reason, and both recipes declare it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts were executed against their lanes,
+  into scratch roots. `reconstruct_tsa07_young_thlb.py` added 2,454 young stands
+  carrying 23,529 ha of THLB, imputed the middle site-index level for all of them
+  and left 227 columns empty, all recorded. `prepare_tsa07_existing_managed.py`
+  built a 34-analysis-unit bundle and moved 4,352 stands onto existing-managed
+  units, recording the level it imputed. `fix_tsa07_existing_managed_xml.py`
+  made 68 minimum-age changes and 7 analysis-unit transitions and wrote its
+  summary. `prepare_tsa08_thlb.py` filled the AFLB field on 266,147 polygons and
+  recorded it. `replace_curves_with_btc.py` replaced the managed curves from the
+  BTC bundle, which covers every managed track, and recorded the replacement in
+  the dataset manifest.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14 close-out: `notes/reports/phase-14-report.md` records what the review
+  found - 168 findings against the recipes as they were on `main`, 0 against the
+  rewritten ones - what changed, what was executed, and what the phase does not
+  claim. `apply_faib_thlb.py`'s docstring named the flag `--max-shortfall-pct`,
+  which no longer exists; it names `--max-deviation-pct`.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.- P14 close-out, recorded limit: the machine-path rule covers the recipes and
+  the scripts they call, not the whole repository. 503 tracked files still carry
+  an absolute machine path (59 under `scripts/`, 4 under `data/`, 440 generated
+  scenario and instance records); none is in the build path. The report proposes
+  ratcheting the rule to every tracked script in the next phase.
 

@@ -10,6 +10,7 @@ feature and product curves. Species curves and non-total accounts are untouched.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -27,6 +28,11 @@ def main() -> int:
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--btc-bundle", type=Path, required=True)
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="replace what the bundle covers and record what it does not",
+    )
     args = parser.parse_args()
 
     if args.out.exists():
@@ -59,10 +65,13 @@ def main() -> int:
     replaced: dict[int, int] = {}
     replacements: list[pd.DataFrame] = []
     points_cache: dict[int, pd.DataFrame] = {}
+    missing_au: list[int] = []
+    empty_curves: list[int] = []
     for row in tracks[tracks["managed"]].itertuples(index=False):
         au = int(row.au)
         source = by_au.get(au)
         if source is None:
+            missing_au.append(au)
             continue
         target_id = int(source.treated_curve_id if row.treated else source.managed_curve_id)
         new_points = points_cache.get(target_id)
@@ -70,6 +79,7 @@ def main() -> int:
             new_points = _points(args.btc_bundle, target_id)
             points_cache[target_id] = new_points
         if new_points.empty:
+            empty_curves.append(target_id)
             continue
         for curve_id in feature_map.get(int(row.track_id), set()) | product_map.get(
             int(row.track_id), set()
@@ -85,10 +95,27 @@ def main() -> int:
         curves = curves[~curves["curve_id"].isin(replaced)]
         curves = pd.concat([curves, *replacements], ignore_index=True)
 
+    if (missing_au or empty_curves) and not args.allow_partial:
+        raise SystemExit(
+            "the BTC bundle does not cover every managed track: "
+            f"analysis units missing from the bundle {sorted(set(missing_au))}, "
+            f"bundle curves with no points {sorted(set(empty_curves))}. "
+            "Pass --allow-partial to replace what the bundle covers and record the rest."
+        )
     target = args.out / "curves.parquet"
     if target.exists():
         target.chmod(0o644)
     curves.to_parquet(target, index=False)
+    manifest_path = args.out / "manifest.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        metadata = manifest.setdefault("metadata", {})
+        metadata["curve_replacement"] = {
+            "source": str(args.btc_bundle),
+            "replaced_curve_ids": len(replaced),
+            "mapping": {str(key): value for key, value in sorted(replaced.items())},
+        }
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"replaced {len(replaced)} curve ids on {args.out}")
     sample = sorted(replaced.items())[:8]
     for curve_id, btc_id in sample:
