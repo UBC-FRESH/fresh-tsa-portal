@@ -171,6 +171,15 @@ Newest entries last. Each milestone gets a dated entry.
   (tsa-03, tsa-07, tsa-13, tsa-15, tsa-20, tsa-25, tsa-27, tsa-29, tsa-31). A result for a TSA that is no longer
   assembled is removed, so the evidence always describes the profiles in use.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P11.1: `scripts/build_cash_flows.py` turns an operational plan into cash
+  flows. For the TSA 01 plan it reports 4,691,716 CAD of harvesting cost at the
+  FHOPS default machine rates, 4,350,159 CAD of hauling cost from the committed
+  route table and 32,976,828 CAD of mill-gate revenue from the committed mill
+  economics and willingness-to-pay tables. Stumpage has no source in the
+  repository and is reported unavailable. Only 282,920 of the 528,781 m3 the
+  plan delivers has both a route and a mill value, so no net is reported; the
+  covered portion nets 23,934,953 CAD and is labelled as such. `--check` fails
+  when a component carries a number without a source.
 - P9.1 follow-up: the parser now reads a projection the way the rationale states
   it. A level counts only when it is an annual harvest level, so a growing-stock
   figure is not one; the text between two levels is split at the phrase that

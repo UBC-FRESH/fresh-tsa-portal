@@ -17,6 +17,7 @@ record; this file carries the phases.
 | P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | active |
 | P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
 | P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
+| P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -258,3 +259,29 @@ Acceptance criteria:
 - The dashboard is green and the result is recorded in the changelog.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 10.
+
+## Phase 11: Cost and revenue cash flows
+
+Parent issue: #27
+Branch: `feature/p11-cash-flows`
+Status: active
+
+Goal: each TSA gets a cash-flow model with every unit cost carrying a source.
+
+- [ ] P11.1 Compute the cash flows one operational plan induces
+  - [x] Harvesting cost from the machines the plan schedules, at the FHOPS
+    default machine rates
+  - [x] Hauling cost from the committed route table
+  - [x] Mill-gate revenue from the committed mill economics and
+    willingness-to-pay tables
+  - [x] Report what cannot be sourced instead of filling it in
+  - [x] A check that fails when a component carries a number without a source
+
+Acceptance criteria:
+
+- Every cost and revenue component carries its source, or is reported
+  unavailable with a reason.
+- A check fails when a component carries a number without a source.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 11.
