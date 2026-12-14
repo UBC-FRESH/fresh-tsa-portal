@@ -7,9 +7,9 @@ These are the spatial payloads the tactical plans defer. Fetching them is
 data acquisition, not model work: each row names the layer a constraint
 needs and what the local copy says.
 
-- Registers read: **37**
-- Deferred spatial constraints: **304**
-- Distinct required layers: **214**
+- Registers read: **36**
+- Deferred spatial constraints: **294**
+- Distinct required layers: **209**
 
 ## Layers to acquire
 
@@ -17,18 +17,17 @@ needs and what the local copy says.
 |---|---|
 | Visual landscape inventory / VQO polygons | 01, 02, 03, 07, 08, 09, 10, 11, 43, 44, 45, 48 |
 | Riparian and ESA polygons | 01, 02, 38, 39, 40, 41, 43, 44, 48 |
-| Visual polygon inventory | 18, 20, 23, 24, 25, 46, 47 |
 | Riparian and WTP polygons | 03, 07, 08, 15, 16, 20 |
+| Visual polygon inventory | 18, 20, 24, 25, 46, 47 |
 | Landscape unit boundaries and harvested-area tracking | 30, 31, 38, 39, 41 |
 | WHA and UWR polygons | 03, 08, 22, 39, 45 |
 | Community watershed polygons | 30, 38, 39, 45 |
-| OGMA polygons | 03, 22, 23, 40 |
-| Per-block dead pine volume and shelf life | 17, 18, 20, 23 |
-| UWR polygons | 07, 23, 41, 43 |
 | WHA polygons | 18, 40, 43, 48 |
 | Harvest history and adjacency polygons | 26, 46, 47 |
 | LU/BEC seral classification | 03, 04, 05 |
-| Landscape unit/BEC seral classification | 10, 20, 23 |
+| OGMA polygons | 03, 22, 40 |
+| Per-block dead pine volume and shelf life | 17, 18, 20 |
+| UWR polygons | 07, 41, 43 |
 | BEC, landscape unit, BEO and NDT classification | 29, 30 |
 | CHR, archaeological and traditional-use polygons | 46, 47 |
 | Caribou/grizzly habitat and road-density layers | 22, 24 |
@@ -43,6 +42,7 @@ needs and what the local copy says.
 | Landscape unit and harvested-area height tracking | 08, 10 |
 | Landscape unit and harvested-area tracking | 01, 02 |
 | Landscape unit, NDT and harvested-area tracking | 04, 05 |
+| Landscape unit/BEC seral classification | 10, 20 |
 | OGMA and LU/BEC seral classification | 45, 48 |
 | OGMA and old-seral classification | 38, 39 |
 | OGMA, riparian, WTP and UWR polygons | 14, 17 |
@@ -82,7 +82,6 @@ needs and what the local copy says.
 | Community Interface Zone (BCTS_ECA) | 38 |
 | Community interface zone polygons | 39 |
 | Community watershed and SRMZ polygons | 10 |
-| Community watershed polygon and ECA layer | 23 |
 | Community watershed polygons and disturbance tracking | 13 |
 | Community watershed polygons and height tracking | 11 |
 | Community/domestic watershed polygons and height tracking | 09 |
@@ -102,7 +101,6 @@ needs and what the local copy says.
 | FSW and community watershed boundaries | 44 |
 | FSW boundaries and ECA accounting | 29 |
 | FSW polygons | 11 |
-| First Nations cultural-area and watershed polygons | 23 |
 | First Nations cultural-area polygons | 20 |
 | Fisher habitat model | 20 |
 | Goshawk nesting habitat model | 13 |
@@ -159,7 +157,6 @@ needs and what the local copy says.
 | Per-block dead volume and MPB/fire shelf life | 15 |
 | Per-block dead volume and MPB/fire shelf-life attributes | 14 |
 | Per-block dead volume and decay/shelf-life attributes | 26 |
-| Per-block dead volume and shelf-life attributes | 23 |
 | Per-block deciduous proportion | 16 |
 | Per-block harvest-system/operability class | 16 |
 | Per-block live volume and stand-quality attributes | 14 |
@@ -168,7 +165,6 @@ needs and what the local copy says.
 | Per-block slope/operability class | 09 |
 | Per-block species composition and harvest performance | 27 |
 | Per-block volume-per-hectare, UWR-cell and dry-belt attributes | 18 |
-| Per-block volume/stand-quality attributes | 23 |
 | Proposed FSW polygons | 24 |
 | Proposed WHA - Marbled Murrelet (ILMB 2008) | 31 |
 | Pulp-quality stand classification | 04 |
@@ -177,7 +173,6 @@ needs and what the local copy says.
 | Recognized Community Watershed Supply Areas | 31 |
 | Riparian Management (ILMB/MFR 2008) and ESA polygons | 31 |
 | Riparian and WTR polygons | 45 |
-| Riparian and lakeshore polygons | 23 |
 | Riparian, WTP and WHA polygons | 09 |
 | Riparian, WTP, UWR and WHA polygons | 10 |
 | Riparian, watershed and ECA polygons | 26 |
@@ -234,10 +229,10 @@ needs and what the local copy says.
 
 | TSA | Constraint | Required layer | Local status |
 |---|---|---|---|
-| 01 Arrow | Cutblock adjacency / patch size | Landscape unit and harvested-area tracking | no assembled TSA 01 LU/harvest layer |
-| 01 Arrow | Community / domestic watersheds | Community and domestic watershed polygons | no local TSA 01 watershed payload |
-| 01 Arrow | Visual quality objectives | Visual landscape inventory / VQO polygons | no local TSA 01 VQO payload |
-| 01 Arrow | Old / mature seral and connectivity | LU/BEC/NDT/BEO classification and OGMA polygons | OGMA is embedded in the official THLB; source polygons are not local |
+| 01 Arrow | Cutblock adjacency / patch size | Landscape unit and harvested-area tracking | landscape unit polygons acquired (Open Government Licence - British Columbia, 167 polygons); harvested-area tracking is not local |
+| 01 Arrow | Community / domestic watersheds | Community and domestic watershed polygons | community watershed polygons acquired (Open Government Licence - British Columbia, 75 polygons); domestic watersheds are not local |
+| 01 Arrow | Visual quality objectives | Visual landscape inventory / VQO polygons | payload acquired: Visual Landscape Inventory, Open Government Licence - British Columbia, 2156 polygons over the model universe; not applied - the WS4 instance has no per-polygon alteration account |
+| 01 Arrow | Old / mature seral and connectivity | LU/BEC/NDT/BEO classification and OGMA polygons | OGMA is embedded in the official THLB; landscape unit polygons acquired; the NDT and BEO classification is not local |
 | 01 Arrow | Ungulate winter range / mountain caribou / grizzly | UWR, caribou and grizzly WHA polygons | netdown is embedded in the official THLB; source polygons are not local |
 | 01 Arrow | Wildlife tree patches | WTP polygons and landscape unit mapping | no local TSA 01 WTP payload |
 | 01 Arrow | Riparian and ESA spatial verification | Riparian and ESA polygons | netdown is embedded in the official THLB; source polygons are not local |
@@ -377,16 +372,6 @@ needs and what the local copy says.
 | 22 Okanagan | Williamson's sapsucker habitat | Sapsucker habitat polygons | no local habitat payload |
 | 22 Okanagan | National park reserve | NPR boundary | no local boundary |
 | 22 Okanagan | Very dry sites and dry-belt management | Per-block BEC/very-dry and dry-belt attributes | no per-block very-dry attribute in the compiled dataset |
-| 23 100 Mile House | Dead-volume component | Per-block dead volume and shelf-life attributes | the compiled dataset has live volume only |
-| 23 100 Mile House | OGMA verification | OGMA polygons | no local OGMA payload |
-| 23 100 Mile House | Riparian and lakeshore verification | Riparian and lakeshore polygons | no local riparian payload |
-| 23 100 Mile House | UWR U-5-003 | UWR polygons | no local UWR payload |
-| 23 100 Mile House | Visual quality objectives | Visual polygon inventory | no local VQO payload |
-| 23 100 Mile House | Community watershed | Community watershed polygon and ECA layer | no local watershed payload |
-| 23 100 Mile House | Seral and old-growth targets | Landscape unit/BEC seral classification | no local seral payload |
-| 23 100 Mile House | First Nations cultural areas | First Nations cultural-area and watershed polygons | no local cultural-area boundary |
-| 23 100 Mile House | MPB dead pine salvage | Per-block dead pine volume and shelf life | the compiled dataset has live volume only |
-| 23 100 Mile House | Marginally economic forest types | Per-block volume/stand-quality attributes | no marginally economic classification in the compiled dataset |
 | 24 Prince George | Supply blocks A and B partition | Supply-block A/B boundary polygon | only a PDF map is available; no spatial supply-block membership |
 | 24 Prince George | Other supply blocks (C-H) partition | Supply-block C-H boundaries and deciduous classification | no spatial supply-block membership or deciduous attribute |
 | 24 Prince George | Bioenergy partition | Per-block bioenergy classification | no bioenergy attribute in the compiled dataset |
