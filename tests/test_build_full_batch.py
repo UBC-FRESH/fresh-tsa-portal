@@ -40,6 +40,11 @@ def _stub(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[list[str]]:
         crs="EPSG:3005",
     )
     monkeypatch.setattr(batch.gpd, "read_file", lambda *args, **kwargs: boundary.copy())
+    # the boundary catalogue is a generated, untracked input; the tests point at
+    # their own so they do not depend on it being present
+    catalogue = tmp_path / "tsa_boundaries.gpkg"
+    catalogue.write_bytes(b"")
+    monkeypatch.setattr(batch, "BOUNDARIES", catalogue)
     return commands
 
 
@@ -106,3 +111,23 @@ def test_the_driver_refuses_to_run_without_the_tipsy_database(
             target_strata=8,
             instance_root=tmp_path / "tsa-99",
         )
+
+
+def test_the_driver_refuses_to_run_without_the_boundary_catalogue(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The boundary catalogue is generated; its absence is a clear stop."""
+
+    _stub(monkeypatch, tmp_path)
+    monkeypatch.setattr(batch, "BOUNDARIES", tmp_path / "missing.gpkg")
+    with pytest.raises(SystemExit, match="build_catalog.py"):
+        batch.build_one(
+            ROW,
+            vri_rows=None,
+            force=False,
+            thlb_split=False,
+            target_strata=8,
+            instance_root=tmp_path / "tsa-99",
+            tipsy_source=tmp_path / "tipsy-database",
+        )
+
