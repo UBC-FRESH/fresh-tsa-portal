@@ -14,17 +14,21 @@
       "annual": true,
       "annual_m3": 2500000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2500000
     },
     {
       "page": 13,
       "sentence": "In the base case, an initial harvest level of 2.5 million cubic metres per year could be maintained for one decade before declining over the next three decades to a mid-term level of 1.78 million cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 1780000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2500000
     },
     {
       "page": 13,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 2000000,
       "duration_years": null,
-      "starts_after_years": 70
+      "starts_after_years": 70,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 13,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 2100000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 39,
@@ -54,27 +62,33 @@
       "annual": true,
       "annual_m3": 2500000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2500000
     },
     {
       "page": 39,
       "sentence": "The base case harvest forecast prepared for the Kamloops TSA suggests that an initial harvest level of 2.5 million cubic metres could be maintained for one decade before declining over three decades to a mid-term level of 1.78 million cubic metres.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 1780000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2500000
     },
     {
       "page": 40,
       "sentence": "Effective immediately and for the next five years, the new AAC will be 2.3 million cubic metres, after which it will decrease to 2.1 million cubic metres.",
       "context": "other",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 2100000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [

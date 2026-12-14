@@ -144,4 +144,26 @@ Newest entries last. Each milestone gets a dated entry.
   (tsa-03, tsa-07, tsa-13, tsa-15, tsa-20, tsa-25, tsa-27, tsa-29, tsa-31). A result for a TSA that is no longer
   assembled is removed, so the evidence always describes the profiles in use.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now reads a projection the way the rationale states
+  it. A level counts only when it is an annual harvest level, so a growing-stock
+  figure is not one; the text between two levels is split at the phrase that
+  introduces the next level, so a duration or a start marker belongs to the level
+  it describes; a projection is a passage, the sentence that states the initial
+  level and the sentences that follow it on the same page; a level's timing is
+  read from any mention that states it; the projection the rationale itself names
+  as the base case is preferred; and a level that is only compared with the base
+  case is left out.
+- Twelve parsed profiles changed. Five now reproduce their instance's base case
+  exactly (tsa-09, tsa-13, tsa-20, tsa-24, tsa-44) and nine moved closer to it.
+  One moved further, tsa-15, where the step the parser had been reading was a
+  comparison phrase - "a long-term level 100 000 cubic metres lower than in the
+  base case" - and the instance still differs.
+- The rebuild was re-run over every assembled profile: 32 profiles, 12 reproduce
+  the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08,
+  tsa-09, tsa-13, tsa-16, tsa-20, tsa-24, tsa-30, tsa-44), 20 differ and 6 cannot
+  be met by the dataset (tsa-03, tsa-07, tsa-15, tsa-25, tsa-27, tsa-29). The
+  differences run from -68.7 percent (tsa-45) to +14.0 percent (tsa-12). Two
+  rationales still cannot be assembled: tsa-18 states no initial level and tsa-40
+  states no duration and no later step.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

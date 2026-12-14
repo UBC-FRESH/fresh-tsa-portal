@@ -13,8 +13,10 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 447158,
-      "duration_years": null,
-      "starts_after_years": null
+      "duration_years": 100,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 447158
     },
     {
       "page": 36,
@@ -23,14 +25,26 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 447158,
-      "duration_years": null,
-      "starts_after_years": null
+      "duration_years": 250,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 447158
     }
   ],
-  "profile": [],
-  "assembled": false,
-  "reason": "the initial level has no stated duration and no later step starts",
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 250,
+      "annual_m3": 447158
+    }
+  ],
+  "assembled": true,
+  "reason": "",
   "comparison": {
-    "compared": false
+    "compared": true,
+    "parsed_first_year_m3": 447158.0,
+    "instance_first_year_m3": 447158.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
   }
 }

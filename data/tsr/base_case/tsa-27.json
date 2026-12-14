@@ -14,7 +14,9 @@
       "annual": false,
       "annual_m3": 240500,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 11,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 240500,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 24,
@@ -34,27 +38,31 @@
       "annual": true,
       "annual_m3": 207000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 207000
     },
     {
       "page": 24,
       "sentence": "Beginning in the sixth decade, the harvest level increased each decade for five decades to a long-term level of 240 500 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 240500,
       "duration_years": null,
-      "starts_after_years": 50
+      "starts_after_years": 50,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [
     {
       "from_year": 0,
-      "to_year": 10,
+      "to_year": 50,
       "annual_m3": 207000
     },
     {
-      "from_year": 10,
+      "from_year": 50,
       "to_year": 200,
       "annual_m3": 240500
     }

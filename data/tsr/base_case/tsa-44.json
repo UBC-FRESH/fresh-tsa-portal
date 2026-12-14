@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 688245,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 688245
     },
     {
       "page": 15,
@@ -24,17 +26,21 @@
       "annual": true,
       "annual_m3": 630080,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 15,
       "sentence": "The harvest level was then projected to decline by 8.5 percent to 630 080 cubic metres per year, where it was maintained for ten years before declining by 2.8 percent at year 21 to the long-term harvest level of 612 250 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 612250,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 20,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 49,
@@ -44,17 +50,21 @@
       "annual": true,
       "annual_m3": 688245,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 688245
     },
     {
       "page": 49,
       "sentence": "I note that the base case showed that an initial harvest level of 688 245 cubic metres per year could be maintained for ten years before declining in two steps, of 8.5 percent to 630 080 cubic metres per year and then 2.8 percent at year 21, to the long-term harvest level of 612 250 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 612250,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 20,
+      "definitive": false,
+      "projection_initial_m3": 688245
     }
   ],
   "profile": [
@@ -65,8 +75,13 @@
     },
     {
       "from_year": 10,
-      "to_year": 200,
+      "to_year": 20,
       "annual_m3": 630080
+    },
+    {
+      "from_year": 20,
+      "to_year": 200,
+      "annual_m3": 612250
     }
   ],
   "assembled": true,

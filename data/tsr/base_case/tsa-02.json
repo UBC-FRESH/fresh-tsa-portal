@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 700000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 700000
     },
     {
       "page": 12,
@@ -24,27 +26,33 @@
       "annual": true,
       "annual_m3": 596000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 700000
     },
     {
       "page": 12,
       "sentence": "After eight decades, the harvest level starts to increase to the long-term harvest level of 806 000 cubic metres per year, which is about 15 percent higher than the current AAC.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
-      "starts_after_years": 80
+      "starts_after_years": 80,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
       "sentence": "After eight decades, the harvest level starts to increase to the long-term harvest level of 806 000 cubic metres per year, which is about 15 percent higher than the current AAC.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
-      "starts_after_years": 80
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 13,
@@ -54,7 +62,9 @@
       "annual": false,
       "annual_m3": 301,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 38,
@@ -64,17 +74,21 @@
       "annual": true,
       "annual_m3": 700000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 700000
     },
     {
       "page": 38,
       "sentence": "n the base case, the initial harvest of 700 000 cubic metres per year, which is the level of the current AAC, can be maintained for one decade before decreasing in two decadal steps to a mid-term level of 596 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 596000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 700000
     },
     {
       "page": 38,
@@ -84,7 +98,9 @@
       "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
-      "starts_after_years": 80
+      "starts_after_years": 80,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 38,
@@ -94,7 +110,9 @@
       "annual": true,
       "annual_m3": 806000,
       "duration_years": null,
-      "starts_after_years": 80
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [

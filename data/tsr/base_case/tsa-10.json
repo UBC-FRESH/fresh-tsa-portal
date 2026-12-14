@@ -14,17 +14,21 @@
       "annual": true,
       "annual_m3": 436884,
       "duration_years": 20,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 436884
     },
     {
       "page": 10,
       "sentence": "AC Rationale for Kalum TSA, February 2011 Page 8 In the base case, an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": false,
       "annual_m3": 353876,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 436884
     },
     {
       "page": 10,
@@ -34,7 +38,9 @@
       "annual": false,
       "annual_m3": 421226,
       "duration_years": null,
-      "starts_after_years": 90
+      "starts_after_years": 90,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 10,
@@ -44,7 +50,9 @@
       "annual": false,
       "annual_m3": 421226,
       "duration_years": null,
-      "starts_after_years": 90
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 26,
@@ -54,37 +62,45 @@
       "annual": true,
       "annual_m3": 436884,
       "duration_years": 20,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 436884
     },
     {
       "page": 26,
       "sentence": "he March 2010 base case forecast projected that an initial harvest level of 436 884 cubic metres \u2013 the level of the current AAC \u2013 could be maintained for two decades before decreasing by about nine percent per decade to the mid-term harvest level of 353 876 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 353876,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 436884
     },
     {
       "page": 26,
       "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 421226,
       "duration_years": null,
-      "starts_after_years": 90
+      "starts_after_years": 90,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 26,
       "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 421226,
       "duration_years": null,
-      "starts_after_years": 90
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [

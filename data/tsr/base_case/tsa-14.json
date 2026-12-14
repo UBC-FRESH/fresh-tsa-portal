@@ -14,17 +14,9 @@
       "annual": true,
       "annual_m3": 400000,
       "duration_years": 60,
-      "starts_after_years": null
-    },
-    {
-      "page": 10,
-      "sentence": "he base case forecast shows a stable long-term harvest level of 900 000 cubic metres per year is possible.",
-      "context": "base-case",
-      "role": "long-term",
-      "annual": true,
-      "annual_m3": 900000,
-      "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 400000
     },
     {
       "page": 33,
@@ -34,7 +26,9 @@
       "annual": true,
       "annual_m3": 400000,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 400000
     },
     {
       "page": 33,
@@ -44,7 +38,9 @@
       "annual": true,
       "annual_m3": 900000,
       "duration_years": null,
-      "starts_after_years": 60
+      "starts_after_years": 60,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [

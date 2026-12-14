@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 1363000,
       "duration_years": 100,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1363000
     },
     {
       "page": 9,
@@ -24,27 +26,33 @@
       "annual": true,
       "annual_m3": 1404000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1363000
     },
     {
       "page": 9,
       "sentence": "Total growing stock on the THLB starts at 72.2 million cubic metres and then gradually rises to 93.6 million cubic metres over the course of the forecast period.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 93600000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 9,
       "sentence": "Available growing stock during the first 80 years decreases from 51.5 million cubic metres to 18.6 cubic metres and then increases to 38.1 million cubic metres over the forecast period.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 38100000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 20,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 42000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 24,
@@ -64,7 +74,9 @@
       "annual": true,
       "annual_m3": 1363000,
       "duration_years": 100,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1363000
     },
     {
       "page": 24,
@@ -74,7 +86,9 @@
       "annual": true,
       "annual_m3": 1404000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1363000
     }
   ],
   "profile": [

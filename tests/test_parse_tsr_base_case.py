@@ -226,3 +226,122 @@ def test_a_step_with_a_duration_moves_the_cursor() -> None:
         {"from_year": 10, "to_year": 60, "annual_m3": 596000},
         {"from_year": 60, "to_year": 200, "annual_m3": 806000},
     ]
+
+
+def test_a_named_harvest_level_is_annual_without_per_year() -> None:
+    """A harvest level is annual even when the sentence does not repeat "per year"."""
+
+    source = record(
+        [
+            "In the base case, an initial harvest level of 436 884 cubic metres - the level "
+            "of the current AAC - could be maintained for two decades."
+        ]
+    )
+    found = parser.mentions(source, 200)
+    assert [item["annual_m3"] for item in found] == [436884]
+    assert found[0]["annual"] is True
+
+
+def test_a_growing_stock_figure_is_not_a_harvest_level() -> None:
+    """A volume that is not an annual harvest level is not one."""
+
+    source = record(
+        [
+            "In the base case, total growing stock on the THLB starts at 72.2 million cubic "
+            "metres and then gradually rises to 93.6 million cubic metres over the course of "
+            "the forecast period."
+        ]
+    )
+    assert [item for item in parser.mentions(source, 200) if item["annual"]] == []
+
+
+def test_a_start_for_the_next_level_belongs_to_it() -> None:
+    """A start stated in the clause that introduces the next level is not this level's."""
+
+    sentences = [
+        "In the base case an initial harvest level of 688 245 cubic metres per year was "
+        "maintained for ten years.",
+        "The harvest level was then projected to decline by 8.5 percent to 630 080 cubic "
+        "metres per year, where it was maintained for ten years before declining by 2.8 "
+        "percent at year 21 to the long-term harvest level of 612 250 cubic metres per year.",
+    ]
+    found = parser.mentions(record(sentences), 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [
+        {"from_year": 0, "to_year": 10, "annual_m3": 688245},
+        {"from_year": 10, "to_year": 20, "annual_m3": 630080},
+        {"from_year": 20, "to_year": 200, "annual_m3": 612250},
+    ]
+
+
+def test_a_comparison_with_the_base_case_is_not_the_base_case() -> None:
+    """A level described as higher or lower than the base case is not the base case."""
+
+    source = record(
+        [
+            "The results indicate that an initial harvest level of 1 900 000 cubic metres can "
+            "be maintained for five years, or 130 000 cubic metres per year higher than in "
+            "the base case."
+        ]
+    )
+    assert parser.mentions(source, 200) == []
+
+
+def test_a_level_sustained_for_the_whole_forecast_is_placed() -> None:
+    """A level sustained for the entire forecast runs to the horizon."""
+
+    source = record(
+        [
+            "The base case suggests that a harvest level of 447 158 cubic metres per year "
+            "could be sustained for the entire 250-year forecast."
+        ]
+    )
+    found = parser.mentions(source, 250)
+    result = parser.assemble(found, 250)
+    assert result["assembled"] is True
+    assert result["profile"] == [{"from_year": 0, "to_year": 250, "annual_m3": 447158}]
+
+
+def test_a_projection_the_rationale_names_as_the_base_case_is_chosen() -> None:
+    """A projection the rationale calls the base case is preferred to an earlier one."""
+
+    sentences = [
+        "In the original base case harvest projection, the initial harvest was set at 10.1 "
+        "million cubic metres per year.",
+        "In the modified base case harvest projection (referred to as the 'base case' for "
+        "the remainder of this document), beginning in 2014 the initial harvest level was "
+        "set at 10.1 million cubic metres per year.",
+        "After one decade, the mid term begins and the harvest level declines to 6.1 million "
+        "cubic metres per year for 55 years before increasing to a long-term harvest level "
+        "of 9.8 million cubic metres per year.",
+    ]
+    found = parser.mentions(record(sentences, page=21), 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [
+        {"from_year": 0, "to_year": 10, "annual_m3": 10100000},
+        {"from_year": 10, "to_year": 65, "annual_m3": 6100000},
+        {"from_year": 65, "to_year": 200, "annual_m3": 9800000},
+    ]
+
+
+def test_a_level_takes_its_timing_from_the_mention_that_states_it() -> None:
+    """A level stated twice takes its timing from the mention that states it."""
+
+    sentences = [
+        "In the base case, an initial harvest level of 2 165 000 cubic metres per year was "
+        "maintained for five years before decreasing to the mid-term harvest level of "
+        "1 600 000 cubic metres per year.",
+        "After five years, in 2018, the harvest level decreases to 1.6 million cubic metres "
+        "per year and remains at this mid-term level for 55 years until 2073, after which it "
+        "increases to the long-term sustainable level of 1.96 million cubic metres per year.",
+    ]
+    found = parser.mentions(record(sentences, page=40), 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [
+        {"from_year": 0, "to_year": 5, "annual_m3": 2165000},
+        {"from_year": 5, "to_year": 60, "annual_m3": 1600000},
+        {"from_year": 60, "to_year": 200, "annual_m3": 1960000},
+    ]

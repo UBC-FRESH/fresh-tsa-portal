@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 1860000,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1860000
     },
     {
       "page": 32,
@@ -24,17 +26,21 @@
       "annual": true,
       "annual_m3": 1860000,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1860000
     },
     {
       "page": 32,
       "sentence": "n the base case, a harvest level of 1 860 000 cubic metres per year, the level of the 2003 AAC, is maintained for six decades before decreasing by ten percent per decade until the long-term harvest level of 1 233 000 cubic metres per year is reached in decade nine.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 1233000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1860000
     }
   ],
   "profile": [

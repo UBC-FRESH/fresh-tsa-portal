@@ -6,19 +6,24 @@
     {
       "from_year": 0,
       "to_year": 5,
-      "annual_m3": 1900000
+      "annual_m3": 2165000
     },
     {
       "from_year": 5,
+      "to_year": 60,
+      "annual_m3": 1600000
+    },
+    {
+      "from_year": 60,
       "to_year": 200,
       "annual_m3": 1960000
     }
   ],
   "rebuilt": {
-    "scheduled_total_m3": 386239972.186,
-    "feasible": false,
+    "scheduled_total_m3": 373259300.312,
+    "feasible": true,
     "min_period_ratio": null,
-    "scheduled_blocks": 74828
+    "scheduled_blocks": 60288
   },
   "instance_base_case": {
     "scheduled_total_m3": 373259300.312,
@@ -26,6 +31,6 @@
     "min_period_ratio": 1.000004,
     "scheduled_blocks": 60288
   },
-  "scheduled_total_difference": 12980671.874000013,
-  "matches": false
+  "scheduled_total_difference": 0.0,
+  "matches": true
 }

@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 1260000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1260000
     },
     {
       "page": 27,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 1260000,
       "duration_years": 200,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1260000
     }
   ],
   "profile": [

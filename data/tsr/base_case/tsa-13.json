@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 645000,
       "duration_years": 20,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 645000
     },
     {
       "page": 9,
@@ -23,8 +25,10 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 600000,
-      "duration_years": 30,
-      "starts_after_years": null
+      "duration_years": 10,
+      "starts_after_years": 20,
+      "definitive": false,
+      "projection_initial_m3": 645000
     },
     {
       "page": 9,
@@ -33,8 +37,10 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 544000,
-      "duration_years": 30,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": 30,
+      "definitive": false,
+      "projection_initial_m3": 645000
     },
     {
       "page": 9,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 691000,
       "duration_years": 50,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 691000
     },
     {
       "page": 9,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 605000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 691000
     },
     {
       "page": 9,
@@ -64,7 +74,9 @@
       "annual": true,
       "annual_m3": 605000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 691000
     },
     {
       "page": 19,
@@ -74,7 +86,9 @@
       "annual": true,
       "annual_m3": 655000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 655000
     },
     {
       "page": 22,
@@ -84,7 +98,9 @@
       "annual": true,
       "annual_m3": 645000,
       "duration_years": 20,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 645000
     },
     {
       "page": 22,
@@ -94,7 +110,9 @@
       "annual": true,
       "annual_m3": 600000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 645000
     },
     {
       "page": 22,
@@ -103,8 +121,10 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 544000,
-      "duration_years": 30,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [
@@ -115,8 +135,13 @@
     },
     {
       "from_year": 20,
-      "to_year": 200,
+      "to_year": 30,
       "annual_m3": 600000
+    },
+    {
+      "from_year": 30,
+      "to_year": 200,
+      "annual_m3": 544000
     }
   ],
   "assembled": true,

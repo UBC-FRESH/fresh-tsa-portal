@@ -14,27 +14,9 @@
       "annual": true,
       "annual_m3": 824700,
       "duration_years": 200,
-      "starts_after_years": null
-    },
-    {
-      "page": 33,
-      "sentence": "The forecast maintains a harvest of 898 210 cubic metres per year for ten years then decreases to a mid-term harvest level of 807 183 cubic metres per year which is 2.1 percent lower than the base case.",
-      "context": "base-case",
-      "role": "mid-term",
-      "annual": true,
-      "annual_m3": 807183,
-      "duration_years": null,
-      "starts_after_years": null
-    },
-    {
-      "page": 33,
-      "sentence": "The forecast maintains a harvest of 898 210 cubic metres per year for ten years then decreases to a mid-term harvest level of 807 183 cubic metres per year which is 2.1 percent lower than the base case.",
-      "context": "base-case",
-      "role": "mid-term",
-      "annual": true,
-      "annual_m3": 807183,
-      "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 824700
     },
     {
       "page": 36,
@@ -44,7 +26,9 @@
       "annual": true,
       "annual_m3": 824700,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 824700
     }
   ],
   "profile": [

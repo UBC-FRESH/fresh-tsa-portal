@@ -14,17 +14,21 @@
       "annual": true,
       "annual_m3": 480000,
       "duration_years": 5,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 480000
     },
     {
       "page": 12,
       "sentence": "After five years the harvest level decreases by about 10 percent per five-year period for 20 years before reaching a mid-term harvest level of 290 000 cubic metres per year (about 60 percent of the initial harvest level) which can be maintained for 30 years.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 290000,
       "duration_years": 30,
-      "starts_after_years": 5
+      "starts_after_years": 5,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 350000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 49,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 31,
@@ -43,8 +49,10 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 300000,
-      "duration_years": 30,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 31,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 400000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 400000
     },
     {
       "page": 36,
@@ -64,17 +74,21 @@
       "annual": true,
       "annual_m3": 480000,
       "duration_years": 5,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 480000
     },
     {
       "page": 36,
       "sentence": "The base case presented in the Robson Valley TSA Timber Supply Analysis Public Discussion Paper (December 2013) showed that an initial harvest level of 480 000 cubic metres per year can be maintained for five years before stepping down approximately 10 percent each five-year period for 20 years to a mid-term level of 290 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 290000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 480000
     },
     {
       "page": 36,
@@ -84,7 +98,9 @@
       "annual": true,
       "annual_m3": 350000,
       "duration_years": null,
-      "starts_after_years": 30
+      "starts_after_years": 30,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [
@@ -95,11 +111,11 @@
     },
     {
       "from_year": 5,
-      "to_year": 35,
+      "to_year": 49,
       "annual_m3": 290000
     },
     {
-      "from_year": 35,
+      "from_year": 49,
       "to_year": 200,
       "annual_m3": 350000
     }

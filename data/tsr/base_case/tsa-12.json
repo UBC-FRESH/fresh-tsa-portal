@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 977000,
       "duration_years": 50,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 977000
     },
     {
       "page": 12,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 903000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 977000
     },
     {
       "page": 55,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 977000,
       "duration_years": 50,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 977000
     },
     {
       "page": 55,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 903000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 977000
     }
   ],
   "profile": [

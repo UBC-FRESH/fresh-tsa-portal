@@ -14,17 +14,21 @@
       "annual": true,
       "annual_m3": 513000,
       "duration_years": 250,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
     },
     {
       "page": 10,
       "sentence": "Merchantable volume declines to 7.5 million cubic metres after 25 decades and was confirmed to stabilize slightly below this in a scenario run over a 300-year time horizon.",
       "context": "other",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 7500000,
-      "duration_years": 250,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 24,
@@ -33,8 +37,10 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 513000,
-      "duration_years": 250,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
     },
     {
       "page": 24,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 513000,
       "duration_years": 250,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
     }
   ],
   "profile": [

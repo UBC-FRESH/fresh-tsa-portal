@@ -14,17 +14,21 @@
       "annual": true,
       "annual_m3": 2117000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2117000
     },
     {
       "page": 13,
       "sentence": "Seventy years into the forecast, the harvest of deciduous-leading stands reaches a long-term harvest level of 600 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 600000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 33,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 2115000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2115000
     }
   ],
   "profile": [],

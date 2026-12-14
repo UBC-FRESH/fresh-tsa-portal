@@ -11,10 +11,12 @@
       "sentence": "This level could be maintained for 55 years, after which the harvest declined by 10 percent per decade to a sustainable, long-term harvest of 3 162 000 cubic metres, reached 75 years from now.",
       "context": "base-case",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 3162000,
       "duration_years": 75,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 45,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 3161000,
       "duration_years": 85,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 49,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 3163000,
       "duration_years": 550,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3163000
     }
   ],
   "profile": [

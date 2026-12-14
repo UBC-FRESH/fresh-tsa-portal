@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 506000,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 506000
     },
     {
       "page": 11,
@@ -24,27 +26,9 @@
       "annual": true,
       "annual_m3": 680000,
       "duration_years": null,
-      "starts_after_years": null
-    },
-    {
-      "page": 28,
-      "sentence": "When the harvest is initiated at the previous determination level of 550 000 cubic metres per year, nine percent higher than the initial harvest in the base case, the initial harvest level after 10 years decreased to a mid-term harvest level of 480 000 cubic metres per year, three percent lower than the base case.",
-      "context": "base-case",
-      "role": "mid-term",
-      "annual": true,
-      "annual_m3": 480000,
-      "duration_years": null,
-      "starts_after_years": 10
-    },
-    {
-      "page": 28,
-      "sentence": "When the harvest is initiated significantly above the previous determination at 650 000 cubic metres per year, 28 percent higher than the base case, the initial harvest level after 10 year levels decreased to a mid-term harvest level of 480 000 cubic metres per year, five percent lower than the base case.",
-      "context": "base-case",
-      "role": "mid-term",
-      "annual": true,
-      "annual_m3": 480000,
-      "duration_years": null,
-      "starts_after_years": 10
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 506000
     },
     {
       "page": 29,
@@ -54,27 +38,33 @@
       "annual": true,
       "annual_m3": 506000,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 506000
     },
     {
       "page": 29,
       "sentence": "The base case suggests an initial harvest level of 506 000 cubic metres per year could be maintained for six decades after which it would increase to the stable, long-term level of 680 000 cubic metres for the remainder of the 100-year forecast.",
       "context": "base-case",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 680000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 506000
     },
     {
       "page": 29,
       "sentence": "The base case suggests an initial harvest level of 506 000 cubic metres per year could be maintained for six decades after which it would increase to the stable, long-term level of 680 000 cubic metres for the remainder of the 100-year forecast.",
       "context": "base-case",
       "role": "long-term",
-      "annual": true,
+      "annual": false,
       "annual_m3": 680000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 506000
     }
   ],
   "profile": [

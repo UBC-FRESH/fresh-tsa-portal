@@ -14,47 +14,33 @@
       "annual": true,
       "annual_m3": 503000,
       "duration_years": 30,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 503000
     },
     {
       "page": 12,
       "sentence": "he base case presented in the Soo TSA Timber Supply Review: Public Discussion Paper (2010) showed that an initial harvest level of 503 000 cubic metres per year \u2013 the level of the current AAC \u2013 could be maintained for 30 years, before increasing to 591 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 591000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 503000
     },
     {
       "page": 12,
       "sentence": "The harvest level increased at year 75 to 676 000 cubic metres per year; at year 100 to 726 000 cubic metres per year; and finally at year 130 to the long-term harvest level of 801 000 cubic metres per year.",
-      "context": "other",
-      "role": "long-term",
-      "annual": true,
-      "annual_m3": 801000,
-      "duration_years": null,
-      "starts_after_years": null
-    },
-    {
-      "page": 12,
-      "sentence": "In the revised projection, the increase from the initial harvest level of 503 000 cubic metres per year to a mid-term level 24 percent lower than in the base case occurred at year 60 \u2013 30 years later than the first increase in the base case.",
-      "context": "base-case",
-      "role": "initial",
-      "annual": true,
-      "annual_m3": 503000,
-      "duration_years": 30,
-      "starts_after_years": null
-    },
-    {
-      "page": 12,
-      "sentence": "Furthermore, the long-term harvest level in the revised base case was 24 percent lower \u2013 612 000 cubic metres per year \u2013 than the base case long-term harvest level of 801 000 cubic metres per year.",
       "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 801000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": 74,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -64,7 +50,9 @@
       "annual": true,
       "annual_m3": 506000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 31,
@@ -74,17 +62,21 @@
       "annual": true,
       "annual_m3": 503000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 503000
     },
     {
       "page": 31,
       "sentence": "he following discussion relates to the revised base case, which projected an initial harvest level of 503 000 cubic metres per year \u2013 the level of the current AAC \u2013 could be maintained until year 60 before increasing to 555 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 555000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 503000
     },
     {
       "page": 31,
@@ -94,7 +86,9 @@
       "annual": true,
       "annual_m3": 612000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [
@@ -106,7 +100,7 @@
     {
       "from_year": 30,
       "to_year": 200,
-      "annual_m3": 801000
+      "annual_m3": 591000
     }
   ],
   "assembled": true,

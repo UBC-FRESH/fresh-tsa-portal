@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": 15,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 15,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 2510000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 15,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 2510000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 15,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": 60
+      "starts_after_years": 60,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 15,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": 60
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 18,
@@ -64,7 +74,9 @@
       "annual": true,
       "annual_m3": 30000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 30000
     },
     {
       "page": 21,
@@ -74,7 +86,9 @@
       "annual": false,
       "annual_m3": 1810000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 21,
@@ -84,37 +98,9 @@
       "annual": false,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": null
-    },
-    {
-      "page": 30,
-      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
-      "context": "base-case",
-      "role": "initial",
-      "annual": true,
-      "annual_m3": 3050000,
-      "duration_years": 15,
-      "starts_after_years": null
-    },
-    {
-      "page": 30,
-      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
-      "context": "base-case",
-      "role": "long-term",
-      "annual": true,
-      "annual_m3": 198500,
-      "duration_years": null,
-      "starts_after_years": null
-    },
-    {
-      "page": 30,
-      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
-      "context": "base-case",
-      "role": "long-term",
-      "annual": true,
-      "annual_m3": 225500,
-      "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 33,
@@ -124,7 +110,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 33,
@@ -134,7 +122,9 @@
       "annual": true,
       "annual_m3": 5500000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 5500000
     },
     {
       "page": 38,
@@ -144,7 +134,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": 15,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 38,
@@ -154,7 +146,9 @@
       "annual": true,
       "annual_m3": 2510000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 38,
@@ -164,27 +158,33 @@
       "annual": true,
       "annual_m3": 2510000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 38,
       "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": 60
+      "starts_after_years": 60,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 38,
       "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": 60
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 38,
@@ -194,7 +194,9 @@
       "annual": true,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 3050000
     },
     {
       "page": 39,
@@ -204,7 +206,9 @@
       "annual": false,
       "annual_m3": 3050000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     }
   ],
   "profile": [

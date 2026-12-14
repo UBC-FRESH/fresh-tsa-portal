@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 392000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 11,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 420000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
     },
     {
       "page": 11,
@@ -34,37 +38,45 @@
       "annual": true,
       "annual_m3": 392000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
     },
     {
       "page": 11,
       "sentence": "This harvest level was maintained for the next 130 years before slightly increasing to 399 000 cubic metres per year for the remaining project period.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 399000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 11,
       "sentence": "The initial volume of the stands growing on the THLB (19.5 million cubic metres) decreases to 17 million by year 35 before gradually increasing to 20 million cubic metres by the end of the projection.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": false,
       "annual_m3": 20000000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 11,
       "sentence": "The mean harvest volume declines from 673 cubic metres per hectare to a minimum of 502 cubic metres per hectare, before rising to 543 cubic metres per hectare for the rest of the forecast period.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": false,
       "annual_m3": 543,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 33,
@@ -74,27 +86,33 @@
       "annual": true,
       "annual_m3": 420000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
     },
     {
       "page": 33,
       "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 392000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
     },
     {
       "page": 33,
       "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "mid-term",
       "annual": true,
       "annual_m3": 392000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
     },
     {
       "page": 34,
@@ -104,7 +122,9 @@
       "annual": true,
       "annual_m3": 348000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 348000
     }
   ],
   "profile": [

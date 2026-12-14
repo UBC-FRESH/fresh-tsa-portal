@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 820000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 820000
     },
     {
       "page": 13,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 407000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 820000
     },
     {
       "page": 13,
@@ -34,17 +38,21 @@
       "annual": true,
       "annual_m3": 1250000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1250000
     },
     {
       "page": 13,
       "sentence": "In the previous (1993) timber supply analysis, the base case forecast showed that an initial harvest level of 1 250 000 cubic metres could be maintained for one decade followed by a series of 9.5 percent per decade declines for 11 decades prior to reaching the steady long-term harvest level of 385 000 cubic metres per year.",
-      "context": "other",
+      "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 385000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1250000
     },
     {
       "page": 30,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 404000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 40,
@@ -64,7 +74,9 @@
       "annual": true,
       "annual_m3": 820000,
       "duration_years": 10,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 820000
     },
     {
       "page": 40,
@@ -74,7 +86,9 @@
       "annual": true,
       "annual_m3": 407000,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 820000
     }
   ],
   "profile": [

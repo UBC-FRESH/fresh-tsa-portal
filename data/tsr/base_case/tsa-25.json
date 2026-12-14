@@ -14,7 +14,9 @@
       "annual": true,
       "annual_m3": 503300,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -24,7 +26,9 @@
       "annual": true,
       "annual_m3": 516400,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -34,7 +38,9 @@
       "annual": true,
       "annual_m3": 318500,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -44,7 +50,9 @@
       "annual": true,
       "annual_m3": 331200,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 12,
@@ -54,7 +62,9 @@
       "annual": true,
       "annual_m3": 842600,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 842600
     },
     {
       "page": 28,
@@ -64,7 +74,9 @@
       "annual": true,
       "annual_m3": 176000,
       "duration_years": 80,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
     },
     {
       "page": 32,
@@ -74,7 +86,9 @@
       "annual": true,
       "annual_m3": 842600,
       "duration_years": 60,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 842600
     },
     {
       "page": 32,
@@ -84,7 +98,9 @@
       "annual": true,
       "annual_m3": 939700,
       "duration_years": null,
-      "starts_after_years": null
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 842600
     }
   ],
   "profile": [
