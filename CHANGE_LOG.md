@@ -111,4 +111,13 @@ Newest entries last. Each milestone gets a dated entry.
   extracted text, and tsa-09 and tsa-40 state no duration. Eleven tests cover the
   parser.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: `scripts/rebuild_from_tsr_profile.py` builds a TSA's schedule
+  from its parsed TSR base-case profile and compares it with the base case the
+  instance carries. TSA 01 already follows the parsed profile: the rebuilt
+  schedule totals 125,652,640 m3, the same as the instance, and meets every
+  period. TSA 03 does not: its instance profile totals 162,580,800 m3 against
+  the TSR's 167,587,800 m3, and the schedule rebuilt to the TSR profile totals
+  163,889,008 m3 and is not feasible, so the dataset cannot meet the published
+  base case in every period.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 
