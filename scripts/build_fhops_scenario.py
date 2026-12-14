@@ -186,9 +186,11 @@ def landings(points: dict[int, tuple[float, float]], per_landing: int) -> dict[i
 def mills_for(tsa: str, block_ids: set[int], points: dict[int, tuple[float, float]]) -> dict[int, dict]:
     """Return the mill each block is delivered to.
 
-    A tactical route table is used when it covers the block; otherwise the
-    nearest operating facility in the committed facility table, by straight-line
-    distance from the block centroid.
+    The TSA's own route table is the candidate set: every facility in it carries
+    a road distance, a haul cost and a mill value. Each block goes to the nearest
+    of those by straight-line distance from its centroid. When the route table
+    has no usable facility, the nearest operating facility overall is used and
+    the method says so.
 
     Parameters
     ----------
@@ -202,40 +204,64 @@ def mills_for(tsa: str, block_ids: set[int], points: dict[int, tuple[float, floa
     Returns
     -------
     dict of int to dict
-        Block id to ``facility``, ``distance_km`` and ``method``.
+        Block id to ``facility``, ``facility_id``, ``distance_km`` and ``method``.
     """
 
     assignment: dict[int, dict] = {}
-    routes_path = ROOT / "scenarios" / "industrial" / f"tsa{tsa}_tactical" / "block_routes.csv"
-    if routes_path.is_file():
-        routes = pd.read_csv(routes_path)
-        routes = routes[routes.block_id.isin(block_ids)]
-        for block, group in routes.groupby("block_id"):
-            best = group.sort_values("distance_km").iloc[0]
-            assignment[int(block)] = {
-                "facility": str(best["facility"]),
-                "distance_km": float(best["distance_km"]),
-                "method": "tactical_route",
-            }
-
+    routes_path = ROOT / "data" / "supply_chain" / "portfolio" / "tsa_facility_routes.csv"
     facilities_path = ROOT / "data" / "supply_chain" / "facilities" / "bc_processing_facilities.csv"
+    crosswalk_path = ROOT / "data" / "supply_chain" / "facilities" / "facility_crosswalk.csv"
     if not facilities_path.is_file():
         return assignment
+
     facilities = pd.read_csv(facilities_path)
     if "STATUS" in facilities.columns:
         facilities = facilities[facilities["STATUS"].astype(str).str.lower().isin({"op", "operating"})]
-    for block in sorted(block_ids - set(assignment)):
+    coordinates = {
+        int(row.MILL_ID): (float(row.LONGITUDE), float(row.LATITUDE))
+        for row in facilities.itertuples(index=False)
+    }
+
+    candidates: list[tuple[str, str, float, tuple[float, float]]] = []
+    if routes_path.is_file() and crosswalk_path.is_file():
+        routes = pd.read_csv(routes_path)
+        routes = routes[routes.tsa.astype(str).str.zfill(2) == tsa]
+        crosswalk = pd.read_csv(crosswalk_path)
+        for row in routes.itertuples(index=False):
+            match = crosswalk[crosswalk.facility == row.facility]
+            if match.empty:
+                continue
+            keys = [match.iloc[0].get("bc_mill_id"), match.iloc[0].get("numeric_id")]
+            point = next(
+                (coordinates[int(key)] for key in keys if pd.notna(key) and int(key) in coordinates),
+                None,
+            )
+            if point is not None:
+                candidates.append(
+                    (str(row.facility), str(row.facility_id), float(row.distance_km), point)
+                )
+
+    for block in sorted(block_ids):
         point = points.get(block)
-        if point is None or facilities.empty:
+        if point is None:
             continue
-        distances = [
-            _haversine_km(point, (float(row.LONGITUDE), float(row.LATITUDE)))
-            for row in facilities.itertuples(index=False)
-        ]
+        if candidates:
+            best = min(candidates, key=lambda entry: _haversine_km(point, entry[3]))
+            assignment[block] = {
+                "facility": best[0],
+                "facility_id": best[1],
+                "distance_km": best[2],
+                "method": "route_facility_nearest",
+            }
+            continue
+        distances = [_haversine_km(point, value) for value in coordinates.values()]
+        if not distances:
+            continue
         index = int(np.argmin(distances))
-        record = facilities.iloc[index]
+        mill_id = list(coordinates)[index]
         assignment[block] = {
-            "facility": f"MILL-{record['MILL_ID']}",
+            "facility": f"MILL-{mill_id}",
+            "facility_id": None,
             "distance_km": float(distances[index]),
             "method": "nearest_facility",
         }

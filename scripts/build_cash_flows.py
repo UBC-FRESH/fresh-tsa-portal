@@ -96,11 +96,10 @@ def mill_records(plan_result: dict, tsa: str) -> list[dict]:
     Returns
     -------
     list of dict
-        Mill id, volume, the facility it maps to, and the route and economics
-        rows that apply.
+        Mill key, volume, the facility it names, and the route, economics and
+        willingness-to-pay rows that apply.
     """
 
-    crosswalk = pd.read_csv(ROOT / "data" / "supply_chain" / "facilities" / "facility_crosswalk.csv")
     routes = pd.read_csv(ROOT / "data" / "supply_chain" / "portfolio" / "tsa_facility_routes.csv")
     routes = routes[routes.tsa.astype(str).str.zfill(2) == tsa]
     economics = pd.read_csv(ROOT / "data" / "supply_chain" / "facilities" / "mill_economics.csv")
@@ -108,24 +107,21 @@ def mill_records(plan_result: dict, tsa: str) -> list[dict]:
 
     records = []
     for mill_id, volume in plan_result.get("delivered_by_mill_m3", {}).items():
-        numeric = int(str(mill_id).replace("MILL-", ""))
-        match = crosswalk[crosswalk.bc_mill_id == numeric]
-        facility = str(match.iloc[0]["facility"]) if not match.empty else None
-        route = routes[routes.facility == facility] if facility else pd.DataFrame()
-        facility_id = str(route.iloc[0]["facility_id"]) if not route.empty else None
-        economics_row = (
-            economics[economics.facility_id == facility_id] if facility_id else pd.DataFrame()
-        )
-        wtp_row = wtp[wtp.facility_id == facility_id] if facility_id else pd.DataFrame()
+        key = str(mill_id)
+        by_facility = routes[routes.facility == key]
+        by_facility_id = routes[routes.facility_id == key]
+        route = by_facility if not by_facility.empty else by_facility_id
+        facility = str(route.iloc[0]["facility"]) if not route.empty else key
+        facility_id = str(route.iloc[0]["facility_id"]) if not route.empty else key
         records.append(
             {
-                "mill_id": str(mill_id),
+                "mill_id": key,
                 "volume_m3": float(volume),
                 "facility": facility,
                 "facility_id": facility_id,
                 "route": route,
-                "economics": economics_row,
-                "wtp": wtp_row,
+                "economics": economics[economics.facility_id == facility_id],
+                "wtp": wtp[wtp.facility_id == facility_id],
             }
         )
     return records

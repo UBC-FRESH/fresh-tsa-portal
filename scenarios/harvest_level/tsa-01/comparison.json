@@ -15,11 +15,11 @@
       "period_volume_m3": 5068902.69340183,
       "delivered_volume_m3": 528781.055,
       "harvesting_cad": 4691715.91,
-      "hauling_cad": 4350159.32,
-      "mill_gate_revenue_cad": 32976828.39,
-      "net_cad": null,
-      "covered_net_cad": 23934953.16,
-      "volume_covered_m3": 282919.623
+      "hauling_cad": 9558060.47,
+      "mill_gate_revenue_cad": 61634190.99,
+      "net_cad": 47384414.61,
+      "covered_net_cad": 47384414.61,
+      "volume_covered_m3": 528781.055
     },
     {
       "scenario": "level_50",
@@ -34,11 +34,11 @@
       "period_volume_m3": 2523667.3497740286,
       "delivered_volume_m3": 299281.241,
       "harvesting_cad": 2644421.7,
-      "hauling_cad": 1987652.95,
-      "mill_gate_revenue_cad": 15067606.79,
-      "net_cad": null,
-      "covered_net_cad": 10435532.14,
-      "volume_covered_m3": 129270.213
+      "hauling_cad": 5225212.84,
+      "mill_gate_revenue_cad": 34883922.17,
+      "net_cad": 27014287.63,
+      "covered_net_cad": 27014287.63,
+      "volume_covered_m3": 299281.241
     },
     {
       "scenario": "level_75",
@@ -53,11 +53,11 @@
       "period_volume_m3": 3762550.4194600955,
       "delivered_volume_m3": 377902.781,
       "harvesting_cad": 3360974.67,
-      "hauling_cad": 3196534.2,
-      "mill_gate_revenue_cad": 24231654.99,
-      "net_cad": null,
-      "covered_net_cad": 17674146.12,
-      "volume_covered_m3": 207891.754
+      "hauling_cad": 6434094.07,
+      "mill_gate_revenue_cad": 44047970.25,
+      "net_cad": 34252901.51,
+      "covered_net_cad": 34252901.51,
+      "volume_covered_m3": 377902.781
     }
   ]
 }

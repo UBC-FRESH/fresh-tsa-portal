@@ -14,19 +14,19 @@
   "scenario_volume_m3": 528781.0576860704,
   "delivered_volume_m3": 528781.055,
   "delivered_by_mill_m3": {
-    "MILL-626": 282919.62341930997,
-    "MILL-188": 90466.37409858417,
-    "MILL-390": 155395.05748210603
+    "BC-SAW-1732": 155395.05748210606,
+    "BC-SAW-940": 282919.62341931,
+    "BC-SAW-1383": 90466.3740985842
   },
   "delivered_species_mix_m3": {
-    "BL": 437715.40311429015,
-    "PLI": 53882.7505193841,
-    "SE": 205574.13016570968
+    "BL": 437715.4031142905,
+    "PLI": 53882.75051938411,
+    "SE": 205574.13016570974
   },
   "blocks_scheduled_by_plan": 40,
   "operational_units": 40,
   "strategic_blocks_in_slice": 6,
-  "scheduled_volume_m3": 528781.0576860704,
+  "scheduled_volume_m3": 528781.0576860703,
   "solver_figures": {
     "total_production": 528781.055,
     "staged_production": 0.0,
@@ -34,7 +34,7 @@
     "completed_blocks": 40.0
   },
   "mill_assignment_methods": [
-    "nearest_facility"
+    "route_facility_nearest"
   ],
   "scenario_valid": true,
   "solved": true,

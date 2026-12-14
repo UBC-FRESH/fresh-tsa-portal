@@ -13,72 +13,78 @@
     {
       "component": "hauling",
       "available": true,
-      "value_cad": 1987652.95,
-      "volume_covered_m3": 129270.213,
+      "value_cad": 5225212.84,
+      "volume_covered_m3": 299281.241,
       "basis": "delivered volume times the route's haul cost per cubic metre",
       "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
       "detail": [
         {
-          "mill_id": "MILL-626",
+          "mill_id": "BC-SAW-1732",
+          "volume_m3": 79544.65371250606,
+          "available": true,
+          "haul_cost_per_m3": 25.97667459287809,
+          "distance_km": 173.59395935611016,
+          "value_cad": 2066305.59,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        },
+        {
+          "mill_id": "BC-SAW-1383",
+          "volume_m3": 90466.37397104994,
+          "available": true,
+          "haul_cost_per_m3": 12.946847025041311,
+          "distance_km": 93.81210362454011,
+          "value_cad": 1171254.3,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        },
+        {
+          "mill_id": "BC-SAW-940",
           "volume_m3": 129270.21331644397,
           "available": true,
           "haul_cost_per_m3": 15.375954722350352,
           "distance_km": 103.88906233776662,
           "value_cad": 1987652.95,
           "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
-        },
-        {
-          "mill_id": "MILL-188",
-          "volume_m3": 90466.37397104994,
-          "available": false,
-          "reason": "no route row for this TSA and facility"
-        },
-        {
-          "mill_id": "MILL-390",
-          "volume_m3": 79544.65371250606,
-          "available": false,
-          "reason": "no route row for this TSA and facility"
         }
       ],
-      "mills_without_a_route": [
-        "MILL-188",
-        "MILL-390"
-      ]
+      "mills_without_a_route": []
     },
     {
       "component": "mill_gate_revenue",
       "available": true,
-      "value_cad": 15067606.79,
-      "volume_covered_m3": 129270.213,
+      "value_cad": 34883922.17,
+      "volume_covered_m3": 299281.241,
       "basis": "delivered volume at the facility's sawlog value per cubic metre",
       "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
       "detail": [
         {
-          "mill_id": "MILL-626",
+          "mill_id": "BC-SAW-1732",
+          "volume_m3": 79544.65371250606,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 9271645.29,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        },
+        {
+          "mill_id": "BC-SAW-1383",
+          "volume_m3": 90466.37397104994,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 10544670.08,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        },
+        {
+          "mill_id": "BC-SAW-940",
           "volume_m3": 129270.21331644397,
           "available": true,
           "rate_per_m3": 116.559,
           "basis": "sawlog willingness to pay per cubic metre",
           "value_cad": 15067606.79,
           "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
-        },
-        {
-          "mill_id": "MILL-188",
-          "volume_m3": 90466.37397104994,
-          "available": false,
-          "reason": "no mill economics or willingness-to-pay row for this facility"
-        },
-        {
-          "mill_id": "MILL-390",
-          "volume_m3": 79544.65371250606,
-          "available": false,
-          "reason": "no mill economics or willingness-to-pay row for this facility"
         }
       ],
-      "mills_without_a_value": [
-        "MILL-188",
-        "MILL-390"
-      ]
+      "mills_without_a_value": []
     },
     {
       "component": "stumpage",
@@ -86,11 +92,11 @@
       "reason": "no stumpage source is committed in this repository"
     }
   ],
-  "revenue_cad": 15067606.79,
-  "cost_cad": 4632074.65,
-  "net_cad": null,
-  "net_reason": "the cash flow covers 129,270 of 299,281 m3, so no net is reported",
-  "covered_net_cad": 10435532.14,
-  "volume_covered_m3": 129270.213,
+  "revenue_cad": 34883922.17,
+  "cost_cad": 7869634.54,
+  "net_cad": 27014287.63,
+  "net_reason": null,
+  "covered_net_cad": 27014287.63,
+  "volume_covered_m3": 299281.241,
   "complete": false
 }

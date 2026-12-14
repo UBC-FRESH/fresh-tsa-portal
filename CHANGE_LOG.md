@@ -214,4 +214,16 @@ Newest entries last. Each milestone gets a dated entry.
 - The operational builder now takes an external schedule and takes the period's
   volume from the schedule it plans, so a scenario schedule and the instance's
   own run are treated the same way.
+- P12.1 follow-up: the cash flow now covers the whole delivered volume. The
+  operational plan assigns each block to the nearest facility in the TSA's own
+  route table, where every facility carries a road distance, a haul cost and a
+  mill value, instead of the nearest facility in the province-wide table. The
+  cash-flow builder reads that facility directly. For TSA 01 the coverage is
+  528,781 of 528,781 m3 and the net is reported for every scenario.
+- P12.1 follow-up: the harvest-level run covers three TSAs. Net cash flow for
+  the first-period slice: TSA 01 47,384,415 CAD at the base case, 27,014,288 CAD
+  at 50 percent and 34,252,902 CAD at 75 percent; TSA 02 67,530,418, 30,296,297
+  and 44,933,322 CAD; TSA 05 58,080,508, 32,234,435 and 42,214,601 CAD. Every
+  scenario is feasible at the strategic level and every delivered cubic metre is
+  covered by a route and a mill value.
 

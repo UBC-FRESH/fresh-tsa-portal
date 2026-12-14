@@ -9,7 +9,7 @@ units scheduled by the plan: 28
 delivered volume:        377,903 m3
 completed blocks:        28
 scenario valid: True  solved: True
-  MILL-626: 207,892 m3
-  MILL-188: 90,466 m3
-  MILL-390: 79,545 m3
+  BC-SAW-940: 207,892 m3
+  BC-SAW-1383: 90,466 m3
+  BC-SAW-1732: 79,545 m3
 wrote /srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-01/level_75/plan
