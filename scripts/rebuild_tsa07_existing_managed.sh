@@ -12,7 +12,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORTAL_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 INSTANCE_ROOT="${INSTANCE_ROOT:-${PORTAL_ROOT}/full-builds/tsa-07}"
 PYTHON="${PYTHON:-python3}"
-THLB="${THLB:-/srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb}"
+WORKSPACE="$(cd "${PORTAL_ROOT}/.." && pwd)"
+THLB="${THLB:-${WORKSPACE}/spatial-thlb/tsa07/tsa07_thlb.gdb}"
 THLB_LAYER="${THLB_LAYER:-tsa07_thlb}"
 
 cd "${INSTANCE_ROOT}"
@@ -21,6 +22,7 @@ echo "[1/7] reconstructing the VRI age 1-29 THLB cohort"
 "${PYTHON}" "${SCRIPT_DIR}/reconstruct_tsa07_young_thlb.py" \
   --instance-root "${INSTANCE_ROOT}" \
   --checkpoint data/vri_vclr1p_checkpoint7.feather \
+  --thlb "${THLB}" \
   --out data/vri_vclr1p_checkpoint7_em_young.feather
 
 echo "[2/7] adding 500-series AUs and reassigning the existing-managed VRI cohort"

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-WS4 = Path("/srv/shared-data/gep/ws4")
+WS4 = Path(__file__).resolve().parents[2]
 OUT = WS4 / "fresh-tsa-portal/runtime/industrial"
 DOCS = WS4 / "fresh-tsa-portal/docs"
 

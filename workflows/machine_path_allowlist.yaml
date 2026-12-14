@@ -1,0 +1,4 @@
+# Files under scripts, workflows, portal and tests that still carry an absolute
+# machine path. Every entry needs a reason, and an entry whose file no longer
+# carries a path is a finding, so this list can only shrink.
+allowlist: []

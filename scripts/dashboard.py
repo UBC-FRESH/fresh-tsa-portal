@@ -2,8 +2,8 @@
 """Run the portal's quality gates and report them as one dashboard.
 
 The gates are the ones the repository already runs: the workflow validator, the
-test suite, the build-recipe checker, the provenance audit, the release
-verification, and the instance and route verification. A gate that fails makes
+test suite, the build-recipe checker, the machine-path gate, the provenance
+audit, the release verification, and the instance and route verification. A gate that fails makes
 the dashboard fail.
 
 Usage:
@@ -90,6 +90,11 @@ def gates(python: str) -> tuple[Gate, ...]:
             "recipes",
             (python, "scripts/check_workflow_recipes.py"),
             "every build recipe declares its stages, artifacts and invariants",
+        ),
+        Gate(
+            "paths",
+            (python, "scripts/check_machine_paths.py"),
+            "no tracked code carries an absolute machine path",
         ),
         Gate(
             "provenance",

@@ -18,8 +18,13 @@ from osgeo import gdal
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "catalog" / "tsa_catalog.json"
+WORKSPACE = ROOT.parent
 DEFAULT_GDB = (
-    Path("/srv/shared-data/gep/ws4/fresh-community-forests/data/downloads/proxy_thlb")
+    WORKSPACE
+    / "fresh-community-forests"
+    / "data"
+    / "downloads"
+    / "proxy_thlb"
     / "provincial_pthlb.gdb"
 )
 DEFAULT_LAYER = "provincial_pthlb"

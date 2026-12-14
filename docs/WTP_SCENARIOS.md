@@ -16,7 +16,8 @@ CLEWs processing-line operating cost and the output price table.
 ## Per-facility WTP
 
 `scripts/build_mill_wtp.py` writes
-`data/supply_chain/facilities/mill_wtp.csv`.  Unit conversions are explicit:
+`data/supply_chain/facilities/mill_wtp.csv`. It reads the CLEWs processing
+lines from `$CLEWS_ROOT`, which is outside this repository and has to be set.  Unit conversions are explicit:
 
 ```text
 $/mbf      -> x 0.212 mbf/m3 log

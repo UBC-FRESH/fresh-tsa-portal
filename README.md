@@ -137,7 +137,7 @@ It contains only `tsa-*/` instance directories, with large files in git-annex.
 The original archive instances in `instances/` are not modified by this bundle.
 
 ```bash
-datalad install /srv/shared-data/gep/ws4/tsa-instances-consistent
+datalad install ../tsa-instances-consistent  # the bundle sits next to this repository
 cd tsa-instances-consistent
 datalad get .
 ```
@@ -145,7 +145,7 @@ datalad get .
 Serve the portal against the consistent bundle:
 
 ```bash
-TSA_INSTANCES_ROOT=/srv/shared-data/gep/ws4/tsa-instances-consistent \
+TSA_INSTANCES_ROOT=../tsa-instances-consistent \
   HOST=0.0.0.0 PORT=8080 ./scripts/run_portal.sh
 ```
 

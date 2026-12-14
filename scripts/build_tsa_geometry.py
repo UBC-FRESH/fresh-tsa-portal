@@ -10,7 +10,7 @@ import geopandas as gpd
 import pyogrio
 from shapely.geometry import mapping
 
-ROOT = Path("/srv/shared-data/gep/ws4")
+ROOT = Path(__file__).resolve().parents[2]
 INSTANCES = ROOT / "tsa-instances-consistent"
 SOURCE = ROOT
 

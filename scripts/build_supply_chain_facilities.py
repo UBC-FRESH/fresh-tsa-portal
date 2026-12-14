@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import geopandas as gpd
@@ -42,7 +43,16 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CLEWS = Path("/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh")
+def clews_root() -> Path:
+    """Return the CLEWs project directory, which lives outside this repository."""
+
+    root = os.environ.get("CLEWS_ROOT")
+    if not root:
+        raise SystemExit(
+            "set CLEWS_ROOT to the CLEWs project directory; it is not part of this "
+            "repository and is not derived from it"
+        )
+    return Path(root)
 OUT = ROOT / "data/supply_chain/facilities"
 BC_FACILITIES = OUT / "bc_processing_facilities.csv"
 
@@ -221,13 +231,13 @@ def main() -> int:
         Process exit status.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clews-root", type=Path, default=DEFAULT_CLEWS)
+    parser.add_argument("--clews-root", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
 
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    archive = args.clews_root / "metadata/ffcm-archive/parsed"
+    archive = (args.clews_root or clews_root()) / "metadata/ffcm-archive/parsed"
     lines = pd.read_csv(archive / "processing_lines.csv")
     facilities = pd.read_csv(archive / "facilities.csv")
     bc_lines = lines[lines["facility"].str.startswith("BC-")].copy()
