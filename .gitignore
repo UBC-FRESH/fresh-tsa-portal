@@ -56,25 +56,30 @@ _build/
 
 # Derived WS4 runs and experiment scenarios: regenerable from the instance
 # datasets, and far too large to publish. Force-add with `git add -f` if one
-# ever has to ship.
+# ever has to ship. The TSA 23 setup records are not derived runs; the negation
+# keeps them visible.
 /runtime/industrial/tsa-*/ws4_*/
+/runtime/industrial/tsa23/
 /runtime/industrial/tsa23_*/
 /runtime/industrial/tsa27/
+!/runtime/industrial/tsa23_setup/
 /scenarios/industrial/tsa23_*/
 /scenarios/industrial/tsa29_*/
 
 # Parked: the per-TSA tactical builders and their scenarios are not the model of
-# record. The WS4 instance is. They stay on disk and out of the tree.
+# record. The WS4 instance is. They stay on disk and out of the tree. The
+# constraint-register builders are not parked; the negations keep them visible.
 /scripts/build_tsa??_tactical.py
 /scripts/build_tsa46_spatial_tactical.py
 /scripts/build_tsa47_spatial_tactical.py
 /scripts/*tsa23*.py
 /scripts/*tsa29*.py
+!/scripts/build_tsa23_constraint_register.py
+!/scripts/build_tsa29_constraint_register.py
 /scenarios/industrial/tsa??_tactical/
-# Parked TSA 23 artefacts and the remaining tactical and spatial scenarios.
-/data/tsa23_*
-/portal/static/tsa23_*
-/runtime/industrial/tsa23/
 /scenarios/industrial/tsa??_tactical_*/
 /scenarios/industrial/tsa??_spatial_tactical/
 
+# Parked TSA 23 comparison artefacts.
+/data/tsa23_*
+/portal/static/tsa23_*
