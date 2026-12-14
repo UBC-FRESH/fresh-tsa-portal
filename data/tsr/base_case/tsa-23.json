@@ -1,0 +1,96 @@
+{
+  "tsa_code": "23",
+  "tsa_name": "100 Mile House",
+  "cycle": "TSR_2012",
+  "source_file": "23ts13ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/100_Mile_House_23/TSR_2012/Rationale/23ts13ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 13,
+      "sentence": "After 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this level for 48 years (2067), after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 890000,
+      "duration_years": 48,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 13,
+      "sentence": "After 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this level for 48 years (2067), after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 29,
+      "sentence": "Four comments received from the public and First Nations expressed concern over whether the initial harvest level of 2 000 000 cubic metres per year can be maintained for seven years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 2000000,
+      "duration_years": 7,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2000000
+    },
+    {
+      "page": 36,
+      "sentence": "After seven years, in 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this mid-term level for 48 years until 2067, after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 890000,
+      "duration_years": 48,
+      "starts_after_years": 7,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 36,
+      "sentence": "After seven years, in 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this mid-term level for 48 years until 2067, after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 7,
+      "annual_m3": 2000000
+    },
+    {
+      "from_year": 7,
+      "to_year": 55,
+      "annual_m3": 890000
+    },
+    {
+      "from_year": 55,
+      "to_year": 200,
+      "annual_m3": 1600000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 2000000.0,
+    "instance_first_year_m3": 2000000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

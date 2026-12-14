@@ -92,4 +92,78 @@ Newest entries last. Each milestone gets a dated entry.
   from 0.81 to 1.97 times the AAC, the FHOPS pilot that is identical in all 37
   instances, the economics prototype that exists for one TSA, and the phases
   (7 to 13) that close those gaps.
+- P9.1: `scripts/parse_tsr_base_case.py` parses the base-case harvest projection
+  from the extracted TSR rationales and writes one record per TSA with its source
+  page and sentence. Of 34 rationales, 24 yield an initial harvest level and 20
+  assemble a step profile; the rest are reported with the reason. The parsed
+  profile is compared with the instance's profile: TSA 01 and TSA 02 match, TSA
+  03 differs by 5.8 percent in the first year and does not carry the parsed
+  long-term level.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now reads levels written in millions, the "was set
+  at" and "initial harvest of" phrasings, durations stated as "the first
+  decade", "a decade", "through the entire forecast" or "over the N-year
+  forecast", and later steps that start "after an additional N decades", "in
+  decade N", "N years into the forecast" or "beginning in the Nth decade". A
+  figure per hectare is not taken for a level, and the horizon is the longest
+  forecast period the rationale names. 33 of 34 rationales now yield an initial
+  harvest level and 31 assemble a profile; tsa-18 states no initial level in the
+  extracted text, and tsa-09 and tsa-40 state no duration. Eleven tests cover the
+  parser.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: `scripts/rebuild_from_tsr_profile.py` builds a TSA's schedule
+  from its parsed TSR base-case profile and compares it with the base case the
+  instance carries. TSA 01 already follows the parsed profile: the rebuilt
+  schedule totals 125,652,640 m3, the same as the instance, and meets every
+  period. TSA 03 does not: its instance profile totals 162,580,800 m3 against
+  the TSR's 167,587,800 m3, and the schedule rebuilt to the TSR profile totals
+  163,889,008 m3 and is not feasible, so the dataset cannot meet the published
+  base case in every period.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parsed-profile rebuild ran over every TSA whose profile is
+  assembled. Of 31 profiles, 6 reproduce the base case the instance carries
+  (tsa-01, 02, 05, 08, 16, 30), 25 differ, and 8 cannot be met by the dataset at
+  all (tsa-03, 07, 14, 15, 25, 27, 29, 31). The differences run from -34 percent
+  (tsa-23) to +21 percent (tsa-12).
+- The parsed profiles are still incomplete for some TSAs: the parser places the
+  levels it can and extends the last step, so a missing later step shows up as a
+  difference. TSA 12 and TSA 23 are examples. Each difference therefore needs a
+  per-TSA review before it is read as an instance defect.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now places a later step stated in the same sentence
+  ("maintained for 50 years before declining by 10 percent to an annual rate of
+  903 000 cubic metres, maintained for ten years"), reads a duration or a start
+  marker only from the sentence that states the level, and lets a step with its
+  own duration move the cursor. Ten parsed profiles changed: seven moved closer
+  to the instance's own base case, and tsa-04 now reproduces it exactly; three
+  moved further (tsa-13, tsa-17, tsa-44) and tsa-24 is no longer assembled,
+  because the duration it carried had been read from the following sentence.
+- The rebuild was re-run over every assembled profile: 30 profiles,
+  7 reproduce the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08, tsa-16, tsa-30),
+  23 differ and 9 cannot be met by the dataset
+  (tsa-03, tsa-07, tsa-13, tsa-15, tsa-20, tsa-25, tsa-27, tsa-29, tsa-31). A result for a TSA that is no longer
+  assembled is removed, so the evidence always describes the profiles in use.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now reads a projection the way the rationale states
+  it. A level counts only when it is an annual harvest level, so a growing-stock
+  figure is not one; the text between two levels is split at the phrase that
+  introduces the next level, so a duration or a start marker belongs to the level
+  it describes; a projection is a passage, the sentence that states the initial
+  level and the sentences that follow it on the same page; a level's timing is
+  read from any mention that states it; the projection the rationale itself names
+  as the base case is preferred; and a level that is only compared with the base
+  case is left out.
+- Twelve parsed profiles changed. Five now reproduce their instance's base case
+  exactly (tsa-09, tsa-13, tsa-20, tsa-24, tsa-44) and nine moved closer to it.
+  One moved further, tsa-15, where the step the parser had been reading was a
+  comparison phrase - "a long-term level 100 000 cubic metres lower than in the
+  base case" - and the instance still differs.
+- The rebuild was re-run over every assembled profile: 32 profiles, 12 reproduce
+  the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08,
+  tsa-09, tsa-13, tsa-16, tsa-20, tsa-24, tsa-30, tsa-44), 20 differ and 6 cannot
+  be met by the dataset (tsa-03, tsa-07, tsa-15, tsa-25, tsa-27, tsa-29). The
+  differences run from -68.7 percent (tsa-45) to +14.0 percent (tsa-12). Two
+  rationales still cannot be assembled: tsa-18 states no initial level and tsa-40
+  states no duration and no later step.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

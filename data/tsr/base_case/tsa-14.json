@@ -1,0 +1,67 @@
+{
+  "tsa_code": "14",
+  "tsa_name": "Lakes",
+  "cycle": "TSR_2018",
+  "source_file": "14tsra_2019.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Lakes_14/TSR_2018/Rationale_2019/Final_published_Dec_17/14tsra_2019.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 9,
+      "sentence": "In the base case projection, which started from 2019, an initial harvest level of 400 000 cubic metres of live volume was maintained for the first six decades.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 400000,
+      "duration_years": 60,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 400000
+    },
+    {
+      "page": 33,
+      "sentence": "note that the base case harvest forecast showed an initial harvest level of 400 000 cubic metres of live volume was possible for the first 60 years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 400000,
+      "duration_years": 60,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 400000
+    },
+    {
+      "page": 33,
+      "sentence": "Managed stands are projected to provide almost the entire harvest after 60 years from now and are able to support a stable long-term harvest level of 900 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 900000,
+      "duration_years": null,
+      "starts_after_years": 60,
+      "definitive": false,
+      "projection_initial_m3": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 60,
+      "annual_m3": 400000
+    },
+    {
+      "from_year": 60,
+      "to_year": 200,
+      "annual_m3": 900000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 400000.0,
+    "instance_first_year_m3": 800000.0,
+    "first_year_difference": 1.0,
+    "instance_carries_every_parsed_level": false
+  }
+}

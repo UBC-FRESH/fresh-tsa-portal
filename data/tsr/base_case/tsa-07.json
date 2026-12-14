@@ -1,0 +1,74 @@
+{
+  "tsa_code": "07",
+  "tsa_name": "Golden",
+  "cycle": "TSR_2009",
+  "source_file": "07ts10ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Golden_07/TSR_2009/AAC_Rationale/07ts10ra.pdf",
+  "horizon_years": 250,
+  "statements": [
+    {
+      "page": 10,
+      "sentence": "The resulting projection showed that a harvest rate of 513 000 cubic metres per year could be sustained over the 250-year time horizon.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": 250,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
+    },
+    {
+      "page": 10,
+      "sentence": "Merchantable volume declines to 7.5 million cubic metres after 25 decades and was confirmed to stabilize slightly below this in a scenario run over a 300-year time horizon.",
+      "context": "other",
+      "role": "long-term",
+      "annual": false,
+      "annual_m3": 7500000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 24,
+      "sentence": "n the analysis, the base case projected a stable harvest level of 513 000 cubic metres per year over the 250-year forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
+    },
+    {
+      "page": 24,
+      "sentence": "n the analysis, the base case projected a stable harvest level of 513 000 cubic metres per year over the 250-year forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 513000,
+      "duration_years": 250,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 513000
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 250,
+      "annual_m3": 513000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 513000.0,
+    "instance_first_year_m3": 513000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

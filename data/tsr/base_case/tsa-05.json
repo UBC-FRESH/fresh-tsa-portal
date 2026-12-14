@@ -1,0 +1,50 @@
+{
+  "tsa_code": "05",
+  "tsa_name": "Cranbrook",
+  "cycle": "TSR_2015",
+  "source_file": "05tsra_2017.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Cranbrook_05/TSR_2015/AAC%20Rationale%202017/05tsra_2017.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 13,
+      "sentence": "he base case begins in 2014 and maintains a harvest level of 824 700 cubic metres per year through the entire forecast.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 824700,
+      "duration_years": 200,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 824700
+    },
+    {
+      "page": 36,
+      "sentence": "The base case suggests that a harvest level of 824 700 cubic metres per year could be sustained for the entire forecast.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 824700,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 824700
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 824700
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 824700.0,
+    "instance_first_year_m3": 824700.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

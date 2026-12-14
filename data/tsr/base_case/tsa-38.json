@@ -1,0 +1,151 @@
+{
+  "tsa_code": "38",
+  "tsa_name": "Arrowsmith",
+  "cycle": "TSR_2015",
+  "source_file": "38tsra2018_signed.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Arrowsmith_38/TSR_2015/Rationale_2018/38tsra2018_signed.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "Assumptions used in the base case harvest projection included: achieving the current AAC if possible with the immediate concern of achieving social economic objectives and maintaining non-timber values in the short term (first decade), managing the transition to regenerated forest without falling below the even-flow harvest level of 392 000 cubic metres per year in the mid term (decades two to eight), and maintaining a sustainable long-term harvest level with the goal of a level growing stock for the long term (decades 9 to 25).",
+      "context": "other",
+      "role": "even-flow",
+      "annual": true,
+      "annual_m3": 392000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 11,
+      "sentence": "In the 2016 base case projection, an initial harvest level of 420 000 cubic metres per year was maintained for one decade before declining to 392 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 420000,
+      "duration_years": 10,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
+    },
+    {
+      "page": 11,
+      "sentence": "In the 2016 base case projection, an initial harvest level of 420 000 cubic metres per year was maintained for one decade before declining to 392 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 392000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
+    },
+    {
+      "page": 11,
+      "sentence": "This harvest level was maintained for the next 130 years before slightly increasing to 399 000 cubic metres per year for the remaining project period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 399000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 11,
+      "sentence": "The initial volume of the stands growing on the THLB (19.5 million cubic metres) decreases to 17 million by year 35 before gradually increasing to 20 million cubic metres by the end of the projection.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": false,
+      "annual_m3": 20000000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 11,
+      "sentence": "The mean harvest volume declines from 673 cubic metres per hectare to a minimum of 502 cubic metres per hectare, before rising to 543 cubic metres per hectare for the rest of the forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": false,
+      "annual_m3": 543,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 33,
+      "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 420000,
+      "duration_years": 10,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
+    },
+    {
+      "page": 33,
+      "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 392000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
+    },
+    {
+      "page": 33,
+      "sentence": "I note that the base case harvest forecast presented in the Arrowsmith TSA Timber Supply Analysis Discussion Paper (November 2016) showed an initial harvest level of 420 000 cubic metres per year for 10 years before decreasing to a mid-term level of 392 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 392000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 420000
+    },
+    {
+      "page": 34,
+      "sentence": "Decreasing the base case initial harvest level by this amount results in an initial harvest level of 348 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 348000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 348000
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 10,
+      "annual_m3": 420000
+    },
+    {
+      "from_year": 10,
+      "to_year": 200,
+      "annual_m3": 392000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 420000.0,
+    "instance_first_year_m3": 420000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

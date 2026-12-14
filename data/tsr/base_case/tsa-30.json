@@ -1,0 +1,50 @@
+{
+  "tsa_code": "30",
+  "tsa_name": "Fraser",
+  "cycle": "TSR_2013",
+  "source_file": "30tsra2016.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fraser_30/TSR_2013/Rationale_final/30tsra2016.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 10,
+      "sentence": "AC Rationale for Fraser TSA, February 2016 Page 8 Base case for the Fraser TSA The base case prepared for the Fraser TSA showed that a harvest level of 1 260 000 cubic metres per year could be maintained across the entire forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 1260000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1260000
+    },
+    {
+      "page": 27,
+      "sentence": "The base case showed that a harvest level of 1 260 000 cubic metres per year could be maintained throughout the forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 1260000,
+      "duration_years": 200,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 1260000
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 1260000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 1260000.0,
+    "instance_first_year_m3": 1260000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

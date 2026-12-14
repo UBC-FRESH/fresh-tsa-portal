@@ -1,0 +1,62 @@
+{
+  "tsa_code": "15",
+  "tsa_name": "Lillooet",
+  "cycle": "TSR_2009",
+  "source_file": "15ts09ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Lillooet_15/TSR_2009/AAC_Rationale/15ts09ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 64,
+      "sentence": "An alternative analysis was provided which showed that (disregarding the significant implications of the MPB as well as prominent issues of accessibility and economics) the forest composition and current management objectives in the Lillooet TSA enable a sufficient flexibility in the short-term harvest to permit an initial harvest rate of 873 920 cubic metres per year for one decade.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 873920,
+      "duration_years": 10,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 873920
+    },
+    {
+      "page": 65,
+      "sentence": "n this problematic context, although the analysis (ignoring MPB) projected the feasibility of a base case initial harvest level of 635 900 cubic metres per year for six decades, the actual economic activity that might result from establishing an AAC at this level is unlikely to be realised in the short term due to the reduced potential for profitable harvesting under current economic conditions.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 635900,
+      "duration_years": 60,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 635900
+    },
+    {
+      "page": 75,
+      "sentence": "Applying such an adjustment to the projected initial harvest level of 635 900 cubic metres indicates a level, rounded to the nearest thousand cubic metres, of approximately 570 000 cubic metres for the total AAC of the TSA.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 635900,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 635900
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 635900
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 635900.0,
+    "instance_first_year_m3": 311359.0,
+    "first_year_difference": -0.5104,
+    "instance_carries_every_parsed_level": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tsa_code": "40",
+  "tsa_name": "Fort St John",
+  "cycle": "TSR_2015",
+  "source_file": "ft_st_john_tsa_rationale_2018.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fort_St_John_40/TSR_2015/Rationale_2018/ft_st_john_tsa_rationale_2018.pdf",
+  "horizon_years": 250,
+  "statements": [
+    {
+      "page": 13,
+      "sentence": "ohn TSA, May 2018 Page 10 In the base case, the initial harvest level was set at 2 117 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 2117000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2117000
+    },
+    {
+      "page": 13,
+      "sentence": "Seventy years into the forecast, the harvest of deciduous-leading stands reaches a long-term harvest level of 600 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 600000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": null
+    },
+    {
+      "page": 33,
+      "sentence": "ohn TSA Timber Supply Analysis Discussion Paper (revised November 2016) showed an initial harvest level of 2 115 000 cubic metres per year composed of 1 200 000 cubic metres per year from coniferous-leading stands and 915 000 cubic metres per year from deciduous-leading stands.",
+      "context": "other",
+      "role": "initial",
+      "annual": true,
+      "annual_m3": 2115000,
+      "duration_years": null,
+      "starts_after_years": null,
+      "definitive": false,
+      "projection_initial_m3": 2115000
+    }
+  ],
+  "profile": [],
+  "assembled": false,
+  "reason": "the initial level has no stated duration and no later step starts",
+  "comparison": {
+    "compared": false
+  }
+}
