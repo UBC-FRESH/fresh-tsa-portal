@@ -14,6 +14,7 @@ record; this file carries the phases.
 | P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
 | P6 Target-state plan | #15 | `feature/p6-target-state-plan` | active |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
+| P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | active |
 | P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
 
 ## Phase 1: Instances repository hygiene
@@ -183,6 +184,29 @@ Acceptance criteria:
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 7.
 
+## Phase 8: One compilation lineage
+
+Parent issue: #17
+Branch: `feature/p8-one-compilation-lineage`
+Status: active
+
+Goal: one recipe schema, one track grammar and one feature and account
+vocabulary for all 37 datasets, with a validator that fails on drift.
+
+- [ ] P8.1 Build the dataset consistency validator and run it over all 37
+  - [x] Check the manifest, the tables and their columns against the ws4 schema
+  - [x] Check the track grammar, the feature vocabulary and the accounts
+  - [x] Check that the instance declares its curve source
+  - [x] Report vocabulary drift between instances
+  - [x] Add tests that fail on a real deviation
+
+Acceptance criteria:
+
+- The validator runs over all 37 datasets and fails on a real deviation.
+- Its report lists, per instance, every deviation from the single contract.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 8.
 ## Phase 9: TSR base-case reproduction
 
 Parent issue: #18
@@ -206,3 +230,4 @@ Acceptance criteria:
 - The parsed profile is compared with the instance's current profile.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 9.
+

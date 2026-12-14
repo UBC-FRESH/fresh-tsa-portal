@@ -68,7 +68,6 @@ Newest entries last. Each milestone gets a dated entry.
 
 
 
-## 2026-12-14
 
 - Recorded the work that landed directly on `main` outside any phase: the
   release convergence on one bundle and the relabel to `bc-scale-v1.6`
@@ -99,7 +98,23 @@ Newest entries last. Each milestone gets a dated entry.
   profile is compared with the instance's profile: TSA 01 and TSA 02 match, TSA
   03 differs by 5.8 percent in the first year and does not carry the parsed
   long-term level.
+- P8.1: `scripts/validate_dataset_consistency.py` states the single dataset
+  contract and checks all 37 instances against it. All 37 datasets match the ws4
+  schema, the track grammar and the account groups. The validator currently
+  reports 8 violations across 8 instances: six datasets carry accounts that name
+  attributes the dataset does not have (tsa-13, 16, 24, 31, 41, 48), and the two
+  Great Bear Rainforest screening instances declare no curve source (tsa-46, 47).
+  TSA 03 is the one instance whose feature vocabulary differs from the others.
+  The validator is not yet a dashboard gate, because it fails until those
+  violations are fixed.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P8.1 follow-up: the eight violations are repaired in the instance bundle. Six
+  datasets carried accounts added after compilation that name attributes with no
+  rows in their own dataset; no target references them and they are removed. The
+  two Great Bear Rainforest instances now declare the curve source their
+  provenance already recorded. The validator reports 0 violations across 37
+  instances and exits zero; one instance (tsa-03) still differs from the others in
+  its feature vocabulary, which is the remaining lineage work.
 - P9.1 follow-up: the parser now reads levels written in millions, the "was set
   at" and "initial harvest of" phrasings, durations stated as "the first
   decade", "a decade", "through the entire forecast" or "over the N-year
