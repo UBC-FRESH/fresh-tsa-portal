@@ -10,9 +10,9 @@ a managed row and an unmanaged row.
 
 Nothing is scaled. The land base totals what the layer says, less whatever sits
 in polygons that contain no fragment; the summary reports the totals against
-the published targets, the share of the layer the fragments cover, and the
-shortfall. A recipe that accepts a shortfall has to say how much, with
-``--max-shortfall-pct``.
+the published targets, the share of the layer the fragments cover, and what the
+fragments carry. A recipe that accepts a land base above or below a published
+target has to say by how much, with ``--max-deviation-pct``.
 
 Every output row keeps the source fragment it came from, and the stand geometry
 is written beside it, so a block can be traced to its stand and the instance

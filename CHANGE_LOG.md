@@ -390,4 +390,10 @@ Newest entries last. Each milestone gets a dated entry.
   BTC bundle, which covers every managed track, and recorded the replacement in
   the dataset manifest.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14 close-out: `notes/reports/phase-14-report.md` records what the review
+  found - 168 findings against the recipes as they were on `main`, 0 against the
+  rewritten ones - what changed, what was executed, and what the phase does not
+  claim. `apply_faib_thlb.py`'s docstring named the flag `--max-shortfall-pct`,
+  which no longer exists; it names `--max-deviation-pct`.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 
