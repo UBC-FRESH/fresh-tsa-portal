@@ -28,12 +28,32 @@
     },
     {
       "page": 12,
+      "sentence": "AC Rationale for Cassiar TSA, March 2015 Page 10 In the resultant revised base case, an initial harvest of 196 000 cubic metres per year is maintained for 10 years before decreasing to 164 000 cubic metres per year for the remainder of the 250-year forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 164000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
       "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
       "context": "other",
       "role": "initial",
       "annual": true,
       "annual_m3": 80000,
       "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 32000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -58,12 +78,32 @@
     },
     {
       "page": 27,
+      "sentence": "n the base case, an initial harvest of 196 000 cubic metres per year is maintained for 10 years before decreasing to 164 000 cubic metres per year for the remainder of the 250-year forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 164000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 27,
       "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
       "context": "other",
       "role": "initial",
       "annual": true,
       "annual_m3": 80000,
       "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 27,
+      "sentence": "For the Iskut \u201cA\u201d sawlog sub-block an initial harvest of 80 000 cubic metres per year can be maintained for 10 years before decreasing to 32 000 cubic metres per year for the remainder of the forecast.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 32000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -80,8 +120,13 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 250,
+      "to_year": 10,
       "annual_m3": 196000
+    },
+    {
+      "from_year": 10,
+      "to_year": 250,
+      "annual_m3": 164000
     }
   ],
   "assembled": true,

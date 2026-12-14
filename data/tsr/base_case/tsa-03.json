@@ -27,6 +27,16 @@
       "starts_after_years": 110
     },
     {
+      "page": 11,
+      "sentence": "After 11 decades, the harvest level increases by 17 percent to the long-term level of 881 290 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 881290,
+      "duration_years": null,
+      "starts_after_years": 110
+    },
+    {
       "page": 14,
       "sentence": "AC Rationale for Bulkley TSA, January 2014 Page 11 In the revised base case, which starts in 2009, an initial harvest level of 849 000 cubic metres per year can be maintained for one decade.",
       "context": "base-case",

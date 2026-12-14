@@ -18,12 +18,32 @@
     },
     {
       "page": 10,
+      "sentence": "After the first decade, the harvest level declines to 2 354 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 2354000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 10,
       "sentence": "Beginning in the sixth decade, the harvest level increases to a stable, long-term level of 2 469 400 cubic metres per year for the remainder of the forecast.",
       "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 2469400,
-      "duration_years": 15,
+      "duration_years": null,
+      "starts_after_years": 50
+    },
+    {
+      "page": 10,
+      "sentence": "Beginning in the sixth decade, the harvest level increases to a stable, long-term level of 2 469 400 cubic metres per year for the remainder of the forecast.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 2469400,
+      "duration_years": null,
       "starts_after_years": 50
     },
     {
@@ -50,13 +70,13 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 50,
+      "to_year": 10,
       "annual_m3": 3355000
     },
     {
-      "from_year": 50,
+      "from_year": 10,
       "to_year": 200,
-      "annual_m3": 2469400
+      "annual_m3": 2354000
     }
   ],
   "assembled": true,

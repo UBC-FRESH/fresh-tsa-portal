@@ -13,7 +13,7 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 3400000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -25,6 +25,16 @@
       "annual_m3": 1420500,
       "duration_years": null,
       "starts_after_years": 10
+    },
+    {
+      "page": 12,
+      "sentence": "After year 60, the analysis shows the harvest level can then increase to a long-term harvest level of 2 994 000 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 2994000,
+      "duration_years": null,
+      "starts_after_years": null
     },
     {
       "page": 12,
@@ -53,6 +63,26 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 1420500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 45,
+      "sentence": "he base case harvest forecast presented in the Williams Lake TSA Timber Supply Analysis Public Discussion Paper (January 2014) showed that an initial harvest level of 3 400 000 cubic metres per year can be maintained for 10 years before decreasing to a mid-term level of 1 420 500 cubic metres per year.",
+      "context": "other",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 1420500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 45,
+      "sentence": "After year 60, the analysis shows the harvest level can then increase to a long-term harvest level of 2 994 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 2994000,
       "duration_years": null,
       "starts_after_years": null
     },

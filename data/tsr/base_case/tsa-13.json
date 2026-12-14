@@ -22,6 +22,16 @@
       "context": "base-case",
       "role": "long-term",
       "annual": true,
+      "annual_m3": 600000,
+      "duration_years": 30,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "he 2009 base case indicated an initial harvest level of 645 000 cubic metres per year, which could be sustained for 20 years before declining to 600 000 cubic metres per year in years 20-30 and to a long-term harvest level of 544 000 cubic metres per year from 30 years on.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
       "annual_m3": 544000,
       "duration_years": 30,
       "starts_after_years": null
@@ -34,6 +44,16 @@
       "annual": true,
       "annual_m3": 691000,
       "duration_years": 50,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "This harvest forecast differed from the 2001 TSR 2 base case, which indicated an initial harvest level of 691 000 cubic metres per year could be maintained for 50 years before declining to a long-term harvest level of 605 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 605000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -68,6 +88,16 @@
     },
     {
       "page": 22,
+      "sentence": "The 2009 base case indicated an initial harvest level of 645 000 cubic metres per year could be sustained for 20 years before declining to 600 000 cubic metres per year for one decade.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 600000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 22,
       "sentence": "The long-term harvest level of 544 000 cubic metres per year was reached after 30 years.",
       "context": "base-case",
       "role": "long-term",
@@ -86,7 +116,7 @@
     {
       "from_year": 20,
       "to_year": 200,
-      "annual_m3": 544000
+      "annual_m3": 600000
     }
   ],
   "assembled": true,

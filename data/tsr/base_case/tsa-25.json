@@ -13,7 +13,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 503300,
-      "duration_years": 60,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -23,7 +23,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 516400,
-      "duration_years": 60,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -54,6 +54,16 @@
       "annual": true,
       "annual_m3": 842600,
       "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 28,
+      "sentence": "The cedar harvest then declined to 122 000 cubic metres per year by year 40, before increasing to 176 000 cubic metres per year, 80 years from now.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 176000,
+      "duration_years": 80,
       "starts_after_years": null
     },
     {

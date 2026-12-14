@@ -173,3 +173,56 @@ def test_through_the_forecast_covers_the_horizon() -> None:
     result = parser.assemble(found, 200)
     assert result["assembled"] is True
     assert result["profile"] == [{"from_year": 0, "to_year": 200, "annual_m3": 824700}]
+
+
+def test_a_later_step_in_the_same_sentence_is_placed() -> None:
+    """A decline stated in the same sentence becomes a step with its own duration."""
+
+    source = record(
+        [
+            "The base case projected an initial harvest level of 977 000 cubic metres "
+            "per year, which was maintained for 50 years before declining by 10 percent "
+            "to an annual rate of 903 000 cubic metres, maintained for ten years."
+        ]
+    )
+    found = parser.mentions(source, 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [
+        {"from_year": 0, "to_year": 50, "annual_m3": 977000},
+        {"from_year": 50, "to_year": 200, "annual_m3": 903000},
+    ]
+
+
+def test_a_duration_in_the_next_sentence_is_not_attributed() -> None:
+    """Only the sentence that states a level can state its duration."""
+
+    source = record(
+        [
+            "In the base case, the initial harvest level of 500 000 cubic metres per year "
+            "is reported.",
+            "The forecast then runs for 30 years.",
+        ]
+    )
+    found = parser.mentions(source, 200)
+    assert [item["duration_years"] for item in found] == [None]
+
+
+def test_a_step_with_a_duration_moves_the_cursor() -> None:
+    """A later step with no stated start follows the end of the step before it."""
+
+    sentences = [
+        "In the base case an initial harvest level of 700 000 cubic metres per year "
+        "could be maintained for one decade before decreasing to a mid-term harvest "
+        "level of 596 000 cubic metres per year for five decades.",
+        "The harvest level then increases to a long-term harvest level of 806 000 cubic "
+        "metres per year.",
+    ]
+    found = parser.mentions(record(sentences, page=12), 200)
+    result = parser.assemble(found, 200)
+    assert result["assembled"] is True
+    assert result["profile"] == [
+        {"from_year": 0, "to_year": 10, "annual_m3": 700000},
+        {"from_year": 10, "to_year": 60, "annual_m3": 596000},
+        {"from_year": 60, "to_year": 200, "annual_m3": 806000},
+    ]

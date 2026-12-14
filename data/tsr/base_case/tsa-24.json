@@ -13,7 +13,7 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 10100000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -23,8 +23,18 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 9850000,
-      "duration_years": 10,
-      "starts_after_years": null
+      "duration_years": null,
+      "starts_after_years": 10
+    },
+    {
+      "page": 20,
+      "sentence": "After one decade, the start of the mid term is marked by a decline in the harvest level to 6.35 million cubic metres per year for 50 years before increasing to a long-term harvest level of 9.85 million cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 9850000,
+      "duration_years": null,
+      "starts_after_years": 10
     },
     {
       "page": 21,
@@ -33,8 +43,28 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 10100000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
+    },
+    {
+      "page": 21,
+      "sentence": "After one decade, the mid term begins and the harvest level declines to 6.1 million cubic metres per year for 55 years before increasing to a long-term harvest level of 9.8 million cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 6100000,
+      "duration_years": 55,
+      "starts_after_years": 10
+    },
+    {
+      "page": 21,
+      "sentence": "After one decade, the mid term begins and the harvest level declines to 6.1 million cubic metres per year for 55 years before increasing to a long-term harvest level of 9.8 million cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 9800000,
+      "duration_years": null,
+      "starts_after_years": 10
     },
     {
       "page": 21,
@@ -103,7 +133,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 9800000,
-      "duration_years": 5,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -153,7 +183,17 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 6100000,
-      "duration_years": 5,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "At year six the harvest level declines to 7 200 000 cubic metres per year, and remains at that level until year 10, at which time the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 7200000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -163,7 +203,37 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 6100000,
-      "duration_years": 5,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "At year six the harvest level declines to 6 850 000 cubic metres per year, and remains at that level until year 10, at which time the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 6850000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "The third sensitivity analysis built on the assumptions applied in the second scenario, and tested the effects of implementing a geographic partition for supply blocks A and B, limiting harvest in these units to the maximum long-term sustainable harvest level of 1 500 000 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1500000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "At year six the harvest level declines to 6 600 000 cubic metres per year, and remains at that level until year 10, at which time the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 6600000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -243,29 +313,14 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 6100000,
-      "duration_years": 5,
+      "duration_years": null,
       "starts_after_years": null
     }
   ],
-  "profile": [
-    {
-      "from_year": 0,
-      "to_year": 10,
-      "annual_m3": 10100000
-    },
-    {
-      "from_year": 10,
-      "to_year": 200,
-      "annual_m3": 9800000
-    }
-  ],
-  "assembled": true,
-  "reason": "",
+  "profile": [],
+  "assembled": false,
+  "reason": "the initial level has no stated duration and no later step starts",
   "comparison": {
-    "compared": true,
-    "parsed_first_year_m3": 10100000.0,
-    "instance_first_year_m3": 10100000.0,
-    "first_year_difference": 0.0,
-    "instance_carries_every_parsed_level": true
+    "compared": false
   }
 }

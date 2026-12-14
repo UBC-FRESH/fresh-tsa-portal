@@ -23,7 +23,7 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 1780000,
-      "duration_years": 70,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -44,7 +44,7 @@
       "annual": true,
       "annual_m3": 2100000,
       "duration_years": null,
-      "starts_after_years": 70
+      "starts_after_years": null
     },
     {
       "page": 39,
@@ -63,7 +63,7 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 1780000,
-      "duration_years": 70,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -73,7 +73,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 2100000,
-      "duration_years": 140,
+      "duration_years": null,
       "starts_after_years": null
     }
   ],

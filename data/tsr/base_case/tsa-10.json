@@ -23,7 +23,7 @@
       "role": "mid-term",
       "annual": false,
       "annual_m3": 353876,
-      "duration_years": 20,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -33,7 +33,17 @@
       "role": "long-term",
       "annual": false,
       "annual_m3": 421226,
-      "duration_years": 20,
+      "duration_years": null,
+      "starts_after_years": 90
+    },
+    {
+      "page": 10,
+      "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": false,
+      "annual_m3": 421226,
+      "duration_years": null,
       "starts_after_years": 90
     },
     {
@@ -55,6 +65,16 @@
       "annual_m3": 353876,
       "duration_years": null,
       "starts_after_years": null
+    },
+    {
+      "page": 26,
+      "sentence": "In decade 10, the harvest level increases to the long-term level of 421 226 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 421226,
+      "duration_years": null,
+      "starts_after_years": 90
     },
     {
       "page": 26,

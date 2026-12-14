@@ -33,7 +33,7 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 480000,
-      "duration_years": 50,
+      "duration_years": null,
       "starts_after_years": 10
     },
     {
@@ -43,7 +43,7 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 480000,
-      "duration_years": 50,
+      "duration_years": null,
       "starts_after_years": 10
     },
     {
@@ -54,6 +54,16 @@
       "annual": true,
       "annual_m3": 506000,
       "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 29,
+      "sentence": "The base case suggests an initial harvest level of 506 000 cubic metres per year could be maintained for six decades after which it would increase to the stable, long-term level of 680 000 cubic metres for the remainder of the 100-year forecast.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 680000,
+      "duration_years": null,
       "starts_after_years": null
     },
     {

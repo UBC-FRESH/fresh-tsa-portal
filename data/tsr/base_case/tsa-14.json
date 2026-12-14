@@ -13,7 +13,7 @@
       "role": "initial",
       "annual": true,
       "annual_m3": 400000,
-      "duration_years": 10,
+      "duration_years": 60,
       "starts_after_years": null
     },
     {
@@ -23,7 +23,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 900000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -50,11 +50,11 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 10,
+      "to_year": 60,
       "annual_m3": 400000
     },
     {
-      "from_year": 10,
+      "from_year": 60,
       "to_year": 200,
       "annual_m3": 900000
     }

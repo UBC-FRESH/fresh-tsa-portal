@@ -23,7 +23,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 1404000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -33,7 +33,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 93600000,
-      "duration_years": 80,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -73,7 +73,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 1404000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     }
   ],

@@ -8,6 +8,16 @@
   "statements": [
     {
       "page": 11,
+      "sentence": "This projected harvest level can be sustained for 50 years from the beginning of the forecast period (2014) before increasing to 1.34 million cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1340000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 11,
       "sentence": "The long-term harvest level of 1.5 million cubic metres per year is reached 80 years from the beginning of the forecast period.",
       "context": "other",
       "role": "long-term",
@@ -23,6 +33,26 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 61000000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "In 2030, the total growing stock reaches a low of about 50 million cubic metres before it begins to increase to the long-term level of 61 million cubic metres.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 61000000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 31,
+      "sentence": "This level could be maintained for five decades before increasing to 1.34 million cubic metres per year in 2064.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1340000,
       "duration_years": null,
       "starts_after_years": null
     },

@@ -221,6 +221,13 @@ def main() -> int:
                 f"feasible {payload['rebuilt']['feasible']}, matches {payload['matches']}"
             )
 
+        # A result for a TSA that is no longer assembled would describe a profile
+        # that is not in use, so it is removed.
+        keep = {row["tsa"] for row in rows}
+        for path in sorted(args.results.glob("tsa-*.json")):
+            if path.stem.split("-", 1)[1] not in keep:
+                path.unlink()
+
         matching = [row for row in rows if row["matches"]]
         infeasible = [row for row in rows if not row["rebuilt"]["feasible"]]
         differing = [row for row in rows if not row["matches"]]

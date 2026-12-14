@@ -17,6 +17,16 @@
       "starts_after_years": null
     },
     {
+      "page": 10,
+      "sentence": "Merchantable volume declines to 7.5 million cubic metres after 25 decades and was confirmed to stabilize slightly below this in a scenario run over a 300-year time horizon.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 7500000,
+      "duration_years": 250,
+      "starts_after_years": null
+    },
+    {
       "page": 24,
       "sentence": "n the analysis, the base case projected a stable harvest level of 513 000 cubic metres per year over the 250-year forecast period.",
       "context": "base-case",

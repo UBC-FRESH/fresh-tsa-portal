@@ -37,7 +37,7 @@ VOLUME = (
 CONNECTOR = r"(?:of|is|was|at|was\s+set\s+at|set\s+at|equalled|equals)"
 ROLE_WORDS = r"initial|first|mid-term|mid term|long-term|long term|short-term|even-flow|stable"
 ROLE_LEVEL_RE = re.compile(
-    r"(?P<role>" + ROLE_WORDS + r")[\s,]+(?:the\s+)?(?:stable,?\s+)?(?:long-term\s+)?"
+    r"(?P<role>" + ROLE_WORDS + r")[\s,]+(?:the\s+)?(?:stable,?\s+)?(?:sustainable\s+)?(?:long-term\s+)?"
     r"(?:harvest\s+)?(?:level|flow|rate)\s+" + CONNECTOR + r"\s*" + VOLUME,
     re.IGNORECASE,
 )
@@ -50,8 +50,11 @@ LEVEL_RE = re.compile(
     re.IGNORECASE,
 )
 STEP_RE = re.compile(
-    r"(?:increases?|decreases?|rises?|falls?)\s+to\s+(?:the\s+)?(?:stable,?\s+)?"
-    r"(?:(?P<role>mid-term|mid term|long-term|long term)\s+)?(?:harvest\s+)?(?:level|flow|rate)?\s*"
+    r"(?:increas(?:es?|ing)|decreas(?:es?|ing)|declin(?:es?|ing)|ris(?:es?|ing)|fall(?:s|ing)?)"
+    r"(?:\s+by\s+[\d.]+\s*(?:percent|%)?)?"
+    r"\s+to\s+(?:the\s+|an\s+|a\s+)?(?:stable,?\s+)?(?:annual\s+)?"
+    r"(?:(?P<role>mid-term|mid term|long-term|long term)\s+)?"
+    r"(?:harvest\s+)?(?:level|flow|rate)?\s*(?:of\s+)?"
     + VOLUME,
     re.IGNORECASE,
 )
@@ -239,8 +242,14 @@ def mentions(record: dict, horizon_years: int) -> list[dict]:
             value = _volume(match.group("volume"))
             if value is None:
                 continue
-            after = text[match.end() : match.end() + 220]
-            before = text[max(0, match.start() - 160) : match.start()]
+            sentence_start = text.rfind(". ", 0, match.start()) + 2
+            sentence_end = text.find(". ", match.end())
+            sentence = text[sentence_start : sentence_end + 1 if sentence_end != -1 else len(text)]
+            offset = match.start() - sentence_start
+            # Durations and start markers are read from the sentence that states
+            # the level, so a following sentence cannot be mistaken for one.
+            after = sentence[offset + (match.end() - match.start()) :]
+            before = sentence[:offset]
             clause = text[max(0, match.start() - 150) : match.end() + 150].lower()
             if any(
                 marker in clause
@@ -253,9 +262,6 @@ def mentions(record: dict, horizon_years: int) -> list[dict]:
                 )
             ):
                 continue
-            sentence_start = text.rfind(". ", 0, match.start()) + 2
-            sentence_end = text.find(". ", match.end())
-            sentence = text[sentence_start : sentence_end + 1 if sentence_end != -1 else len(text)]
             context = (
                 "base-case"
                 if any(
@@ -357,7 +363,10 @@ def assemble(found: list[dict], years: int) -> dict:
         if start >= years:
             continue
         points.append((start, item["annual_m3"]))
-        cursor = start
+        # A step that states its own duration moves the cursor to its end, so a
+        # later step with no stated start follows it.
+        duration = item.get("duration_years")
+        cursor = start + duration if duration else start
 
     points.sort(key=lambda point: point[0])
     collapsed: list[tuple[int, int]] = []

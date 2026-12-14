@@ -47,6 +47,16 @@
       "starts_after_years": null
     },
     {
+      "page": 33,
+      "sentence": "The temporary uplift for salvage was then removed and dead pine stands were no longer prioritized for harvest, resulting in the harvest declining to the mid-term harvest level of 1 617 000 cubic metres per year.",
+      "context": "other",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 1617000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
       "page": 39,
       "sentence": "The transition from the mid term to the long term was delayed by one decade and the long-term harvest level was 2 005 000 cubic metres per year, which is 6.3 percent lower than in the base case.",
       "context": "base-case",
@@ -63,7 +73,7 @@
       "role": "long-term",
       "annual": true,
       "annual_m3": 2034189,
-      "duration_years": 5,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -97,13 +107,23 @@
       "starts_after_years": null
     },
     {
+      "page": 42,
+      "sentence": "This level is maintained until decade seven, when enough of the stands established since the start of the MPB outbreak become eligible for harvest, at which point the harvest level increases to the long-term level of 2 139 000 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 2139000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
       "page": 43,
       "sentence": "s evidenced by the alternative harvest forecasts, if dead pine is no longer a commercially-viable source of wood fibre, and the stands with the largest dead volumes are no longer prioritized for harvest the initial harvest level immediately decreases to 1 490 000 cubic metres per year, which is 7.9 percent lower than in the base case.",
       "context": "base-case",
       "role": "long-term",
       "annual": true,
       "annual_m3": 1490000,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     }
   ],

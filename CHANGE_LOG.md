@@ -130,4 +130,18 @@ Newest entries last. Each milestone gets a dated entry.
   difference. TSA 12 and TSA 23 are examples. Each difference therefore needs a
   per-TSA review before it is read as an instance defect.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now places a later step stated in the same sentence
+  ("maintained for 50 years before declining by 10 percent to an annual rate of
+  903 000 cubic metres, maintained for ten years"), reads a duration or a start
+  marker only from the sentence that states the level, and lets a step with its
+  own duration move the cursor. Ten parsed profiles changed: seven moved closer
+  to the instance's own base case, and tsa-04 now reproduces it exactly; three
+  moved further (tsa-13, tsa-17, tsa-44) and tsa-24 is no longer assembled,
+  because the duration it carried had been read from the following sentence.
+- The rebuild was re-run over every assembled profile: 30 profiles,
+  7 reproduce the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08, tsa-16, tsa-30),
+  23 differ and 9 cannot be met by the dataset
+  (tsa-03, tsa-07, tsa-13, tsa-15, tsa-20, tsa-25, tsa-27, tsa-29, tsa-31). A result for a TSA that is no longer
+  assembled is removed, so the evidence always describes the profiles in use.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

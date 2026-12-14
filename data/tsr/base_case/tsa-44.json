@@ -19,11 +19,21 @@
     {
       "page": 15,
       "sentence": "The harvest level was then projected to decline by 8.5 percent to 630 080 cubic metres per year, where it was maintained for ten years before declining by 2.8 percent at year 21 to the long-term harvest level of 612 250 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 630080,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 15,
+      "sentence": "The harvest level was then projected to decline by 8.5 percent to 630 080 cubic metres per year, where it was maintained for ten years before declining by 2.8 percent at year 21 to the long-term harvest level of 612 250 cubic metres per year.",
       "context": "other",
       "role": "long-term",
       "annual": true,
       "annual_m3": 612250,
-      "duration_years": 10,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -56,7 +66,7 @@
     {
       "from_year": 10,
       "to_year": 200,
-      "annual_m3": 612250
+      "annual_m3": 630080
     }
   ],
   "assembled": true,

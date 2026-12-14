@@ -54,7 +54,7 @@
       "annual": true,
       "annual_m3": 400000,
       "duration_years": null,
-      "starts_after_years": 30
+      "starts_after_years": null
     },
     {
       "page": 36,
@@ -73,7 +73,7 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 290000,
-      "duration_years": 30,
+      "duration_years": null,
       "starts_after_years": null
     },
     {
@@ -95,6 +95,11 @@
     },
     {
       "from_year": 5,
+      "to_year": 35,
+      "annual_m3": 290000
+    },
+    {
+      "from_year": 35,
       "to_year": 200,
       "annual_m3": 350000
     }

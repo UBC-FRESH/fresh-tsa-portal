@@ -17,6 +17,16 @@
       "starts_after_years": null
     },
     {
+      "page": 13,
+      "sentence": "After 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this level for 48 years (2067), after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
       "page": 29,
       "sentence": "n the \u2018end salvage forecast\u2019, the initial harvest level was immediately set at the mid-term level of 925 000 cubic metres per year which is 35 000 cubic metres per year or about four percent higher than the base case mid-term harvest level.",
       "context": "base-case",
@@ -44,6 +54,16 @@
       "annual": true,
       "annual_m3": 890000,
       "duration_years": 48,
+      "starts_after_years": 7
+    },
+    {
+      "page": 36,
+      "sentence": "After seven years, in 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this mid-term level for 48 years until 2067, after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 1600000,
+      "duration_years": null,
       "starts_after_years": 7
     }
   ],

@@ -23,8 +23,28 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 2510000,
-      "duration_years": 60,
+      "duration_years": null,
       "starts_after_years": null
+    },
+    {
+      "page": 15,
+      "sentence": "In the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 2510000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 15,
+      "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": 60
     },
     {
       "page": 15,
@@ -133,8 +153,28 @@
       "role": "mid-term",
       "annual": true,
       "annual_m3": 2510000,
-      "duration_years": 60,
+      "duration_years": null,
       "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "n the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual": true,
+      "annual_m3": 2510000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
+      "context": "other",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": 60
     },
     {
       "page": 38,

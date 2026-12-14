@@ -7,6 +7,16 @@
   "horizon_years": 200,
   "statements": [
     {
+      "page": 17,
+      "sentence": "The \u2018Moderate\u2019 condition resulted in a lower initial annual harvest level of approximately 600 000 cubic metres and a more rapid decline to a long-term level 100 000 cubic metres lower than in the base case and reached after seven decades instead of eleven.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual": true,
+      "annual_m3": 100000,
+      "duration_years": 70,
+      "starts_after_years": null
+    },
+    {
       "page": 64,
       "sentence": "An alternative analysis was provided which showed that (disregarding the significant implications of the MPB as well as prominent issues of accessibility and economics) the forest composition and current management objectives in the Lillooet TSA enable a sufficient flexibility in the short-term harvest to permit an initial harvest rate of 873 920 cubic metres per year for one decade.",
       "context": "other",
@@ -40,8 +50,13 @@
   "profile": [
     {
       "from_year": 0,
-      "to_year": 200,
+      "to_year": 60,
       "annual_m3": 635900
+    },
+    {
+      "from_year": 60,
+      "to_year": 200,
+      "annual_m3": 100000
     }
   ],
   "assembled": true,
