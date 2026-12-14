@@ -1,0 +1,984 @@
+{
+  "instances": [
+    {
+      "slug": "tsa-01",
+      "dataset": "ws4/build/compiled-btc",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-02",
+      "dataset": "ws4/build/compiled-btc",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-03",
+      "dataset": "ws4/build/compiled-35au-gw",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-04",
+      "dataset": "ws4/build/compiled-btc",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-05",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-07",
+      "dataset": "ws4/build/compiled-reconstructed",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-08",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-09",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-10",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-11",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-12",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-13",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.ICH_SE_M', 'feature.Area.og2.ICH_SE_M']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-14",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-15",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-16",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.BWBS_PL_AT_H', 'feature.Area.og1.BWBS_PL_AT_M', 'feature.Area.og1.SBS_AT_SX_H', 'feature.Area.og1.SBS_AT_SX_L', 'feature.Area.og1.SBS_AT_SX_M']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-17",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-18",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-20",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-22",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-23",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-24",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.SBS_SX_AT_H', 'feature.Area.og1.SBS_SX_AT_L', 'feature.Area.og1.SBS_SX_AT_M', 'feature.Area.og2.SBS_SX_AT_H', 'feature.Area.og2.SBS_SX_AT_L']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-25",
+      "dataset": "ws4/build/compiled-btc",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-26",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-27",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-29",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-30",
+      "dataset": "ws4/build/compiled-btc",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-31",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.MH_B_M', 'feature.Area.og2.MH_B_M']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-38",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-39",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-40",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-41",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.BWBS_AT_SW_H', 'feature.Area.og1.BWBS_AT_SW_L', 'feature.Area.og1.BWBS_AT_SW_M', 'feature.Area.og1.BWBS_SW_AT_H', 'feature.Area.og1.BWBS_SW_AT_L']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-43",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-44",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-45",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-46",
+      "dataset": "ws4/build/compiled-reconstructed",
+      "violations": [
+        "the instance does not declare a curve source"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-47",
+      "dataset": "ws4/build/compiled-reconstructed",
+      "violations": [
+        "the instance does not declare a curve source"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    },
+    {
+      "slug": "tsa-48",
+      "dataset": "ws4/build/compiled-tsr",
+      "violations": [
+        "accounts name attributes the dataset does not carry: ['feature.Area.og1.MH_HW_M', 'feature.Area.og2.MH_HW_M']"
+      ],
+      "vocabulary": {
+        "track_tokens": [
+          "AU|IFM|ORIGIN|SILV_STATE|RETENTION|treatment"
+        ],
+        "feature_templates": [
+          "feature.Area.managed",
+          "feature.Area.og1.*",
+          "feature.Area.og2.*",
+          "feature.Area.unmanaged",
+          "feature.SpeciesProp.managed.*",
+          "feature.SpeciesProp.unmanaged.*",
+          "feature.Yield.managed.*",
+          "feature.Yield.unmanaged.*"
+        ],
+        "account_groups": [
+          "_ALL_",
+          "_MANAGED_",
+          "_UNMANAGED_"
+        ]
+      }
+    }
+  ],
+  "drift": {
+    "track_tokens": {
+      "most_common": [
+        "AU",
+        "IFM",
+        "ORIGIN",
+        "SILV_STATE",
+        "RETENTION",
+        "treatment"
+      ],
+      "instances_differing": []
+    },
+    "feature_templates": {
+      "most_common": [
+        "feature.Area.managed",
+        "feature.Area.og1.*",
+        "feature.Area.og2.*",
+        "feature.Area.unmanaged",
+        "feature.SpeciesProp.managed.*",
+        "feature.SpeciesProp.unmanaged.*",
+        "feature.Yield.managed.*",
+        "feature.Yield.unmanaged.*"
+      ],
+      "instances_differing": [
+        "tsa-03"
+      ]
+    },
+    "account_groups": {
+      "most_common": [
+        "_ALL_",
+        "_MANAGED_",
+        "_UNMANAGED_"
+      ],
+      "instances_differing": []
+    }
+  },
+  "summary": {
+    "instances": 37,
+    "with_violations": 8,
+    "violations": 8
+  }
+}
