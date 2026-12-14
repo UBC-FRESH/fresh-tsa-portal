@@ -66,3 +66,23 @@ Newest entries last. Each milestone gets a dated entry.
   instances' own notes. The boundary files are unchanged.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
 
+
+
+## 2026-12-14
+
+- Recorded the work that landed directly on `main` outside any phase: the
+  release convergence on one bundle and the relabel to `bc-scale-v1.6`
+  (`97d4a90`, `ef1bf12`, `f1f32d5`); `scripts/acquire_constraint_payload.py` and
+  the three TSA 01 payloads (`7f443b4`); the tracking of the 37 constraint
+  registers, their builders, the per-TSA documents and the screenshots
+  (`7371654`); and the parking of the derived runs, the per-TSA tactical
+  builders and the experiment artefacts (`160f06a`).
+- Created the scaffold the workflow requires: parent issue #6 with child issues
+  #7 and #8, child issues #9, #10 and #11 under the active phases, and the
+  branches `feature/p2-constraint-payloads`, `feature/p4-committed-parity` and
+  `feature/p5-release-surface`.
+- Aligned `AGENTS.md` with the mandatory contract and added `HANDOFF.md`.
+- The tag `bc-scale-v1.6` and the GitHub Release were created without the
+  approval the workflow requires; the decision is P5.2, issue #8.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+\n

@@ -11,6 +11,7 @@ record; this file carries the phases.
 | P2 Constraint-payload acquisition | #2 | `feature/p2-constraint-payloads` | active |
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
+| P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
 
 ## Phase 1: Instances repository hygiene
@@ -43,9 +44,8 @@ Goal: turn the deferred constraints into an acquisition queue and work it.
 
 - [x] P2.1 Derive the acquisition queue from the constraint registers
 - [ ] P2.2 Acquire and record the highest-demand layers - VQO, riparian and ESA,
-  WTP, landscape units, WHA and UWR, OGMA
-- [ ] P2.3 Apply each acquired layer through the TSA's constraint register and
-  re-run that TSA's tactical plan
+  WTP, landscape units, WHA and UWR, OGMA (`#9`)
+- [ ] P2.3 Apply an acquired layer in the WS4 instance and re-run it (`#10`)
 
 Acceptance criteria:
 
@@ -87,7 +87,7 @@ in-flight work that is still uncommitted in a working tree.
   checkout resolves the consistent bundle the way the working tree already does
 - [x] P4.2 Land the TSA 46 cross-check assertion that accepts either label, so
   the committed test matches the data the instances repository now publishes
-- [ ] P4.3 Clear the deferred `F401`/`F841` findings the lint policy ignores
+- [ ] P4.3 Clear the deferred `F401`/`F841` findings the lint policy ignores (`#11`)
 
 Acceptance criteria:
 
@@ -101,6 +101,37 @@ Evidence for P4.1 and P4.2: on a clean checkout of `adfb9f4` next to the bundle,
 landed here as the minimal equivalent change; the wider in-flight edits in a
 working tree stay uncommitted.
 
+
+## Phase 5: Release surface and repository hygiene
+
+Parent issue: #6
+Branch: `feature/p5-release-surface`
+Status: active
+
+Goal: bring the planning surfaces back in line with the repository, and carry the
+approval the release work skipped.
+
+- [ ] P5.1 Record the out-of-workflow release and repository work (`#7`)
+  - [x] Record the release convergence and the `bc-scale-v1.6` relabel
+  - [x] Record `scripts/acquire_constraint_payload.py` and the TSA 01 payloads
+  - [x] Record the tracking of the registers, builders, documents and screenshots
+  - [x] Record the parking of the derived runs, tactical builders and artefacts
+  - [x] Align `AGENTS.md` with the mandatory contract and add `HANDOFF.md`
+- [ ] P5.2 Ratify or undo the `bc-scale-v1.6` tag and GitHub Release (`#8`)
+- [ ] P5.3 Rebuild the release with correct dataset pins and simulated stock (`#14`)
+  - [x] Resolve each instance's dataset from `instance.json` in the builder
+  - [x] Check the pinned dataset and its manifest digest in the verifier
+  - [x] Rebuild `bc-scale-v1.6` with simulation so the stock metrics come from
+    the pinned data
+
+Acceptance criteria:
+
+- `ROADMAP.md`, `CHANGE_LOG.md`, `notes/` and the issues describe the repository
+  as it is.
+- `AGENTS.md` carries the mandatory planning, merge and approval rules.
+- The tag and the release are either approved or removed, and the decision is
+  recorded.
+- The dashboard is green and the result is recorded in the changelog.
 ## Phase 7: Cleanup and release repair
 
 Parent issue: #21

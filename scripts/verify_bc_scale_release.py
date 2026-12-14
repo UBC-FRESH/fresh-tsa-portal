@@ -26,6 +26,31 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def dataset_digest(dataset: Path) -> str | None:
+    """Return a content digest over a compiled dataset's tables.
+
+    Parameters
+    ----------
+    dataset : Path
+        The compiled dataset directory.
+
+    Returns
+    -------
+    str or None
+        A digest over the sorted table names and their file digests, or ``None``
+        when the directory holds no tables.
+    """
+
+    tables = sorted(dataset.glob("*.parquet"))
+    if not tables:
+        return None
+    digest = hashlib.sha256()
+    for table in tables:
+        digest.update(table.name.encode("utf-8"))
+        digest.update(sha256_file(table).encode("utf-8"))
+    return digest.hexdigest()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", type=Path, required=True)
@@ -109,6 +134,18 @@ def main(argv: list[str] | None = None) -> int:
                     errors.append(f"{row['slug']}: missing {rel}")
                 elif sha256_file(path) != expected:
                     errors.append(f"{row['slug']}: checksum mismatch for {rel}")
+
+            dataset_rel = str(row.get("dataset") or "")
+            dataset_path = args.instances / dataset_rel
+            if not dataset_rel or not dataset_path.is_dir():
+                errors.append(f"{row['slug']}: pinned dataset {dataset_rel or '(none)'} is missing")
+            else:
+                expected_dataset = row.get("dataset_sha256")
+                actual_dataset = dataset_digest(dataset_path)
+                if not expected_dataset:
+                    errors.append(f"{row['slug']}: no dataset digest recorded")
+                elif actual_dataset != expected_dataset:
+                    errors.append(f"{row['slug']}: pinned dataset content does not match the recorded digest")
 
     print(
         json.dumps(

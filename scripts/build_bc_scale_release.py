@@ -40,6 +40,31 @@ SMALL_FILES = {
 }
 
 
+def dataset_digest(dataset: Path) -> str | None:
+    """Return a content digest over a compiled dataset's tables.
+
+    Parameters
+    ----------
+    dataset : Path
+        The compiled dataset directory.
+
+    Returns
+    -------
+    str or None
+        A digest over the sorted table names and their file digests, or ``None``
+        when the directory holds no tables.
+    """
+
+    tables = sorted(dataset.glob("*.parquet"))
+    if not tables:
+        return None
+    digest = hashlib.sha256()
+    for table in tables:
+        digest.update(table.name.encode("utf-8"))
+        digest.update(sha256_file(table).encode("utf-8"))
+    return digest.hexdigest()
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -248,6 +273,11 @@ def build_instances(
             summary = read_json(summary_path)
             land_base = instance.get("reconstructed_land_base", {})
             instance_ws4 = instance.get("ws4", {})
+            dataset_rel = str(instance_ws4.get("dataset") or "ws4/build/compiled-reconstructed")
+            dataset_path = instance_root / dataset_rel
+            if not dataset_path.is_dir():
+                problems.append(f"{slug}: pinned dataset {dataset_rel} is missing")
+            dataset_sha = dataset_digest(dataset_path)
             scheduled_total = float(
                 summary.get("scheduled_total_m3") or instance_ws4.get("scheduled_volume_m3") or 0
             )
@@ -266,7 +296,8 @@ def build_instances(
                 "aflb_ha": float(land_base.get("aflb_ha") or 0),
                 "thlb_ha": float(land_base.get("thlb_ha") or 0),
                 "blocks": int(audit_row["blocks"]),
-                "dataset": f"{slug}/ws4/build/compiled-reconstructed",
+                "dataset": f"{slug}/{dataset_rel}",
+                "dataset_sha256": dataset_sha,
                 "run": str(run_path),
                 "base_case_target_m3": target_total,
                 "base_case_scheduled_m3": scheduled_total,
@@ -285,13 +316,7 @@ def build_instances(
                 row.update(previous_stock[slug])
             rows.append(row)
             if simulate:
-                pending.append(
-                    (
-                        len(rows) - 1,
-                        instance_root / "ws4" / "build" / "compiled-reconstructed",
-                        schedule_path,
-                    )
-                )
+                pending.append((len(rows) - 1, dataset_path, schedule_path))
         if pending:
             from concurrent.futures import ThreadPoolExecutor
 
