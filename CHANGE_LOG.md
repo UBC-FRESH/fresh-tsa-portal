@@ -251,4 +251,10 @@ Newest entries last. Each milestone gets a dated entry.
   finish inside a 60-minute budget, and tsa-46 and tsa-47 carry no base-case
   profile in the instance. tsa-27's plan leaves out one block with no centroid
   and reports it.
+- P12.2 follow-up: `scripts/run_harvest_level_scenario.py` now passes the
+  instance root to the operational builder. A run against another bundle built
+  its schedule on that bundle and then planned it against the default bundle's
+  dataset and geometry, which delivered 654 m3 instead of 657,535 m3 when the
+  rebuilt TSA 13 was checked.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

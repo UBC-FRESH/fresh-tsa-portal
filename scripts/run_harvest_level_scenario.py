@@ -63,6 +63,34 @@ def run(command: list[str], log: Path) -> bool:
     return result.returncode == 0
 
 
+def plan_command(
+    tsa: str, offset: int, schedule: Path, out: Path, instances: Path, iters: int = 1000
+) -> list[str]:
+    """Return the command that plans one scenario.
+
+    The instance root is passed on, so a run against another bundle plans the
+    schedule it was given against that bundle's dataset and geometry instead of
+    the default one.
+    """
+
+    return [
+        sys.executable,
+        str(ROOT / "scripts" / "build_fhops_scenario.py"),
+        "--tsa",
+        tsa,
+        "--offset",
+        str(offset),
+        "--schedule",
+        str(schedule),
+        "--out",
+        str(out),
+        "--iters",
+        str(iters),
+        "--instances",
+        str(instances),
+    ]
+
+
 def main() -> int:
     """Run the base case and each level, then write the comparison."""
 
@@ -123,20 +151,7 @@ def main() -> int:
 
         plan_dir = directory / "plan"
         ok = run(
-            [
-                sys.executable,
-                str(ROOT / "scripts" / "build_fhops_scenario.py"),
-                "--tsa",
-                args.tsa,
-                "--offset",
-                str(args.offset),
-                "--schedule",
-                str(schedule),
-                "--out",
-                str(plan_dir),
-                "--iters",
-                "1000",
-            ],
+            plan_command(args.tsa, args.offset, schedule, plan_dir, instances),
             directory / "plan.log",
         )
         if not ok:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 
 import run_harvest_level_scenario as scenario
@@ -30,3 +32,15 @@ def test_a_zero_level_is_a_zero_profile() -> None:
     base = pd.DataFrame({"offset": [0, 1], "annual_m3": [506000.0, 506000.0]})
     profile = scenario.level_profile(base, 500000.0, 0.0)
     assert set(profile["annual_m3"]) == {0.0}
+
+
+def test_the_plan_command_carries_the_instance_root() -> None:
+    """A run against another bundle plans against that bundle's dataset."""
+
+    command = scenario.plan_command(
+        "13", 0, Path("schedule.csv"), Path("plan"), Path("/somewhere/tsa-13-bundle")
+    )
+    assert "--instances" in command
+    index = command.index("--instances")
+    assert command[index + 1] == "/somewhere/tsa-13-bundle"
+    assert command[command.index("--schedule") + 1] == "schedule.csv"
