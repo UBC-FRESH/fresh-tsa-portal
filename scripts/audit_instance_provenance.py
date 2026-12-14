@@ -299,8 +299,8 @@ def main(argv: list[str] | None = None) -> int:
     frame.to_csv(OUT_CSV, index=False)
     write_markdown(frame)
     print(frame[["slug", "universe_class", "geometry_status", "base_case_status"]].to_string(index=False))
-    print(f"wrote {OUT_CSV}")
-    print(f"wrote {OUT_MD}")
+    print(f"wrote {OUT_CSV.relative_to(ROOT)}")
+    print(f"wrote {OUT_MD.relative_to(ROOT)}")
     unvalidated = frame[
         ~frame["base_case_status"].isin(["validated", "screening_only"])
     ]
