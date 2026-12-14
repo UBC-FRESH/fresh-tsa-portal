@@ -1,0 +1,162 @@
+{
+  "tsa_code": "16",
+  "tsa_name": "Mackenzie",
+  "cycle": "TSR_2012",
+  "source_file": "16tsra14_amended.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Mackenzie_16/TSR_2012/Rationale_2014/16tsra14_amended.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 15,
+      "sentence": "In the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": 15,
+      "starts_after_years": null
+    },
+    {
+      "page": 15,
+      "sentence": "In the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 2510000,
+      "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 15,
+      "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": 60
+    },
+    {
+      "page": 18,
+      "sentence": "Consequently, the base case initial harvest level is 30 000 cubic metres per year or about one percent higher than the current effective AAC of the Mackenzie TSA.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 30000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 21,
+      "sentence": "In the first, increasing the minimum average volume per hectare from 200 cubic metres per hectare to 250 cubic metres per hectare, while maintaining the minimum stand volume limit at 151 cubic metres per hectare, resulted in a mid-term harvest level of 1 810 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 1810000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 21,
+      "sentence": "In the resultant forecast, an initial harvest level of 3 050 000 cubic metres per year, which is the same as in the base case, could be sustained for the entire forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 30,
+      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": 15,
+      "starts_after_years": null
+    },
+    {
+      "page": 30,
+      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 198500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 30,
+      "sentence": "he results indicate that stands in Kaska territory contribute 221 500 cubic metres per year to the base case initial harvest level of 3 050 000 cubic metres per year for 15 years, before their contribution decreases to 198 500 cubic metres per year between 2017 and 2087, and increases to 225 500 cubic metres per year after 2087.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 225500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "n the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": 15,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "n the base case, which starts in 2012, an initial harvest level of 3 050 000 cubic metres per year is maintained for 15 years before declining to a mid-term level of 2 510 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 2510000,
+      "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "After six decades, the harvest increases to a stable long-term level of 3 050 000 cubic metres per year for the remainder of the 200-year forecast.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": 60
+    },
+    {
+      "page": 38,
+      "sentence": "However, at an initial harvest level of 3 050 000 cubic metres per year - the level of the current AAC \u2013 73 million cubic metres of dead pine remain unsalvaged at the end of the salvage period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 39,
+      "sentence": "In the resultant forecast, an initial harvest level of 3 050 000 cubic metres per year, which is the same as in the base case, could be sustained for the entire forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 3050000,
+      "duration_years": null,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 15,
+      "annual_m3": 3050000
+    },
+    {
+      "from_year": 15,
+      "to_year": 60,
+      "annual_m3": 2510000
+    },
+    {
+      "from_year": 60,
+      "to_year": 200,
+      "annual_m3": 3050000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 3050000.0,
+    "instance_first_year_m3": 3050000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tsa_code": "07",
+  "tsa_name": "Golden",
+  "cycle": "TSR_2009",
+  "source_file": "07ts10ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Golden_07/TSR_2009/AAC_Rationale/07ts10ra.pdf",
+  "horizon_years": 250,
+  "statements": [],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tsa_code": "41",
+  "tsa_name": "Dawson Creek",
+  "cycle": "TSR_2011",
+  "source_file": "41tsra14.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Dawson_Creek_41/TSR_2011/AAC%20Rationale_2014/41tsra14.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 12,
+      "sentence": "ase case for the Dawson Creek TSA In the base case for the Dawson Creek TSA, an initial harvest level of 1 860 000 cubic metres per year, the level of the AAC determined in 2003, can be maintained for six decades.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 1860000,
+      "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 32,
+      "sentence": "n the base case, a harvest level of 1 860 000 cubic metres per year, the level of the 2003 AAC, is maintained for six decades before decreasing by ten percent per decade until the long-term harvest level of 1 233 000 cubic metres per year is reached in decade nine.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 1233000,
+      "duration_years": null,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 60,
+      "annual_m3": 1860000
+    },
+    {
+      "from_year": 60,
+      "to_year": 200,
+      "annual_m3": 1233000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 1860000.0,
+    "instance_first_year_m3": 1860000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

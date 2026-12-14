@@ -1,0 +1,76 @@
+{
+  "tsa_code": "01",
+  "tsa_name": "Arrow",
+  "cycle": "TSR_2016",
+  "source_file": "arrow_tsa_rationale_2017.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Arrow_01/TSR_2016/Ratiionale/arrow_tsa_rationale_2017.pdf",
+  "horizon_years": 100,
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "The projection begins in 2015 and maintains a harvest level of 506 000 cubic metres per year for the first six decades, and then increases to 680 000 cubic metres per year for the remainder of the 100-year forecast period.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 506000,
+      "duration_years": 60,
+      "starts_after_years": null
+    },
+    {
+      "page": 11,
+      "sentence": "The projection begins in 2015 and maintains a harvest level of 506 000 cubic metres per year for the first six decades, and then increases to 680 000 cubic metres per year for the remainder of the 100-year forecast period.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 680000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 28,
+      "sentence": "When the harvest is initiated at the previous determination level of 550 000 cubic metres per year, nine percent higher than the initial harvest in the base case, the initial harvest level after 10 years decreased to a mid-term harvest level of 480 000 cubic metres per year, three percent lower than the base case.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 480000,
+      "duration_years": 50,
+      "starts_after_years": 10
+    },
+    {
+      "page": 28,
+      "sentence": "When the harvest is initiated significantly above the previous determination at 650 000 cubic metres per year, 28 percent higher than the base case, the initial harvest level after 10 year levels decreased to a mid-term harvest level of 480 000 cubic metres per year, five percent lower than the base case.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 480000,
+      "duration_years": 50,
+      "starts_after_years": 10
+    },
+    {
+      "page": 29,
+      "sentence": "The base case suggests an initial harvest level of 506 000 cubic metres per year could be maintained for six decades after which it would increase to the stable, long-term level of 680 000 cubic metres for the remainder of the 100-year forecast.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 506000,
+      "duration_years": 60,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 60,
+      "annual_m3": 506000
+    },
+    {
+      "from_year": 60,
+      "to_year": 100,
+      "annual_m3": 680000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 506000.0,
+    "instance_first_year_m3": 506000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

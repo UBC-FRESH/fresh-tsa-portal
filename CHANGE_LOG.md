@@ -92,4 +92,12 @@ Newest entries last. Each milestone gets a dated entry.
   from 0.81 to 1.97 times the AAC, the FHOPS pilot that is identical in all 37
   instances, the economics prototype that exists for one TSA, and the phases
   (7 to 13) that close those gaps.
+- P9.1: `scripts/parse_tsr_base_case.py` parses the base-case harvest projection
+  from the extracted TSR rationales and writes one record per TSA with its source
+  page and sentence. Of 34 rationales, 24 yield an initial harvest level and 20
+  assemble a step profile; the rest are reported with the reason. The parsed
+  profile is compared with the instance's profile: TSA 01 and TSA 02 match, TSA
+  03 differs by 5.8 percent in the first year and does not carry the parsed
+  long-term level.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
 

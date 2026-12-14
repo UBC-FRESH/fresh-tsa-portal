@@ -1,0 +1,67 @@
+{
+  "tsa_code": "27",
+  "tsa_name": "Revelstoke",
+  "cycle": "TSR_2010",
+  "source_file": "27ts11ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Revelstoke_27/TSR_2010/Rationale/27ts11ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "eginning in the sixth decade, the harvest level increased each decade for five decades to a long-term level of 240 500 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 240500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 11,
+      "sentence": "This increase in the average annual harvest area occurs despite the shift to harvesting higher volume managed stands because more total area is required to meet the higher long-term harvest level of 240 500 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 240500,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 24,
+      "sentence": "n the base case an initial harvest level of 207 000 cubic metres per year \u2014 about 10 percent lower than the current AAC of 230 000 cubic metres \u2014 was maintained for one decade before declining by 10 percent per decade for the next four decades.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 207000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 24,
+      "sentence": "Beginning in the sixth decade, the harvest level increased each decade for five decades to a long-term level of 240 500 cubic metres per year.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 240500,
+      "duration_years": null,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 10,
+      "annual_m3": 207000
+    },
+    {
+      "from_year": 10,
+      "to_year": 200,
+      "annual_m3": 240500
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 207000.0,
+    "instance_first_year_m3": 207000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

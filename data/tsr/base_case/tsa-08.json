@@ -1,0 +1,15 @@
+{
+  "tsa_code": "08",
+  "tsa_name": "Fort Nelson",
+  "cycle": "TSR_2006",
+  "source_file": "08ts06ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Fort_Nelson_08/TSR_2006/AAC_Rationale/08ts06ra.pdf",
+  "horizon_years": 250,
+  "statements": [],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

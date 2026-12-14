@@ -1,0 +1,34 @@
+{
+  "tsa_code": "14",
+  "tsa_name": "Lakes",
+  "cycle": "TSR_2018",
+  "source_file": "14tsra_2019.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Lakes_14/TSR_2018/Rationale_2019/Final_published_Dec_17/14tsra_2019.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 10,
+      "sentence": "he base case forecast shows a stable long-term harvest level of 900 000 cubic metres per year is possible.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 900000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 33,
+      "sentence": "Managed stands are projected to provide almost the entire harvest after 60 years from now and are able to support a stable long-term harvest level of 900 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 900000,
+      "duration_years": null,
+      "starts_after_years": 60
+    }
+  ],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "tsa_code": "13",
+  "tsa_name": "Kootenay Lake",
+  "cycle": "TSR_2010",
+  "source_file": "13ts10ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kootenay_Lake_13/TSR_2010/AAC_Rationale/13ts10ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 9,
+      "sentence": "he 2009 base case indicated an initial harvest level of 645 000 cubic metres per year, which could be sustained for 20 years before declining to 600 000 cubic metres per year in years 20-30 and to a long-term harvest level of 544 000 cubic metres per year from 30 years on.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 645000,
+      "duration_years": 20,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "he 2009 base case indicated an initial harvest level of 645 000 cubic metres per year, which could be sustained for 20 years before declining to 600 000 cubic metres per year in years 20-30 and to a long-term harvest level of 544 000 cubic metres per year from 30 years on.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 544000,
+      "duration_years": 30,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "This harvest forecast differed from the 2001 TSR 2 base case, which indicated an initial harvest level of 691 000 cubic metres per year could be maintained for 50 years before declining to a long-term harvest level of 605 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 691000,
+      "duration_years": 50,
+      "starts_after_years": null
+    },
+    {
+      "page": 9,
+      "sentence": "This harvest forecast differed from the 2001 TSR 2 base case, which indicated an initial harvest level of 691 000 cubic metres per year could be maintained for 50 years before declining to a long-term harvest level of 605 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 605000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 19,
+      "sentence": "I note that a slightly higher initial harvest level of 655 000 cubic metres per year is achievable without impacting mid- and long-term timber supply.",
+      "context": "other",
+      "role": "initial",
+      "annual_m3": 655000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 22,
+      "sentence": "The 2009 base case indicated an initial harvest level of 645 000 cubic metres per year could be sustained for 20 years before declining to 600 000 cubic metres per year for one decade.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 645000,
+      "duration_years": 20,
+      "starts_after_years": null
+    },
+    {
+      "page": 22,
+      "sentence": "The long-term harvest level of 544 000 cubic metres per year was reached after 30 years.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 544000,
+      "duration_years": 30,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 20,
+      "annual_m3": 645000
+    },
+    {
+      "from_year": 20,
+      "to_year": 200,
+      "annual_m3": 544000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 645000.0,
+    "instance_first_year_m3": 645000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

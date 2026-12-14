@@ -1,0 +1,52 @@
+{
+  "tsa_code": "24",
+  "tsa_name": "Prince George",
+  "cycle": "TSR_2015",
+  "source_file": "prince_george_tsa_rationale_2017.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Prince_George_24/TSR_2015/2017_Rationale/prince_george_tsa_rationale_2017.pdf",
+  "horizon_years": 20,
+  "statements": [
+    {
+      "page": 71,
+      "sentence": "key objective of these supplemental analyses was to maintain the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 6100000,
+      "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "At year six the harvest level declines to 7 200 000 cubic metres per year, and remains at that level until year 10, at which time the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 6100000,
+      "duration_years": 5,
+      "starts_after_years": null
+    },
+    {
+      "page": 71,
+      "sentence": "At year six the harvest level declines to 6 600 000 cubic metres per year, and remains at that level until year 10, at which time the harvest projection declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 6100000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 76,
+      "sentence": "This harvest level can be maintained from year six to year 10 of the projection, after which time the projected harvest level further declines to the base case mid-term harvest level of 6 100 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 6100000,
+      "duration_years": null,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "tsa_code": "23",
+  "tsa_name": "100 Mile House",
+  "cycle": "TSR_2012",
+  "source_file": "23ts13ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/100_Mile_House_23/TSR_2012/Rationale/23ts13ra.pdf",
+  "horizon_years": 10,
+  "statements": [
+    {
+      "page": 13,
+      "sentence": "After 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this level for 48 years (2067), after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 890000,
+      "duration_years": 48,
+      "starts_after_years": null
+    },
+    {
+      "page": 29,
+      "sentence": "n the \u2018end salvage forecast\u2019, the initial harvest level was immediately set at the mid-term level of 925 000 cubic metres per year which is 35 000 cubic metres per year or about four percent higher than the base case mid-term harvest level.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 925000,
+      "duration_years": null,
+      "starts_after_years": null
+    },
+    {
+      "page": 29,
+      "sentence": "Four comments received from the public and First Nations expressed concern over whether the initial harvest level of 2 000 000 cubic metres per year can be maintained for seven years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 2000000,
+      "duration_years": 7,
+      "starts_after_years": null
+    },
+    {
+      "page": 36,
+      "sentence": "After seven years, in 2019, the harvest level decreases to 890 000 cubic metres per year and remains at this mid-term level for 48 years until 2067, after which it begins to increase to the long-term sustainable level of 1.6 million cubic metres per year in 2086.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 890000,
+      "duration_years": 48,
+      "starts_after_years": 7
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 7,
+      "annual_m3": 2000000
+    },
+    {
+      "from_year": 7,
+      "to_year": 10,
+      "annual_m3": 890000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 2000000.0,
+    "instance_first_year_m3": 2000000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

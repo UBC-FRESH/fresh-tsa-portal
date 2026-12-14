@@ -1,0 +1,15 @@
+{
+  "tsa_code": "11",
+  "tsa_name": "Kamloops",
+  "cycle": "TSR_2014",
+  "source_file": "11tsra2016_2.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kamloops_11/TSR_2014/Rationale_2016/11tsra2016_2.pdf",
+  "horizon_years": 200,
+  "statements": [],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

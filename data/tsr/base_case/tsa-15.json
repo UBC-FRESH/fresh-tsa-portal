@@ -1,0 +1,35 @@
+{
+  "tsa_code": "15",
+  "tsa_name": "Lillooet",
+  "cycle": "TSR_2009",
+  "source_file": "15ts09ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Lillooet_15/TSR_2009/AAC_Rationale/15ts09ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 65,
+      "sentence": "n this problematic context, although the analysis (ignoring MPB) projected the feasibility of a base case initial harvest level of 635 900 cubic metres per year for six decades, the actual economic activity that might result from establishing an AAC at this level is unlikely to be realised in the short term due to the reduced potential for profitable harvesting under current economic conditions.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 635900,
+      "duration_years": 60,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 635900
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 635900.0,
+    "instance_first_year_m3": 311359.0,
+    "first_year_difference": -0.5104,
+    "instance_carries_every_parsed_level": false
+  }
+}

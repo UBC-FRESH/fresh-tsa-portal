@@ -1,0 +1,81 @@
+{
+  "tsa_code": "02",
+  "tsa_name": "Boundary",
+  "cycle": "TSR_2011",
+  "source_file": "02tsra14.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Boundary_02/TSR_2011/AAC_Rationale/02tsra14.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 12,
+      "sentence": "In the base case an initial harvest flow of 700 000 cubic metres per year could be maintained for one decade before decreasing in two steps to a mid-term harvest level of 596 000 cubic metres per year, which is about 15 percent lower than the current AAC.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 700000,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "In the base case an initial harvest flow of 700 000 cubic metres per year could be maintained for one decade before decreasing in two steps to a mid-term harvest level of 596 000 cubic metres per year, which is about 15 percent lower than the current AAC.",
+      "context": "base-case",
+      "role": "mid-term",
+      "annual_m3": 596000,
+      "duration_years": 80,
+      "starts_after_years": null
+    },
+    {
+      "page": 12,
+      "sentence": "After eight decades, the harvest level starts to increase to the long-term harvest level of 806 000 cubic metres per year, which is about 15 percent higher than the current AAC.",
+      "context": "other",
+      "role": "long-term",
+      "annual_m3": 806000,
+      "duration_years": null,
+      "starts_after_years": 80
+    },
+    {
+      "page": 38,
+      "sentence": "n the base case, the initial harvest of 700 000 cubic metres per year, which is the level of the current AAC, can be maintained for one decade before decreasing in two decadal steps to a mid-term level of 596 000 cubic metres per year.",
+      "context": "other",
+      "role": "mid-term",
+      "annual_m3": 596000,
+      "duration_years": 80,
+      "starts_after_years": null
+    },
+    {
+      "page": 38,
+      "sentence": "After eight decades, the harvest level begins to increase to the stable, long-term level of 806 000 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 806000,
+      "duration_years": null,
+      "starts_after_years": 80
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 10,
+      "annual_m3": 700000
+    },
+    {
+      "from_year": 10,
+      "to_year": 80,
+      "annual_m3": 596000
+    },
+    {
+      "from_year": 80,
+      "to_year": 200,
+      "annual_m3": 806000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 700000.0,
+    "instance_first_year_m3": 700000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

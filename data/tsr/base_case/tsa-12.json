@@ -1,0 +1,35 @@
+{
+  "tsa_code": "12",
+  "tsa_name": "Kispiox",
+  "cycle": "TSR_2007",
+  "source_file": "12ts07ra.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Kispiox_12/TSR_2007/AAC_Rationale/12ts07ra.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 12,
+      "sentence": "The base case projected an initial harvest level of 977 000 cubic metres per year, which was maintained for 50 years before declining by 10 percent to an annual rate of 903 000 cubic metres, maintained for ten years.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 977000,
+      "duration_years": 50,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 200,
+      "annual_m3": 977000
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 977000.0,
+    "instance_first_year_m3": 977000.0,
+    "first_year_difference": 0.0,
+    "instance_carries_every_parsed_level": true
+  }
+}

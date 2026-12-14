@@ -1,0 +1,58 @@
+{
+  "tsa_code": "03",
+  "tsa_name": "Bulkley",
+  "cycle": "TSR_2011",
+  "source_file": "03tsra14.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Bulkley_03/TSR_2011/AAC_Rationale_2014/03tsra14.pdf",
+  "horizon_years": 200,
+  "statements": [
+    {
+      "page": 11,
+      "sentence": "ase case for the Bulkley TSA - original base case The base case proposed in the Bulkley TSA Timber Supply Analysis Public Discussion Paper (November 2012), indicates that starting in 2009, an initial harvest level of 802 470 cubic metres per year, which is about six percent lower than the current AAC of 852 000 cubic metres, can be maintained for one decade.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 802470,
+      "duration_years": 10,
+      "starts_after_years": null
+    },
+    {
+      "page": 11,
+      "sentence": "After 11 decades, the harvest level increases by 17 percent to the long-term level of 881 290 cubic metres per year.",
+      "context": "base-case",
+      "role": "long-term",
+      "annual_m3": 881290,
+      "duration_years": null,
+      "starts_after_years": 110
+    },
+    {
+      "page": 14,
+      "sentence": "AC Rationale for Bulkley TSA, January 2014 Page 11 In the revised base case, which starts in 2009, an initial harvest level of 849 000 cubic metres per year can be maintained for one decade.",
+      "context": "base-case",
+      "role": "initial",
+      "annual_m3": 849000,
+      "duration_years": 10,
+      "starts_after_years": null
+    }
+  ],
+  "profile": [
+    {
+      "from_year": 0,
+      "to_year": 110,
+      "annual_m3": 802470
+    },
+    {
+      "from_year": 110,
+      "to_year": 200,
+      "annual_m3": 881290
+    }
+  ],
+  "assembled": true,
+  "reason": "",
+  "comparison": {
+    "compared": true,
+    "parsed_first_year_m3": 802470.0,
+    "instance_first_year_m3": 849000.0,
+    "first_year_difference": 0.058,
+    "instance_carries_every_parsed_level": false
+  }
+}

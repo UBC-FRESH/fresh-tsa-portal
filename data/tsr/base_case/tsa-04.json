@@ -1,0 +1,15 @@
+{
+  "tsa_code": "04",
+  "tsa_name": "Cassiar",
+  "cycle": "TSR_2013",
+  "source_file": "04tsra15.pdf",
+  "source_url": "https://www.for.gov.bc.ca/ftp/HTS/external/!publish/Timber_Supply_Review/TSA/Cassiar_04/TSR_2013/2015_Rationale/04tsra15.pdf",
+  "horizon_years": 250,
+  "statements": [],
+  "profile": [],
+  "assembled": false,
+  "reason": "no initial harvest level found",
+  "comparison": {
+    "compared": false
+  }
+}

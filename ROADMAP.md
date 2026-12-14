@@ -14,6 +14,7 @@ record; this file carries the phases.
 | P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
 | P6 Target-state plan | #15 | `feature/p6-target-state-plan` | active |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
+| P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -181,3 +182,27 @@ Acceptance criteria:
 - The roadmap matches the repository.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 7.
+
+## Phase 9: TSR base-case reproduction
+
+Parent issue: #18
+Branch: `feature/p9-tsr-base-case`
+Status: active
+
+Goal: parse the base-case harvest projection from each TSR rationale so the
+instance's target profile can be compared with the published base case.
+
+- [ ] P9.1 Parse the base-case projections from the extracted rationales
+  - [x] Parse the harvest levels, their roles and their durations
+  - [x] Assemble a step profile and compare it with the instance's profile
+  - [x] Report every TSA that could not be parsed, with the reason
+  - [x] Add tests that fail on a wrong parse
+
+Acceptance criteria:
+
+- Every TSA with an extracted rationale has a parsed record with its source page
+  and sentence, or a stated reason it could not be parsed.
+- A check fails when a TSA has no parsed initial harvest level.
+- The parsed profile is compared with the instance's current profile.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 9.
