@@ -336,6 +336,11 @@ def build_one(
 
     aoi_dir = root / "data" / "source" / "aoi"
     aoi_dir.mkdir(parents=True, exist_ok=True)
+    if not BOUNDARIES.is_file():
+        raise SystemExit(
+            f"{BOUNDARIES} is missing; it is built from the public FADM_TSA layer "
+            "by `python scripts/build_catalog.py`"
+        )
     boundary = gpd.read_file(BOUNDARIES, layer="tsa")
     boundary = boundary[boundary["tsa_code"].astype(str).str.zfill(2) == code]
     if boundary.empty:

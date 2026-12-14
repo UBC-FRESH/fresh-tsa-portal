@@ -348,4 +348,18 @@ Newest entries last. Each milestone gets a dated entry.
   evidence, and the checker now scans every script a recipe calls for absolute
   machine paths.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: a scan of the build path for block caps and sample shortcuts
+  (`MAX_BLOCKS`, `max_blocks`, `max-blocks`, "40 blocks", `sample_schedule`,
+  "linkage sample") was read against the recipes. No recipe calls any of the
+  scripts that carry those patterns: they build the supply-chain and road layers,
+  not the instances. The only hits inside the build path were the helpers
+  `import_built_full_instance.py` pulls from `promote_full_instances.py`:
+  `_sample_schedule` is reachable only through `--allow-diagnostic-schedule`,
+  `_parse_run`'s account fallbacks run only on the legacy import path, and
+  `_full_map`'s boundary fallback is guarded.
+- The upstream stage depends on `data/catalog/tsa_boundaries.gpkg`, which is
+  generated and untracked, so a clean clone cannot run it. `build_full_batch.py`
+  and `build_screening_instance.py` now stop with the command that builds the
+  layer, and the stage contract names the catalogue and the invariant.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

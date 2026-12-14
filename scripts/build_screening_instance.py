@@ -148,6 +148,11 @@ def _catalog_row(slug: str) -> dict[str, object]:
 
 
 def _boundary(code: str) -> gpd.GeoDataFrame:
+    if not BOUNDARY_PATH.is_file():
+        raise SystemExit(
+            f"{BOUNDARY_PATH} is missing; it is built from the public FADM_TSA layer "
+            "by `python scripts/build_catalog.py`"
+        )
     frame = gpd.read_file(BOUNDARY_PATH, layer="tsa")
     frame = frame[frame["tsa_code"].astype(str).str.zfill(2) == code].copy()
     if frame.empty:

@@ -38,9 +38,12 @@ stages:
       site index, age and analysis unit. No other layer may stand in for it.
     consumes:
       - the provincial VRI layer for the TSA
+      - the TSA boundary catalogue, built by `scripts/build_catalog.py` from the public FADM_TSA layer
     produces:
       - the stand checkpoint
     invariants:
+      - id: boundary_catalogue_present
+        statement: the build stops with the command that builds the boundary layer when it is missing
       - id: vri_geometry
         statement: every stand is a VRI polygon; no other layer supplies the stand universe
       - id: no_stand_overlap

@@ -28,6 +28,7 @@ nodes:
         - tipsy_bridge
         - patchworks_export
       invariants:
+        - boundary_catalogue_present
         - vri_geometry
         - no_stand_overlap
         - no_attribute_imputation
