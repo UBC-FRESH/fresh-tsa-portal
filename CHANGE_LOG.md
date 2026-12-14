@@ -408,8 +408,9 @@ Newest entries last. Each milestone gets a dated entry.
   entry whose file no longer carries a path is itself a finding, so the list can
   only shrink. The dashboard runs it as the `paths` gate and eight tests cover
   it. The allowlist is empty.
-- P15: the 59 files under `scripts/` that carried a machine path no longer do.
-  The 48 that wrote the workspace root out in full derive it from their own
+- P15: the 61 files under `scripts/` that carried a machine path no longer do -
+  the 59 that were there when the phase started and the two the P2 merge brought
+  in. The 50 that wrote the workspace root out in full derive it from their own
   location, the four that pointed at a sibling directory derive it from the
   repository, the three shell scripts resolve it from `BASH_SOURCE`, and the
   three that read the CLEWs project take `CLEWS_ROOT` or `--clews-root` and stop

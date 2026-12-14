@@ -358,7 +358,7 @@ Goal: no tracked code carries an absolute machine path, and a gate refuses a new
 one.
 
 - [x] P15.1 Derive every workspace path from the repository's own location
-  - [x] The 48 scripts that wrote the workspace root out in full derive it from their own location
+  - [x] The 50 scripts that wrote the workspace root out in full derive it from their own location
   - [x] The four scripts and three shell scripts that pointed at a sibling directory derive it from the repository
   - [x] The three scripts that read the CLEWs project take `CLEWS_ROOT` or `--clews-root` and stop when it is not set
 - [x] P15.2 Add a gate over every tracked script, with an allowlist that can only shrink
