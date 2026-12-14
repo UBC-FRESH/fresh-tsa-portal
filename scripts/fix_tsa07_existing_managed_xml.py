@@ -15,6 +15,7 @@ This script makes those two TSA 07-specific edits explicit and reproducible:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -117,7 +118,20 @@ def main() -> int:
     changes, transitions = fix_tree(tree.getroot())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tree.write(args.output, encoding="UTF-8", xml_declaration=True)
-    print(f"wrote {args.output} (min-age changes={changes}, AU transitions={transitions})")
+    summary = {
+        "input": str(args.input),
+        "output": str(args.output),
+        "min_age_changes": changes,
+        "au_transitions": transitions,
+        "min_age_by_au": MIN_AGE_BY_AU,
+        "future_au": FUTURE_AU,
+        "untouched": "an analysis unit with no Table 59 entry keeps the exporter's minimum age",
+    }
+    args.output.with_suffix(".summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps({k: summary[k] for k in ("min_age_changes", "au_transitions")}, indent=2))
+    print(f"wrote {args.output}")
     return 0
 
 

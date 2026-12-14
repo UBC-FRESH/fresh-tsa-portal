@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
-"""Apply a FAIB TSA THLB layer to FEMIC VRI fragments.
+"""Map a FAIB TSA THLB layer onto FEMIC VRI stand fragments.
 
-This is the official-layer counterpart to ``apply_thlb_fast.py``. It clips the
-VRI stand universe to the FAIB AFLB footprint, then splits each stand into
-managed/THLB and unmanaged/NTHLB area using the layer's ``thlb_area_ha`` and
-``aflb_ha`` fields. Totals are calibrated to the published AFLB/THLB targets.
+The FAIB layer is an area-accounting layer: every polygon carries the AFLB and
+THLB area it holds. The stand universe is the VRI fragments. This script maps
+the layer onto the fragments by exact intersection — each polygon hands its
+``aflb_ha`` and ``thlb_area_ha`` to the fragments that lie inside it, in
+proportion to the area each fragment has there — and splits every fragment into
+a managed row and an unmanaged row.
 
-The output carries one managed row and one unmanaged row per stand. Because
-``ws4 build`` applies ``RETENTION`` to every fragment, the managed row is
-written with ``RETENTION = 0`` and the unmanaged row with ``RETENTION = 1``.
-Writing the stand-level NTHLB share on both rows would apply retention twice
-and move that share of the THLB into NTHLB.
+Nothing is scaled. The land base totals what the layer says, less whatever sits
+in polygons that contain no fragment; the summary reports the totals against
+the published targets, the share of the layer the fragments cover, and what the
+fragments carry. A recipe that accepts a land base above or below a published
+target has to say by how much, with ``--max-deviation-pct``.
 
-The output is a tabular Parquet fragment inventory that ``ws4 build`` consumes
-directly. No shapefile rewrite is required.
+Every output row keeps the source fragment it came from, and the stand geometry
+is written beside it, so a block can be traced to its stand and the instance
+geometry can be built from the same fragments. The script refuses to run on
+fragments that carry no fragment id.
+
+Usage:
+    python scripts/apply_faib_thlb.py --instance-root full-builds/tsa-13 \\
+        --thlb spatial-thlb/tsa13/tsa13_thlb.gdb --thlb-layer tsa13_thlb \\
+        --fragments full-builds/tsa-13/output/patchworks/fragments/fragments.shp \\
+        --out full-builds/tsa-13/output/patchworks/fragments/fragments_faib_thlb.parquet \\
+        --target-aflb-ha 675024 --target-thlb-ha 168501
 """
 
 from __future__ import annotations
@@ -25,145 +36,127 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import rasterio
-from rasterio.features import rasterize
-from rasterio.transform import from_origin
+import shapely
 
 MIN_AREA_HA = 0.001
+ID_COLUMNS = ("FRAGMENT_I", "BLOCK", "fragment_id", "block_id")
 
 
 def _clean_geometry(frame: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """Drop empty/NaN geometries that make grid bounds non-finite."""
+    """Drop empty or NaN geometries that make grid bounds non-finite."""
+
     valid = frame.geometry.notna() & ~frame.geometry.is_empty
     frame = frame.loc[valid].copy()
     bounds = frame.geometry.bounds
     return frame.loc[bounds.notna().all(axis=1)].copy()
 
 
-def _grid(fragments: gpd.GeoDataFrame, layer: gpd.GeoDataFrame, resolution: float):
-    bounds = np.array([fragments.total_bounds, layer.total_bounds])
-    minx = float(bounds[:, 0].min())
-    miny = float(bounds[:, 1].min())
-    maxx = float(bounds[:, 2].max())
-    maxy = float(bounds[:, 3].max())
-    width = max(1, int(np.ceil((maxx - minx) / resolution)))
-    height = max(1, int(np.ceil((maxy - miny) / resolution)))
-    minx = np.floor(minx / resolution) * resolution
-    miny = np.floor(miny / resolution) * resolution
-    return from_origin(minx, miny + height * resolution, resolution, resolution), height, width
+def _source_ids(fragments: gpd.GeoDataFrame) -> pd.Series:
+    """Return the fragment ids the input carries, or fail.
+
+    The overlay splits every stand into a managed and an unmanaged row and gives
+    each row a new block id. Without the source id a block cannot be traced back
+    to its stand, and the instance geometry cannot be built from the same
+    fragments.
+    """
+
+    for column in ID_COLUMNS:
+        if column in fragments.columns:
+            return pd.to_numeric(fragments[column], errors="coerce")
+    raise SystemExit(
+        "the fragments carry no fragment id "
+        f"({' or '.join(ID_COLUMNS)}); the overlay refuses to renumber stands it "
+        "cannot trace"
+    )
 
 
-def _fractions(
-    fragments: gpd.GeoDataFrame,
-    layer: gpd.GeoDataFrame,
-    resolution: float,
-) -> tuple[np.ndarray, np.ndarray]:
-    transform, height, width = _grid(fragments, layer, resolution)
-    fragment_raster = rasterize(
-        ((geom, index) for index, geom in enumerate(fragments.geometry, start=1)),
-        out_shape=(height, width),
-        transform=transform,
-        fill=0,
-        dtype="int32",
-        all_touched=True,
+def _allocate(
+    fragments: gpd.GeoDataFrame, layer: gpd.GeoDataFrame
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Return each fragment's AFLB and THLB area, and the pieces behind them.
+
+    Parameters
+    ----------
+    fragments : geopandas.GeoDataFrame
+        The VRI stand fragments.
+    layer : geopandas.GeoDataFrame
+        The FAIB polygons, each with ``aflb_ha`` and ``thlb_area_ha``.
+
+    Returns
+    -------
+    tuple
+        ``(aflb_ha, thlb_ha, pieces, layer_of_piece)`` per fragment, with the
+        intersection pieces and the polygon each piece belongs to.
+    """
+
+    geometry = fragments.geometry.to_numpy()
+    layer_geometry = layer.geometry.to_numpy()
+    tree = shapely.STRtree(layer_geometry)
+    left, right = tree.query(geometry, predicate="intersects")
+    pieces = shapely.area(shapely.intersection(geometry[left], layer_geometry[right])) / 10_000.0
+    keep = pieces > 0
+    left, right, pieces = left[keep], right[keep], pieces[keep]
+
+    covered_per_layer = np.bincount(right, weights=pieces, minlength=len(layer))
+    share = pieces / np.maximum(covered_per_layer[right], 1e-12)
+    aflb_ha = pd.to_numeric(layer["aflb_ha"], errors="coerce").fillna(0.0).to_numpy()
+    thlb_ha = pd.to_numeric(layer["thlb_area_ha"], errors="coerce").fillna(0.0).to_numpy()
+
+    fragment_aflb = np.bincount(
+        left, weights=share * aflb_ha[right], minlength=len(fragments)
     )
-    aflb_mask = rasterize(
-        ((geom, 1.0) for geom in layer.geometry),
-        out_shape=(height, width),
-        transform=transform,
-        fill=0.0,
-        dtype="float32",
-        all_touched=True,
+    fragment_thlb = np.bincount(
+        left, weights=share * thlb_ha[right], minlength=len(fragments)
     )
-    thlb_raster = rasterize(
-        (
-            (geom, float(fact))
-            for geom, fact in zip(
-                layer.geometry,
-                layer["THLB_FACT"].to_numpy(float),
-                strict=True,
-            )
-        ),
-        out_shape=(height, width),
-        transform=transform,
-        fill=0.0,
-        dtype="float32",
-        all_touched=True,
-    )
-    ids = fragment_raster.ravel()
-    mask = ids > 0
-    if not mask.any():
-        raise RuntimeError("fragment raster is empty")
-    count = np.bincount(ids[mask], minlength=len(fragments) + 1)
-    aflb = np.bincount(ids[mask], weights=aflb_mask.ravel()[mask], minlength=len(fragments) + 1)
-    thlb = np.bincount(ids[mask], weights=thlb_raster.ravel()[mask], minlength=len(fragments) + 1)
-    count = np.maximum(count[1:], 1)
-    return np.clip(aflb[1:] / count, 0.0, 1.0), np.clip(thlb[1:] / count, 0.0, 1.0)
+    return fragment_aflb, fragment_thlb, pieces, right
 
 
 def _split(
     fragments: gpd.GeoDataFrame,
-    aflb_fraction: np.ndarray,
-    thlb_fraction: np.ndarray,
-    *,
-    target_aflb_ha: float,
-    target_thlb_ha: float,
-) -> tuple[pd.DataFrame, dict[str, float]]:
-    base = fragments.drop(columns="geometry").copy()
-    if "AREA_HA" in base.columns:
-        area = pd.to_numeric(base["AREA_HA"], errors="coerce")
-    else:
-        area = pd.Series(fragments.geometry.area / 10_000.0, index=base.index)
-    area = area.fillna(0.0).to_numpy(float)
-    raw_aflb = area * aflb_fraction
-    raw_thlb = area * thlb_fraction
-    raw_nthlb = np.maximum(raw_aflb - raw_thlb, 0.0)
-    raw_aflb_total = float(raw_aflb.sum())
-    raw_thlb_total = float(raw_thlb.sum())
-    raw_nthlb_total = float(raw_nthlb.sum())
-    if raw_aflb_total <= 0 or raw_thlb_total <= 0 or raw_nthlb_total <= 0:
-        raise RuntimeError("rasterized AFLB/THLB totals are empty")
-    aflb_scale = target_aflb_ha / raw_aflb_total
-    thlb_scale = target_thlb_ha / raw_thlb_total
-    nthlb_scale = (target_aflb_ha - target_thlb_ha) / raw_nthlb_total
-    managed_area = raw_thlb * thlb_scale
-    unmanaged_area = raw_nthlb * nthlb_scale
-    base["AREA_HA_TOTAL"] = managed_area + unmanaged_area
-    base["THLB_FRAC"] = np.divide(
-        managed_area,
-        base["AREA_HA_TOTAL"],
-        out=np.zeros_like(managed_area),
-        where=base["AREA_HA_TOTAL"] > 0,
-    )
+    aflb: np.ndarray,
+    thlb: np.ndarray,
+) -> pd.DataFrame:
+    """Return the managed and unmanaged rows, one pair per fragment."""
 
-    # ``ws4 build`` interprets RETENTION on every fragment as the share of that
-    # fragment's AREA_HA that becomes unmanaged. The managed and unmanaged rows
-    # here are already split, so the managed row must have RETENTION 0 and the
-    # unmanaged row RETENTION 1. Writing 1 - THLB_FRAC on both rows would apply
-    # the retention a second time and move that share of the THLB to NTHLB.
+    base = fragments.drop(columns="geometry").copy()
+    base["SOURCE_FRAGMENT"] = _source_ids(fragments).to_numpy()
+    # the source ids are carried by SOURCE_FRAGMENT; the output gets its own
+    # block ids, so the input's id columns must not be duplicated
+    base = base.drop(columns=[column for column in ID_COLUMNS if column in base.columns])
+    base["THLB_FRAC"] = np.divide(thlb, aflb, out=np.zeros_like(thlb), where=aflb > 0)
+
     managed = base.copy()
-    managed["AREA_HA"] = managed_area
+    managed["AREA_HA"] = thlb
     managed["IFM"] = "managed"
     managed["RETENTION"] = 0.0
     unmanaged = base.copy()
-    unmanaged["AREA_HA"] = unmanaged_area
+    unmanaged["AREA_HA"] = np.maximum(aflb - thlb, 0.0)
     unmanaged["IFM"] = "unmanaged"
     unmanaged["RETENTION"] = 1.0
-    managed = managed[managed["AREA_HA"] >= MIN_AREA_HA]
-    unmanaged = unmanaged[unmanaged["AREA_HA"] >= MIN_AREA_HA]
+
     result = pd.concat([managed, unmanaged], ignore_index=True)
-    result["BLOCK"] = np.arange(1, len(result) + 1, dtype=np.int64)
-    result["FRAGMENT_I"] = np.arange(1, len(result) + 1, dtype=np.int64)
-    result = result.drop(columns=["AREA_HA_TOTAL"], errors="ignore")
-    summary = {
-        "raw_aflb_ha": round(raw_aflb_total, 3),
-        "raw_thlb_ha": round(raw_thlb_total, 3),
-        "raw_nthlb_ha": round(raw_nthlb_total, 3),
-        "aflb_scale": round(aflb_scale, 9),
-        "thlb_scale": round(thlb_scale, 9),
-        "nthlb_scale": round(nthlb_scale, 9),
-    }
-    return result, summary
+    result = result.loc[result["AREA_HA"] >= MIN_AREA_HA].reset_index(drop=True)
+    result.insert(0, "BLOCK", np.arange(1, len(result) + 1, dtype=np.int64))
+    return result
+
+
+def _stand_geometry(result: pd.DataFrame, fragments: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Return one row per output block with its source stand's geometry as WKB."""
+
+    source_ids = _source_ids(fragments)
+    geometry_by_id = dict(zip(source_ids.tolist(), fragments.geometry.tolist(), strict=True))
+    return pd.DataFrame(
+        {
+            "BLOCK": result["BLOCK"].to_numpy(),
+            "SOURCE_FRAGMENT": result["SOURCE_FRAGMENT"].to_numpy(),
+            "geometry_wkb": [
+                shapely.to_wkb(geometry_by_id[value])
+                if geometry_by_id.get(value) is not None
+                else None
+                for value in result["SOURCE_FRAGMENT"]
+            ],
+        }
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -173,19 +166,47 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--thlb-layer", default=None)
     parser.add_argument("--fragments", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None)
-    parser.add_argument("--resolution", type=float, default=20.0)
-    parser.add_argument("--target-aflb-ha", type=float, required=True)
-    parser.add_argument("--target-thlb-ha", type=float, required=True)
+    parser.add_argument(
+        "--summary-out",
+        type=Path,
+        default=None,
+        help="where the overlay summary is written; defaults to <out>.summary.json",
+    )
+    parser.add_argument(
+        "--stand-geometry-out",
+        type=Path,
+        default=None,
+        help="Parquet with one row per block and its source stand's geometry",
+    )
+    parser.add_argument(
+        "--target-aflb-ha",
+        type=float,
+        default=None,
+        help="the published AFLB, reported against what the fragments carry",
+    )
+    parser.add_argument(
+        "--target-thlb-ha",
+        type=float,
+        default=None,
+        help="the published THLB, reported against what the fragments carry",
+    )
+    parser.add_argument(
+        "--max-deviation-pct",
+        type=float,
+        default=None,
+        help="fail when the fragments carry more or less than this share of a target",
+    )
     args = parser.parse_args(argv)
 
     root = args.instance_root.resolve()
     fragments_path = args.fragments or (
         root / "output" / "patchworks" / "fragments" / "fragments.shp"
     )
-    if str(fragments_path).lower().endswith(".feather"):
-        fragments = gpd.read_feather(fragments_path)
-    else:
-        fragments = gpd.read_file(fragments_path)
+    fragments = (
+        gpd.read_feather(fragments_path)
+        if str(fragments_path).lower().endswith(".feather")
+        else gpd.read_file(fragments_path)
+    )
     fragments = fragments.to_crs("EPSG:3005")
     layers = gpd.list_layers(args.thlb)
     layer_name = args.thlb_layer or str(layers.iloc[0]["name"])
@@ -193,59 +214,91 @@ def main(argv: list[str] | None = None) -> int:
     fragments = _clean_geometry(fragments)
     layer = _clean_geometry(layer)
     if fragments.empty:
-        raise SystemExit("FAIB fragments footprint is empty")
-    if "aflb_ha" not in layer or "thlb_area_ha" not in layer:
-        raise SystemExit("FAIB layer must contain aflb_ha and thlb_area_ha")
-    layer["THLB_FACT"] = (
-        pd.to_numeric(layer["thlb_area_ha"], errors="coerce").fillna(0.0)
-        / pd.to_numeric(layer["aflb_ha"], errors="coerce").replace(0.0, np.nan)
-    ).fillna(0.0).clip(0.0, 1.0)
-    layer = layer[pd.to_numeric(layer["aflb_ha"], errors="coerce").fillna(0.0) > 0].copy()
+        raise SystemExit("the fragments are empty")
+    for column in ("aflb_ha", "thlb_area_ha"):
+        if column not in layer.columns:
+            raise SystemExit(f"the FAIB layer has no {column} column")
+    layer["aflb_ha"] = pd.to_numeric(layer["aflb_ha"], errors="coerce").fillna(0.0)
+    layer["thlb_area_ha"] = pd.to_numeric(layer["thlb_area_ha"], errors="coerce").fillna(0.0)
+    layer = layer.loc[layer["aflb_ha"] > 0].reset_index(drop=True)
     if layer.empty:
-        raise SystemExit("FAIB AFLB footprint is empty")
+        raise SystemExit("the FAIB layer has no polygon with an AFLB area")
 
-    aflb_fraction, thlb_fraction = _fractions(fragments, layer, args.resolution)
-    result, scales = _split(
-        fragments,
-        aflb_fraction,
-        thlb_fraction,
-        target_aflb_ha=args.target_aflb_ha,
-        target_thlb_ha=args.target_thlb_ha,
-    )
+    fragment_aflb, fragment_thlb, pieces, _layer_of_piece = _allocate(fragments, layer)
+    result = _split(fragments, fragment_aflb, fragment_thlb)
+
     out = args.out or (
         root / "output" / "patchworks" / "fragments" / "fragments_faib_thlb.parquet"
     )
     out.parent.mkdir(parents=True, exist_ok=True)
-    if "F_AGE" in result.columns:
-        result["F_AGE"] = pd.to_numeric(result["F_AGE"], errors="coerce").fillna(0)
+    stand_geometry = _stand_geometry(result, fragments)
+    geometry_out = args.stand_geometry_out or out.with_suffix(".stand_geometry.parquet")
+    missing_source = int(stand_geometry["geometry_wkb"].isna().sum())
+    if missing_source:
+        raise SystemExit(
+            f"{missing_source} blocks have no source stand geometry; the fragments "
+            "and the geometry mapping disagree"
+        )
+    stand_geometry.to_parquet(geometry_out, index=False)
     result.to_parquet(out, index=False)
-    summary = {
-        "fragments": len(fragments),
-        "rows": len(result),
-        "resolution_m": args.resolution,
-        "aflb_ha": round(float(result["AREA_HA"].sum()), 3),
-        "managed_ha": round(
-            float(result.loc[result["IFM"] == "managed", "AREA_HA"].sum()), 3
-        ),
-        "unmanaged_ha": round(
-            float(result.loc[result["IFM"] == "unmanaged", "AREA_HA"].sum()), 3
-        ),
-        "managed_fraction": round(
-            float(result.loc[result["IFM"] == "managed", "AREA_HA"].sum())
-            / float(result["AREA_HA"].sum()),
-            6,
-        ),
-        "target_aflb_ha": args.target_aflb_ha,
-        "target_thlb_ha": args.target_thlb_ha,
-        **scales,
+
+    layer_footprint = float(layer.geometry.area.sum() / 10_000.0)
+    covered = float(pieces.sum())
+    allocated_aflb = float(fragment_aflb.sum())
+    allocated_thlb = float(fragment_thlb.sum())
+    summary: dict[str, object] = {
+        "method": "exact area-weighted intersection of the FAIB polygons with the stand fragments",
+        "fragments": int(len(fragments)),
+        "rows": int(len(result)),
         "thlb_source": str(args.thlb),
         "thlb_layer": layer_name,
+        "faib_polygons": int(len(layer)),
+        "intersection_pieces": int(len(pieces)),
+        "layer_footprint_ha": round(layer_footprint, 3),
+        "fragment_area_inside_the_layer_ha": round(covered, 3),
+        "coverage_of_the_layer": round(covered / layer_footprint, 6) if layer_footprint else 0.0,
+        "faib_aflb_ha": round(float(layer["aflb_ha"].sum()), 3),
+        "faib_thlb_ha": round(float(layer["thlb_area_ha"].sum()), 3),
+        "allocated_aflb_ha": round(allocated_aflb, 3),
+        "allocated_thlb_ha": round(allocated_thlb, 3),
+        "fragments_aflb_ha": round(float(result["AREA_HA"].sum()), 3),
+        "fragments_managed_ha": round(
+            float(result.loc[result["IFM"] == "managed", "AREA_HA"].sum()), 3
+        ),
+        "fragments_unmanaged_ha": round(
+            float(result.loc[result["IFM"] == "unmanaged", "AREA_HA"].sum()), 3
+        ),
+        "fragments_with_no_thlb": int((fragment_thlb <= 0).sum()),
+        "blocks_without_source_geometry": missing_source,
+        "stand_geometry": str(geometry_out),
         "output": str(out),
     }
-    out.with_suffix(".summary.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
-    )
+    for name, target, allocated in (
+        ("aflb", args.target_aflb_ha, allocated_aflb),
+        ("thlb", args.target_thlb_ha, allocated_thlb),
+    ):
+        if target is None:
+            continue
+        summary[f"target_{name}_ha"] = target
+        summary[f"{name}_minus_target_ha"] = round(allocated - target, 3)
+        summary[f"{name}_shortfall_pct"] = (
+            round(100.0 * (target - allocated) / target, 4) if target else None
+        )
+    summary_out = args.summary_out or out.with_suffix(".summary.json")
+    summary_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+
+    if args.max_deviation_pct is not None:
+        for name in ("aflb", "thlb"):
+            deviation = summary.get(f"{name}_shortfall_pct")
+            if deviation is None or abs(deviation) <= args.max_deviation_pct:
+                continue
+            direction = "less" if deviation > 0 else "more"
+            raise SystemExit(
+                f"the fragments carry {abs(deviation):.2f} percent {direction} {name.upper()} "
+                f"than the published target, over the declared "
+                f"{args.max_deviation_pct} percent; the layer and the target disagree"
+            )
     return 0
 
 

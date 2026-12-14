@@ -1,0 +1,7 @@
+{
+  "periods": 10,
+  "profile_total_m3": 28125000.0,
+  "scheduled_total_m3": 28132147.69,
+  "scheduled_blocks": 16640,
+  "feasible": true
+}

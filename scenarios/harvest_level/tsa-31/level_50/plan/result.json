@@ -1,0 +1,40 @@
+{
+  "tsa": "31",
+  "offset": 0,
+  "period_years": 10,
+  "horizon_years": 1,
+  "annual_target_m3": 192806.85449302205,
+  "num_days": 130,
+  "blocks_without_centroid": 0,
+  "excluded_volume_m3": 0.0,
+  "blocks_scheduled": 1,
+  "blocks_in_scenario": 14,
+  "landings": 1,
+  "machines": 16,
+  "rate_m3_per_machine_day": 1000.0,
+  "strategic_period_volume_m3": 1928068.5449302206,
+  "scenario_volume_m3": 206861.2754700466,
+  "delivered_volume_m3": 206861.27,
+  "delivered_by_mill_m3": {
+    "BC-SAW-718": 206861.27
+  },
+  "delivered_species_mix_m3": {
+    "HW": 107954.3899092019
+  },
+  "blocks_scheduled_by_plan": 14,
+  "operational_units": 14,
+  "strategic_blocks_in_slice": 1,
+  "scheduled_volume_m3": 206861.27547004662,
+  "solver_figures": {
+    "total_production": 206861.27,
+    "staged_production": 0.0,
+    "remaining_work_total": 0.0,
+    "completed_blocks": 14.0
+  },
+  "mill_assignment_methods": [
+    "route_facility_nearest"
+  ],
+  "scenario_valid": true,
+  "solved": true,
+  "solver": "heur"
+}

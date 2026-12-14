@@ -1,0 +1,36 @@
+{
+  "dataset": "/srv/shared-data/gep/ws4/tsa-instances-consistent/tsa-15/ws4/build/compiled-tsr",
+  "profile": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-15/level_75/profile.csv",
+  "period_years": 10,
+  "periods": 10,
+  "profile_total_m3": 28125000.0,
+  "scheduled_total_m3": 28132147.69,
+  "scheduled_blocks": 16640,
+  "achieved_m3_per_year": [
+    281285.377,
+    281467.162,
+    281341.073,
+    281416.83,
+    281252.173,
+    281321.594,
+    281278.442,
+    281314.331,
+    281259.718,
+    281278.069
+  ],
+  "target_m3_per_year": [
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0,
+    281250.0
+  ],
+  "min_managed_standing_m3": 16179213.011,
+  "final_managed_standing_m3": 16179213.011,
+  "feasible": true
+}

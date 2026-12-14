@@ -68,7 +68,6 @@ Newest entries last. Each milestone gets a dated entry.
 
 
 
-## 2026-12-14
 
 - Recorded the work that landed directly on `main` outside any phase: the
   release convergence on one bundle and the relabel to `bc-scale-v1.6`
@@ -86,3 +85,319 @@ Newest entries last. Each milestone gets a dated entry.
   approval the workflow requires; the decision is P5.2, issue #8.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
 \n
+- Wrote `notes/plan/0001-target-state.md`: the path from the repository as it
+  stands to a portal that can simulate a harvest-level directive for all 37
+  TSAs. It records the four compilation lineages, the base-case targets that run
+  from 0.81 to 1.97 times the AAC, the FHOPS pilot that is identical in all 37
+  instances, the economics prototype that exists for one TSA, and the phases
+  (7 to 13) that close those gaps.
+- P9.1: `scripts/parse_tsr_base_case.py` parses the base-case harvest projection
+  from the extracted TSR rationales and writes one record per TSA with its source
+  page and sentence. Of 34 rationales, 24 yield an initial harvest level and 20
+  assemble a step profile; the rest are reported with the reason. The parsed
+  profile is compared with the instance's profile: TSA 01 and TSA 02 match, TSA
+  03 differs by 5.8 percent in the first year and does not carry the parsed
+  long-term level.
+- P8.1: `scripts/validate_dataset_consistency.py` states the single dataset
+  contract and checks all 37 instances against it. All 37 datasets match the ws4
+  schema, the track grammar and the account groups. The validator currently
+  reports 8 violations across 8 instances: six datasets carry accounts that name
+  attributes the dataset does not have (tsa-13, 16, 24, 31, 41, 48), and the two
+  Great Bear Rainforest screening instances declare no curve source (tsa-46, 47).
+  TSA 03 is the one instance whose feature vocabulary differs from the others.
+  The validator is not yet a dashboard gate, because it fails until those
+  violations are fixed.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P8.1 follow-up: the eight violations are repaired in the instance bundle. Six
+  datasets carried accounts added after compilation that name attributes with no
+  rows in their own dataset; no target references them and they are removed. The
+  two Great Bear Rainforest instances now declare the curve source their
+  provenance already recorded. The validator reports 0 violations across 37
+  instances and exits zero; one instance (tsa-03) still differs from the others in
+  its feature vocabulary, which is the remaining lineage work.
+- P9.1 follow-up: the parser now reads levels written in millions, the "was set
+  at" and "initial harvest of" phrasings, durations stated as "the first
+  decade", "a decade", "through the entire forecast" or "over the N-year
+  forecast", and later steps that start "after an additional N decades", "in
+  decade N", "N years into the forecast" or "beginning in the Nth decade". A
+  figure per hectare is not taken for a level, and the horizon is the longest
+  forecast period the rationale names. 33 of 34 rationales now yield an initial
+  harvest level and 31 assemble a profile; tsa-18 states no initial level in the
+  extracted text, and tsa-09 and tsa-40 state no duration. Eleven tests cover the
+  parser.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: `scripts/rebuild_from_tsr_profile.py` builds a TSA's schedule
+  from its parsed TSR base-case profile and compares it with the base case the
+  instance carries. TSA 01 already follows the parsed profile: the rebuilt
+  schedule totals 125,652,640 m3, the same as the instance, and meets every
+  period. TSA 03 does not: its instance profile totals 162,580,800 m3 against
+  the TSR's 167,587,800 m3, and the schedule rebuilt to the TSR profile totals
+  163,889,008 m3 and is not feasible, so the dataset cannot meet the published
+  base case in every period.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P10.1: `scripts/build_fhops_scenario.py` builds an FHOPS operational scenario
+  from a TSA's own strategic schedule. For TSA 01 and the first period it takes
+  the scheduled blocks in schedule order up to the annual target, reads their
+  volumes and species from the compiled dataset, splits them into operational
+  units of at most 15,000 m3, sizes a fleet for the four jobs the harvest system
+  requires, assigns every unit to the nearest operating facility, and solves the
+  plan. The plan completes all 40 units and delivers 528,781 m3 against an annual
+  target of 506,890 m3: 282,920 m3 to MILL-626, 155,395 m3 to MILL-390 and
+  90,466 m3 to MILL-188, with a species mix of 437,715 m3 BL, 205,574 m3 SE and
+  53,883 m3 PLI. The first run exposed that the pilot's three machine roles
+  cannot complete a block: the default harvest system needs a loader as its
+  fourth job.
+- P9.1 follow-up: the parsed-profile rebuild ran over every TSA whose profile is
+  assembled. Of 31 profiles, 6 reproduce the base case the instance carries
+  (tsa-01, 02, 05, 08, 16, 30), 25 differ, and 8 cannot be met by the dataset at
+  all (tsa-03, 07, 14, 15, 25, 27, 29, 31). The differences run from -34 percent
+  (tsa-23) to +21 percent (tsa-12).
+- The parsed profiles are still incomplete for some TSAs: the parser places the
+  levels it can and extends the last step, so a missing later step shows up as a
+  difference. TSA 12 and TSA 23 are examples. Each difference therefore needs a
+  per-TSA review before it is read as an instance defect.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P9.1 follow-up: the parser now places a later step stated in the same sentence
+  ("maintained for 50 years before declining by 10 percent to an annual rate of
+  903 000 cubic metres, maintained for ten years"), reads a duration or a start
+  marker only from the sentence that states the level, and lets a step with its
+  own duration move the cursor. Ten parsed profiles changed: seven moved closer
+  to the instance's own base case, and tsa-04 now reproduces it exactly; three
+  moved further (tsa-13, tsa-17, tsa-44) and tsa-24 is no longer assembled,
+  because the duration it carried had been read from the following sentence.
+- The rebuild was re-run over every assembled profile: 30 profiles,
+  7 reproduce the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08, tsa-16, tsa-30),
+  23 differ and 9 cannot be met by the dataset
+  (tsa-03, tsa-07, tsa-13, tsa-15, tsa-20, tsa-25, tsa-27, tsa-29, tsa-31). A result for a TSA that is no longer
+  assembled is removed, so the evidence always describes the profiles in use.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P11.1: `scripts/build_cash_flows.py` turns an operational plan into cash
+  flows. For the TSA 01 plan it reports 4,691,716 CAD of harvesting cost at the
+  FHOPS default machine rates, 4,350,159 CAD of hauling cost from the committed
+  route table and 32,976,828 CAD of mill-gate revenue from the committed mill
+  economics and willingness-to-pay tables. Stumpage has no source in the
+  repository and is reported unavailable. Only 282,920 of the 528,781 m3 the
+  plan delivers has both a route and a mill value, so no net is reported; the
+  covered portion nets 23,934,953 CAD and is labelled as such. `--check` fails
+  when a component carries a number without a source.
+- P9.1 follow-up: the parser now reads a projection the way the rationale states
+  it. A level counts only when it is an annual harvest level, so a growing-stock
+  figure is not one; the text between two levels is split at the phrase that
+  introduces the next level, so a duration or a start marker belongs to the level
+  it describes; a projection is a passage, the sentence that states the initial
+  level and the sentences that follow it on the same page; a level's timing is
+  read from any mention that states it; the projection the rationale itself names
+  as the base case is preferred; and a level that is only compared with the base
+  case is left out.
+- Twelve parsed profiles changed. Five now reproduce their instance's base case
+  exactly (tsa-09, tsa-13, tsa-20, tsa-24, tsa-44) and nine moved closer to it.
+  One moved further, tsa-15, where the step the parser had been reading was a
+  comparison phrase - "a long-term level 100 000 cubic metres lower than in the
+  base case" - and the instance still differs.
+- The rebuild was re-run over every assembled profile: 32 profiles, 12 reproduce
+  the base case the instance carries (tsa-01, tsa-02, tsa-04, tsa-05, tsa-08,
+  tsa-09, tsa-13, tsa-16, tsa-20, tsa-24, tsa-30, tsa-44), 20 differ and 6 cannot
+  be met by the dataset (tsa-03, tsa-07, tsa-15, tsa-25, tsa-27, tsa-29). The
+  differences run from -68.7 percent (tsa-45) to +14.0 percent (tsa-12). Two
+  rationales still cannot be assembled: tsa-18 states no initial level and tsa-40
+  states no duration and no later step.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P12.1: `scripts/run_harvest_level_scenario.py` adds a harvest-level axis. It
+  writes a profile of the AAC times the level on the instance's own horizon,
+  builds the schedule, plans the first period operationally and computes the cash
+  flows, then reports the scenarios side by side. For TSA 01 the base case
+  schedules 125,652,640 m3 and delivers 528,781 m3 in the first-period slice;
+  50 percent of the AAC schedules 50,202,678 m3 and delivers 299,281 m3; 75
+  percent schedules 75,152,156 m3 and delivers 377,903 m3. All three are feasible
+  at the strategic level. The net is unavailable for every scenario, because the
+  cash flow covers only the mills that have both a route and a value.
+- The operational builder now takes an external schedule and takes the period's
+  volume from the schedule it plans, so a scenario schedule and the instance's
+  own run are treated the same way.
+- P12.1 follow-up: the cash flow now covers the whole delivered volume. The
+  operational plan assigns each block to the nearest facility in the TSA's own
+  route table, where every facility carries a road distance, a haul cost and a
+  mill value, instead of the nearest facility in the province-wide table. The
+  cash-flow builder reads that facility directly. For TSA 01 the coverage is
+  528,781 of 528,781 m3 and the net is reported for every scenario.
+- P12.1 follow-up: the harvest-level run covers three TSAs. Net cash flow for
+  the first-period slice: TSA 01 47,384,415 CAD at the base case, 27,014,288 CAD
+  at 50 percent and 34,252,902 CAD at 75 percent; TSA 02 67,530,418, 30,296,297
+  and 44,933,322 CAD; TSA 05 58,080,508, 32,234,435 and 42,214,601 CAD. Every
+  scenario is feasible at the strategic level and every delivered cubic metre is
+  covered by a route and a mill value.
+- P12.1 follow-up: TSA 08 (1,131,884 blocks) completes its base case — 632,662,250 m3
+  scheduled over 170,385 blocks and 3,243,721 m3 delivered in the first-period
+  slice — but the 50 and 75 percent scenarios did not finish inside a 28-minute
+  run budget, so the TSA is not published. The largest TSAs need a longer budget
+  or a coarser operational slice; that is a limit of the current increment, not
+  of the model.
+- P12.2: the operational slice now covers the year's target with operational
+  units rather than whole stands, so a stand larger than the year is not carried
+  whole into the plan and two harvest levels do not collapse onto the same slice.
+  A landing's machines are sized against that landing's own volume, so the fleet
+  grows with the work and not with the number of landings. A scheduled block with
+  no centroid is left out of the plan and reported instead of crashing the build.
+  `scripts/summarise_harvest_level.py` reads every run and writes the
+  province-wide table.
+- P12.2: the base case, 50 percent and 75 percent runs now cover 34 of the 37
+  TSAs in the bundle, each with its schedule, operational plan and cash flows,
+  and `scenarios/harvest_level/SUMMARY.md` carries the province-wide table. Over
+  those 34 TSAs the first-year slice delivers 42,287,721 m3 and nets
+  3,208,628,465 CAD at the base case, 18,223,499 m3 and 1,378,249,288 CAD at 50
+  percent, and 27,151,249 m3 and 2,029,519,301 CAD at 75 percent. Stumpage has no
+  source in the repository, so the nets are before stumpage.
+- Three TSAs are reported rather than published: tsa-24's heuristic solve did not
+  finish inside a 60-minute budget, and tsa-46 and tsa-47 carry no base-case
+  profile in the instance. tsa-27's plan leaves out one block with no centroid
+  and reports it.
+- P12.2 follow-up: `scripts/run_harvest_level_scenario.py` now passes the
+  instance root to the operational builder. A run against another bundle built
+  its schedule on that bundle and then planned it against the default bundle's
+  dataset and geometry, which delivered 654 m3 instead of 657,535 m3 when the
+  rebuilt TSA 13 was checked.
+- Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P14.1: `workflows/freshforge/stages.yaml` is the build-stage contract, and the
+  five recipes were rewritten to it. Every node now declares the stage it
+  implements, the artifacts it produces, the invariants that must hold and the
+  evidence it leaves. Purged: the "generic" recipe that hard-coded TSA 38, the
+  seed schedules written inside compiled dataset directories, the recipe that
+  wrote its dataset and run into the shared instance bundle, and the absolute
+  machine paths in two recipes.
+- P14.2: `scripts/apply_faib_thlb.py` no longer rasterises the layer at 20 m and
+  scales the totals to the targets. It maps each FAIB polygon onto the stand
+  fragments by exact intersection, so the land base totals the layer's own AFLB
+  and THLB; it carries the source fragment on every row, writes the stand
+  geometry beside the fragments, and reports the allocated area against the
+  published targets. A recipe that accepts a shortfall declares it with
+  `--max-shortfall-pct`.
+- P14.3: `scripts/check_workflow_recipes.py` rejects a recipe that runs a stage
+  without declaring it, declares an artifact its command does not write, writes
+  into a dataset directory or the shared bundle, carries an absolute path, points
+  at another TSA, or compiles or imports a dataset without building the geometry
+  that belongs to it. The dashboard runs it as a gate, and ten tests cover the
+  rules. `scripts/import_built_full_instance.py` no longer invents a diagnostic
+  sample schedule or an 8-block FHOPS pilot: both are opt-in, and the import
+  takes the base-case run the workflow produced.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the rewritten recipes were loaded by the FreshForge engine
+  itself, not only by the portal checker. All five load, validate against the
+  FEMIC provider registry and plan with no errors.
+- The import was exercised against the rebuilt TSA 13 instance: with `--run` it
+  copies the base-case run into the instance and points the record at it, copies
+  the block centroids, writes no FHOPS pilot and records which placeholders were
+  written. Without `--run` or `--allow-diagnostic-schedule`, and without
+  `--geometry` or `--allow-missing-geometry`, it refuses to publish.
+- The import record no longer lies: it points at the run it imported, takes the
+  scheduled volume from that run, and its note says whether a pilot or a
+  diagnostic schedule was written.
+- `scripts/build_full_batch.py` is covered by two tests: the default build stops
+  at the Patchworks export and runs neither a second dataset nor an import, and
+  `--legacy` still reaches the old lineage.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 recipe's chain was run end to end through the
+  FreshForge engine on the lane's own fragments. `thlb_overlay`,
+  `compile_dataset`, `validate_dataset`, `base_case_seed`, `base_case_simulate`,
+  `base_case_summary`, `instance_geometry` and `import_instance` all succeeded in
+  38 seconds, and the imported instance carries the run, the geometry and no
+  placeholder.
+- The run exposed two things the old pipeline hid. The TSA 27 FAIB layer totals
+  236,125 ha AFLB and 57,908 ha THLB against the recipe's published targets of
+  216,217 and 51,454, so the overlay now fails on a two-sided tolerance instead
+  of scaling the difference away. And the land base cannot meet the published
+  base case: the run schedules 35,974,778 of 42,388,000 m3 with a minimum period
+  ratio of 0.353, which the old diagnostic sample schedule never tested.
+- `scripts/summarise_base_case_run.py` writes the run summary the instance, the
+  release and the TSR comparison read, from the seed schedule and the
+  simulation, and the four recipes gained a `base_case_summary` stage for it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: `fresh-community-forests/scripts/tipsy_bridge.py`, the one
+  script the upstream stage runs that had not been read, was reviewed. It writes
+  only under the instance root and records the table, its digest and the
+  requested and used site index per feature, but it also borrowed a site index
+  from another species when the feature's own was missing, and clamped a feature
+  with no site index into the selected table's range. Both were silent. The
+  bridge now records the column each site index came from, counts the borrowed
+  and clamped features in its sidecar and reports them on the console; on the
+  TSA 13 lane input that is 9 borrowed and 1 clamped of 30 features.
+- The bridge is now a declared stage: `tipsy_bridge` in the stage contract, with
+  its invariants and evidence, covered by the TSA 38 recipe's upstream node.
+- `scripts/build_full_batch.py` no longer carries the absolute path of a TIPSY
+  database in another user's directory; the location comes from
+  `FRESH_TIPSY_SOURCE` or `--tipsy-source`, and the driver refuses to run
+  without it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts the recipes call were read in full.
+  `reconstruct_tsa07_young_thlb.py` gave every young stand the middle site-index
+  level and filled a missing ecozone with 14, and carried an absolute machine path
+  as the default THLB layer that the recipe relied on.
+  `prepare_tsa07_existing_managed.py` gave every stand it moved to an
+  existing-managed analysis unit the middle site-index level, silently.
+  `fix_tsa07_existing_managed_xml.py` recorded its edits only on the console.
+  `replace_curves_with_btc.py` skipped a track whose analysis unit was missing
+  from the bundle and a bundle curve with no points, and left the dataset manifest
+  untouched. `prepare_tsa08_thlb.py` filled `area_ha` from the geometry silently
+  and carried the same absolute default.
+- All five now write a summary beside their output that counts what they imputed
+  or filled, the two machine defaults are gone (`--thlb` is required), and the
+  curve replacement fails when the bundle does not cover every managed track
+  unless `--allow-partial` is passed, and records the replacement in the dataset
+  manifest.
+- `reconstruct_young_cohort` and `prepare_existing_managed` are declared stages
+  with their invariants and evidence, the TSA 07, 08 and 01 recipes name the new
+  evidence, and the checker now scans every script a recipe calls for absolute
+  machine paths.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: a scan of the build path for block caps and sample shortcuts
+  (`MAX_BLOCKS`, `max_blocks`, `max-blocks`, "40 blocks", `sample_schedule`,
+  "linkage sample") was read against the recipes. No recipe calls any of the
+  scripts that carry those patterns: they build the supply-chain and road layers,
+  not the instances. The only hits inside the build path were the helpers
+  `import_built_full_instance.py` pulls from `promote_full_instances.py`:
+  `_sample_schedule` is reachable only through `--allow-diagnostic-schedule`,
+  `_parse_run`'s account fallbacks run only on the legacy import path, and
+  `_full_map`'s boundary fallback is guarded.
+- The upstream stage depends on `data/catalog/tsa_boundaries.gpkg`, which is
+  generated and untracked, so a clean clone cannot run it. `build_full_batch.py`
+  and `build_screening_instance.py` now stop with the command that builds the
+  layer, and the stage contract names the catalogue and the invariant.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the upstream stage was run end to end against a scratch lane.
+  `build_full_batch.py --only tsa-13 --force --instance-root <scratch>` ran the
+  VRI clip, `femic run`, the TIPSY bridge, `femic tsa post-tipsy` and the
+  Patchworks export and stopped there, as the purge intends. It produced 65,532
+  stands in the checkpoint, 30 analysis units in the bundle and 65,532 exported
+  fragments with the recipe XML - the same counts the lane carries - and the
+  bridge recorded 9 borrowed and 1 clamped site index in its sidecar. The
+  upstream stage therefore runs with the purged driver.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 and TSA 08 recipes build into
+  `femic/external/femic-tsa27-instance` (22 GB) and
+  `femic/external/femic-tsa08-instance` (21 GB) - another repository's tree, in
+  an area that repository ignores, and a checkout that carries uncommitted work.
+  The checker now refuses a write into another repository unless the workflow
+  declares it as an external lane with a reason, and both recipes declare it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the five bespoke scripts were executed against their lanes,
+  into scratch roots. `reconstruct_tsa07_young_thlb.py` added 2,454 young stands
+  carrying 23,529 ha of THLB, imputed the middle site-index level for all of them
+  and left 227 columns empty, all recorded. `prepare_tsa07_existing_managed.py`
+  built a 34-analysis-unit bundle and moved 4,352 stands onto existing-managed
+  units, recording the level it imputed. `fix_tsa07_existing_managed_xml.py`
+  made 68 minimum-age changes and 7 analysis-unit transitions and wrote its
+  summary. `prepare_tsa08_thlb.py` filled the AFLB field on 266,147 polygons and
+  recorded it. `replace_curves_with_btc.py` replaced the managed curves from the
+  BTC bundle, which covers every managed track, and recorded the replacement in
+  the dataset manifest.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14 close-out: `notes/reports/phase-14-report.md` records what the review
+  found - 168 findings against the recipes as they were on `main`, 0 against the
+  rewritten ones - what changed, what was executed, and what the phase does not
+  claim. `apply_faib_thlb.py`'s docstring named the flag `--max-shortfall-pct`,
+  which no longer exists; it names `--max-deviation-pct`.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.- P14 close-out, recorded limit: the machine-path rule covers the recipes and
+  the scripts they call, not the whole repository. 503 tracked files still carry
+  an absolute machine path (59 under `scripts/`, 4 under `data/`, 440 generated
+  scenario and instance records); none is in the build path. The report proposes
+  ratcheting the rule to every tracked script in the next phase.
+

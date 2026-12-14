@@ -17,3 +17,6 @@ pyarrow>=15
 # 0.1.0 PyPI release. Pin the commit that carries the lane until the next
 # release; the portal must not re-implement those rules.
 fresh-tipsy @ git+https://github.com/UBC-FRESH/fresh-tipsy@d72351d
+# The operational layer (P10) and the cash flows (P11) run on FHOPS.
+fhops>=1.0
+

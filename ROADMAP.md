@@ -12,7 +12,14 @@ record; this file carries the phases.
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
 | P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
+| P6 Target-state plan | #15 | `feature/p6-target-state-plan` | active |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
+| P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | active |
+| P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
+| P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
+| P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
+| P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
+| P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -132,6 +139,30 @@ Acceptance criteria:
 - The tag and the release are either approved or removed, and the decision is
   recorded.
 - The dashboard is green and the result is recorded in the changelog.
+
+## Phase 6: Target-state plan
+
+Parent issue: #15
+Branch: `feature/p6-target-state-plan`
+Status: active
+
+Goal: write the plan that maps the path from the repository as it stands to a
+portal that can simulate a harvest-level directive for all 37 TSAs, and name the
+phases that path needs.
+
+- [ ] P6.1 Write `notes/plan/0001-target-state.md`
+  - [x] Record what exists and what is wrong, with evidence
+  - [x] State the target so that it can fail
+  - [x] Name the phases, their acceptance and their stop conditions
+  - [x] Name the data the plan depends on and the fallback for each
+
+Acceptance criteria:
+
+- The plan exists, cites the repository state it starts from, and every phase in
+  it has an acceptance test that can fail.
+- The phases are queued as roadmap entries with parent issues when each launches.
+
+Detailed plan: `notes/plan/0001-target-state.md`.
 ## Phase 7: Cleanup and release repair
 
 Parent issue: #21
@@ -156,3 +187,162 @@ Acceptance criteria:
 - The roadmap matches the repository.
 
 Detailed plan: `notes/plan/0001-target-state.md`, phase 7.
+
+## Phase 8: One compilation lineage
+
+Parent issue: #17
+Branch: `feature/p8-one-compilation-lineage`
+Status: active
+
+Goal: one recipe schema, one track grammar and one feature and account
+vocabulary for all 37 datasets, with a validator that fails on drift.
+
+- [ ] P8.1 Build the dataset consistency validator and run it over all 37
+  - [x] Check the manifest, the tables and their columns against the ws4 schema
+  - [x] Check the track grammar, the feature vocabulary and the accounts
+  - [x] Check that the instance declares its curve source
+  - [x] Report vocabulary drift between instances
+  - [x] Add tests that fail on a real deviation
+
+Acceptance criteria:
+
+- The validator runs over all 37 datasets and fails on a real deviation.
+- Its report lists, per instance, every deviation from the single contract.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 8.
+## Phase 9: TSR base-case reproduction
+
+Parent issue: #18
+Branch: `feature/p9-tsr-base-case`
+Status: active
+
+Goal: parse the base-case harvest projection from each TSR rationale so the
+instance's target profile can be compared with the published base case.
+
+- [ ] P9.1 Parse the base-case projections from the extracted rationales
+  - [x] Parse the harvest levels, their roles and their durations
+  - [x] Assemble a step profile and compare it with the instance's profile
+  - [x] Report every TSA that could not be parsed, with the reason
+  - [x] Add tests that fail on a wrong parse
+
+Acceptance criteria:
+
+- Every TSA with an extracted rationale has a parsed record with its source page
+  and sentence, or a stated reason it could not be parsed.
+- A check fails when a TSA has no parsed initial harvest level.
+- The parsed profile is compared with the instance's current profile.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 9.
+
+## Phase 10: Operational layer at TSA scale
+
+Parent issue: #25
+Branch: `feature/p10-operational-layer`
+Status: active
+
+Goal: each TSA gets an FHOPS operational plan built from its own strategic
+schedule, replacing the 8-block pilot that all 37 instances carry.
+
+- [ ] P10.1 Build an FHOPS scenario for one TSA from its strategic schedule
+  - [x] Take the scheduled blocks in schedule order up to the annual target
+  - [x] Read volumes and species from the instance's compiled dataset
+  - [x] Split the strategic blocks into operational units of at most 15,000 m3
+  - [x] Size a fleet for the four jobs the harvest system requires
+  - [x] Assign every unit to a mill and solve the plan
+  - [x] Report delivered volume by mill against the strategic schedule
+
+Acceptance criteria:
+
+- The scenario is generated from the instance's own schedule, with volumes and
+  species from its dataset.
+- The solver produces a plan, and the delivered volume is reported by mill
+  against the strategic schedule.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 10.
+
+## Phase 11: Cost and revenue cash flows
+
+Parent issue: #27
+Branch: `feature/p11-cash-flows`
+Status: active
+
+Goal: each TSA gets a cash-flow model with every unit cost carrying a source.
+
+- [ ] P11.1 Compute the cash flows one operational plan induces
+  - [x] Harvesting cost from the machines the plan schedules, at the FHOPS
+    default machine rates
+  - [x] Hauling cost from the committed route table
+  - [x] Mill-gate revenue from the committed mill economics and
+    willingness-to-pay tables
+  - [x] Report what cannot be sourced instead of filling it in
+  - [x] A check that fails when a component carries a number without a source
+
+Acceptance criteria:
+
+- Every cost and revenue component carries its source, or is reported
+  unavailable with a reason.
+- A check fails when a component carries a number without a source.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 11.
+
+## Phase 12: The harvest-level directive
+
+Parent issue: #29
+Branch: `feature/p12-harvest-level-directive`
+Status: active
+
+Goal: for every TSA the portal publishes three runs — the TSR base case, 50
+percent of the AAC and 75 percent of the AAC — each carried through the
+strategic schedule, the operational plan and the cash flows.
+
+- [ ] P12.1 Add a harvest-level axis and run one TSA at 50 and 75 percent
+  - [x] Scale the AAC on the instance's own horizon
+  - [x] Build the schedule, plan the first period and compute the cash flows
+  - [x] Report the three scenarios side by side with their inputs
+
+Acceptance criteria:
+
+- The scenario profile is the AAC scaled by the level, on the instance's own
+  horizon.
+- Each level is carried through the schedule, the operational plan and the cash
+  flows.
+- The three scenarios are reported side by side with their inputs.
+- The dashboard is green and the result is recorded in the changelog.
+
+Detailed plan: `notes/plan/0001-target-state.md`, phase 12.
+
+## Phase 14: Build workflow hygiene
+
+Parent issue: #33
+Branch: `feature/p14-build-workflow-hygiene`
+Status: active
+
+Goal: the instance-build recipes say what each stage consumes, produces and must
+satisfy, and a checker refuses a recipe that hides it.
+
+- [x] P14.1 Define the build stages and rewrite the recipes to them
+  - [x] Publish the stage contract in `workflows/freshforge/stages.yaml`
+  - [x] Rewrite the five recipes with declared stages, artifacts, invariants and evidence
+  - [x] Purge the writes into a compiled dataset directory, the writes into the shared bundle, the absolute machine paths and the generic recipe that hard-coded one TSA
+- [x] P14.2 Keep the source stand identity through the THLB overlay
+  - [x] Replace the raster fractions and the scale factors with an exact area-weighted allocation
+  - [x] Carry the source fragment and write the stand geometry beside the fragments
+  - [x] Report the allocated land base against the published targets and fail on a declared shortfall
+- [x] P14.3 Add a checker that enforces the stage metadata
+  - [x] `scripts/check_workflow_recipes.py` checks stages, artifacts, invariants, paths and the geometry stage
+  - [x] The dashboard runs it as a gate
+  - [x] The import no longer invents a diagnostic schedule or an FHOPS pilot
+
+Acceptance criteria:
+
+- Every recipe declares, for every stage, what it consumes, what it produces,
+  the invariants that must hold and the evidence it leaves.
+- No recipe writes into a compiled dataset directory or into the shared instance
+  bundle outside the import stage, and none carries an absolute machine path.
+- The THLB overlay keeps the source stand id, so a block can be traced to its
+  stand and the geometry can be built from the same fragments.
+- A checker fails on a recipe that breaks any of the above, and the dashboard
+  runs it.
