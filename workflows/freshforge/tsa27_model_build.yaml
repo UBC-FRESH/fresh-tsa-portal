@@ -292,3 +292,5 @@ nodes:
         - femic/external/femic-tsa27-instance/ws4/runs/base_case_tsr
         - --instances-root
         - tsa-instances-consistent
+        - --geometry
+        - femic/external/femic-tsa27-instance/ws4/geometry/blocks.geojson

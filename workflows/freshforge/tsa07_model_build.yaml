@@ -388,3 +388,5 @@ nodes:
         - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr
         - --instances-root
         - tsa-instances-consistent
+        - --geometry
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson

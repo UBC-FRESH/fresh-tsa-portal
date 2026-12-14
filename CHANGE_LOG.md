@@ -280,4 +280,19 @@ Newest entries last. Each milestone gets a dated entry.
   sample schedule or an 8-block FHOPS pilot: both are opt-in, and the import
   takes the base-case run the workflow produced.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the rewritten recipes were loaded by the FreshForge engine
+  itself, not only by the portal checker. All five load, validate against the
+  FEMIC provider registry and plan with no errors.
+- The import was exercised against the rebuilt TSA 13 instance: with `--run` it
+  copies the base-case run into the instance and points the record at it, copies
+  the block centroids, writes no FHOPS pilot and records which placeholders were
+  written. Without `--run` or `--allow-diagnostic-schedule`, and without
+  `--geometry` or `--allow-missing-geometry`, it refuses to publish.
+- The import record no longer lies: it points at the run it imported, takes the
+  scheduled volume from that run, and its note says whether a pilot or a
+  diagnostic schedule was written.
+- `scripts/build_full_batch.py` is covered by two tests: the default build stops
+  at the Patchworks export and runs neither a second dataset nor an import, and
+  `--legacy` still reaches the old lineage.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 
