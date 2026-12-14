@@ -306,10 +306,19 @@ def _prepare_clipped_fragments(root: Path, thlb_split: bool, log: Path) -> None:
             shutil.copy2(src, dst)
 
 
-def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb_split: bool, target_strata: int) -> dict[str, object]:
+def build_one(
+    row: dict[str, object],
+    *,
+    vri_rows: int | None,
+    force: bool,
+    thlb_split: bool,
+    target_strata: int,
+    legacy: bool = False,
+    instance_root: Path | None = None,
+) -> dict[str, object]:
     slug = str(row["slug"])
     code = str(row["tsa_code"]).zfill(2)
-    root = BUILD_ROOT / slug
+    root = instance_root or BUILD_ROOT / slug
     if root.exists() and force:
         shutil.rmtree(root)
     root.mkdir(parents=True, exist_ok=True)
@@ -381,6 +390,14 @@ def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb
             cwd=root,
             log=log,
         )
+    if not legacy:
+        # The upstream is the VRI stand universe, the FEMIC run, the TIPSY bridge
+        # and the Patchworks export. The THLB overlay, the dataset, the base case,
+        # the geometry and the import are stages of the workflow recipe, so the
+        # driver stops here instead of compiling a second dataset and importing
+        # it into the shared bundle.
+        return {"slug": slug, "status": "upstream_built", "root": str(root)}
+
     _prepare_clipped_fragments(root, thlb_split, log)
     _run(
         ["ws4", "build", "--xml", "output/patchworks/forestmodel.xml", "--fragments", "output/patchworks/fragments/fragments_clipped.shp", "--out", "ws4/build/compiled"],
@@ -388,7 +405,7 @@ def build_one(row: dict[str, object], *, vri_rows: int | None, force: bool, thlb
         log=log,
     )
     _run(
-        ["python", str(ROOT / "scripts" / "import_built_full_instance.py"), "--slug", slug, "--source-root", str(root)],
+        ["python", str(ROOT / "scripts" / "import_built_full_instance.py"), "--slug", slug, "--source-root", str(root), "--run", str(root / "ws4" / "runs" / "base_case_tsr")],
         cwd=ROOT,
         log=log,
     )
@@ -403,6 +420,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--thlb-split", action="store_true", help="Run the slower Proxy THLB overlay split")
     parser.add_argument("--strata", type=int, default=8, help="Target FEMIC strata (default: 8)")
+    parser.add_argument(
+        "--instance-root",
+        type=Path,
+        default=None,
+        help="where the instance is built; defaults to full-builds/<slug>",
+    )
+    parser.add_argument(
+        "--legacy",
+        action="store_true",
+        help=(
+            "also compile the proxy-THLB dataset and import it into the shared "
+            "instance bundle; the workflow recipe does those as its own stages"
+        ),
+    )
     args = parser.parse_args(argv)
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     rows = catalog["tsas"]
@@ -415,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     failures = []
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split, target_strata=args.strata): row for row in rows}
+        futures = {pool.submit(build_one, row, vri_rows=args.vri_rows, force=args.force, thlb_split=args.thlb_split, target_strata=args.strata, legacy=args.legacy, instance_root=args.instance_root): row for row in rows}
         for future in as_completed(futures):
             row = futures[future]
             try:

@@ -9,7 +9,7 @@ def test_the_dashboard_runs_the_repository_gates() -> None:
     """The gate list is the repository's own gates, in order."""
 
     names = [gate.name for gate in dashboard.gates("python")]
-    assert names == ["validator", "tests", "provenance", "release", "verify"]
+    assert names == ["validator", "tests", "recipes", "provenance", "release", "verify"]
 
 
 def test_every_gate_has_a_description() -> None:

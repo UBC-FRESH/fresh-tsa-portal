@@ -1,17 +1,35 @@
 workflow:
   id: tsa07_model_build
-  name: Golden TSA 07 corrected FEMIC/WS4 model build
+  name: TSA 07 Golden model build
   description: >
-    Known-good TSA 07 instance build. Reconstructs the VRI age 1-29 THLB cohort
-    that the legacy checkpoint filter dropped, adds the Golden TSR existing-managed
-    500-series AUs, exports Patchworks, applies the TSR minimum operability ages and
-    AU transitions, applies the FAIB THLB overlay, compiles the WS4 dataset, and
-    checks it. Run from the ws4 workspace root.
+    Builds the TSA 07 instance from the VRI stands: the age 1-29 cohort the
+    legacy filter dropped is reconstructed, the Golden TSR existing-managed
+    500-series analysis units are added, the Patchworks export runs, the TSR
+    Table 59 minimum ages and the existing-managed transition are applied to the
+    exported recipe, the FAIB THLB is mapped onto the stand fragments, and the
+    WS4 dataset, the published base case, the block centroids and the import
+    follow. Run from the ws4 workspace root.
 nodes:
   - id: reconstruct_young
     provider: femic.run_script
+    name: Reconstruct the age 1-29 cohort
+    description: >
+      The legacy checkpoint filter dropped the stands younger than 30. This stage
+      reconstructs that cohort from the VRI stands and writes a new checkpoint;
+      the checkpoint it reads is not modified.
     outputs:
-      script_result: vri_young_checkpoint
+      script_result: tsa07_young_checkpoint
+    artifacts:
+      checkpoint: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.feather
+    provenance:
+      stage: vri_checkpoint
+      invariants:
+        - vri_geometry
+        - no_stand_overlap
+        - no_attribute_imputation
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.feather
+      writes_under: fresh-tsa-portal/full-builds/tsa-07
     parameters:
       script: fresh-tsa-portal/scripts/reconstruct_tsa07_young_thlb.py
       args:
@@ -24,10 +42,29 @@ nodes:
 
   - id: prepare_existing_managed
     provider: femic.run_script
+    name: Add the existing-managed analysis units
+    description: >
+      The Golden TSR models 45,803 ha of THLB as existing managed stands on the
+      published 500-series curves. This stage adds those analysis units to the
+      bundle and reassigns the planted stands to them.
     needs:
       - reconstruct_young
+    inputs:
+      checkpoint: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young.feather
     outputs:
-      script_result: existing_managed_bundle
+      script_result: tsa07_existing_managed_bundle
+    artifacts:
+      checkpoint: fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.feather
+      bundle: fresh-tsa-portal/full-builds/tsa-07/data/model_input_bundle_em
+    provenance:
+      stage: vri_checkpoint
+      invariants:
+        - vri_geometry
+        - no_stand_overlap
+        - no_attribute_imputation
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/data/vri_vclr1p_checkpoint7_em_young2.feather
+      writes_under: fresh-tsa-portal/full-builds/tsa-07
     parameters:
       script: fresh-tsa-portal/scripts/prepare_tsa07_existing_managed.py
       args:
@@ -38,14 +75,28 @@ nodes:
         - --checkpoint-out
         - data/vri_vclr1p_checkpoint7_em_young2.feather
 
-  - id: export_patchworks
+  - id: patchworks_export
     provider: femic.export_patchworks
+    name: Patchworks export
+    description: >
+      Turns the reconstructed checkpoint and the existing-managed bundle into the
+      recipe XML and the stand fragments.
     needs:
       - prepare_existing_managed
     inputs:
       model_input_bundle: prepare_existing_managed.script_result
     outputs:
       patchworks_package: tsa07_patchworks
+    artifacts:
+      forestmodel_xml: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments.shp
+    provenance:
+      stage: patchworks_export
+      invariants:
+        - fragments_are_stands
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments.shp
+      writes_under: output/patchworks_em_young
     parameters:
       instance_root: fresh-tsa-portal/full-builds/tsa-07
       run_config: config/run_profile.tsa-07.yaml
@@ -53,18 +104,31 @@ nodes:
       bundle_dir: data/model_input_bundle_em
       checkpoint: data/vri_vclr1p_checkpoint7_em_young2.feather
       output_dir: output/patchworks_em_young
-    artifacts:
-      forestmodel_xml: output/patchworks_em_young/forestmodel.xml
-      fragments: output/patchworks_em_young/fragments/fragments.shp
 
-  - id: fix_existing_managed_xml
+  - id: repair_recipe_xml
     provider: femic.run_script
+    name: Apply the TSR minimum ages and the existing-managed transition
+    description: >
+      The generic exporter uses the curve CMAI minus 20 years as the clearcut
+      minimum age and has no transition for the existing-managed analysis units.
+      This stage sets each analysis unit's minimum age to the TSR Table 59 value
+      and moves an existing-managed stand to its future managed analysis unit
+      after harvest. The exported recipe is kept beside the repaired one.
     needs:
-      - export_patchworks
+      - patchworks_export
     inputs:
-      model_input_bundle: export_patchworks.patchworks_package
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel.xml
     outputs:
       script_result: tsa07_fixed_xml
+    artifacts:
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
+    provenance:
+      stage: repair_recipe_xml
+      invariants:
+        - repair_declared
+        - original_export_kept
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
     parameters:
       script: fresh-tsa-portal/scripts/fix_tsa07_existing_managed_xml.py
       args:
@@ -73,40 +137,78 @@ nodes:
         - --output
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
 
-  - id: apply_faib_thlb
+  - id: thlb_overlay
     provider: femic.run_script
+    name: Map the FAIB THLB onto the stand fragments
+    description: >
+      Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
+      by exact intersection. Nothing is scaled: the summary reports what the
+      fragments carry against the published targets, and the stage fails when
+      the shortfall is over the declared tolerance.
     needs:
-      - fix_existing_managed_xml
+      - repair_recipe_xml
     inputs:
-      model_input_bundle: fix_existing_managed_xml.script_result
+      fragments: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments.shp
+      thlb_layer: spatial-thlb/tsa07/tsa07_thlb.gdb
     outputs:
-      script_result: tsa07_faib_fragments
+      script_result: tsa07_thlb_fragments
+    artifacts:
+      fragments: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
+      summary: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
+    provenance:
+      stage: thlb_overlay
+      invariants:
+        - source_identity_preserved
+        - land_base_totals_reported
+        - no_attribute_imputation
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/apply_faib_thlb.py
       args:
         - --instance-root
         - fresh-tsa-portal/full-builds/tsa-07
         - --thlb
-        - /srv/shared-data/gep/ws4/spatial-thlb/tsa07/tsa07_thlb.gdb
+        - spatial-thlb/tsa07/tsa07_thlb.gdb
         - --thlb-layer
         - tsa07_thlb
         - --fragments
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments.shp
         - --out
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
+        - --stand-geometry-out
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --summary-out
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
         - "432677"
         - --target-thlb-ha
         - "141530"
+        - --max-shortfall-pct
+        - "5.0"
 
-  - id: build_dataset
+  - id: compile_dataset
     provider: femic.run_command
+    name: Compile the WS4 dataset
+    description: >
+      Compiles the repaired recipe and the split fragments into the canonical
+      dataset. Every fragment row becomes a block.
     needs:
-      - apply_faib_thlb
+      - thlb_overlay
     inputs:
-      model_input_bundle: apply_faib_thlb.script_result
+      fragments: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/forestmodel_fixed.xml
     outputs:
-      command_result: tsa07_ws4_dataset
+      command_result: tsa07_dataset
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+    provenance:
+      stage: compile_dataset
+      invariants:
+        - every_fragment_compiled
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 build
       args:
@@ -115,40 +217,174 @@ nodes:
         - --fragments
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.parquet
         - --out
-        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
 
   - id: validate_dataset
     provider: femic.run_command
+    name: Validate the dataset
+    description: >
+      Checks the compiled dataset before anything is run on it.
     needs:
-      - build_dataset
+      - compile_dataset
     inputs:
-      command_result: build_dataset.command_result
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
     outputs:
-      command_result: tsa07_ws4_validated
+      command_result: tsa07_dataset_validated
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+    provenance:
+      stage: validate_dataset
+      invariants:
+        - dataset_valid
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 validate
       args:
         - --dataset
-        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
 
-  - id: seed_schedule
+  - id: base_case_seed
     provider: femic.run_script
+    name: Base-case seed schedule
+    description: >
+      The published base-case profile is scheduled on the dataset. The schedule
+      and its summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
-      command_result: validate_dataset.command_result
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+      profile: tsa-instances-consistent/tsa-07/ws4/targets/base_case_profile.csv
     outputs:
       script_result: tsa07_seed_schedule
+    artifacts:
+      schedule: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/schedule.csv
+      summary: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/seed_summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/seed_summary.json
     parameters:
       script: fresh-tsa-portal/scripts/build_profile_schedule.py
       args:
         - --dataset
-        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-faib-thlb-em-young
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
         - --profile
         - tsa-instances-consistent/tsa-07/ws4/targets/base_case_profile.csv
         - --out
-        - fresh-tsa-portal/full-builds/tsa-07/schedules/base_case_seed_em_young.csv
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/schedule.csv
         - --summary
-        - fresh-tsa-portal/full-builds/tsa-07/schedules/base_case_seed_em_young.summary.json
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/seed_summary.json
         - --period-years
         - "10"
+
+  - id: base_case_simulate
+    provider: femic.run_command
+    name: Base-case simulation
+    description: >
+      The seed schedule is simulated over the profile horizon and the run
+      summary records the scheduled and simulated totals and the period ratios.
+    needs:
+      - base_case_seed
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+      schedule: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/schedule.csv
+    outputs:
+      command_result: tsa07_base_case
+    artifacts:
+      simulation: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/simulation
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/simulation
+    parameters:
+      command: ws4 simulate
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+        - --schedule
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/schedule.csv
+        - --years
+        - "200"
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr/simulation
+
+  - id: instance_geometry
+    provider: femic.run_script
+    name: Block centroids
+    description: >
+      The centroids are written from the stand geometry the overlay produced, so
+      every block has a centroid that belongs to it. A block without one fails
+      the stage.
+    needs:
+      - base_case_simulate
+    inputs:
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+    outputs:
+      script_result: tsa07_geometry
+    artifacts:
+      centroids: fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson
+      summary: fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.summary.json
+    provenance:
+      stage: instance_geometry
+      invariants:
+        - geometry_covers_every_block
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/build_instance_geometry.py
+      args:
+        - --stand-geometry
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson
+        - --summary
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.summary.json
+
+  - id: import_instance
+    provider: femic.run_script
+    name: Import the instance into the bundle
+    description: >
+      Publishes the built instance into the shared bundle. The harvest series is
+      the base-case run the stages above produced; no diagnostic schedule and no
+      FHOPS pilot are written.
+    needs:
+      - instance_geometry
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-07/ws4/build/compiled-tsr
+      run: fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr
+      centroids: fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson
+    outputs:
+      script_result: tsa07_instance
+    artifacts:
+      instance: tsa-instances-consistent/tsa-07/instance.json
+    provenance:
+      stage: import_instance
+      invariants:
+        - no_placeholder_schedule
+        - no_placeholder_pilot
+      evidence:
+        - tsa-instances-consistent/tsa-07/instance.json
+      writes_under: tsa-instances-consistent
+    parameters:
+      script: fresh-tsa-portal/scripts/import_built_full_instance.py
+      args:
+        - --slug
+        - tsa-07
+        - --source-root
+        - fresh-tsa-portal/full-builds/tsa-07
+        - --dataset
+        - compiled-tsr
+        - --run
+        - fresh-tsa-portal/full-builds/tsa-07/ws4/runs/base_case_tsr
+        - --instances-root
+        - tsa-instances-consistent

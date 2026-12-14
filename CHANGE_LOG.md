@@ -257,4 +257,27 @@ Newest entries last. Each milestone gets a dated entry.
   dataset and geometry, which delivered 654 m3 instead of 657,535 m3 when the
   rebuilt TSA 13 was checked.
 - Dashboard: GREEN on validator, tests, provenance, release and verify.
+- P14.1: `workflows/freshforge/stages.yaml` is the build-stage contract, and the
+  five recipes were rewritten to it. Every node now declares the stage it
+  implements, the artifacts it produces, the invariants that must hold and the
+  evidence it leaves. Purged: the "generic" recipe that hard-coded TSA 38, the
+  seed schedules written inside compiled dataset directories, the recipe that
+  wrote its dataset and run into the shared instance bundle, and the absolute
+  machine paths in two recipes.
+- P14.2: `scripts/apply_faib_thlb.py` no longer rasterises the layer at 20 m and
+  scales the totals to the targets. It maps each FAIB polygon onto the stand
+  fragments by exact intersection, so the land base totals the layer's own AFLB
+  and THLB; it carries the source fragment on every row, writes the stand
+  geometry beside the fragments, and reports the allocated area against the
+  published targets. A recipe that accepts a shortfall declares it with
+  `--max-shortfall-pct`.
+- P14.3: `scripts/check_workflow_recipes.py` rejects a recipe that runs a stage
+  without declaring it, declares an artifact its command does not write, writes
+  into a dataset directory or the shared bundle, carries an absolute path, points
+  at another TSA, or compiles or imports a dataset without building the geometry
+  that belongs to it. The dashboard runs it as a gate, and ten tests cover the
+  rules. `scripts/import_built_full_instance.py` no longer invents a diagnostic
+  sample schedule or an 8-block FHOPS pilot: both are opt-in, and the import
+  takes the base-case run the workflow produced.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

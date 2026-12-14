@@ -2,9 +2,13 @@
 """Import a locally built full FEMIC/WS4 instance into the portal contract.
 
 Use this after the full pipeline (VRI → FEMIC → VDYP → TIPSY → Patchworks →
-WS4) has produced ``<source>/ws4/build/compiled`` for a TSA. The portal
-instance keeps the same layout as the archive-promoted full instances, with a
-diagnostic sample schedule and a FHOPS first-period pilot.
+WS4) has produced ``<source>/ws4/build/compiled`` for a TSA.
+
+The instance's harvest series is the base-case run the workflow produced, given
+with ``--run``. The script no longer invents one: a diagnostic sample schedule
+is written only when ``--allow-diagnostic-schedule`` is passed, and the 8-block
+FHOPS pilot only when ``--with-fhops-pilot`` is passed. An instance that carries
+a placeholder is a decision someone made, and it says so in its record.
 """
 
 from __future__ import annotations
@@ -33,6 +37,9 @@ def import_built(
     dataset_name: str = "compiled",
     schedule_path: Path | None = None,
     schedule_summary: Path | None = None,
+    run: Path | None = None,
+    allow_diagnostic_schedule: bool = False,
+    with_fhops_pilot: bool = False,
 ) -> dict[str, object]:
     source_root = source_root.resolve()
     dataset = source_root / "ws4" / "build" / dataset_name
@@ -62,24 +69,51 @@ def import_built(
         cwd=root,
         log_path=root / "build.log",
     )
-    if schedule_path is not None:
+    if run is not None:
+        run = run.resolve()
+        run_schedule = run / "schedule.csv"
+        run_summary = run / "summary.json"
+        if not run_schedule.is_file() or not run_summary.is_file():
+            raise SystemExit(f"the run {run} has no schedule.csv or summary.json")
+        schedule = pd.read_csv(run_schedule)
+        schedule_name = "base_case.csv"
+        optimized = True
+        schedule_path_out = schedules / schedule_name
+        schedule.to_csv(schedule_path_out, index=False)
+        summary = json.loads(run_summary.read_text(encoding="utf-8"))
+        harvest_dir = run
+    elif schedule_path is not None:
         schedule = pd.read_csv(schedule_path)
         schedule_name = "optimized.csv"
         optimized = True
-    else:
+        schedule_path_out = schedules / schedule_name
+        schedule.to_csv(schedule_path_out, index=False)
+        harvest_dir = ws4_root / "runs" / "full_harvest"
+        _run(
+            ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path_out), "--years", "100", "--out", str(harvest_dir)],
+            cwd=root,
+            log_path=root / "build.log",
+        )
+        summary = _parse_run(harvest_dir)
+    elif allow_diagnostic_schedule:
         schedule = _sample_schedule(dataset, aac)
         schedule_name = "full_sample.csv"
         optimized = False
-    schedule_path_out = schedules / schedule_name
-    schedule.to_csv(schedule_path_out, index=False)
-    harvest_dir = ws4_root / "runs" / "full_harvest"
-    _run(
-        ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path_out), "--years", "100", "--out", str(harvest_dir)],
-        cwd=root,
-        log_path=root / "build.log",
-    )
-
-    summary = _parse_run(harvest_dir)
+        schedule_path_out = schedules / schedule_name
+        schedule.to_csv(schedule_path_out, index=False)
+        harvest_dir = ws4_root / "runs" / "full_harvest"
+        _run(
+            ["ws4", "simulate", "--dataset", str(dataset), "--schedule", str(schedule_path_out), "--years", "100", "--out", str(harvest_dir)],
+            cwd=root,
+            log_path=root / "build.log",
+        )
+        summary = _parse_run(harvest_dir)
+    else:
+        raise SystemExit(
+            "no harvest series: pass --run with the base-case run the workflow "
+            "produced, or --allow-diagnostic-schedule to import a diagnostic "
+            "sample schedule on purpose"
+        )
     standing = _parse_run(standing_dir).get("standing_volume_m3")
     summary["standing_volume_m3"] = standing
     summary["scheduled_blocks"] = int(schedule["block_id"].nunique())
@@ -99,10 +133,12 @@ def import_built(
         shutil.rmtree(link)
     link.symlink_to(dataset)
 
-    fhops_fragments = fragments.groupby("block_id", as_index=False)["area_ha"].sum().rename(
-        columns={"block_id": "BLOCK", "area_ha": "AREA_HA"}
-    )
-    fhops_summary = _write_fhops(root, schedule, fhops_fragments)
+    fhops_summary = None
+    if with_fhops_pilot:
+        fhops_fragments = fragments.groupby("block_id", as_index=False)["area_ha"].sum().rename(
+            columns={"block_id": "BLOCK", "area_ha": "AREA_HA"}
+        )
+        fhops_summary = _write_fhops(root, schedule, fhops_fragments)
     map_count = _full_map(
         instance,
         {
@@ -163,6 +199,10 @@ def import_built(
                 "target_capped": schedule_payload.get("target_capped"),
             },
             "fhops": fhops_summary,
+            "placeholders": {
+                "diagnostic_schedule": not optimized,
+                "fhops_pilot": bool(with_fhops_pilot),
+            },
             "full_source": str(source_root),
             "promoted_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             "limits": (
@@ -209,13 +249,41 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional schedule summary JSON to copy into the instance",
     )
+    parser.add_argument(
+        "--run",
+        type=Path,
+        default=None,
+        help="the base-case run directory (schedule.csv and summary.json) to import",
+    )
+    parser.add_argument(
+        "--instances-root",
+        type=Path,
+        default=None,
+        help="the instance bundle to import into; defaults to TSA_INSTANCES_ROOT",
+    )
+    parser.add_argument(
+        "--allow-diagnostic-schedule",
+        action="store_true",
+        help="import a diagnostic sample schedule instead of a real run",
+    )
+    parser.add_argument(
+        "--with-fhops-pilot",
+        action="store_true",
+        help="write the 8-block FHOPS first-period pilot into the instance",
+    )
     args = parser.parse_args(argv)
+    if args.instances_root is not None:
+        global INSTANCES
+        INSTANCES = args.instances_root.resolve()
     import_built(
         args.slug,
         args.source_root,
         dataset_name=args.dataset,
         schedule_path=args.schedule,
         schedule_summary=args.schedule_summary,
+        run=args.run,
+        allow_diagnostic_schedule=args.allow_diagnostic_schedule,
+        with_fhops_pilot=args.with_fhops_pilot,
     )
     return 0
 

@@ -1,80 +1,132 @@
 workflow:
   id: tsa01_btc_model_build
-  name: TSA 01 Arrow BTC curve rebuild from the TSA 07 known-good path
+  name: TSA 01 Arrow BTC curve replacement
   description: >
-    Applies the TSA 07 known-good curve logic to the TSA 01 calibrated stand
-    universe. The TSA 01 calibrated dataset already carries the age 1-29
-    managed cohort and the BTC 51-AU table; this workflow replaces the bridge
-    managed curves with the real BTC bundle, validates the WS4 dataset, builds
-    the base-case seed and simulates it so the realized profile is checked
-    against the published profile. Run from the ws4 workspace root.
+    Replaces the managed yield curves of the TSA 01 calibrated dataset with the
+    real BTC bundle, validates the result and runs the published base case on
+    it. The work stays in the build lane: this recipe cannot rebuild the block
+    geometry, so it does not publish an instance into the shared bundle. Run
+    from the ws4 workspace root.
 nodes:
   - id: replace_curves
     provider: femic.run_script
+    name: Replace the managed curves with the BTC bundle
+    description: >
+      Reads the calibrated dataset and writes a new dataset whose managed yield
+      curves are the BTC bundle's. The dataset it reads is not modified.
     outputs:
       script_result: tsa01_btc_dataset
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
+    provenance:
+      stage: replace_curves
+      invariants:
+        - source_dataset_untouched
+        - curves_from_the_bundle
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc/manifest.json
     parameters:
       script: fresh-tsa-portal/scripts/replace_curves_with_btc.py
       args:
         - --dataset
         - tsa-instances-consistent/tsa-01/ws4/build/compiled-reconstructed
         - --out
-        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
         - --btc-bundle
         - fresh-tsa-portal/data/tsa01_btc_bundle
 
   - id: validate_dataset
     provider: femic.run_command
+    name: Validate the dataset
+    description: >
+      Checks the dataset before anything is run on it.
     needs:
       - replace_curves
     inputs:
-      command_result: replace_curves.script_result
+      dataset: fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
     outputs:
       command_result: tsa01_btc_validated
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
+    provenance:
+      stage: validate_dataset
+      invariants:
+        - dataset_valid
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc/manifest.json
     parameters:
       command: ws4 validate
       args:
         - --dataset
-        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
 
-  - id: seed_schedule
+  - id: base_case_seed
     provider: femic.run_script
+    name: Base-case seed schedule
+    description: >
+      The published base-case profile is scheduled on the dataset. The schedule
+      and its summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
-      command_result: validate_dataset.command_result
+      dataset: fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
+      profile: tsa-instances-consistent/tsa-01/ws4/targets/base_case_profile.csv
     outputs:
       script_result: tsa01_btc_seed
+    artifacts:
+      schedule: fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/schedule.csv
+      summary: fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/seed_summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/seed_summary.json
     parameters:
       script: fresh-tsa-portal/scripts/build_profile_schedule.py
       args:
         - --dataset
-        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
         - --profile
         - tsa-instances-consistent/tsa-01/ws4/targets/base_case_profile.csv
         - --out
-        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/schedule.csv
         - --summary
-        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/summary.json
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/seed_summary.json
         - --period-years
         - "10"
 
-  - id: simulate_schedule
+  - id: base_case_simulate
     provider: femic.run_command
+    name: Base-case simulation
+    description: >
+      The seed schedule is simulated over the profile horizon so the realized
+      profile is checked against the published one.
     needs:
-      - seed_schedule
+      - base_case_seed
     inputs:
-      command_result: seed_schedule.script_result
+      dataset: fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
+      schedule: fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/schedule.csv
     outputs:
       command_result: tsa01_btc_simulated
+    artifacts:
+      simulation: fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/simulation
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/simulation
     parameters:
       command: ws4 simulate
       args:
         - --dataset
-        - tsa-instances-consistent/tsa-01/ws4/build/compiled-btc
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/build/compiled-btc
         - --schedule
-        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/schedule.csv
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/schedule.csv
         - --years
         - "200"
         - --out
-        - tsa-instances-consistent/tsa-01/ws4/runs/base_case_btc/simulation
+        - fresh-tsa-portal/full-builds/tsa-01/ws4/runs/base_case_btc/simulation

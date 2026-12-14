@@ -1,33 +1,69 @@
 workflow:
   id: tsa08_model_build
-  name: Fort Nelson TSA 08 corrected FEMIC/WS4 footprint model build
+  name: TSA 08 Fort Nelson model build
   description: >
-    Generic corrected instance-build workflow for the official FAIB TSA 08
-    footprint. Patches the THLB layer's missing aflb_ha, exports Patchworks from
-    the full VRI checkpoint (age>=5), applies the official-footprint overlay to
-    719,534 ha AFLB / 630,563 ha THLB, compiles and validates the WS4 dataset,
-    and builds the footprint-scaled base-case seed. Run from the ws4 workspace root.
+    Builds the TSA 08 instance from the VRI stands: the FAIB layer's missing
+    AFLB field is filled in a local copy, the Patchworks export runs on the full
+    VRI checkpoint, the official-footprint overlay is mapped onto the stand
+    fragments, and the WS4 dataset, the footprint-scaled base case, the block
+    centroids and the import follow. Run from the ws4 workspace root.
 nodes:
-  - id: prepare_thlb
+  - id: prepare_thlb_layer
     provider: femic.run_script
+    name: Fill the layer's missing AFLB field in a local copy
+    description: >
+      The TSA 08 FAIB layer carries thlb_area_ha but no aflb_ha. This stage fills
+      aflb_ha from the polygon area in a local copy and says so; the FAIB layer
+      on disk is not modified.
     outputs:
       script_result: tsa08_patched_thlb
+    artifacts:
+      layer: femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+    provenance:
+      stage: prepare_thlb_layer
+      invariants:
+        - source_layer_untouched
+        - gap_declared
+      evidence:
+        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
     parameters:
       script: fresh-tsa-portal/scripts/prepare_tsa08_thlb.py
       args:
         - --thlb
-        - /srv/shared-data/gep/ws4/spatial-thlb/tsa08/tsa08_thlb.gdb
+        - spatial-thlb/tsa08/tsa08_thlb.gdb
+        - --layer
+        - tsa08_thlb
         - --out
         - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
 
-  - id: export_patchworks
+  - id: patchworks_export
     provider: femic.export_patchworks
+    name: Patchworks export from the VRI checkpoint
+    description: >
+      The stand universe is the VRI checkpoint this node consumes; the export
+      turns it and the model-input bundle into the recipe XML and the stand
+      fragments. No other layer supplies stands.
     needs:
-      - prepare_thlb
+      - prepare_thlb_layer
     inputs:
       model_input_bundle: data/model_input_bundle
     outputs:
       patchworks_package: tsa08_patchworks
+    artifacts:
+      forestmodel_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
+      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+    provenance:
+      stage: patchworks_export
+      covers:
+        - vri_checkpoint
+      invariants:
+        - fragments_are_stands
+        - vri_geometry
+        - no_stand_overlap
+        - no_attribute_imputation
+      evidence:
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+      writes_under: output/patchworks_ws4
     parameters:
       instance_root: femic/external/femic-tsa08-instance
       run_config: config/run_profile.tsa08.yaml
@@ -35,18 +71,34 @@ nodes:
       bundle_dir: data/model_input_bundle
       checkpoint: data/vri_vclr1p_checkpoint7.feather
       output_dir: output/patchworks_ws4
-    artifacts:
-      forestmodel_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
-      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
 
-  - id: apply_faib_thlb
+  - id: thlb_overlay
     provider: femic.run_script
+    name: Map the official footprint onto the stand fragments
+    description: >
+      Each polygon of the prepared layer hands its AFLB and THLB area to the
+      fragments inside it, by exact intersection. Nothing is scaled: the summary
+      reports what the fragments carry against the footprint targets, and the
+      stage fails when the shortfall is over the declared tolerance.
     needs:
-      - export_patchworks
+      - patchworks_export
     inputs:
-      model_input_bundle: export_patchworks.patchworks_package
+      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+      thlb_layer: femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
     outputs:
-      script_result: tsa08_faib_fragments
+      script_result: tsa08_thlb_fragments
+    artifacts:
+      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      stand_geometry: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      summary: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    provenance:
+      stage: thlb_overlay
+      invariants:
+        - source_identity_preserved
+        - land_base_totals_reported
+        - no_attribute_imputation
+      evidence:
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/apply_faib_thlb.py
       args:
@@ -59,62 +111,215 @@ nodes:
         - --fragments
         - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
         - --out
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_footprint.parquet
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - --stand-geometry-out
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --summary-out
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
         - "719534"
         - --target-thlb-ha
         - "630563"
+        - --max-shortfall-pct
+        - "5.0"
 
-  - id: build_dataset
+  - id: compile_dataset
     provider: femic.run_command
+    name: Compile the WS4 dataset
+    description: >
+      Compiles the recipe XML and the split fragments into the canonical
+      dataset. Every fragment row becomes a block.
     needs:
-      - apply_faib_thlb
+      - thlb_overlay
     inputs:
-      model_input_bundle: apply_faib_thlb.script_result
+      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      recipe_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
     outputs:
-      command_result: tsa08_ws4_dataset
+      command_result: tsa08_dataset
+    artifacts:
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+    provenance:
+      stage: compile_dataset
+      invariants:
+        - every_fragment_compiled
+      evidence:
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 build
       args:
         - --xml
         - femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
         - --fragments
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_footprint.parquet
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
         - --out
-        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
 
   - id: validate_dataset
     provider: femic.run_command
+    name: Validate the dataset
+    description: >
+      Checks the compiled dataset before anything is run on it.
     needs:
-      - build_dataset
+      - compile_dataset
     inputs:
-      command_result: build_dataset.command_result
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
     outputs:
-      command_result: tsa08_ws4_validated
+      command_result: tsa08_dataset_validated
+    artifacts:
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+    provenance:
+      stage: validate_dataset
+      invariants:
+        - dataset_valid
+      evidence:
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 validate
       args:
         - --dataset
-        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
 
-  - id: seed_schedule
+  - id: base_case_seed
     provider: femic.run_script
+    name: Base-case seed schedule
+    description: >
+      The footprint-scaled base-case profile is scheduled on the dataset. The
+      schedule and its summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
-      command_result: validate_dataset.command_result
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      profile: tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
     outputs:
       script_result: tsa08_seed_schedule
+    artifacts:
+      schedule: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+      summary: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
     parameters:
       script: fresh-tsa-portal/scripts/build_profile_schedule.py
       args:
         - --dataset
-        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
         - --profile
         - tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
         - --out
-        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint/base_case_seed.csv
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
         - --summary
-        - femic/external/femic-tsa08-instance/runtime/ws4_matrix_footprint/base_case_seed.summary.json
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
         - --period-years
         - "10"
+
+  - id: base_case_simulate
+    provider: femic.run_command
+    name: Base-case simulation
+    description: >
+      The seed schedule is simulated over the profile horizon and the run
+      summary records the scheduled and simulated totals and the period ratios.
+    needs:
+      - base_case_seed
+    inputs:
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      schedule: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+    outputs:
+      command_result: tsa08_base_case
+    artifacts:
+      simulation: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+    parameters:
+      command: ws4 simulate
+      args:
+        - --dataset
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - --schedule
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+        - --years
+        - "200"
+        - --out
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+
+  - id: instance_geometry
+    provider: femic.run_script
+    name: Block centroids
+    description: >
+      The centroids are written from the stand geometry the overlay produced, so
+      every block has a centroid that belongs to it. A block without one fails
+      the stage.
+    needs:
+      - base_case_simulate
+    inputs:
+      stand_geometry: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+    outputs:
+      script_result: tsa08_geometry
+    artifacts:
+      centroids: femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+      summary: femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+    provenance:
+      stage: instance_geometry
+      invariants:
+        - geometry_covers_every_block
+      evidence:
+        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/build_instance_geometry.py
+      args:
+        - --stand-geometry
+        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --dataset
+        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - --out
+        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+        - --summary
+        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+
+  - id: import_instance
+    provider: femic.run_script
+    name: Import the instance into the bundle
+    description: >
+      Publishes the built instance into the shared bundle. The harvest series is
+      the base-case run the stages above produced; no diagnostic schedule and no
+      FHOPS pilot are written.
+    needs:
+      - instance_geometry
+    inputs:
+      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      run: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
+      centroids: femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+    outputs:
+      script_result: tsa08_instance
+    artifacts:
+      instance: tsa-instances-consistent/tsa-08/instance.json
+    provenance:
+      stage: import_instance
+      invariants:
+        - no_placeholder_schedule
+        - no_placeholder_pilot
+      evidence:
+        - tsa-instances-consistent/tsa-08/instance.json
+      writes_under: tsa-instances-consistent
+    parameters:
+      script: fresh-tsa-portal/scripts/import_built_full_instance.py
+      args:
+        - --slug
+        - tsa-08
+        - --source-root
+        - femic/external/femic-tsa08-instance
+        - --dataset
+        - compiled-tsr
+        - --run
+        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
+        - --instances-root
+        - tsa-instances-consistent
