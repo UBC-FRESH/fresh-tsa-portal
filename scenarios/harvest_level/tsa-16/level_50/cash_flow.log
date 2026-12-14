@@ -1,0 +1,9 @@
+delivered volume: 1,168,323 m3
+  harvesting                10,321,775 CAD  [fhops.costing.machine_rates (fhops/data/machine_rates.json)]
+  hauling                   20,074,929 CAD  [data/supply_chain/portfolio/tsa_facility_routes.csv]
+  mill_gate_revenue        136,178,611 CAD  [data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv]
+  stumpage                 unavailable  no stumpage source is committed in this repository
+  volume covered: 1,168,323 of 1,168,323 m3
+  net                      105,781,908 CAD
+  complete: False
+wrote /srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-16/level_50/plan/cash_flow.json

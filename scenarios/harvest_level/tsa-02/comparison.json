@@ -13,13 +13,13 @@
       "min_period_ratio": null,
       "blocks_scheduled": 20273,
       "period_volume_m3": 7000689.822999151,
-      "delivered_volume_m3": 708722.625,
-      "harvesting_cad": 6321020.9,
-      "hauling_cad": 8756561.86,
-      "mill_gate_revenue_cad": 82608000.45,
-      "net_cad": 67530417.69,
-      "covered_net_cad": 67530417.69,
-      "volume_covered_m3": 708722.625
+      "delivered_volume_m3": 700727.675,
+      "harvesting_cad": 6252777.76,
+      "hauling_cad": 8632059.2,
+      "mill_gate_revenue_cad": 81676117.07,
+      "net_cad": 66791280.11,
+      "covered_net_cad": 66791280.11,
+      "volume_covered_m3": 700727.675
     },
     {
       "scenario": "level_50",

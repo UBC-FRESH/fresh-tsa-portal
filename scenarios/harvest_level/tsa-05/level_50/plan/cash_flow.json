@@ -1,44 +1,44 @@
 {
   "tsa": "05",
   "plan": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-05/level_50/plan",
-  "delivered_volume_m3": 430950.971,
+  "delivered_volume_m3": 404535.895,
   "components": [
     {
       "component": "harvesting",
       "available": true,
-      "value_cad": 3847207.05,
-      "basis": "1804 machine-days at the role's default rate times daily hours",
+      "value_cad": 3608356.06,
+      "basis": "1692 machine-days at the role's default rate times daily hours",
       "source": "fhops.costing.machine_rates (fhops/data/machine_rates.json)"
     },
     {
       "component": "hauling",
       "available": true,
-      "value_cad": 5210054.62,
-      "volume_covered_m3": 430950.971,
+      "value_cad": 4868624.01,
+      "volume_covered_m3": 404535.895,
       "basis": "delivered volume times the route's haul cost per cubic metre",
       "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
       "detail": [
         {
           "mill_id": "BC-SAW-132",
-          "volume_m3": 192356.67599801192,
+          "volume_m3": 165941.60061977382,
           "available": true,
           "haul_cost_per_m3": 12.925596406544548,
           "distance_km": 89.44620003807795,
-          "value_cad": 2486324.76,
+          "value_cad": 2144894.16,
           "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
         },
         {
           "mill_id": "BC-SAW-456",
-          "volume_m3": 161899.0790696491,
+          "volume_m3": 161899.07864775017,
           "available": true,
           "haul_cost_per_m3": 10.632830124881345,
           "distance_km": 70.99962374799509,
-          "value_cad": 1721445.41,
+          "value_cad": 1721445.4,
           "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
         },
         {
           "mill_id": "BC-PAP-511",
-          "volume_m3": 76695.21593233885,
+          "volume_m3": 76695.21573247587,
           "available": true,
           "haul_cost_per_m3": 13.068409097696172,
           "distance_km": 96.37866925345516,
@@ -51,32 +51,32 @@
     {
       "component": "mill_gate_revenue",
       "available": true,
-      "value_cad": 41291696.55,
-      "volume_covered_m3": 430950.971,
+      "value_cad": 38212781.73,
+      "volume_covered_m3": 404535.895,
       "basis": "delivered volume at the facility's sawlog value per cubic metre",
       "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
       "detail": [
         {
           "mill_id": "BC-SAW-132",
-          "volume_m3": 192356.67599801192,
+          "volume_m3": 165941.60061977382,
           "available": true,
           "rate_per_m3": 116.559,
           "basis": "sawlog willingness to pay per cubic metre",
-          "value_cad": 22420901.8,
+          "value_cad": 19341987.03,
           "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
         },
         {
           "mill_id": "BC-SAW-456",
-          "volume_m3": 161899.0790696491,
+          "volume_m3": 161899.07864775017,
           "available": true,
           "rate_per_m3": 116.559,
           "basis": "sawlog willingness to pay per cubic metre",
-          "value_cad": 18870794.76,
+          "value_cad": 18870794.71,
           "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
         },
         {
           "mill_id": "BC-PAP-511",
-          "volume_m3": 76695.21593233885,
+          "volume_m3": 76695.21573247587,
           "available": true,
           "rate_per_m3": 0.0,
           "basis": "sawlog willingness to pay per cubic metre",
@@ -92,11 +92,11 @@
       "reason": "no stumpage source is committed in this repository"
     }
   ],
-  "revenue_cad": 41291696.55,
-  "cost_cad": 9057261.67,
-  "net_cad": 32234434.88,
+  "revenue_cad": 38212781.73,
+  "cost_cad": 8476980.07,
+  "net_cad": 29735801.66,
   "net_reason": null,
-  "covered_net_cad": 32234434.88,
-  "volume_covered_m3": 430950.971,
+  "covered_net_cad": 29735801.66,
+  "volume_covered_m3": 404535.895,
   "complete": false
 }

@@ -1,0 +1,102 @@
+{
+  "tsa": "39",
+  "plan": "/srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-39/level_50/plan",
+  "delivered_volume_m3": 531827.089,
+  "components": [
+    {
+      "component": "harvesting",
+      "available": true,
+      "value_cad": 4700246.31,
+      "basis": "2204 machine-days at the role's default rate times daily hours",
+      "source": "fhops.costing.machine_rates (fhops/data/machine_rates.json)"
+    },
+    {
+      "component": "hauling",
+      "available": true,
+      "value_cad": 7462242.75,
+      "volume_covered_m3": 531827.089,
+      "basis": "delivered volume times the route's haul cost per cubic metre",
+      "source": "data/supply_chain/portfolio/tsa_facility_routes.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-1467",
+          "volume_m3": 218675.92390852806,
+          "available": true,
+          "haul_cost_per_m3": 16.15784851425588,
+          "distance_km": 101.21339692552444,
+          "value_cad": 3533332.45,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        },
+        {
+          "mill_id": "BC-SAW-1710",
+          "volume_m3": 258016.35738491637,
+          "available": true,
+          "haul_cost_per_m3": 12.52655250284913,
+          "distance_km": 81.90890873450383,
+          "value_cad": 3232055.45,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        },
+        {
+          "mill_id": "BC-SAW-308",
+          "volume_m3": 55134.80770655534,
+          "available": true,
+          "haul_cost_per_m3": 12.639109122667367,
+          "distance_km": 83.04574193887925,
+          "value_cad": 696854.85,
+          "source": "data/supply_chain/portfolio/tsa_facility_routes.csv (real_graph_plus_bridge)"
+        }
+      ],
+      "mills_without_a_route": []
+    },
+    {
+      "component": "mill_gate_revenue",
+      "available": true,
+      "value_cad": 61989233.67,
+      "volume_covered_m3": 531827.089,
+      "basis": "delivered volume at the facility's sawlog value per cubic metre",
+      "source": "data/supply_chain/facilities/mill_economics.csv or mill_wtp.csv",
+      "detail": [
+        {
+          "mill_id": "BC-SAW-1467",
+          "volume_m3": 218675.92390852806,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 25488647.01,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        },
+        {
+          "mill_id": "BC-SAW-1710",
+          "volume_m3": 258016.35738491637,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 30074128.6,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        },
+        {
+          "mill_id": "BC-SAW-308",
+          "volume_m3": 55134.80770655534,
+          "available": true,
+          "rate_per_m3": 116.559,
+          "basis": "sawlog willingness to pay per cubic metre",
+          "value_cad": 6426458.05,
+          "source": "data/supply_chain/facilities/mill_wtp.csv (facility's own CLEWs processing-line cost)"
+        }
+      ],
+      "mills_without_a_value": []
+    },
+    {
+      "component": "stumpage",
+      "available": false,
+      "reason": "no stumpage source is committed in this repository"
+    }
+  ],
+  "revenue_cad": 61989233.67,
+  "cost_cad": 12162489.06,
+  "net_cad": 49826744.61,
+  "net_reason": null,
+  "covered_net_cad": 49826744.61,
+  "volume_covered_m3": 531827.089,
+  "complete": false
+}

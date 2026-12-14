@@ -29,7 +29,7 @@
         },
         {
           "mill_id": "BC-SAW-132",
-          "volume_m3": 251901.74590492912,
+          "volume_m3": 251901.7459049291,
           "available": true,
           "haul_cost_per_m3": 12.925596406544548,
           "distance_km": 89.44620003807795,
@@ -38,7 +38,7 @@
         },
         {
           "mill_id": "BC-PAP-511",
-          "volume_m3": 142266.46108266074,
+          "volume_m3": 142266.4610826607,
           "available": true,
           "haul_cost_per_m3": 13.068409097696172,
           "distance_km": 96.37866925345516,
@@ -67,7 +67,7 @@
         },
         {
           "mill_id": "BC-SAW-132",
-          "volume_m3": 251901.74590492912,
+          "volume_m3": 251901.7459049291,
           "available": true,
           "rate_per_m3": 116.559,
           "basis": "sawlog willingness to pay per cubic metre",
@@ -76,7 +76,7 @@
         },
         {
           "mill_id": "BC-PAP-511",
-          "volume_m3": 142266.46108266074,
+          "volume_m3": 142266.4610826607,
           "available": true,
           "rate_per_m3": 0.0,
           "basis": "sawlog willingness to pay per cubic metre",

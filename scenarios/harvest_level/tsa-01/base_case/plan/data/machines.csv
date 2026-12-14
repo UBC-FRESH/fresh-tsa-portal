@@ -7,7 +7,6 @@ L1-FEL5,L1-C5,10.0,feller_buncher,L1
 L1-FEL6,L1-C6,10.0,feller_buncher,L1
 L1-FEL7,L1-C7,10.0,feller_buncher,L1
 L1-FEL8,L1-C8,10.0,feller_buncher,L1
-L1-FEL9,L1-C9,10.0,feller_buncher,L1
 L1-GRA1,L1-C1,10.0,grapple_skidder,L1
 L1-GRA2,L1-C2,10.0,grapple_skidder,L1
 L1-GRA3,L1-C3,10.0,grapple_skidder,L1
@@ -16,7 +15,6 @@ L1-GRA5,L1-C5,10.0,grapple_skidder,L1
 L1-GRA6,L1-C6,10.0,grapple_skidder,L1
 L1-GRA7,L1-C7,10.0,grapple_skidder,L1
 L1-GRA8,L1-C8,10.0,grapple_skidder,L1
-L1-GRA9,L1-C9,10.0,grapple_skidder,L1
 L1-PRO1,L1-C1,10.0,processor,L1
 L1-PRO2,L1-C2,10.0,processor,L1
 L1-PRO3,L1-C3,10.0,processor,L1
@@ -25,7 +23,6 @@ L1-PRO5,L1-C5,10.0,processor,L1
 L1-PRO6,L1-C6,10.0,processor,L1
 L1-PRO7,L1-C7,10.0,processor,L1
 L1-PRO8,L1-C8,10.0,processor,L1
-L1-PRO9,L1-C9,10.0,processor,L1
 L1-LOA1,L1-C1,10.0,loader,L1
 L1-LOA2,L1-C2,10.0,loader,L1
 L1-LOA3,L1-C3,10.0,loader,L1
@@ -34,4 +31,3 @@ L1-LOA5,L1-C5,10.0,loader,L1
 L1-LOA6,L1-C6,10.0,loader,L1
 L1-LOA7,L1-C7,10.0,loader,L1
 L1-LOA8,L1-C8,10.0,loader,L1
-L1-LOA9,L1-C9,10.0,loader,L1

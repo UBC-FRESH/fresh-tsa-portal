@@ -1,0 +1,13 @@
+id,crew,daily_hours,role,landing_id
+L1-FEL1,L1-C1,10.0,feller_buncher,L1
+L1-FEL2,L1-C2,10.0,feller_buncher,L1
+L1-FEL3,L1-C3,10.0,feller_buncher,L1
+L1-GRA1,L1-C1,10.0,grapple_skidder,L1
+L1-GRA2,L1-C2,10.0,grapple_skidder,L1
+L1-GRA3,L1-C3,10.0,grapple_skidder,L1
+L1-PRO1,L1-C1,10.0,processor,L1
+L1-PRO2,L1-C2,10.0,processor,L1
+L1-PRO3,L1-C3,10.0,processor,L1
+L1-LOA1,L1-C1,10.0,loader,L1
+L1-LOA2,L1-C2,10.0,loader,L1
+L1-LOA3,L1-C3,10.0,loader,L1

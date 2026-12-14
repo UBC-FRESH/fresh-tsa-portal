@@ -1,0 +1,14 @@
+blocks scheduled in the period: 230
+strategic blocks in the slice: 8
+operational units: 60
+landings: 1  machines: 52  days: 130
+strategic period volume: 8,233,498 m3
+annual target:           823,350 m3
+scenario volume:         827,635 m3
+units scheduled by the plan: 60
+delivered volume:        827,635 m3
+completed blocks:        60
+scenario valid: True  solved: True
+  BC-SAW-1467: 578,267 m3
+  BC-SAW-1706: 249,369 m3
+wrote /srv/shared-data/gep/ws4/.portal-p12/scenarios/harvest_level/tsa-48/level_75/plan

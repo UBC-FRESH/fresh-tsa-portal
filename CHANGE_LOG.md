@@ -240,4 +240,15 @@ Newest entries last. Each milestone gets a dated entry.
   no centroid is left out of the plan and reported instead of crashing the build.
   `scripts/summarise_harvest_level.py` reads every run and writes the
   province-wide table.
+- P12.2: the base case, 50 percent and 75 percent runs now cover 34 of the 37
+  TSAs in the bundle, each with its schedule, operational plan and cash flows,
+  and `scenarios/harvest_level/SUMMARY.md` carries the province-wide table. Over
+  those 34 TSAs the first-year slice delivers 42,287,721 m3 and nets
+  3,208,628,465 CAD at the base case, 18,223,499 m3 and 1,378,249,288 CAD at 50
+  percent, and 27,151,249 m3 and 2,029,519,301 CAD at 75 percent. Stumpage has no
+  source in the repository, so the nets are before stumpage.
+- Three TSAs are reported rather than published: tsa-24's heuristic solve did not
+  finish inside a 60-minute budget, and tsa-46 and tsa-47 carry no base-case
+  profile in the instance. tsa-27's plan leaves out one block with no centroid
+  and reports it.
 
