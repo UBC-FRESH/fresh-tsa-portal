@@ -362,4 +362,13 @@ Newest entries last. Each milestone gets a dated entry.
   and `build_screening_instance.py` now stop with the command that builds the
   layer, and the stage contract names the catalogue and the invariant.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the upstream stage was run end to end against a scratch lane.
+  `build_full_batch.py --only tsa-13 --force --instance-root <scratch>` ran the
+  VRI clip, `femic run`, the TIPSY bridge, `femic tsa post-tipsy` and the
+  Patchworks export and stopped there, as the purge intends. It produced 65,532
+  stands in the checkpoint, 30 analysis units in the bundle and 65,532 exported
+  fragments with the recipe XML - the same counts the lane carries - and the
+  bridge recorded 9 borrowed and 1 clamped site index in its sidecar. The
+  upstream stage therefore runs with the purged driver.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 
