@@ -42,6 +42,9 @@ WRITE_ARGUMENTS = {
 }
 DATASET_SEGMENTS = ("ws4/build", "ws4_matrix")
 BUNDLE_SEGMENT = "tsa-instances-consistent"
+# Trees that belong to another repository in the workspace. A recipe may write
+# into one only when the workflow declares it as an external lane, with a reason.
+OTHER_REPOSITORIES = ("femic/", "fresh-tipsy/", "fresh-community-forests/", "fresh-vdyp/")
 TSA_PATTERN = re.compile(r"tsa[-_]?(\d{2})")
 MACHINE_PATH = re.compile(r"""["'](/(?:srv|home|Users|mnt|opt|data)/[^"']*)["']""")
 
@@ -104,6 +107,17 @@ def check_recipe(path: Path, contract: dict) -> list[dict]:
     workflow_id = str(workflow.get("id") or "")
     match = TSA_PATTERN.search(workflow_id)
     tsa_code = match.group(1) if match else None
+
+    external_lanes: list[dict] = []
+    for entry in workflow.get("external_lanes") or []:
+        if not isinstance(entry, dict) or not entry.get("path") or not entry.get("reason"):
+            finding(
+                "workflow.external_lane",
+                "an external lane needs a path and a reason",
+            )
+            continue
+        external_lanes.append(entry)
+    declared_lanes = [str(entry["path"]).rstrip("/") for entry in external_lanes]
 
     used_stages: list[str] = []
     compiles = False
@@ -194,6 +208,19 @@ def check_recipe(path: Path, contract: dict) -> list[dict]:
         if instance_arg:
             acceptable |= {f"{instance_arg}/{value.lstrip('/')}" for value in argument_values}
         for artifact in _strings(artifacts):
+            for prefix in OTHER_REPOSITORIES:
+                if not artifact.startswith(prefix):
+                    continue
+                if not any(
+                    artifact.startswith(lane + "/") or artifact == lane
+                    for lane in declared_lanes
+                ):
+                    finding(
+                        "path.other_repository_write",
+                        f"the artifact lies in another repository ({prefix}) and the "
+                        f"workflow declares no external lane for it: {artifact}",
+                        node_id,
+                    )
             if artifact in acceptable:
                 continue
             if any(artifact.startswith(root.rstrip("/") + "/") for root in write_roots):
@@ -217,6 +244,16 @@ def check_recipe(path: Path, contract: dict) -> list[dict]:
                     f"{flag} writes into the shared instance bundle: {value}",
                     node_id,
                 )
+            for prefix in OTHER_REPOSITORIES:
+                if not value.startswith(prefix):
+                    continue
+                if not any(value.startswith(lane + "/") or value == lane for lane in declared_lanes):
+                    finding(
+                        "path.other_repository_write",
+                        f"{flag} writes into another repository ({prefix}) and the "
+                        f"workflow declares no external lane for it: {value}",
+                        node_id,
+                    )
             if not ({"compile_dataset", "replace_curves"} & set(covered)) and any(
                 segment in value for segment in DATASET_SEGMENTS
             ):

@@ -371,4 +371,11 @@ Newest entries last. Each milestone gets a dated entry.
   bridge recorded 9 borrowed and 1 clamped site index in its sidecar. The
   upstream stage therefore runs with the purged driver.
 - Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
+- P14.3 follow-up: the TSA 27 and TSA 08 recipes build into
+  `femic/external/femic-tsa27-instance` (22 GB) and
+  `femic/external/femic-tsa08-instance` (21 GB) - another repository's tree, in
+  an area that repository ignores, and a checkout that carries uncommitted work.
+  The checker now refuses a write into another repository unless the workflow
+  declares it as an external lane with a reason, and both recipes declare it.
+- Dashboard: GREEN on validator, tests, recipes, provenance, release and verify.
 

@@ -230,3 +230,50 @@ def test_a_machine_path_in_a_script_the_recipe_calls_is_rejected(
     findings = checker.check_recipe(recipe(tmp_path, [node, geometry_node()]), contract())
     assert "script.machine_path" in rules(findings)
 
+
+def test_a_write_into_another_repository_needs_a_declared_lane(tmp_path: Path) -> None:
+    """A recipe may write into another repository's tree only when it says so."""
+
+    node = good_node()
+    node["parameters"]["args"] = ["--out", "femic/external/femic-tsa99/ws4/build/compiled-tsr"]
+    node["artifacts"] = {"dataset": "femic/external/femic-tsa99/ws4/build/compiled-tsr"}
+
+    undeclared = checker.check_recipe(recipe(tmp_path, [node, geometry_node()]), contract())
+    assert "path.other_repository_write" in rules(undeclared)
+
+    declared = checker.check_recipe(
+        recipe(tmp_path, [node, geometry_node()], workflow_id="tsa99_model_build"),
+        contract(),
+    )
+    assert "path.other_repository_write" in rules(declared)
+
+
+def test_a_declared_external_lane_satisfies_the_rule(tmp_path: Path) -> None:
+    """The declaration names the lane and the reason."""
+
+    node = good_node()
+    node["parameters"]["args"] = ["--out", "femic/external/femic-tsa99/ws4/build/compiled-tsr"]
+    node["artifacts"] = {"dataset": "femic/external/femic-tsa99/ws4/build/compiled-tsr"}
+    path = recipe(tmp_path, [node, geometry_node()])
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["workflow"]["external_lanes"] = [
+        {"path": "femic/external/femic-tsa99", "reason": "the lane lives there"}
+    ]
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+
+    findings = checker.check_recipe(path, contract())
+    assert "path.other_repository_write" not in rules(findings)
+
+
+def test_an_external_lane_without_a_reason_is_rejected(tmp_path: Path) -> None:
+    """A declaration has to say why."""
+
+    node = good_node()
+    path = recipe(tmp_path, [node, geometry_node()])
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["workflow"]["external_lanes"] = [{"path": "femic/external/femic-tsa99"}]
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+
+    findings = checker.check_recipe(path, contract())
+    assert "workflow.external_lane" in rules(findings)
+
