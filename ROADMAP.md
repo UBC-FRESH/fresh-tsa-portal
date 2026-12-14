@@ -118,6 +118,11 @@ approval the release work skipped.
   - [x] Record the parking of the derived runs, tactical builders and artefacts
   - [x] Align `AGENTS.md` with the mandatory contract and add `HANDOFF.md`
 - [ ] P5.2 Ratify or undo the `bc-scale-v1.6` tag and GitHub Release (`#8`)
+- [ ] P5.3 Rebuild the release with correct dataset pins and simulated stock (`#14`)
+  - [x] Resolve each instance's dataset from `instance.json` in the builder
+  - [x] Check the pinned dataset and its manifest digest in the verifier
+  - [x] Rebuild `bc-scale-v1.6` with simulation so the stock metrics come from
+    the pinned data
 
 Acceptance criteria:
 

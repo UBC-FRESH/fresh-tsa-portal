@@ -36,5 +36,5 @@ tsa-45          raw_vri_stands                  validated        validated
 tsa-46 vri_stands_spatial_thlb spatial_thlb_reconstructed   screening_only
 tsa-47 vri_stands_spatial_thlb spatial_thlb_reconstructed   screening_only
 tsa-48          raw_vri_stands                  validated        validated
-wrote /srv/shared-data/gep/ws4/fresh-tsa-portal/data/tsr/instance_provenance_audit.csv
-wrote /srv/shared-data/gep/ws4/fresh-tsa-portal/docs/INSTANCE_PROVENANCE.md
+wrote /srv/shared-data/gep/ws4/.portal-p5/data/tsr/instance_provenance_audit.csv
+wrote /srv/shared-data/gep/ws4/.portal-p5/docs/INSTANCE_PROVENANCE.md
