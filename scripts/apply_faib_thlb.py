@@ -329,12 +329,17 @@ def main(argv: list[str] | None = None) -> int:
     layer_allocated_aflb = float(fragment_aflb.sum())
     layer_allocated_thlb = float(fragment_thlb.sum())
     # a stand cannot carry more than its own area, and the layer can hand a stand
-    # more than that when its polygon is larger than the stands inside it
+    # more than that when its polygon is larger than the stands inside it. The
+    # calibrated mode takes the land base from the stands, so it caps against
+    # that; the direct mode caps the layer's own allocation.
     stand_area = fragments.geometry.area.to_numpy() / 10_000.0
-    fragment_aflb = np.minimum(fragment_aflb, stand_area)
-    fragment_thlb = np.minimum(fragment_thlb, fragment_aflb)
-    capped_aflb = layer_allocated_aflb - float(fragment_aflb.sum())
-    capped_thlb = layer_allocated_thlb - float(fragment_thlb.sum())
+    capped_aflb = 0.0
+    capped_thlb = 0.0
+    if not args.calibrate_to_targets:
+        fragment_aflb = np.minimum(fragment_aflb, stand_area)
+        fragment_thlb = np.minimum(fragment_thlb, fragment_aflb)
+        capped_aflb = layer_allocated_aflb - float(fragment_aflb.sum())
+        capped_thlb = layer_allocated_thlb - float(fragment_thlb.sum())
     calibration: dict[str, object] | None = None
     if args.calibrate_to_targets:
         if args.target_aflb_ha is None or args.target_thlb_ha is None:

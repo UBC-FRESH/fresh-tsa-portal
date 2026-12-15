@@ -197,6 +197,14 @@ nodes:
         - "141530.000"
         - --max-deviation-pct
         - "5.0"
+        - --calibrate-to-targets
+        - --calibration-reason
+        - >-
+          The FAIB layer does not cover the published land base: it holds
+          432,677 ha AFLB and 141,529 ha THLB against a
+          published 432,677 ha and 141,530 ha. The land
+          base is the stands themselves, the layer keeps its own THLB inside
+          it, and the stands outside it carry the difference.
 
   - id: compile_dataset
     provider: femic.run_command
