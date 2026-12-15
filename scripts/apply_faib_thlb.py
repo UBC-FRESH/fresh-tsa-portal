@@ -116,55 +116,78 @@ def _allocate(
 
 def _calibrate(
     fragments: gpd.GeoDataFrame,
+    fragment_aflb: np.ndarray,
     fragment_thlb: np.ndarray,
     inside: np.ndarray,
+    target_aflb: float,
     target_thlb: float,
-) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:
+) -> tuple[np.ndarray, np.ndarray, dict[str, object]]:
     """Return the land base a calibrated overlay carries, and the factors.
 
-    The land base is the stands themselves: a stand carries its own area, so no
-    area is invented for a stand the layer does not touch. The layer keeps its
-    own THLB inside it, and the stands outside it carry the difference to the
-    published THLB, in proportion to the area they have there.
+    The land base is the stands themselves: a stand carries its own area, scaled
+    down when the published AFLB is smaller than the stands the pipeline
+    produced. No stand carries more than its own area.
+
+    The layer keeps its own THLB inside it. When the published THLB is larger
+    than what the layer hands over, the area the stands have outside the layer
+    carries the difference, so the layer's pattern is untouched; when it is
+    smaller, the layer's THLB is scaled to it. The spatial pattern is the
+    layer's in both cases.
     """
 
     stand_area = fragments.geometry.area.to_numpy() / 10_000.0
-    # a stand cannot carry more than its own area, and the layer can hand a stand
-    # more than that when its polygon is larger than the stands inside it
-    layer_thlb = np.minimum(fragment_thlb, stand_area)
-    capped = float(fragment_thlb.sum() - layer_thlb.sum())
-    outside = np.minimum(np.maximum(stand_area - inside, 0.0), stand_area - layer_thlb)
-    outside_area = float(outside.sum())
-    residual_thlb = target_thlb - float(layer_thlb.sum())
-    if outside_area <= 0:
+    total_stand = float(stand_area.sum())
+    if total_stand <= 0:
+        raise SystemExit("the fragments have no area")
+    aflb_scale = min(1.0, target_aflb / total_stand)
+    aflb = stand_area * aflb_scale
+    layer_thlb = np.minimum(fragment_thlb, aflb)
+    total_layer = float(layer_thlb.sum())
+    # the residual goes to the area outside the layer, and only to what the stand
+    # still has after the layer's own share
+    capacity = np.minimum(np.maximum(stand_area - inside, 0.0), aflb - layer_thlb)
+    total_capacity = float(capacity.sum())
+    if total_layer <= 0:
         raise SystemExit(
-            "the stands lie entirely inside the layer, so there is no outside "
-            "area to carry the published THLB"
+            "the layer hands no THLB to the stands inside it, so there is no "
+            "spatial pattern to calibrate"
         )
-    if residual_thlb < 0:
-        raise SystemExit(
-            "the layer already carries more THLB than the published "
-            f"{target_thlb:.1f} ha; a calibrated overlay cannot reduce it"
-        )
-    thlb_fraction = residual_thlb / outside_area
-    if thlb_fraction > 1.0:
-        raise SystemExit(
-            f"the published THLB needs {thlb_fraction:.3f} of the area the stands "
-            "have outside the layer, and a stand cannot carry more than its own area"
-        )
-    calibrated_thlb = layer_thlb + outside * thlb_fraction
-    factors = {
-        "stand_area_ha": round(float(stand_area.sum()), 3),
-        "outside_area_ha": round(outside_area, 3),
-        "layer_allocated_thlb_ha": round(float(fragment_thlb.sum()), 3),
-        "layer_thlb_capped_ha": round(capped, 3),
-        "residual_thlb_ha": round(residual_thlb, 3),
-        "outside_thlb_fraction": round(thlb_fraction, 6),
-        "thlb_scale": round(float(calibrated_thlb.sum()) / float(fragment_thlb.sum()), 6)
-        if float(fragment_thlb.sum())
-        else None,
-    }
-    return stand_area, calibrated_thlb, factors
+    if target_thlb >= total_layer:
+        residual = target_thlb - total_layer
+        if total_capacity <= 0:
+            raise SystemExit(
+                "the stands have no capacity left to carry the published THLB"
+            )
+        fraction = residual / total_capacity
+        if fraction > 1.0:
+            raise SystemExit(
+                f"the published THLB needs {fraction:.3f} of the capacity the stands "
+                "have left, and a stand cannot carry more than its own area"
+            )
+        thlb = layer_thlb + capacity * fraction
+        branch = "the area the stands have outside the layer carries the difference"
+        factors: dict[str, object] = {
+            "branch": branch,
+            "outside_thlb_fraction": round(fraction, 6),
+            "residual_thlb_ha": round(residual, 3),
+        }
+    else:
+        scale = target_thlb / total_layer
+        thlb = layer_thlb * scale
+        factors = {
+            "branch": "the layer's THLB is scaled down to the published THLB",
+            "thlb_scale": round(scale, 6),
+            "residual_thlb_ha": round(target_thlb - total_layer, 3),
+        }
+    factors.update(
+        {
+            "stand_area_ha": round(total_stand, 3),
+            "aflb_scale": round(aflb_scale, 6),
+            "layer_allocated_thlb_ha": round(float(fragment_thlb.sum()), 3),
+            "layer_thlb_after_the_stand_cap_ha": round(total_layer, 3),
+        }
+    )
+    return aflb, thlb, factors
 
 
 def _split(
@@ -300,11 +323,18 @@ def main(argv: list[str] | None = None) -> int:
                 "--calibrate-to-targets when the layer carries no AFLB"
             )
 
-    fragment_aflb, fragment_thlb, pieces, _layer_of_piece, inside = _allocate(
+    fragment_aflb, fragment_thlb, pieces, _layer_of_piece, _inside = _allocate(
         fragments, layer
     )
     layer_allocated_aflb = float(fragment_aflb.sum())
     layer_allocated_thlb = float(fragment_thlb.sum())
+    # a stand cannot carry more than its own area, and the layer can hand a stand
+    # more than that when its polygon is larger than the stands inside it
+    stand_area = fragments.geometry.area.to_numpy() / 10_000.0
+    fragment_aflb = np.minimum(fragment_aflb, stand_area)
+    fragment_thlb = np.minimum(fragment_thlb, fragment_aflb)
+    capped_aflb = layer_allocated_aflb - float(fragment_aflb.sum())
+    capped_thlb = layer_allocated_thlb - float(fragment_thlb.sum())
     calibration: dict[str, object] | None = None
     if args.calibrate_to_targets:
         if args.target_aflb_ha is None or args.target_thlb_ha is None:
@@ -317,7 +347,8 @@ def main(argv: list[str] | None = None) -> int:
                 "to say why the layer does not cover the published land base"
             )
         for name, target, allocated in (
-            ("THLB", args.target_thlb_ha, layer_allocated_thlb),
+            ("AFLB", args.target_aflb_ha, float(fragment_aflb.sum())),
+            ("THLB", args.target_thlb_ha, float(fragment_thlb.sum())),
         ):
             deviation = 100.0 * abs(target - allocated) / target if target else 0.0
             if args.max_deviation_pct is not None and deviation <= args.max_deviation_pct:
@@ -327,7 +358,12 @@ def main(argv: list[str] | None = None) -> int:
                     "calibrated one"
                 )
         fragment_aflb, fragment_thlb, factors = _calibrate(
-            fragments, fragment_thlb, inside, args.target_thlb_ha
+            fragments,
+            fragment_aflb,
+            fragment_thlb,
+            _inside,
+            args.target_aflb_ha,
+            args.target_thlb_ha,
         )
         calibration = {
             "reason": args.calibration_reason,
@@ -386,6 +422,8 @@ def main(argv: list[str] | None = None) -> int:
         "allocated_thlb_ha": round(allocated_thlb, 3),
         "layer_allocated_aflb_ha": round(layer_allocated_aflb, 3),
         "layer_allocated_thlb_ha": round(layer_allocated_thlb, 3),
+        "capped_by_the_stand_area_aflb_ha": round(capped_aflb, 3),
+        "capped_by_the_stand_area_thlb_ha": round(capped_thlb, 3),
         "fragments_aflb_ha": round(float(result["AREA_HA"].sum()), 3),
         "fragments_managed_ha": round(
             float(result.loc[result["IFM"] == "managed", "AREA_HA"].sum()), 3
