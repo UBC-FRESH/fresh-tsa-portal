@@ -1,6 +1,6 @@
 # bc-scale-v1.6
 
-Generated 2026-12-14T23:55:25+00:00 from the validated BC-scale TSA set.
+Generated 2026-12-15T00:01:32+00:00 from the validated BC-scale TSA set.
 
 ## Release contents
 
