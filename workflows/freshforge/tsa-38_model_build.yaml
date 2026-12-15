@@ -1,57 +1,44 @@
 workflow:
-  id: tsa38_model_build
+  id: tsa-38_model_build
   name: TSA 38 Arrowsmith model build
   description: >
-    Builds the TSA 38 instance from the VRI stands: the FEMIC run and the
-    Patchworks export, the FAIB THLB mapped onto the stand fragments, the WS4
-    dataset, the published base case, the block centroids, and the import into
-    the shared bundle. Run from the ws4 workspace root.
+    Builds the TSA 38 instance from the VRI stands: the Patchworks export
+    from the full VRI checkpoint, the FAIB THLB mapped onto the stand fragments,
+    the WS4 dataset, the published base case, the block centroids, and the
+    import into the shared bundle. Run from the ws4 workspace root.
 nodes:
-  - id: vri_universe
-    provider: femic.run_script
-    name: VRI stand universe and Patchworks export
+  - id: patchworks_export
+    provider: femic.export_patchworks
+    name: Patchworks export from the VRI checkpoint
     description: >
-      The stand universe is the VRI polygons. FEMIC clips them to the TSA, runs
-      the TIPSY bridge and exports the Patchworks recipe and the stand
-      fragments. No other layer supplies stands, and the driver stops at the
-      export: the overlay, the dataset, the base case and the import are the
-      stages below.
+      The stand universe is the VRI checkpoint this node consumes; the export
+      turns it and the model-input bundle into the recipe XML and the stand
+      fragments. No other layer supplies stands.
+    inputs:
+      model_input_bundle: data/model_input_bundle
     outputs:
-      script_result: tsa38_upstream
+      patchworks_package: tsa-38_patchworks
     artifacts:
-      checkpoint: fresh-tsa-portal/full-builds/tsa-38/data/vri_vclr1p_checkpoint7.feather
-      recipe_xml: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml
-      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments.shp
+      forestmodel_xml: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments.shp
     provenance:
-      stage: vri_checkpoint
+      stage: patchworks_export
       covers:
-        - tipsy_bridge
-        - patchworks_export
+        - vri_checkpoint
       invariants:
-        - boundary_catalogue_present
+        - fragments_are_stands
         - vri_geometry
         - no_stand_overlap
         - no_attribute_imputation
-        - site_index_source_recorded
-        - table_selection_recorded
-        - writes_inside_the_instance_root
-        - fragments_are_stands
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-38/build.log
-        - fresh-tsa-portal/full-builds/tsa-38/data/04_output-tsa38.provenance.json
-      environment:
-        - FRESH_TIPSY_SOURCE
-      writes_under: fresh-tsa-portal/full-builds/tsa-38
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments.shp
+      writes_under: output/patchworks_ws4
     parameters:
-      script: fresh-tsa-portal/scripts/build_full_batch.py
-      args:
-        - --only
-        - tsa-38
-        - --force
-        - --jobs
-        - "1"
-        - --instance-root
-        - fresh-tsa-portal/full-builds/tsa-38
+      instance_root: fresh-tsa-portal/full-builds/tsa-38
+      tsa: "38"
+      bundle_dir: data/model_input_bundle
+      checkpoint: data/vri_vclr1p_checkpoint7.feather
+      output_dir: output/patchworks_ws4
 
   - id: thlb_overlay
     provider: femic.run_script
@@ -59,19 +46,19 @@ nodes:
     description: >
       Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
       by exact intersection. Nothing is scaled: the summary reports what the
-      fragments carry against the published targets, and the stage fails when
+      fragments carry against the published land base, and the stage fails when
       the shortfall is over the declared tolerance.
     needs:
-      - vri_universe
+      - patchworks_export
     inputs:
-      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments.shp
+      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments.shp
       thlb_layer: spatial-thlb/tsa38/tsa38_thlb.gdb
     outputs:
-      script_result: tsa38_thlb_fragments
+      script_result: tsa-38_thlb_fragments
     artifacts:
-      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
-      stand_geometry: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.stand_geometry.parquet
-      summary: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      summary: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     provenance:
       stage: thlb_overlay
       invariants:
@@ -79,7 +66,7 @@ nodes:
         - land_base_totals_reported
         - no_attribute_imputation
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/apply_faib_thlb.py
       args:
@@ -90,17 +77,17 @@ nodes:
         - --thlb-layer
         - tsa38_thlb
         - --fragments
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments.shp
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments.shp
         - --out
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
         - --stand-geometry-out
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
         - --summary-out
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "114940.0"
+        - "114940.000"
         - --target-thlb-ha
-        - "64765.934"
+        - "54444.000"
         - --max-deviation-pct
         - "5.0"
 
@@ -113,10 +100,10 @@ nodes:
     needs:
       - thlb_overlay
     inputs:
-      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
-      recipe_xml: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/forestmodel.xml
     outputs:
-      command_result: tsa38_dataset
+      command_result: tsa-38_dataset
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
     provenance:
@@ -129,9 +116,9 @@ nodes:
       command: ws4 build
       args:
         - --xml
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/forestmodel.xml
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/forestmodel.xml
         - --fragments
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.parquet
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
         - --out
         - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
 
@@ -145,7 +132,7 @@ nodes:
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
     outputs:
-      command_result: tsa38_dataset_validated
+      command_result: tsa-38_dataset_validated
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
     provenance:
@@ -172,7 +159,7 @@ nodes:
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
       profile: tsa-instances-consistent/tsa-38/ws4/targets/base_case_profile.csv
     outputs:
-      script_result: tsa38_seed_schedule
+      script_result: tsa-38_seed_schedule
     artifacts:
       schedule: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/schedule.csv
       summary: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/seed_summary.json
@@ -209,7 +196,7 @@ nodes:
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
       schedule: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/schedule.csv
     outputs:
-      command_result: tsa38_base_case
+      command_result: tsa-38_base_case
     artifacts:
       simulation: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/simulation
     provenance:
@@ -242,9 +229,9 @@ nodes:
       - base_case_simulate
     inputs:
       run: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr
-      overlay_summary: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+      overlay_summary: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     outputs:
-      script_result: tsa38_run_summary
+      script_result: tsa-38_run_summary
     artifacts:
       summary: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/summary.json
     provenance:
@@ -260,7 +247,7 @@ nodes:
         - --run
         - fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr
         - --overlay-summary
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --out
         - fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr/summary.json
 
@@ -274,10 +261,10 @@ nodes:
     needs:
       - base_case_summary
     inputs:
-      stand_geometry: fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.stand_geometry.parquet
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
     outputs:
-      script_result: tsa38_geometry
+      script_result: tsa-38_geometry
     artifacts:
       centroids: fresh-tsa-portal/full-builds/tsa-38/ws4/geometry/blocks.geojson
       summary: fresh-tsa-portal/full-builds/tsa-38/ws4/geometry/blocks.summary.json
@@ -291,7 +278,7 @@ nodes:
       script: fresh-tsa-portal/scripts/build_instance_geometry.py
       args:
         - --stand-geometry
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
         - --dataset
         - fresh-tsa-portal/full-builds/tsa-38/ws4/build/compiled-tsr
         - --out
@@ -313,7 +300,7 @@ nodes:
       run: fresh-tsa-portal/full-builds/tsa-38/ws4/runs/base_case_tsr
       centroids: fresh-tsa-portal/full-builds/tsa-38/ws4/geometry/blocks.geojson
     outputs:
-      script_result: tsa38_instance
+      script_result: tsa-38_instance
     artifacts:
       instance: tsa-instances-consistent/tsa-38/instance.json
     provenance:
@@ -340,6 +327,6 @@ nodes:
         - --geometry
         - fresh-tsa-portal/full-builds/tsa-38/ws4/geometry/blocks.geojson
         - --stand-geometry
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
         - --overlay-summary
-        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json

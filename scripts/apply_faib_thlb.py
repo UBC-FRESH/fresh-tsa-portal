@@ -289,9 +289,16 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"the FAIB layer has no {column} column")
     layer["aflb_ha"] = pd.to_numeric(layer["aflb_ha"], errors="coerce").fillna(0.0)
     layer["thlb_area_ha"] = pd.to_numeric(layer["thlb_area_ha"], errors="coerce").fillna(0.0)
-    layer = layer.loc[layer["aflb_ha"] > 0].reset_index(drop=True)
-    if layer.empty:
-        raise SystemExit("the FAIB layer has no polygon with an AFLB area")
+    if not args.calibrate_to_targets:
+        # the direct overlay allocates the layer's own AFLB, so a layer that
+        # carries none cannot be allocated; the calibrated mode takes the land
+        # base from the stands and needs only the layer's THLB
+        layer = layer.loc[layer["aflb_ha"] > 0].reset_index(drop=True)
+        if layer.empty:
+            raise SystemExit(
+                "the FAIB layer has no polygon with an AFLB area; pass "
+                "--calibrate-to-targets when the layer carries no AFLB"
+            )
 
     fragment_aflb, fragment_thlb, pieces, _layer_of_piece, inside = _allocate(
         fragments, layer

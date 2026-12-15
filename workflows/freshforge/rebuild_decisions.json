@@ -1,0 +1,22 @@
+{
+  "tsa-08": {
+    "calibrate": true,
+    "reason": "The layer carries no AFLB at all."
+  },
+  "tsa-12": {
+    "calibrate": true,
+    "reason": "The layer carries no AFLB at all."
+  },
+  "tsa-15": {
+    "calibrate": true,
+    "reason": "The layer carries no AFLB at all."
+  },
+  "tsa-25": {
+    "calibrate": true,
+    "reason": "The layer carries no AFLB at all."
+  },
+  "tsa-43": {
+    "calibrate": true,
+    "reason": "The layer carries no AFLB at all."
+  }
+}

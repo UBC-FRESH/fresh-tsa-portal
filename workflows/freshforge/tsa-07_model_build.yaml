@@ -186,9 +186,9 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "432677"
+        - "432677.000"
         - --target-thlb-ha
-        - "141530"
+        - "141530.000"
         - --max-deviation-pct
         - "5.0"
 

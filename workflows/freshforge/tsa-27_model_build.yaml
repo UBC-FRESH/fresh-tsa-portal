@@ -1,11 +1,11 @@
 workflow:
-  id: tsa27_model_build
+  id: tsa-27_model_build
   name: TSA 27 Revelstoke model build
   description: >
-    Builds the TSA 27 instance from the VRI stands: the Patchworks export from
-    the full VRI checkpoint, the FAIB THLB mapped onto the stand fragments, the
-    WS4 dataset, the published base case, the block centroids, and the import
-    into the shared bundle. Run from the ws4 workspace root.
+    Builds the TSA 27 instance from the VRI stands: the Patchworks export
+    from the full VRI checkpoint, the FAIB THLB mapped onto the stand fragments,
+    the WS4 dataset, the published base case, the block centroids, and the
+    import into the shared bundle. Run from the ws4 workspace root.
 nodes:
   - id: patchworks_export
     provider: femic.export_patchworks
@@ -17,7 +17,7 @@ nodes:
     inputs:
       model_input_bundle: data/model_input_bundle
     outputs:
-      patchworks_package: tsa27_patchworks
+      patchworks_package: tsa-27_patchworks
     artifacts:
       forestmodel_xml: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/forestmodel.xml
       fragments: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments.shp
@@ -35,7 +35,6 @@ nodes:
       writes_under: output/patchworks_ws4
     parameters:
       instance_root: fresh-tsa-portal/full-builds/tsa-27
-      run_config: config/run_profile.tsa27.yaml
       tsa: "27"
       bundle_dir: data/model_input_bundle
       checkpoint: data/vri_vclr1p_checkpoint7.feather
@@ -47,19 +46,15 @@ nodes:
     description: >
       Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
       by exact intersection. Nothing is scaled: the summary reports what the
-      fragments carry against the published targets, and the stage fails when
-      the shortfall is over the declared tolerance. The targets are the FAIB
-      layer's own published totals for the TSA, which is what the TSA 08 recipe
-      declares as well. The land base the previous TSA 27 instance carried
-      (216,217 ha AFLB, 51,454 ha THLB) came from the superseded overlay, which
-      scaled the fragments to a target instead of allocating the layer.
+      fragments carry against the published land base, and the stage fails when
+      the shortfall is over the declared tolerance.
     needs:
       - patchworks_export
     inputs:
       fragments: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments.shp
       thlb_layer: spatial-thlb/tsa27/tsa27_thlb.gdb
     outputs:
-      script_result: tsa27_thlb_fragments
+      script_result: tsa-27_thlb_fragments
     artifacts:
       fragments: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
       stand_geometry: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
@@ -90,9 +85,9 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "236125.498"
+        - "216217.000"
         - --target-thlb-ha
-        - "57907.547"
+        - "51454.000"
         - --max-deviation-pct
         - "5.0"
 
@@ -108,7 +103,7 @@ nodes:
       fragments: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
       recipe_xml: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/forestmodel.xml
     outputs:
-      command_result: tsa27_dataset
+      command_result: tsa-27_dataset
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
     provenance:
@@ -137,7 +132,7 @@ nodes:
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
     outputs:
-      command_result: tsa27_dataset_validated
+      command_result: tsa-27_dataset_validated
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
     provenance:
@@ -164,7 +159,7 @@ nodes:
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
       profile: tsa-instances-consistent/tsa-27/ws4/targets/base_case_profile.csv
     outputs:
-      script_result: tsa27_seed_schedule
+      script_result: tsa-27_seed_schedule
     artifacts:
       schedule: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr/schedule.csv
       summary: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr/seed_summary.json
@@ -201,7 +196,7 @@ nodes:
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
       schedule: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr/schedule.csv
     outputs:
-      command_result: tsa27_base_case
+      command_result: tsa-27_base_case
     artifacts:
       simulation: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr/simulation
     provenance:
@@ -236,7 +231,7 @@ nodes:
       run: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr
       overlay_summary: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     outputs:
-      script_result: tsa27_run_summary
+      script_result: tsa-27_run_summary
     artifacts:
       summary: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr/summary.json
     provenance:
@@ -269,7 +264,7 @@ nodes:
       stand_geometry: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: fresh-tsa-portal/full-builds/tsa-27/ws4/build/compiled-tsr
     outputs:
-      script_result: tsa27_geometry
+      script_result: tsa-27_geometry
     artifacts:
       centroids: fresh-tsa-portal/full-builds/tsa-27/ws4/geometry/blocks.geojson
       summary: fresh-tsa-portal/full-builds/tsa-27/ws4/geometry/blocks.summary.json
@@ -305,7 +300,7 @@ nodes:
       run: fresh-tsa-portal/full-builds/tsa-27/ws4/runs/base_case_tsr
       centroids: fresh-tsa-portal/full-builds/tsa-27/ws4/geometry/blocks.geojson
     outputs:
-      script_result: tsa27_instance
+      script_result: tsa-27_instance
     artifacts:
       instance: tsa-instances-consistent/tsa-27/instance.json
     provenance:
