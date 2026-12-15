@@ -77,7 +77,7 @@ def _land_base(instance: dict, overlay_summary: Path | None) -> dict | None:
             )
         return None
     overlay = json.loads(overlay_summary.read_text(encoding="utf-8"))
-    return {
+    land_base = {
         "aflb_ha": overlay.get("allocated_aflb_ha"),
         "thlb_ha": overlay.get("allocated_thlb_ha"),
         "method": overlay.get("method"),
@@ -90,6 +90,9 @@ def _land_base(instance: dict, overlay_summary: Path | None) -> dict | None:
         "rows": overlay.get("rows"),
         "blocks_without_source_geometry": overlay.get("blocks_without_source_geometry"),
     }
+    if overlay.get("calibration"):
+        land_base["calibration"] = overlay["calibration"]
+    return land_base
 
 
 def import_built(

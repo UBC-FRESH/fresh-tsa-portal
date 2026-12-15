@@ -429,3 +429,5 @@ nodes:
         - fresh-tsa-portal/full-builds/tsa-07/ws4/geometry/blocks.geojson
         - --stand-geometry
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --overlay-summary
+        - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
