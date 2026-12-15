@@ -57,14 +57,27 @@ def run_recipe(slug: str) -> tuple[bool, str]:
     return result.returncode == 0, result.stdout + result.stderr
 
 
+def overlay_message(slug: str) -> str:
+    """Run the overlay directly and return the last line it printed."""
+
+    import yaml
+
+    recipe = yaml.safe_load((RECIPES / f"{slug}_model_build.yaml").read_text(encoding="utf-8"))
+    node = next(n for n in recipe["nodes"] if n["id"] == "thlb_overlay")
+    result = subprocess.run(
+        [sys.executable, node["parameters"]["script"], *node["parameters"]["args"]],
+        capture_output=True,
+        text=True,
+    )
+    lines = [line.strip() for line in (result.stdout + result.stderr).splitlines() if line.strip()]
+    return lines[-1] if lines else "the overlay failed"
+
+
 def calibrate(slug: str, output: str) -> None:
     """Record the calibrated decision for a TSA and regenerate its recipe."""
 
     decisions = json.loads(DECISIONS.read_text(encoding="utf-8")) if DECISIONS.is_file() else {}
-    reason = "The overlay reported: " + next(
-        (line.strip() for line in output.splitlines() if any(m in line for m in FALLBACK_MARKERS)),
-        "the layer does not cover the published land base",
-    )
+    reason = "The overlay reported: " + overlay_message(slug)
     decisions[slug] = {"calibrate": True, "reason": reason}
     DECISIONS.write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8")
     subprocess.run(
@@ -83,7 +96,7 @@ def build(slug: str) -> dict[str, object]:
     if ok:
         log(f"{slug}: built")
         return {"slug": slug, "status": "built", "calibrated": False}
-    if any(marker in output for marker in FALLBACK_MARKERS):
+    if "thlb_overlay: failed" in output:
         calibrate(slug, output)
         ok, output = run_recipe(slug)
         if ok:

@@ -28,15 +28,19 @@ def main() -> int:
     registry, _ = validation.default_provider_registry()
     result = execution.run_workflow(spec, diagnostics=diagnostics, registry=registry, workdir=".")
     print(f"workflow: {result.workflow_id} status: {result.status}")
-    failed = False
+    failed = str(result.status).upper().endswith("FAILED")
     for node in result.nodes:
         print(f"  {node.id}: {node.status}")
         for diagnostic in node.diagnostics or []:
             print(f"      {diagnostic.severity.value}: {str(diagnostic)[:400]}")
+            if diagnostic.severity.value == "error":
+                failed = True
         if str(node.status).upper().endswith("FAILED"):
             failed = True
     for diagnostic in result.diagnostics or []:
         print(f"  {diagnostic.severity.value}: {str(diagnostic)[:400]}")
+        if diagnostic.severity.value == "error":
+            failed = True
     return 1 if failed else 0
 
 

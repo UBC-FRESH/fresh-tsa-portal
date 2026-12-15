@@ -72,6 +72,7 @@ nodes:
       writes_under: output/patchworks_ws4
     parameters:
       instance_root: {lane}
+      run_config: config/run_profile.{slug}.yaml
       tsa: "{code}"
       bundle_dir: data/model_input_bundle
       checkpoint: data/vri_vclr1p_checkpoint7.feather

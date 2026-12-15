@@ -35,6 +35,7 @@ nodes:
       writes_under: output/patchworks_ws4
     parameters:
       instance_root: fresh-tsa-portal/full-builds/tsa-48
+      run_config: config/run_profile.tsa-48.yaml
       tsa: "48"
       bundle_dir: data/model_input_bundle
       checkpoint: data/vri_vclr1p_checkpoint7.feather
