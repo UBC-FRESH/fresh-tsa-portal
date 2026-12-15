@@ -60,7 +60,7 @@ def main() -> int:
             f"{instance.get('model_status','screening'):>9}  "
             f"{instance['grid']['blocks']:>8}  "
             f"{instance['ws4']['scheduled_volume_m3']:>15,.0f}  "
-            f"{instance['fhops']['solution_rows']:>10}  "
+            f"{(instance.get('fhops') or {}).get('solution_rows', 0):>10}  "
             f"{page.status_code:>4}  {frag.status_code:>4}"
         )
     health = client.get("/api/health")

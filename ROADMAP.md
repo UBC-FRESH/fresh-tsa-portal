@@ -21,6 +21,7 @@ record; this file carries the phases.
 | P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
 | P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | complete |
 | P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | complete |
+| P16 One consistent instance set, tracked | #40 | `feature/p16-consistent-instance-set` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -373,3 +374,32 @@ Acceptance criteria:
 - A file that has to carry one is listed in `workflows/machine_path_allowlist.yaml`
   with a reason, and an entry whose file no longer carries a path is a finding.
 - The dashboard runs the gate and the test suite covers it.
+
+## Phase 16: One consistent instance set, tracked
+
+Parent issue: #40
+Branch: `feature/p16-consistent-instance-set`
+Status: active
+
+Goal: every instance the portal serves is built the same way, in the portal's own
+lanes, and every instance is tracked in a DataLad dataset that follows the dev
+workflow.
+
+- [ ] P16.1 Rebuild TSA 08 and TSA 27 in the portal's lanes
+  - [x] Run the upstream driver into `full-builds/tsa-27` and `full-builds/tsa-08`
+  - [x] Point both recipes at the portal lanes and drop the external-lane declarations
+  - [ ] Run the recipe stages and import both instances
+- [ ] P16.2 Track the instance dataset
+  - [x] Add `AGENTS.md`, `ROADMAP.md`, `CHANGE_LOG.md` and `scripts/check_bundle.py` to `tsa-instances-consistent`
+  - [x] Commit the 154 datasets, runs, targets and scripts that were untracked
+  - [ ] Give the dataset a remote so its issues and pull requests exist
+- [ ] P16.3 Import both instances and rebuild the release
+  - [ ] Rebuild `bc-scale-v1.6` against the dataset's new commit and republish it
+
+Acceptance criteria:
+
+- Both instances are built by the same driver and the same recipe as the other
+  35, and imported the same way.
+- The instance dataset carries `AGENTS.md`, `ROADMAP.md`, `CHANGE_LOG.md` and a
+  gate that can fail, and holds no untracked work.
+- The release pins the dataset's new commit and its verifier passes.
