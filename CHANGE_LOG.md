@@ -418,3 +418,27 @@ Newest entries last. Each milestone gets a dated entry.
   layer the reconstruction requires, and the README examples are relative.
 - Dashboard: GREEN on validator, tests, recipes, paths, provenance, release and
   verify.
+- The ten stacked pull requests merged into `main`, bottom-up: #22, #12, #16,
+  #19, #20, #26, #28, #30, #34 and #13. The first merge squashed P7 and rewrote
+  the history the later branches were stacked on, so every later branch was
+  updated from `main` first and the append-only files were resolved to the newer
+  side. Each merge was checked: the files that differ between `main` and the
+  merged branch are exactly the files that branch changed relative to the phase
+  below it, and `main`'s checks passed after every one. `main` differs from the
+  P14 tip only by the six files P2 added, and by the generic recipe P14 replaced.
+- P15 merged: no tracked file under `scripts`, `workflows`, `portal` or `tests`
+  carries an absolute machine path, the allowlist is empty, and the dashboard
+  runs the gate as `paths`.
+- The release was rebuilt and published. The bundle in the repository had been
+  built on the P5 branch, so its recorded portal commit was not reachable from
+  `main`; it was rebuilt from `main` at `4185e3c` and records that commit. Every
+  pin, digest, stock figure and provincial total is unchanged, the gate report no
+  longer carries the worktree path, and the verifier passes with the instance
+  files checked. The tag `bc-scale-v1.6` and the GitHub Release were deleted and
+  recreated at `main` `1b0c5ca`.
+- Issues closed: #7, #8, #14, #6, #15, #17, #18, #27, #33 and #35. The phases
+  whose children are still open (#2, #21, #25, #29) stay open, with a comment
+  recording what merged and what is left.
+- Dashboard: GREEN on validator, tests, recipes, paths, provenance, release and
+  verify.
+
