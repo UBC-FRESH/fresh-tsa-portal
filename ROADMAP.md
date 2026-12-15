@@ -119,14 +119,14 @@ Status: complete
 Goal: bring the planning surfaces back in line with the repository, and carry the
 approval the release work skipped.
 
-- [ ] P5.1 Record the out-of-workflow release and repository work (`#7`)
+- [x] P5.1 Record the out-of-workflow release and repository work (`#7`)
   - [x] Record the release convergence and the `bc-scale-v1.6` relabel
   - [x] Record `scripts/acquire_constraint_payload.py` and the TSA 01 payloads
   - [x] Record the tracking of the registers, builders, documents and screenshots
   - [x] Record the parking of the derived runs, tactical builders and artefacts
   - [x] Align `AGENTS.md` with the mandatory contract and add `HANDOFF.md`
-- [ ] P5.2 Ratify or undo the `bc-scale-v1.6` tag and GitHub Release (`#8`)
-- [ ] P5.3 Rebuild the release with correct dataset pins and simulated stock (`#14`)
+- [x] P5.2 Ratify or undo the `bc-scale-v1.6` tag and GitHub Release (`#8`)
+- [x] P5.3 Rebuild the release with correct dataset pins and simulated stock (`#14`)
   - [x] Resolve each instance's dataset from `instance.json` in the builder
   - [x] Check the pinned dataset and its manifest digest in the verifier
   - [x] Rebuild `bc-scale-v1.6` with simulation so the stock metrics come from
@@ -151,7 +151,7 @@ Goal: write the plan that maps the path from the repository as it stands to a
 portal that can simulate a harvest-level directive for all 37 TSAs, and name the
 phases that path needs.
 
-- [ ] P6.1 Write `notes/plan/0001-target-state.md`
+- [x] P6.1 Write `notes/plan/0001-target-state.md`
   - [x] Record what exists and what is wrong, with evidence
   - [x] State the target so that it can fail
   - [x] Name the phases, their acceptance and their stop conditions
@@ -198,7 +198,7 @@ Status: complete
 Goal: one recipe schema, one track grammar and one feature and account
 vocabulary for all 37 datasets, with a validator that fails on drift.
 
-- [ ] P8.1 Build the dataset consistency validator and run it over all 37
+- [x] P8.1 Build the dataset consistency validator and run it over all 37
   - [x] Check the manifest, the tables and their columns against the ws4 schema
   - [x] Check the track grammar, the feature vocabulary and the accounts
   - [x] Check that the instance declares its curve source
@@ -221,7 +221,7 @@ Status: complete
 Goal: parse the base-case harvest projection from each TSR rationale so the
 instance's target profile can be compared with the published base case.
 
-- [ ] P9.1 Parse the base-case projections from the extracted rationales
+- [x] P9.1 Parse the base-case projections from the extracted rationales
   - [x] Parse the harvest levels, their roles and their durations
   - [x] Assemble a step profile and compare it with the instance's profile
   - [x] Report every TSA that could not be parsed, with the reason
@@ -271,7 +271,7 @@ Status: complete
 
 Goal: each TSA gets a cash-flow model with every unit cost carrying a source.
 
-- [ ] P11.1 Compute the cash flows one operational plan induces
+- [x] P11.1 Compute the cash flows one operational plan induces
   - [x] Harvesting cost from the machines the plan schedules, at the FHOPS
     default machine rates
   - [x] Hauling cost from the committed route table
