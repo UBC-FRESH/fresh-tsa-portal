@@ -98,5 +98,9 @@
   "tsa-44": {
     "calibrate": true,
     "reason": "The overlay reported: the fragments carry 11.90 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-11": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 16.85 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
   }
 }

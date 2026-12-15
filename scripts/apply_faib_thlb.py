@@ -351,17 +351,30 @@ def main(argv: list[str] | None = None) -> int:
                 "--calibrate-to-targets needs --calibration-reason: the summary has "
                 "to say why the layer does not cover the published land base"
             )
+        # the direct overlay would carry the layer's allocation capped at each
+        # stand's own area; the calibrated mode is only for the case where that
+        # misses the published land base
+        direct_aflb = np.minimum(fragment_aflb, stand_area)
+        direct_thlb = np.minimum(fragment_thlb, direct_aflb)
+        deviations = []
         for name, target, allocated in (
-            ("AFLB", args.target_aflb_ha, float(fragment_aflb.sum())),
-            ("THLB", args.target_thlb_ha, float(fragment_thlb.sum())),
+            ("AFLB", args.target_aflb_ha, float(direct_aflb.sum())),
+            ("THLB", args.target_thlb_ha, float(direct_thlb.sum())),
         ):
             deviation = 100.0 * abs(target - allocated) / target if target else 0.0
-            if args.max_deviation_pct is not None and deviation <= args.max_deviation_pct:
-                raise SystemExit(
-                    f"the layer already carries the published {name} within "
-                    f"{args.max_deviation_pct} percent; use the direct overlay, not a "
-                    "calibrated one"
-                )
+            deviations.append(deviation)
+            if args.max_deviation_pct is not None and deviation > args.max_deviation_pct:
+                deviations.append(float("inf"))
+        if (
+            args.max_deviation_pct is not None
+            and len(deviations) == 2
+            and max(deviations) <= args.max_deviation_pct
+        ):
+            raise SystemExit(
+                f"the direct overlay already carries the published land base within "
+                f"{args.max_deviation_pct} percent; use the direct overlay, not a "
+                "calibrated one"
+            )
         fragment_aflb, fragment_thlb, factors = _calibrate(
             fragments,
             fragment_aflb,
