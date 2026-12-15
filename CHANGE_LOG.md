@@ -441,4 +441,14 @@ Newest entries last. Each milestone gets a dated entry.
   recording what merged and what is left.
 - Dashboard: GREEN on validator, tests, recipes, paths, provenance, release and
   verify.
+- P16: the instance dataset is now a dev-workflow repository. `tsa-instances-consistent`
+  carries `AGENTS.md`, `ROADMAP.md`, `CHANGE_LOG.md` and `scripts/check_bundle.py`,
+  a gate that fails on a missing or inconsistent planning surface, on a phase
+  marked complete with an open task, on an instance whose pinned dataset is
+  absent, and on a machine path in the planning surfaces or in scripts. The 154
+  datasets, runs, targets and scripts that were sitting untracked are committed
+  (`fc84045`); the dataset now has 7,420 tracked files and no untracked entries.
+- P16: the TSA 08 and TSA 27 recipes now build into `fresh-tsa-portal/full-builds/`
+  and no longer declare an external lane. Both instances are being rebuilt in
+  those lanes by the same driver the other 35 use.
 

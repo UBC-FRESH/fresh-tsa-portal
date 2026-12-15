@@ -7,15 +7,6 @@ workflow:
     VRI checkpoint, the official-footprint overlay is mapped onto the stand
     fragments, and the WS4 dataset, the footprint-scaled base case, the block
     centroids and the import follow. Run from the ws4 workspace root.
-  external_lanes:
-    - path: femic/external/femic-tsa08-instance
-      reason: >
-        The TSA 08 lane is its own repository, which the FEMIC repository
-        declares as a submodule at this path and checks out inside its working
-        tree. The recipe writes into that repository's checkout, not into FEMIC's
-        own files. Moving the lane under fresh-tsa-portal/full-builds would change
-        FEMIC's submodule declarations and the four portal scripts that read the
-        lane, so it is a separate decision and is declared here rather than hidden.
 nodes:
   - id: prepare_thlb_layer
     provider: femic.run_script
@@ -27,14 +18,14 @@ nodes:
     outputs:
       script_result: tsa08_patched_thlb
     artifacts:
-      layer: femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+      layer: fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
     provenance:
       stage: prepare_thlb_layer
       invariants:
         - source_layer_untouched
         - gap_declared
       evidence:
-        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/prepare_tsa08_thlb.py
       args:
@@ -43,7 +34,7 @@ nodes:
         - --layer
         - tsa08_thlb
         - --out
-        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
 
   - id: patchworks_export
     provider: femic.export_patchworks
@@ -59,8 +50,8 @@ nodes:
     outputs:
       patchworks_package: tsa08_patchworks
     artifacts:
-      forestmodel_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
-      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+      forestmodel_xml: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
     provenance:
       stage: patchworks_export
       covers:
@@ -71,10 +62,10 @@ nodes:
         - no_stand_overlap
         - no_attribute_imputation
       evidence:
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
       writes_under: output/patchworks_ws4
     parameters:
-      instance_root: femic/external/femic-tsa08-instance
+      instance_root: fresh-tsa-portal/full-builds/tsa-08
       run_config: config/run_profile.tsa08.yaml
       tsa: "08"
       bundle_dir: data/model_input_bundle
@@ -92,14 +83,14 @@ nodes:
     needs:
       - patchworks_export
     inputs:
-      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
-      thlb_layer: femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+      fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
+      thlb_layer: fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
     outputs:
       script_result: tsa08_thlb_fragments
     artifacts:
-      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
-      stand_geometry: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
-      summary: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+      fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      summary: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     provenance:
       stage: thlb_overlay
       invariants:
@@ -107,24 +98,24 @@ nodes:
         - land_base_totals_reported
         - no_attribute_imputation
       evidence:
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/apply_faib_thlb.py
       args:
         - --instance-root
-        - femic/external/femic-tsa08-instance
+        - fresh-tsa-portal/full-builds/tsa-08
         - --thlb
-        - femic/external/femic-tsa08-instance/data/tsa08_thlb_patched.gpkg
+        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
         - --thlb-layer
         - tsa08_thlb
         - --fragments
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments.shp
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
         - --out
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
         - --stand-geometry-out
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
         - --summary-out
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
         - "719534"
         - --target-thlb-ha
@@ -141,27 +132,27 @@ nodes:
     needs:
       - thlb_overlay
     inputs:
-      fragments: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
-      recipe_xml: femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/forestmodel.xml
     outputs:
       command_result: tsa08_dataset
     artifacts:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     provenance:
       stage: compile_dataset
       invariants:
         - every_fragment_compiled
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr/manifest.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 build
       args:
         - --xml
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/forestmodel.xml
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/forestmodel.xml
         - --fragments
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
         - --out
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
 
   - id: validate_dataset
     provider: femic.run_command
@@ -171,22 +162,22 @@ nodes:
     needs:
       - compile_dataset
     inputs:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     outputs:
       command_result: tsa08_dataset_validated
     artifacts:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     provenance:
       stage: validate_dataset
       invariants:
         - dataset_valid
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr/manifest.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr/manifest.json
     parameters:
       command: ws4 validate
       args:
         - --dataset
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
 
   - id: base_case_seed
     provider: femic.run_script
@@ -197,31 +188,31 @@ nodes:
     needs:
       - validate_dataset
     inputs:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
       profile: tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
     outputs:
       script_result: tsa08_seed_schedule
     artifacts:
-      schedule: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
-      summary: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
+      schedule: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
+      summary: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/seed_summary.json
     provenance:
       stage: base_case
       invariants:
         - outputs_outside_the_dataset
         - profile_is_the_published_one
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/seed_summary.json
     parameters:
       script: fresh-tsa-portal/scripts/build_profile_schedule.py
       args:
         - --dataset
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
         - --profile
         - tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
         - --out
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
         - --summary
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/seed_summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/seed_summary.json
         - --period-years
         - "10"
 
@@ -234,30 +225,30 @@ nodes:
     needs:
       - base_case_seed
     inputs:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
-      schedule: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
+      schedule: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
     outputs:
       command_result: tsa08_base_case
     artifacts:
-      simulation: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+      simulation: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/simulation
     provenance:
       stage: base_case
       invariants:
         - outputs_outside_the_dataset
         - profile_is_the_published_one
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/simulation
     parameters:
       command: ws4 simulate
       args:
         - --dataset
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
         - --schedule
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/schedule.csv
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
         - --years
         - "200"
         - --out
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/simulation
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/simulation
 
   - id: base_case_summary
     provider: femic.run_script
@@ -269,28 +260,28 @@ nodes:
     needs:
       - base_case_simulate
     inputs:
-      run: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
-      overlay_summary: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+      run: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
+      overlay_summary: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     outputs:
       script_result: tsa08_run_summary
     artifacts:
-      summary: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/summary.json
+      summary: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/summary.json
     provenance:
       stage: base_case
       invariants:
         - outputs_outside_the_dataset
         - profile_is_the_published_one
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/summary.json
     parameters:
       script: fresh-tsa-portal/scripts/summarise_base_case_run.py
       args:
         - --run
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
         - --overlay-summary
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --out
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr/summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/summary.json
 
   - id: instance_geometry
     provider: femic.run_script
@@ -302,30 +293,30 @@ nodes:
     needs:
       - base_case_summary
     inputs:
-      stand_geometry: femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     outputs:
       script_result: tsa08_geometry
     artifacts:
-      centroids: femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
-      summary: femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+      centroids: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
+      summary: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.summary.json
     provenance:
       stage: instance_geometry
       invariants:
         - geometry_covers_every_block
       evidence:
-        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.summary.json
     parameters:
       script: fresh-tsa-portal/scripts/build_instance_geometry.py
       args:
         - --stand-geometry
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
         - --dataset
-        - femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
         - --out
-        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
         - --summary
-        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.summary.json
 
   - id: import_instance
     provider: femic.run_script
@@ -337,9 +328,9 @@ nodes:
     needs:
       - instance_geometry
     inputs:
-      dataset: femic/external/femic-tsa08-instance/ws4/build/compiled-tsr
-      run: femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
-      centroids: femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+      dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
+      run: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
+      centroids: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
     outputs:
       script_result: tsa08_instance
     artifacts:
@@ -358,14 +349,14 @@ nodes:
         - --slug
         - tsa-08
         - --source-root
-        - femic/external/femic-tsa08-instance
+        - fresh-tsa-portal/full-builds/tsa-08
         - --dataset
         - compiled-tsr
         - --run
-        - femic/external/femic-tsa08-instance/ws4/runs/base_case_tsr
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
         - --instances-root
         - tsa-instances-consistent
         - --geometry
-        - femic/external/femic-tsa08-instance/ws4/geometry/blocks.geojson
+        - fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
         - --stand-geometry
-        - femic/external/femic-tsa08-instance/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
