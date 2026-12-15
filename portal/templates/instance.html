@@ -215,6 +215,7 @@
 
   <div class="card">
     <h2>FHOPS operational pilot</h2>
+    {% if instance.fhops %}
     <p>
       A first-period integration scenario using a four-role ground-based system. The
       pilot is a 120,000 m³ planning slice, not a full TSA operating plan.
@@ -227,17 +228,27 @@
       <span>Blocks assigned</span><span>{{ instance.fhops.blocks_assigned }}</span>
       <span>Makespan</span><span>{{ instance.fhops.makespan_day }} days</span>
     </div>
+    {% else %}
+    <p>
+      This instance carries no FHOPS pilot. The import writes one only when the
+      workflow asks for it, so an instance that has none says so here.
+    </p>
+    {% endif %}
     <h3>Model files</h3>
     <div class="links">
       <a href="/tsa/{{ row.slug }}/files/instance.json">instance.json</a>
       <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.summary }}">WS4 summary</a>
       <a href="/tsa/{{ row.slug }}/files/{{ instance.ws4.schedule }}">WS4 schedule</a>
+      {% if instance.fhops %}
       <a href="/tsa/{{ row.slug }}/files/fhops/scenario.yaml">FHOPS scenario</a>
       <a href="/tsa/{{ row.slug }}/files/fhops/heur_solution.csv">FHOPS solution</a>
       <a href="/tsa/{{ row.slug }}/files/fhops/summary.json">FHOPS summary</a>
+      {% endif %}
     </div>
+    {% if instance.fhops %}
     <h3>FHOPS summary</h3>
     <pre class="mono" style="white-space:pre-wrap; background:#f4f7f5; padding:10px; border-radius:10px;">{{ instance.fhops.note }}</pre>
+    {% endif %}
   </div>
 </div>
 

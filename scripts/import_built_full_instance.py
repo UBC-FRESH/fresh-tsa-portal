@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -33,6 +34,64 @@ from build_screening_instance import _write_fhops
 from promote_full_instances import _full_map, _parse_run, _run, _sample_schedule
 
 
+
+
+def _drop_inherited_acl(path: Path) -> None:
+    """Clear an ACL the filesystem handed the file this import wrote.
+
+    git-annex copies a file into its object store with ``cp -p``, which fails on
+    a file that carries an ACL the destination cannot hold. The import writes
+    these files, so it clears the inherited ACL before anything is saved.
+    """
+
+    setfacl = shutil.which("setfacl")
+    if setfacl is None or not path.exists():
+        return
+    subprocess.run([setfacl, "-R", "-b", str(path)], capture_output=True, text=True)
+
+
+def _workspace_relative(path: Path) -> str:
+    """Return a path relative to the workspace when it lies inside it."""
+
+    workspace = ROOT.parent
+    try:
+        return str(path.resolve().relative_to(workspace))
+    except ValueError:
+        return path.name
+
+
+def _land_base(instance: dict, overlay_summary: Path | None) -> dict | None:
+    """Return the land base this build produced.
+
+    An instance that keeps the land base of a previous build says nothing about
+    the land base of the dataset it now pins, so the overlay summary the
+    workflow wrote is the only source.
+    """
+
+    if overlay_summary is None:
+        previous = instance.get("reconstructed_land_base")
+        if previous:
+            raise SystemExit(
+                "the instance carries the land base of a previous build; pass "
+                "--overlay-summary with the summary the THLB overlay wrote"
+            )
+        return None
+    overlay = json.loads(overlay_summary.read_text(encoding="utf-8"))
+    return {
+        "aflb_ha": overlay.get("allocated_aflb_ha"),
+        "thlb_ha": overlay.get("allocated_thlb_ha"),
+        "method": overlay.get("method"),
+        "spatial_overlay_source": overlay.get("thlb_source"),
+        "thlb_layer": overlay.get("thlb_layer"),
+        "source_aflb_ha": overlay.get("faib_aflb_ha"),
+        "source_thlb_ha": overlay.get("faib_thlb_ha"),
+        "coverage_of_the_layer": overlay.get("coverage_of_the_layer"),
+        "fragments": overlay.get("fragments"),
+        "rows": overlay.get("rows"),
+        "blocks_without_source_geometry": overlay.get("blocks_without_source_geometry"),
+    }
+
+
 def import_built(
     slug: str,
     source_root: Path,
@@ -46,6 +105,7 @@ def import_built(
     allow_missing_geometry: bool = False,
     stand_geometry: Path | None = None,
     allow_boundary_map: bool = False,
+    overlay_summary: Path | None = None,
 ) -> dict[str, object]:
     source_root = source_root.resolve()
     dataset = source_root / "ws4" / "build" / dataset_name
@@ -93,6 +153,7 @@ def import_built(
         if imported_run.exists():
             shutil.rmtree(imported_run)
         shutil.copytree(run, imported_run)
+        _drop_inherited_acl(imported_run)
         harvest_dir = imported_run
     elif schedule_path is not None:
         schedule = pd.read_csv(schedule_path)
@@ -137,13 +198,22 @@ def import_built(
         shutil.copy2(schedule_summary, ws4_root / "schedule_summary.json")
         schedule_payload = json.loads(schedule_summary.read_text(encoding="utf-8"))
 
+    # the compiled dataset is copied into the instance, so the record points at a
+    # dataset that is really there and the instance does not depend on the lane
+    target = ws4_root / "build" / dataset_name
+    if target.resolve() != dataset.resolve():
+        if target.exists():
+            shutil.rmtree(target)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(dataset, target)
+        _drop_inherited_acl(target)
     link = ws4_root / "build" / "compiled-full"
     link.parent.mkdir(parents=True, exist_ok=True)
     if link.is_symlink() or link.is_file():
         link.unlink()
     elif link.is_dir():
         shutil.rmtree(link)
-    link.symlink_to(dataset)
+    link.symlink_to(os.path.relpath(target, link.parent))
 
     geometry_root = ws4_root / "geometry"
     if geometry is not None:
@@ -152,6 +222,7 @@ def import_built(
             raise SystemExit(f"the geometry {geometry} does not exist")
         geometry_root.mkdir(parents=True, exist_ok=True)
         shutil.copy2(geometry, geometry_root / "blocks.geojson")
+        _drop_inherited_acl(geometry_root / "blocks.geojson")
     elif not allow_missing_geometry:
         raise SystemExit(
             "no block geometry: pass --geometry with the centroids the workflow "
@@ -185,7 +256,10 @@ def import_built(
             crs="EPSG:3005",
         )
         map_path = ws4_root / "fragments_map_source.gpkg"
+        if map_path.exists():
+            map_path.unlink()
         map_frame.to_file(map_path, layer="fragments", driver="GPKG")
+        _drop_inherited_acl(map_path)
         map_source = {"geometry": None, "fragments": map_path}
         boundary_map = False
     elif not fragments_path.is_file():
@@ -244,7 +318,7 @@ def import_built(
                 ),
             },
             "ws4": {
-                "dataset": str(dataset),
+                "dataset": f"ws4/build/{dataset_name}",
                 "dataset_link": "ws4/build/compiled-full",
                 "run": (
                     "ws4/runs/base_case_tsr" if imported_run is not None else "ws4/runs/full_harvest"
@@ -271,7 +345,8 @@ def import_built(
                 ),
                 "target_capped": schedule_payload.get("target_capped"),
             },
-            "fhops": fhops_summary,
+            "fhops": fhops_summary or {},
+            "reconstructed_land_base": _land_base(instance, overlay_summary),
             "geometry": "ws4/geometry/blocks.geojson" if geometry is not None else None,
             "placeholders": {
                 "diagnostic_schedule": not optimized,
@@ -279,7 +354,7 @@ def import_built(
                 "missing_geometry": geometry is None,
                 "boundary_map": boundary_map,
             },
-            "full_source": str(source_root),
+            "full_source": _workspace_relative(source_root),
             "promoted_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             "limits": (
                 [
@@ -300,6 +375,7 @@ def import_built(
         }
     )
     instance_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
+    _drop_inherited_acl(instance_path)
     print(
         f"imported {slug}: {len(blocks):,} blocks, "
         f"standing {float(standing or 0):,.0f} m3, "
@@ -349,6 +425,12 @@ def main(argv: list[str] | None = None) -> int:
         help="publish an instance that carries no block geometry",
     )
     parser.add_argument(
+        "--overlay-summary",
+        type=Path,
+        default=None,
+        help="the summary the THLB overlay wrote; the instance takes its land base from it",
+    )
+    parser.add_argument(
         "--stand-geometry",
         type=Path,
         default=None,
@@ -386,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
         allow_missing_geometry=args.allow_missing_geometry,
         stand_geometry=args.stand_geometry,
         allow_boundary_map=args.allow_boundary_map,
+        overlay_summary=args.overlay_summary,
     )
     return 0
 

@@ -48,7 +48,11 @@ nodes:
       Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
       by exact intersection. Nothing is scaled: the summary reports what the
       fragments carry against the published targets, and the stage fails when
-      the shortfall is over the declared tolerance.
+      the shortfall is over the declared tolerance. The targets are the FAIB
+      layer's own published totals for the TSA, which is what the TSA 08 recipe
+      declares as well. The land base the previous TSA 27 instance carried
+      (216,217 ha AFLB, 51,454 ha THLB) came from the superseded overlay, which
+      scaled the fragments to a target instead of allocating the layer.
     needs:
       - patchworks_export
     inputs:
@@ -86,9 +90,9 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "216217"
+        - "236125.498"
         - --target-thlb-ha
-        - "51454"
+        - "57907.547"
         - --max-deviation-pct
         - "5.0"
 

@@ -91,7 +91,7 @@ def index(request: Request) -> HTMLResponse:
     total_blocks = sum(int(row["blocks"] or 0) for row in ready)
     total_scheduled = sum(float(row["scheduled_volume_m3"] or 0) for row in ready)
     total_fhops = sum(
-        int((row["instance"] or {}).get("fhops", {}).get("solution_rows", 0))
+        int(((row["instance"] or {}).get("fhops") or {}).get("solution_rows", 0))
         for row in ready
     )
     full_count = sum(1 for row in ready if row["model_status"] == "full")
