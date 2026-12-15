@@ -85,8 +85,9 @@ def _allocate(
     Returns
     -------
     tuple
-        ``(aflb_ha, thlb_ha, pieces, layer_of_piece)`` per fragment, with the
-        intersection pieces and the polygon each piece belongs to.
+        ``(aflb_ha, thlb_ha, pieces, layer_of_piece, inside_ha)`` per fragment,
+        with the intersection pieces, the polygon each piece belongs to, and the
+        area of each fragment that lies inside the layer.
     """
 
     geometry = fragments.geometry.to_numpy()
@@ -108,7 +109,62 @@ def _allocate(
     fragment_thlb = np.bincount(
         left, weights=share * thlb_ha[right], minlength=len(fragments)
     )
-    return fragment_aflb, fragment_thlb, pieces, right
+    inside = np.bincount(left, weights=pieces, minlength=len(fragments))
+    return fragment_aflb, fragment_thlb, pieces, right, inside
+
+
+
+def _calibrate(
+    fragments: gpd.GeoDataFrame,
+    fragment_thlb: np.ndarray,
+    inside: np.ndarray,
+    target_thlb: float,
+) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:
+    """Return the land base a calibrated overlay carries, and the factors.
+
+    The land base is the stands themselves: a stand carries its own area, so no
+    area is invented for a stand the layer does not touch. The layer keeps its
+    own THLB inside it, and the stands outside it carry the difference to the
+    published THLB, in proportion to the area they have there.
+    """
+
+    stand_area = fragments.geometry.area.to_numpy() / 10_000.0
+    # a stand cannot carry more than its own area, and the layer can hand a stand
+    # more than that when its polygon is larger than the stands inside it
+    layer_thlb = np.minimum(fragment_thlb, stand_area)
+    capped = float(fragment_thlb.sum() - layer_thlb.sum())
+    outside = np.minimum(np.maximum(stand_area - inside, 0.0), stand_area - layer_thlb)
+    outside_area = float(outside.sum())
+    residual_thlb = target_thlb - float(layer_thlb.sum())
+    if outside_area <= 0:
+        raise SystemExit(
+            "the stands lie entirely inside the layer, so there is no outside "
+            "area to carry the published THLB"
+        )
+    if residual_thlb < 0:
+        raise SystemExit(
+            "the layer already carries more THLB than the published "
+            f"{target_thlb:.1f} ha; a calibrated overlay cannot reduce it"
+        )
+    thlb_fraction = residual_thlb / outside_area
+    if thlb_fraction > 1.0:
+        raise SystemExit(
+            f"the published THLB needs {thlb_fraction:.3f} of the area the stands "
+            "have outside the layer, and a stand cannot carry more than its own area"
+        )
+    calibrated_thlb = layer_thlb + outside * thlb_fraction
+    factors = {
+        "stand_area_ha": round(float(stand_area.sum()), 3),
+        "outside_area_ha": round(outside_area, 3),
+        "layer_allocated_thlb_ha": round(float(fragment_thlb.sum()), 3),
+        "layer_thlb_capped_ha": round(capped, 3),
+        "residual_thlb_ha": round(residual_thlb, 3),
+        "outside_thlb_fraction": round(thlb_fraction, 6),
+        "thlb_scale": round(float(calibrated_thlb.sum()) / float(fragment_thlb.sum()), 6)
+        if float(fragment_thlb.sum())
+        else None,
+    }
+    return stand_area, calibrated_thlb, factors
 
 
 def _split(
@@ -196,6 +252,19 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="fail when the fragments carry more or less than this share of a target",
     )
+    parser.add_argument(
+        "--calibrate-to-targets",
+        action="store_true",
+        help=(
+            "the layer does not cover the published land base: keep the layer's own "
+            "area inside it and let the stands outside it carry the difference"
+        ),
+    )
+    parser.add_argument(
+        "--calibration-reason",
+        default=None,
+        help="why the layer does not cover the published land base; recorded in the summary",
+    )
     args = parser.parse_args(argv)
 
     root = args.instance_root.resolve()
@@ -224,7 +293,50 @@ def main(argv: list[str] | None = None) -> int:
     if layer.empty:
         raise SystemExit("the FAIB layer has no polygon with an AFLB area")
 
-    fragment_aflb, fragment_thlb, pieces, _layer_of_piece = _allocate(fragments, layer)
+    fragment_aflb, fragment_thlb, pieces, _layer_of_piece, inside = _allocate(
+        fragments, layer
+    )
+    layer_allocated_aflb = float(fragment_aflb.sum())
+    layer_allocated_thlb = float(fragment_thlb.sum())
+    calibration: dict[str, object] | None = None
+    if args.calibrate_to_targets:
+        if args.target_aflb_ha is None or args.target_thlb_ha is None:
+            raise SystemExit(
+                "--calibrate-to-targets needs --target-aflb-ha and --target-thlb-ha"
+            )
+        if not args.calibration_reason:
+            raise SystemExit(
+                "--calibrate-to-targets needs --calibration-reason: the summary has "
+                "to say why the layer does not cover the published land base"
+            )
+        for name, target, allocated in (
+            ("THLB", args.target_thlb_ha, layer_allocated_thlb),
+        ):
+            deviation = 100.0 * abs(target - allocated) / target if target else 0.0
+            if args.max_deviation_pct is not None and deviation <= args.max_deviation_pct:
+                raise SystemExit(
+                    f"the layer already carries the published {name} within "
+                    f"{args.max_deviation_pct} percent; use the direct overlay, not a "
+                    "calibrated one"
+                )
+        fragment_aflb, fragment_thlb, factors = _calibrate(
+            fragments, fragment_thlb, inside, args.target_thlb_ha
+        )
+        calibration = {
+            "reason": args.calibration_reason,
+            "source_vintage": {
+                column: str(layer[column].iloc[0])
+                for column in ("project_name", "tsr_report_year", "thlb_version_id")
+                if column in layer.columns
+            },
+            "source_aflb_ha": round(float(layer["aflb_ha"].sum()), 3),
+            "source_thlb_ha": round(float(layer["thlb_area_ha"].sum()), 3),
+            "layer_allocated_aflb_ha": round(layer_allocated_aflb, 3),
+            "layer_allocated_thlb_ha": round(layer_allocated_thlb, 3),
+            "published_aflb_ha": args.target_aflb_ha,
+            "published_thlb_ha": args.target_thlb_ha,
+            **factors,
+        }
     result = _split(fragments, fragment_aflb, fragment_thlb)
 
     out = args.out or (
@@ -247,7 +359,11 @@ def main(argv: list[str] | None = None) -> int:
     allocated_aflb = float(fragment_aflb.sum())
     allocated_thlb = float(fragment_thlb.sum())
     summary: dict[str, object] = {
-        "method": "exact area-weighted intersection of the FAIB polygons with the stand fragments",
+        "method": (
+            "stand_level_calibrated_official_thlb"
+            if calibration
+            else "exact area-weighted intersection of the FAIB polygons with the stand fragments"
+        ),
         "fragments": int(len(fragments)),
         "rows": int(len(result)),
         "thlb_source": str(args.thlb),
@@ -261,6 +377,8 @@ def main(argv: list[str] | None = None) -> int:
         "faib_thlb_ha": round(float(layer["thlb_area_ha"].sum()), 3),
         "allocated_aflb_ha": round(allocated_aflb, 3),
         "allocated_thlb_ha": round(allocated_thlb, 3),
+        "layer_allocated_aflb_ha": round(layer_allocated_aflb, 3),
+        "layer_allocated_thlb_ha": round(layer_allocated_thlb, 3),
         "fragments_aflb_ha": round(float(result["AREA_HA"].sum()), 3),
         "fragments_managed_ha": round(
             float(result.loc[result["IFM"] == "managed", "AREA_HA"].sum()), 3
@@ -284,11 +402,13 @@ def main(argv: list[str] | None = None) -> int:
         summary[f"{name}_shortfall_pct"] = (
             round(100.0 * (target - allocated) / target, 4) if target else None
         )
+    if calibration:
+        summary["calibration"] = calibration
     summary_out = args.summary_out or out.with_suffix(".summary.json")
     summary_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
-    if args.max_deviation_pct is not None:
+    if args.max_deviation_pct is not None and not calibration:
         for name in ("aflb", "thlb"):
             deviation = summary.get(f"{name}_shortfall_pct")
             if deviation is None or abs(deviation) <= args.max_deviation_pct:

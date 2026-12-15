@@ -64,3 +64,46 @@ def test_fragments_without_an_id_are_refused() -> None:
     )
     with pytest.raises(SystemExit):
         apply_faib_thlb._source_ids(fragments)
+
+
+def _layer_inside_one_stand() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return the allocation for a layer that covers the first stand only."""
+
+    return (
+        np.array([100.0, 0.0]),  # the layer's AFLB per stand
+        np.array([50.0, 0.0]),  # the layer's THLB per stand
+        np.array([100.0, 0.0]),  # the stand area inside the layer
+    )
+
+
+def test_the_calibrated_overlay_keeps_the_layer_and_lets_the_outside_stands_carry_the_rest() -> None:
+    """The land base is the stands; the layer keeps its THLB and the rest is calibrated."""
+
+    _aflb, thlb, inside = _layer_inside_one_stand()
+    land_base, calibrated_thlb, factors = apply_faib_thlb._calibrate(
+        _fragments(), thlb, inside, target_thlb=100.0
+    )
+
+    assert land_base.tolist() == [100.0, 100.0]
+    assert calibrated_thlb.tolist() == [50.0, 50.0]
+    assert factors["stand_area_ha"] == 200.0
+    assert factors["outside_area_ha"] == 100.0
+    assert factors["residual_thlb_ha"] == 50.0
+    assert factors["outside_thlb_fraction"] == 0.5
+    assert factors["thlb_scale"] == 2.0
+
+
+def test_a_calibrated_overlay_cannot_reduce_the_layer() -> None:
+    """A published THLB smaller than the layer is refused, not scaled down."""
+
+    _aflb, thlb, inside = _layer_inside_one_stand()
+    with pytest.raises(SystemExit, match="already carries more THLB"):
+        apply_faib_thlb._calibrate(_fragments(), thlb, inside, target_thlb=25.0)
+
+
+def test_a_calibrated_overlay_cannot_give_a_stand_more_than_its_own_area() -> None:
+    """The residual is spread over the outside area, and a stand cannot exceed itself."""
+
+    _aflb, thlb, inside = _layer_inside_one_stand()
+    with pytest.raises(SystemExit, match="cannot carry more than its own area"):
+        apply_faib_thlb._calibrate(_fragments(), thlb, inside, target_thlb=400.0)
