@@ -70,5 +70,33 @@
   "tsa-16": {
     "calibrate": true,
     "reason": "The overlay reported: the fragments carry 23.64 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-26": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 43.08 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-29": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 29.92 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-24": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 20.67 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-31": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 11.16 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-38": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 12.57 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-39": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 7.87 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-44": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 11.90 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
   }
 }
