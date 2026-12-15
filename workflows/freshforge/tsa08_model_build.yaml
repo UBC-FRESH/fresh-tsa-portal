@@ -196,7 +196,7 @@ nodes:
       - validate_dataset
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
-      profile: tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
+      profile: tsa-instances-consistent/tsa-08/ws4/targets/base_case_profile.csv
     outputs:
       script_result: tsa08_seed_schedule
     artifacts:
@@ -215,7 +215,7 @@ nodes:
         - --dataset
         - fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
         - --profile
-        - tsa-instances-consistent/tsa-08/ws4/targets/base_case_footprint_profile.csv
+        - tsa-instances-consistent/tsa-08/ws4/targets/base_case_profile.csv
         - --out
         - fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
         - --summary
