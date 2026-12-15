@@ -64,3 +64,51 @@ def test_fragments_without_an_id_are_refused() -> None:
     )
     with pytest.raises(SystemExit):
         apply_faib_thlb._source_ids(fragments)
+
+
+def _layer_inside_one_stand() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return the allocation for a layer that covers the first stand only."""
+
+    return (
+        np.array([100.0, 0.0]),  # the layer's AFLB per stand
+        np.array([50.0, 0.0]),  # the layer's THLB per stand
+        np.array([100.0, 0.0]),  # the stand area inside the layer
+    )
+
+
+def test_the_calibrated_overlay_keeps_the_layer_and_lets_the_outside_stands_carry_the_rest() -> None:
+    """The layer is not scaled; the stands outside it carry the published land base."""
+
+    aflb, thlb, inside = _layer_inside_one_stand()
+    calibrated_aflb, calibrated_thlb, factors = apply_faib_thlb._calibrate(
+        _fragments(), aflb, thlb, inside, target_aflb=200.0, target_thlb=100.0
+    )
+
+    assert calibrated_aflb.tolist() == [100.0, 100.0]
+    assert calibrated_thlb.tolist() == [50.0, 50.0]
+    assert factors["outside_area_ha"] == 100.0
+    assert factors["residual_aflb_ha"] == 100.0
+    assert factors["outside_aflb_fraction"] == 1.0
+    assert factors["outside_thlb_fraction"] == 0.5
+    assert factors["area_scale"] == 2.0
+    assert factors["thlb_scale"] == 2.0
+
+
+def test_a_calibrated_overlay_cannot_reduce_the_layer() -> None:
+    """A published land base smaller than the layer is refused, not scaled down."""
+
+    aflb, thlb, inside = _layer_inside_one_stand()
+    with pytest.raises(SystemExit, match="already carries more"):
+        apply_faib_thlb._calibrate(
+            _fragments(), aflb, thlb, inside, target_aflb=50.0, target_thlb=25.0
+        )
+
+
+def test_a_calibrated_overlay_cannot_give_a_stand_more_than_its_own_area() -> None:
+    """The residual is spread over the outside area, and a stand cannot exceed itself."""
+
+    aflb, thlb, inside = _layer_inside_one_stand()
+    with pytest.raises(SystemExit, match="cannot carry more than its own area"):
+        apply_faib_thlb._calibrate(
+            _fragments(), aflb, thlb, inside, target_aflb=400.0, target_thlb=100.0
+        )

@@ -117,11 +117,18 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "719534"
+        - "5741212"
         - --target-thlb-ha
-        - "630563"
+        - "1432269"
         - --max-deviation-pct
         - "5.0"
+        - --calibrate-to-targets
+        - --calibration-reason
+        - >-
+          The FAIB TSA 08 compilation covers 719,534 ha of a 9,860,869 ha timber
+          supply area and carries no AFLB, because area-based tenures are not in
+          it. The layer keeps its own area and the stands outside it carry the
+          published land base.
 
   - id: compile_dataset
     provider: femic.run_command
