@@ -323,7 +323,12 @@ def build_one(
     code = str(row["tsa_code"]).zfill(2)
     root = instance_root or BUILD_ROOT / slug
     if root.exists() and force:
-        shutil.rmtree(root)
+        # never delete a lane: it can hold source inputs the driver did not write,
+        # such as the published TSR data packages under reference/
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        aside = root.with_name(f"{root.name}.superseded-{stamp}")
+        root.rename(aside)
+        print(f"moved the old lane aside to {aside}", file=sys.stderr)
     root.mkdir(parents=True, exist_ok=True)
     log = root / "build.log"
 

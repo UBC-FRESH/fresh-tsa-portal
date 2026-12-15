@@ -12,7 +12,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-01/reference/01tsdp16.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-01/reference/01tsdp16.txt",
     "text_chars": 144313,
     "status": "text_extracted_needs_table_parser"
   },
@@ -29,7 +29,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-02/reference/02ts11dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-02/reference/02ts11dp.txt",
     "text_chars": 104987,
     "status": "text_extracted_needs_table_parser"
   },
@@ -46,7 +46,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-03/reference/03ts11dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-03/reference/03ts11dp.txt",
     "text_chars": 138857,
     "status": "text_extracted_needs_table_parser"
   },
@@ -63,7 +63,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-04/reference/04tsdp13.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-04/reference/04tsdp13.txt",
     "text_chars": 154754,
     "status": "text_extracted_needs_table_parser"
   },
@@ -80,7 +80,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-05/reference/05tsdp16_updated_May_2016.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-05/reference/05tsdp16_updated_May_2016.txt",
     "text_chars": 113727,
     "status": "parsed_text"
   },
@@ -97,7 +97,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-07/reference/Golden_TSR4_Data_Pack_Nov22_2008.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-07/reference/Golden_TSR4_Data_Pack_Nov22_2008.txt",
     "text_chars": 215213,
     "status": "parsed_text"
   },
@@ -114,7 +114,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-08/reference/08tsdp_17.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-08/reference/08tsdp_17.txt",
     "text_chars": 87897,
     "status": "parsed_text"
   },
@@ -131,7 +131,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-09/reference/09tsdp15.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-09/reference/09tsdp15.txt",
     "text_chars": 98035,
     "status": "parsed_text"
   },
@@ -148,7 +148,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-10/reference/10ts09dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-10/reference/10ts09dp.txt",
     "text_chars": 98902,
     "status": "text_extracted_needs_table_parser"
   },
@@ -165,7 +165,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-11/reference/11tsdp_14.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-11/reference/11tsdp_14.txt",
     "text_chars": 138355,
     "status": "text_extracted_needs_table_parser"
   },
@@ -182,7 +182,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-12/reference/kispiox_data_package_v4.1.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-12/reference/kispiox_data_package_v4.1.txt",
     "text_chars": 144193,
     "status": "text_extracted_needs_table_parser"
   },
@@ -199,7 +199,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-13/reference/13ts_dpkg_2020_November.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-13/reference/13ts_dpkg_2020_November.txt",
     "text_chars": 222217,
     "status": "parsed_text"
   },
@@ -216,7 +216,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-14/reference/14tsdp_2018.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-14/reference/14tsdp_2018.txt",
     "text_chars": 165233,
     "status": "parsed_text"
   },
@@ -233,7 +233,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-15/reference/15ts_dpkg_Jan2021.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-15/reference/15ts_dpkg_Jan2021.txt",
     "text_chars": 173342,
     "status": "parsed_text"
   },
@@ -250,7 +250,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-16/reference/tsa16_DP_DMK_September_2012_final.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-16/reference/tsa16_DP_DMK_September_2012_final.txt",
     "text_chars": 97449,
     "status": "text_extracted_needs_table_parser"
   },
@@ -267,7 +267,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-17/reference/robson_valley_tsa_data_package.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-17/reference/robson_valley_tsa_data_package.txt",
     "text_chars": 120292,
     "status": "text_extracted_needs_table_parser"
   },
@@ -284,7 +284,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-18/reference/Merritt_Draft_Data_Package_Final_2009Apr07.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-18/reference/Merritt_Draft_Data_Package_Final_2009Apr07.txt",
     "text_chars": 101116,
     "status": "text_extracted_needs_table_parser"
   },
@@ -301,7 +301,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-20/reference/Morice_DPackage_AB2.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-20/reference/Morice_DPackage_AB2.txt",
     "text_chars": 77529,
     "status": "text_extracted_needs_table_parser"
   },
@@ -318,7 +318,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-22/reference/22ts_dp_2017_Dec_22.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-22/reference/22ts_dp_2017_Dec_22.txt",
     "text_chars": 192127,
     "status": "text_extracted_needs_table_parser"
   },
@@ -335,7 +335,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-23/reference/23tsdp12.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-23/reference/23tsdp12.txt",
     "text_chars": 96393,
     "status": "parsed_text"
   },
@@ -352,7 +352,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-24/reference/24tsdp_2015.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-24/reference/24tsdp_2015.txt",
     "text_chars": 151217,
     "status": "parsed_text"
   },
@@ -369,7 +369,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-25/reference/Haida_Gwaii_TSR_data_package_nov_2011.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-25/reference/Haida_Gwaii_TSR_data_package_nov_2011.txt",
     "text_chars": 202108,
     "status": "parsed_text"
   },
@@ -386,7 +386,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-26/reference/26ts15dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-26/reference/26ts15dp.txt",
     "text_chars": 120546,
     "status": "parsed_text"
   },
@@ -403,7 +403,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-27/reference/Revelstoke_TSR4_Data_Package_23_Nov_09.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-27/reference/Revelstoke_TSR4_Data_Package_23_Nov_09.txt",
     "text_chars": 178029,
     "status": "parsed_text"
   },
@@ -420,7 +420,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-29/reference/29ts_dpkg_2024.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-29/reference/29ts_dpkg_2024.txt",
     "text_chars": 218381,
     "status": "parsed_text"
   },
@@ -437,7 +437,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-30/reference/30ts03dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-30/reference/30ts03dp.txt",
     "text_chars": 56365,
     "status": "text_extracted_needs_table_parser"
   },
@@ -454,7 +454,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-31/reference/31ts08dp_sept8.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-31/reference/31ts08dp_sept8.txt",
     "text_chars": 90622,
     "status": "text_extracted_needs_table_parser"
   },
@@ -471,7 +471,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-38/reference/38tsdp15_final.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-38/reference/38tsdp15_final.txt",
     "text_chars": 126955,
     "status": "parsed_text"
   },
@@ -488,7 +488,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-39/reference/39ts10dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-39/reference/39ts10dp.txt",
     "text_chars": 91168,
     "status": "parsed_text"
   },
@@ -505,7 +505,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-40/reference/40tsdp15.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-40/reference/40tsdp15.txt",
     "text_chars": 90041,
     "status": "parsed_text"
   },
@@ -522,7 +522,7 @@
     "has_existing_managed": false,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-41/reference/41ts11dp.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-41/reference/41ts11dp.txt",
     "text_chars": 81774,
     "status": "text_extracted_needs_table_parser"
   },
@@ -539,7 +539,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-43/reference/43ts_dp_2019.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-43/reference/43ts_dp_2019.txt",
     "text_chars": 169101,
     "status": "parsed_text"
   },
@@ -556,7 +556,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-44/reference/pacific_tsa_analysis_report_with_data_package.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-44/reference/pacific_tsa_analysis_report_with_data_package.txt",
     "text_chars": 428394,
     "status": "parsed_text"
   },
@@ -588,7 +588,7 @@
     "has_existing_managed": true,
     "has_yield_table": true,
     "has_analysis_unit_table": true,
-    "text_path": "/srv/shared-data/gep/ws4/fresh-tsa-portal/full-builds/tsa-48/reference/48tsdp_2020.txt",
+    "text_path": "/srv/shared-data/gep/ws4/.portal-p17/full-builds/tsa-48/reference/48tsdp_2020.txt",
     "text_chars": 202262,
     "status": "parsed_text"
   }

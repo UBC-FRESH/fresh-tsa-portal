@@ -131,3 +131,30 @@ def test_the_driver_refuses_to_run_without_the_boundary_catalogue(
             tipsy_source=tmp_path / "tipsy-database",
         )
 
+
+def test_a_forced_rebuild_moves_the_lane_aside_instead_of_deleting_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A lane can hold inputs the driver did not write, so force never deletes it."""
+
+    _stub(monkeypatch, tmp_path)
+    lane = tmp_path / "tsa-99"
+    (lane / "reference").mkdir(parents=True)
+    (lane / "reference" / "01tsdp16.txt").write_text("the published data package", encoding="utf-8")
+
+    batch.build_one(
+        ROW,
+        vri_rows=None,
+        force=True,
+        thlb_split=False,
+        target_strata=8,
+        instance_root=lane,
+        tipsy_source=tmp_path / "tipsy-database",
+    )
+
+    kept = list(tmp_path.glob("tsa-99.superseded-*"))
+    assert len(kept) == 1
+    assert (kept[0] / "reference" / "01tsdp16.txt").read_text(encoding="utf-8") == (
+        "the published data package"
+    )
+    assert not (lane / "reference").exists()
