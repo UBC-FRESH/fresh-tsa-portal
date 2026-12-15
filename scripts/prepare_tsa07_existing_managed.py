@@ -131,7 +131,9 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.instance_root.resolve()
-    au = build_bundle(root / args.bundle, root / args.bundle_out, root / args.appendix_c)
+    # the appendix is a source input that lives in the portal, not in the lane:
+    # a lane is rebuilt from scratch and would lose it
+    au = build_bundle(root / args.bundle, root / args.bundle_out, args.appendix_c)
     frame, imputed = build_checkpoint(root / args.checkpoint, root / args.checkpoint_out)
     summary = {
         "analysis_units": int(len(au)),

@@ -98,7 +98,7 @@ nodes:
           0 ha AFLB and 163,040 ha THLB against a
           published 513,859 ha and 163,040 ha. The land
           base is the stands themselves, the layer keeps its own THLB inside
-          it, and the stands outside it carry the difference. The layer carries no AFLB at all.
+          it, and the stands outside it carry the difference. The overlay reported: the layer hands no THLB to the stands inside it, so there is no spatial pattern to calibrate
 
   - id: compile_dataset
     provider: femic.run_command

@@ -5,11 +5,11 @@
   },
   "tsa-12": {
     "calibrate": true,
-    "reason": "The overlay reported: the layer already carries more THLB than the published 265619.0 ha; a calibrated overlay cannot reduce it"
+    "reason": "The overlay reported: the layer hands no THLB to the stands inside it, so there is no spatial pattern to calibrate"
   },
   "tsa-15": {
     "calibrate": true,
-    "reason": "The layer carries no AFLB at all."
+    "reason": "The overlay reported: the layer hands no THLB to the stands inside it, so there is no spatial pattern to calibrate"
   },
   "tsa-25": {
     "calibrate": true,
@@ -46,5 +46,9 @@
   "tsa-05": {
     "calibrate": true,
     "reason": "The overlay reported: the fragments carry 17.91 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-11": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 31.42 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
   }
 }

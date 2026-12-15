@@ -74,10 +74,16 @@ nodes:
       args:
         - --instance-root
         - fresh-tsa-portal/full-builds/tsa-07
+        - --bundle
+        - data/model_input_bundle
+        - --bundle-out
+        - data/model_input_bundle_em
         - --checkpoint
         - data/vri_vclr1p_checkpoint7_em_young.feather
         - --checkpoint-out
         - data/vri_vclr1p_checkpoint7_em_young2.feather
+        - --appendix-c
+        - fresh-tsa-portal/data/tsr/tsa07_appendix_c_curves.csv
 
   - id: patchworks_export
     provider: femic.export_patchworks
