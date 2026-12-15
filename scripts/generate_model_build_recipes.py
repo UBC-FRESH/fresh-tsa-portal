@@ -497,8 +497,10 @@ def main(argv: list[str] | None = None) -> int:
         default="tsa-07",
         help="slugs whose recipe carries model steps the template does not have",
     )
+    parser.add_argument("--only", default="", help="write only these recipes")
     args = parser.parse_args(argv)
     keep_extra = {slug.strip() for slug in args.keep_extra.split(",") if slug.strip()}
+    only = {slug.strip() for slug in args.only.split(",") if slug.strip()}
 
     calibrate = {slug.strip() for slug in args.calibrate.split(",") if slug.strip()}
     audit = pd.read_csv(AUDIT)
@@ -545,6 +547,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"          base is the stands themselves, the layer keeps its own THLB inside\n"
                 f"          it, and the stands outside it carry the difference. {reason}",
             )
+        if only and slug not in only:
+            continue
         path = RECIPES / f"{slug}_model_build.yaml"
         if slug in keep_extra and path.is_file():
             path.write_text(

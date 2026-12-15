@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 from pathlib import Path
 
 PORTAL = Path(__file__).resolve().parents[1]
@@ -25,6 +26,7 @@ WORKSPACE = PORTAL.parent
 RECIPES = PORTAL / "workflows" / "freshforge"
 DECISIONS = RECIPES / "rebuild_decisions.json"
 LOG = Path("rebuild-instances.log")
+LOCK = Lock()
 
 FALLBACK_MARKERS = (
     "the FAIB layer has no polygon with an AFLB area",
@@ -76,16 +78,24 @@ def overlay_message(slug: str) -> str:
 def calibrate(slug: str, output: str) -> None:
     """Record the calibrated decision for a TSA and regenerate its recipe."""
 
-    decisions = json.loads(DECISIONS.read_text(encoding="utf-8")) if DECISIONS.is_file() else {}
     reason = "The overlay reported: " + overlay_message(slug)
-    decisions[slug] = {"calibrate": True, "reason": reason}
-    DECISIONS.write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(
-        [sys.executable, str(PORTAL / "scripts" / "generate_model_build_recipes.py")],
-        cwd=PORTAL,
-        capture_output=True,
-        text=True,
-    )
+    with LOCK:
+        decisions = (
+            json.loads(DECISIONS.read_text(encoding="utf-8")) if DECISIONS.is_file() else {}
+        )
+        decisions[slug] = {"calibrate": True, "reason": reason}
+        DECISIONS.write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8")
+        subprocess.run(
+            [
+                sys.executable,
+                str(PORTAL / "scripts" / "generate_model_build_recipes.py"),
+                "--only",
+                slug,
+            ],
+            cwd=PORTAL,
+            capture_output=True,
+            text=True,
+        )
     log(f"{slug}: calibrated mode recorded - {reason[:120]}")
 
 
