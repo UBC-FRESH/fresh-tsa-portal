@@ -11,16 +11,16 @@ record; this file carries the phases.
 | P2 Constraint-payload acquisition | #2 | `feature/p2-constraint-payloads` | active |
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
-| P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
-| P6 Target-state plan | #15 | `feature/p6-target-state-plan` | active |
+| P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | complete |
+| P6 Target-state plan | #15 | `feature/p6-target-state-plan` | complete |
 | P7 Cleanup and release repair | #21 | `feature/p7-cleanup-and-release-repair` | active |
-| P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | active |
-| P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | active |
+| P8 One compilation lineage | #17 | `feature/p8-one-compilation-lineage` | complete |
+| P9 TSR base-case reproduction | #18 | `feature/p9-tsr-base-case` | complete |
 | P10 Operational layer at TSA scale | #25 | `feature/p10-operational-layer` | active |
-| P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | active |
+| P11 Cost and revenue cash flows | #27 | `feature/p11-cash-flows` | complete |
 | P12 The harvest-level directive | #29 | `feature/p12-harvest-level-directive` | active |
-| P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | active |
-| P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | active |
+| P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | complete |
+| P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | complete |
 
 ## Phase 1: Instances repository hygiene
 
@@ -114,7 +114,7 @@ working tree stay uncommitted.
 
 Parent issue: #6
 Branch: `feature/p5-release-surface`
-Status: active
+Status: complete
 
 Goal: bring the planning surfaces back in line with the repository, and carry the
 approval the release work skipped.
@@ -145,7 +145,7 @@ Acceptance criteria:
 
 Parent issue: #15
 Branch: `feature/p6-target-state-plan`
-Status: active
+Status: complete
 
 Goal: write the plan that maps the path from the repository as it stands to a
 portal that can simulate a harvest-level directive for all 37 TSAs, and name the
@@ -193,7 +193,7 @@ Detailed plan: `notes/plan/0001-target-state.md`, phase 7.
 
 Parent issue: #17
 Branch: `feature/p8-one-compilation-lineage`
-Status: active
+Status: complete
 
 Goal: one recipe schema, one track grammar and one feature and account
 vocabulary for all 37 datasets, with a validator that fails on drift.
@@ -216,7 +216,7 @@ Detailed plan: `notes/plan/0001-target-state.md`, phase 8.
 
 Parent issue: #18
 Branch: `feature/p9-tsr-base-case`
-Status: active
+Status: complete
 
 Goal: parse the base-case harvest projection from each TSR rationale so the
 instance's target profile can be compared with the published base case.
@@ -267,7 +267,7 @@ Detailed plan: `notes/plan/0001-target-state.md`, phase 10.
 
 Parent issue: #27
 Branch: `feature/p11-cash-flows`
-Status: active
+Status: complete
 
 Goal: each TSA gets a cash-flow model with every unit cost carrying a source.
 
@@ -319,7 +319,7 @@ Detailed plan: `notes/plan/0001-target-state.md`, phase 12.
 
 Parent issue: #33
 Branch: `feature/p14-build-workflow-hygiene`
-Status: active
+Status: complete
 
 Goal: the instance-build recipes say what each stage consumes, produces and must
 satisfy, and a checker refuses a recipe that hides it.
@@ -352,7 +352,7 @@ Acceptance criteria:
 
 Parent issue: #35
 Branch: `feature/p15-machine-path-ratchet`
-Status: active
+Status: complete
 
 Goal: no tracked code carries an absolute machine path, and a gate refuses a new
 one.
