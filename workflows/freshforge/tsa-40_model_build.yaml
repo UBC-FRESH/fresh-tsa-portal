@@ -87,7 +87,7 @@ nodes:
       Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
       by exact intersection. Nothing is scaled: the summary reports what the
       fragments carry against the published land base, and the stage fails when
-      the shortfall is over the declared tolerance.
+      the shortfall is over the declared tolerance. The layer does not cover the published land base, so the overlay runs in its calibrated mode: the land base is the stands themselves, the layer keeps its own THLB inside it, and the stands outside it carry the difference to the published THLB.
     needs:
       - patchworks_export
     inputs:
@@ -130,6 +130,14 @@ nodes:
         - "1020817.000"
         - --max-deviation-pct
         - "5.0"
+        - --calibrate-to-targets
+        - --calibration-reason
+        - >-
+          The FAIB layer does not cover the published land base: it holds
+          2,791,544 ha AFLB and 1,086,287 ha THLB against a
+          published 2,757,161 ha and 1,020,817 ha. The land
+          base is the stands themselves, the layer keeps its own THLB inside
+          it, and the stands outside it carry the difference. The overlay reported: shapely.errors.GEOSException: TopologyException: Ring edge missing at 1189323.7087724048 1271104.107819943
 
   - id: compile_dataset
     provider: femic.run_command

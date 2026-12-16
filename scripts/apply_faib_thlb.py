@@ -43,12 +43,22 @@ ID_COLUMNS = ("FRAGMENT_I", "BLOCK", "fragment_id", "block_id")
 
 
 def _clean_geometry(frame: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """Drop empty or NaN geometries that make grid bounds non-finite."""
+    """Drop empty or NaN geometries and repair the invalid ones.
+
+    A ring that crosses raises TopologyException on the first intersection, so
+    every polygon is made valid before it is cut.
+    """
 
     valid = frame.geometry.notna() & ~frame.geometry.is_empty
     frame = frame.loc[valid].copy()
     bounds = frame.geometry.bounds
-    return frame.loc[bounds.notna().all(axis=1)].copy()
+    frame = frame.loc[bounds.notna().all(axis=1)].copy()
+    invalid = ~frame.geometry.is_valid
+    if invalid.any():
+        frame.loc[invalid, frame.geometry.name] = shapely.make_valid(
+            frame.loc[invalid, frame.geometry.name].to_numpy()
+        )
+    return frame
 
 
 def _source_ids(fragments: gpd.GeoDataFrame) -> pd.Series:
@@ -91,26 +101,30 @@ def _allocate(
     """
 
     geometry = fragments.geometry.to_numpy()
-    layer_geometry = layer.geometry.to_numpy()
-    tree = shapely.STRtree(layer_geometry)
+    # a layer polygon that is a multipolygon with hundreds of parts makes the
+    # spatial predicate and the intersection crawl, so the layer is cut into its
+    # single-part polygons first and every part keeps the index of its parent
+    parts, parent = shapely.get_parts(layer.geometry.to_numpy(), return_index=True)
+    tree = shapely.STRtree(parts)
     left, right = tree.query(geometry, predicate="intersects")
-    pieces = shapely.area(shapely.intersection(geometry[left], layer_geometry[right])) / 10_000.0
+    pieces = shapely.area(shapely.intersection(geometry[left], parts[right])) / 10_000.0
     keep = pieces > 0
     left, right, pieces = left[keep], right[keep], pieces[keep]
+    layer_of_piece = parent[right]
 
-    covered_per_layer = np.bincount(right, weights=pieces, minlength=len(layer))
-    share = pieces / np.maximum(covered_per_layer[right], 1e-12)
+    covered_per_layer = np.bincount(layer_of_piece, weights=pieces, minlength=len(layer))
+    share = pieces / np.maximum(covered_per_layer[layer_of_piece], 1e-12)
     aflb_ha = pd.to_numeric(layer["aflb_ha"], errors="coerce").fillna(0.0).to_numpy()
     thlb_ha = pd.to_numeric(layer["thlb_area_ha"], errors="coerce").fillna(0.0).to_numpy()
 
     fragment_aflb = np.bincount(
-        left, weights=share * aflb_ha[right], minlength=len(fragments)
+        left, weights=share * aflb_ha[layer_of_piece], minlength=len(fragments)
     )
     fragment_thlb = np.bincount(
-        left, weights=share * thlb_ha[right], minlength=len(fragments)
+        left, weights=share * thlb_ha[layer_of_piece], minlength=len(fragments)
     )
     inside = np.bincount(left, weights=pieces, minlength=len(fragments))
-    return fragment_aflb, fragment_thlb, pieces, right, inside
+    return fragment_aflb, fragment_thlb, pieces, layer_of_piece, inside
 
 
 

@@ -66,10 +66,12 @@ def _checkpoint_bounds(frame: pd.DataFrame) -> tuple[float, float, float, float]
 def _thlb_fraction(vri: gpd.GeoDataFrame, thlb: gpd.GeoDataFrame) -> np.ndarray:
     """Return the share of each VRI polygon that lies inside the FAIB THLB layer."""
 
-    thlb_geoms = thlb.geometry.to_numpy()
+    # the VRI carries polygons whose rings cross; an intersection on one raises
+    # TopologyException, so each polygon is made valid before it is cut
+    thlb_geoms = shapely.make_valid(thlb.geometry.to_numpy())
     tree = shapely.STRtree(thlb_geoms)
     out = np.zeros(len(vri), dtype=float)
-    geometry = vri.geometry.to_numpy()
+    geometry = shapely.make_valid(vri.geometry.to_numpy())
     for index, geom in enumerate(geometry):
         candidates = tree.query(geom, predicate="intersects")
         if len(candidates) == 0:
@@ -79,7 +81,10 @@ def _thlb_fraction(vri: gpd.GeoDataFrame, thlb: gpd.GeoDataFrame) -> np.ndarray:
             continue
         overlap = 0.0
         for candidate in candidates:
-            overlap += geom.intersection(thlb_geoms[candidate]).area
+            try:
+                overlap += geom.intersection(thlb_geoms[candidate]).area
+            except shapely.errors.GEOSException:
+                overlap += geom.buffer(0).intersection(thlb_geoms[candidate].buffer(0)).area
         out[index] = min(max(overlap / area, 0.0), 1.0)
     return out
 

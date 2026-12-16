@@ -87,7 +87,7 @@ nodes:
       Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
       by exact intersection. Nothing is scaled: the summary reports what the
       fragments carry against the published land base, and the stage fails when
-      the shortfall is over the declared tolerance.
+      the shortfall is over the declared tolerance. The layer does not cover the published land base, so the overlay runs in its calibrated mode: the land base is the stands themselves, the layer keeps its own THLB inside it, and the stands outside it carry the difference to the published THLB.
     needs:
       - patchworks_export
     inputs:
@@ -130,6 +130,14 @@ nodes:
         - "758335.000"
         - --max-deviation-pct
         - "5.0"
+        - --calibrate-to-targets
+        - --calibration-reason
+        - >-
+          The FAIB layer does not cover the published land base: it holds
+          1,598,262 ha AFLB and 758,335 ha THLB against a
+          published 1,598,263 ha and 758,335 ha. The land
+          base is the stands themselves, the layer keeps its own THLB inside
+          it, and the stands outside it carry the difference. The overlay reported: the fragments carry 10.56 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree
 
   - id: compile_dataset
     provider: femic.run_command

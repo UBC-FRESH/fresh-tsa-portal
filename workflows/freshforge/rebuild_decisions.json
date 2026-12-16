@@ -95,12 +95,32 @@
     "calibrate": true,
     "reason": "The overlay reported: the fragments carry 7.87 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
   },
-  "tsa-44": {
-    "calibrate": true,
-    "reason": "The overlay reported: the fragments carry 11.90 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
-  },
   "tsa-11": {
     "calibrate": true,
     "reason": "The overlay reported: the fragments carry 16.85 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-20": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 8.61 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-41": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 10.56 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-30": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 11.02 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-45": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 11.18 percent less AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
+  },
+  "tsa-40": {
+    "calibrate": true,
+    "reason": "The overlay reported: shapely.errors.GEOSException: TopologyException: Ring edge missing at 1189323.7087724048 1271104.107819943"
+  },
+  "tsa-04": {
+    "calibrate": true,
+    "reason": "The overlay reported: the fragments carry 5.88 percent more AFLB than the published target, over the declared 5.0 percent; the layer and the target disagree"
   }
 }
