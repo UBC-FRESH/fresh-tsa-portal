@@ -477,3 +477,26 @@ Newest entries last. Each milestone gets a dated entry.
   dataset digest. The release bundle is pinned to the final dataset commit
   `5943096e`; a fresh portal clone beside a fresh dataset clone verifies with
   no errors or warnings.
+- P19: the legacy TIPSY bridge was removed from the workspace. The
+  `fresh-community-forests` bridge script and its two callers are deleted, the
+  portal build path no longer references the bridge, and the daily upstream
+  path now runs `scripts/run_btc_curves.py` (the known-valid BatchTIPSY BTC
+  lane). The generated recipes gained a `known_curve_bundle` stage that builds
+  `data/model_input_bundle_tsr` from validated TSR/BTC curves; all 35 instances
+  were rebuilt with the clean bundles and their `curve_source` now records the
+  actual known-valid source. No compiled dataset carries a 3,488 m3/ha curve
+  (max across all managed curves is 2,283 m3/ha).
+- P19 result: 25 of the 35 instances meet their published base-case profile on
+  the honest TSR/BTC curves; 10 are infeasible or short: TSA 03, 10, 14, 15, 20,
+  22, 25, 27, 38 and 43 (minimum period ratios 0.096 to 0.767). This is a real
+  TSR target/data gap, not a scheduler fallback. The release `bc-scale-v1.6`
+  was NOT republished against the new dataset and its release gate remains red
+  until the profile/AAC or rebuilt-landbase decision is made. No bridge curves
+  were reintroduced.
+- P19 provenance correction: every `provenance/instance_provenance.json` now
+  carries the actual known-valid curve source and the new base-case result.
+  The provenance audit records 25 instances validated and 10 explicitly
+  dispositioned review instances (`infeasible_on_known_valid_curves`) instead
+  of falsely keeping 35 validated; the dataset manifest is committed at
+  `5816b9b3`.
+

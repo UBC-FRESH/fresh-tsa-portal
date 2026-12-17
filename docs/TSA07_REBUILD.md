@@ -14,13 +14,13 @@ described at the end.
 land base       FAIB TSA 07 THLB layer (tsa07_thlb.gdb, tsa07_thlb)
 AFLB / THLB     432,677 ha / 141,530 ha
 inventory       2025 Crown vegetated VRI checkpoint (vri_vclr1p_checkpoint7)
-yield curves    true BatchTIPSY (BTC) TSR runs, not tipsy_bridge.py
+yield curves    true BatchTIPSY (BTC) TSR runs, not the removed TIPSY bridge
 TSR tables      Golden TSA TSR4 Data Package, Appendices B and C
 TSR rationale   AAC Rationale for Golden TSA, June 2010
 ```
 
-The earlier `04_output` bridge curves are not used. The bogus 3,488 m³/ha Cw
-curve came from `tipsy_bridge.py`, not from BTC.
+The earlier generic `04_output` curves are not used. The bogus 3,488 m³/ha Cw
+curve came from the removed TIPSY bridge, not from BTC.
 
 ## Curve inputs
 

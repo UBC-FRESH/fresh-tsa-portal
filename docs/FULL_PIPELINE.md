@@ -37,7 +37,7 @@ FEMIC_EXTERNAL_DATA_ROOT=/tmp/femic-tsa01-custom/data/external \
   --run-config config/run_profile.tsa01_fast.yaml --tsa 01
 
 # Managed curves from the public TIPSY table engine
-python fresh-community-forests/scripts/tipsy_bridge.py \
+python fresh-tsa-portal/scripts/run_btc_curves.py \
   --instance-root /tmp/femic-tsa01-custom --tsa 01 \
   --source /srv/shared-data/gep/iversen-jamie-msc-thesis/btc_install_wine/Database \
   --catalog fresh-community-forests/data/tipsy/manifest.json \

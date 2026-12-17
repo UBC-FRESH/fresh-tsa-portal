@@ -80,10 +80,11 @@ existing_managed    1   TSA 27
 bridge_curves      33
 ```
 
-The 33 bridge-curve instances are base-case feasible but not TSR-faithful: they
-use TIPSY/VDYP bridge curves, and most are missing the age 1-29 managed cohort
-that the TSA 07 rebuild restored. They should not be described as validated TSR
-reproductions until they are rebuilt to the TSA 07 standard.
+The legacy bridge-curve path has been removed from the build workflow (P19):
+all 35 instances were recompiled from known-valid TSR/BTC curves and their
+`instance.json` records the actual curve source. On those honest curves 25
+instances meet their published profiles and 10 have profile gaps (TSA 03, 10,
+14, 15, 20, 22, 25, 27, 38, 43); the bridge was not used as a fallback.
 
 ## Validated models (35)
 
