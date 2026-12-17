@@ -5,7 +5,7 @@ For each selected TSA this script:
 
 1. creates a FEMIC instance and AOI;
 2. clips full public VRI (or a sample when ``--vri-rows`` is set);
-3. runs FEMIC inventory/VDYP, the TIPSY bridge, and post-TIPSY;
+3. runs FEMIC inventory/VDYP, the known-valid BatchTIPSY BTC curves, and post-TIPSY;
 4. exports Patchworks, clips to the TSA and Proxy THLB, and builds WS4;
 5. imports the compiled dataset into the portal full instance.
 
@@ -373,12 +373,10 @@ def build_one(
     _run(
         [
             sys.executable,
-            str(WORKSPACE / "fresh-community-forests" / "scripts" / "tipsy_bridge.py"),
+            str(ROOT / "scripts" / "run_btc_curves.py"),
             "--instance-root", ".",
             "--tsa", code,
-            "--source", str(tipsy_source),
-            "--catalog", str(TIPSY_CATALOG),
-            "--overrides", "config/species_overrides.yaml",
+            "--tipsy-source", str(tipsy_source),
         ],
         cwd=root,
         log=log,
@@ -410,8 +408,8 @@ def build_one(
             log=log,
         )
     if not legacy:
-        # The upstream is the VRI stand universe, the FEMIC run, the TIPSY bridge
-        # and the Patchworks export. The THLB overlay, the dataset, the base case,
+        # The upstream is the VRI stand universe, the FEMIC run, the validated
+        # BatchTIPSY BTC curves and the Patchworks export. The THLB overlay, the dataset, the base case,
         # the geometry and the import are stages of the workflow recipe, so the
         # driver stops here instead of compiling a second dataset and importing
         # it into the shared bundle.

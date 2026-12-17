@@ -22,6 +22,7 @@ record; this file carries the phases.
 | P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | complete |
 | P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | complete |
 | P16 One consistent instance set, tracked | #40 | `feature/p16-consistent-instance-set` | active |
+| P19 Make the instance curves TSR/BTC-faithful | #47 | `feature/p19-tsr-faithful-curves` | active |
 
 ## Phase 1: Instances repository hygiene
 
@@ -403,3 +404,24 @@ Acceptance criteria:
 - The instance dataset carries `AGENTS.md`, `ROADMAP.md`, `CHANGE_LOG.md` and a
   gate that can fail, and holds no untracked work.
 - The release pins the dataset's new commit and its verifier passes.
+
+## Phase 19: Make the instance curves TSR/BTC-faithful
+
+Parent issue: #47
+Branch: `feature/p19-tsr-faithful-curves`
+Status: active
+
+Goal: remove the legacy TIPSY bridge from the build path and replace every
+instance's managed yield curves with known-valid TSR/BTC curves, recording the
+actual curve source in every instance.
+
+- [x] P19.1 Remove the bridge from the build path
+  - [x] Delete `fresh-community-forests/scripts/tipsy_bridge.py` and its callers
+  - [x] Add `scripts/run_btc_curves.py` and `scripts/build_known_curve_bundle.py`
+  - [x] Add the `known_curve_bundle` stage to the recipe contract and recipes
+- [x] P19.2 Rebuild all 35 instances with the known-valid curves
+  - [x] Build `data/model_input_bundle_tsr` for all 35 from validated TSR/BTC sources
+  - [x] Record the actual curve source in every `instance.json`
+- [ ] P19.3 Resolve the ten published-profile gaps under honest BTC/TSR curves
+  - [ ] TSA 03, 10, 14, 15, 20, 22, 25, 27, 38 and 43 are infeasible or short on the published profile
+  - [ ] Decision required on TSR profile/AAC targets or on the rebuilt landbase/age structure; no bridge fallback
