@@ -76,34 +76,51 @@ def _layer_inside_one_stand() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     )
 
 
-def test_the_calibrated_overlay_keeps_the_layer_and_lets_the_outside_stands_carry_the_rest() -> None:
-    """The land base is the stands; the layer keeps its THLB and the rest is calibrated."""
+def test_the_calibrated_overlay_carries_the_difference_outside_the_layer() -> None:
+    """A published THLB above the layer's is carried by the area outside the layer."""
 
-    _aflb, thlb, inside = _layer_inside_one_stand()
+    aflb, thlb, inside = _layer_inside_one_stand()
     land_base, calibrated_thlb, factors = apply_faib_thlb._calibrate(
-        _fragments(), thlb, inside, target_thlb=100.0
+        _fragments(), aflb, thlb, inside, target_aflb=200.0, target_thlb=100.0
     )
 
     assert land_base.tolist() == [100.0, 100.0]
     assert calibrated_thlb.tolist() == [50.0, 50.0]
     assert factors["stand_area_ha"] == 200.0
-    assert factors["outside_area_ha"] == 100.0
+    assert factors["aflb_scale"] == 1.0
     assert factors["residual_thlb_ha"] == 50.0
     assert factors["outside_thlb_fraction"] == 0.5
-    assert factors["thlb_scale"] == 2.0
 
 
-def test_a_calibrated_overlay_cannot_reduce_the_layer() -> None:
-    """A published THLB smaller than the layer is refused, not scaled down."""
+def test_the_calibrated_overlay_scales_the_layer_down_to_the_published_thlb() -> None:
+    """A published THLB below the layer's scales the layer's pattern down to it."""
 
-    _aflb, thlb, inside = _layer_inside_one_stand()
-    with pytest.raises(SystemExit, match="already carries more THLB"):
-        apply_faib_thlb._calibrate(_fragments(), thlb, inside, target_thlb=25.0)
+    aflb, thlb, inside = _layer_inside_one_stand()
+    _land_base, calibrated_thlb, factors = apply_faib_thlb._calibrate(
+        _fragments(), aflb, thlb, inside, target_aflb=200.0, target_thlb=25.0
+    )
+
+    assert calibrated_thlb.tolist() == [25.0, 0.0]
+    assert factors["thlb_scale"] == 0.5
+
+
+def test_the_calibrated_overlay_scales_the_land_base_down_to_the_published_aflb() -> None:
+    """A published AFLB below the stands scales the land base down to it."""
+
+    aflb, thlb, inside = _layer_inside_one_stand()
+    land_base, _thlb, factors = apply_faib_thlb._calibrate(
+        _fragments(), aflb, thlb, inside, target_aflb=100.0, target_thlb=25.0
+    )
+
+    assert land_base.tolist() == [50.0, 50.0]
+    assert factors["aflb_scale"] == 0.5
 
 
 def test_a_calibrated_overlay_cannot_give_a_stand_more_than_its_own_area() -> None:
-    """The residual is spread over the outside area, and a stand cannot exceed itself."""
+    """The residual is spread over the capacity the stands have, and cannot exceed it."""
 
-    _aflb, thlb, inside = _layer_inside_one_stand()
+    aflb, thlb, inside = _layer_inside_one_stand()
     with pytest.raises(SystemExit, match="cannot carry more than its own area"):
-        apply_faib_thlb._calibrate(_fragments(), thlb, inside, target_thlb=400.0)
+        apply_faib_thlb._calibrate(
+            _fragments(), aflb, thlb, inside, target_aflb=200.0, target_thlb=400.0
+        )

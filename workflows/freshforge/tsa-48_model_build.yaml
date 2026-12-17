@@ -1,0 +1,372 @@
+workflow:
+  id: tsa-48_model_build
+  name: TSA 48 North Island model build
+  description: >
+    Builds the TSA 48 instance from the VRI stands: the Patchworks export
+    from the full VRI checkpoint, the FAIB THLB mapped onto the stand fragments,
+    the WS4 dataset, the published base case, the block centroids, and the
+    import into the shared bundle. Run from the ws4 workspace root.
+nodes:
+  - id: reconstruct_young_cohort
+    provider: femic.run_script
+    name: Restore the age 1-29 cohort
+    description: >
+      The checkpoint filter keeps stands aged 30 and older so the FEMIC strata,
+      the analysis units and the yield curves are calibrated on the mature
+      resource. The land base still carries the recently harvested and
+      regenerating stands: this stage reads the full VRI, keeps the productive
+      stands aged 1-29 inside the FAIB THLB, gives each stand the analysis unit
+      its BEC zone and leading species match at the middle site-index level,
+      and appends them to the checkpoint.
+    outputs:
+      script_result: tsa-48_young_checkpoint
+    artifacts:
+      checkpoint: fresh-tsa-portal/full-builds/tsa-48/data/vri_vclr1p_checkpoint7_young.feather
+      summary: fresh-tsa-portal/full-builds/tsa-48/data/vri_vclr1p_checkpoint7_young.summary.json
+    provenance:
+      stage: reconstruct_young_cohort
+      covers:
+        - vri_checkpoint
+      invariants:
+        - vri_geometry
+        - thlb_fraction_from_the_layer
+        - imputations_recorded
+        - writes_inside_the_instance_root
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/data/vri_vclr1p_checkpoint7_young.summary.json
+      writes_under: fresh-tsa-portal/full-builds/tsa-48
+    parameters:
+      script: fresh-tsa-portal/scripts/reconstruct_young_thlb.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-48
+        - --checkpoint
+        - data/vri_vclr1p_checkpoint7.feather
+        - --thlb
+        - spatial-thlb/tsa48/tsa48_thlb.gdb
+        - --thlb-layer
+        - tsa48_thlb
+        - --out
+        - data/vri_vclr1p_checkpoint7_young.feather
+
+  - id: patchworks_export
+    provider: femic.export_patchworks
+    name: Patchworks export from the VRI checkpoint
+    description: >
+      The stand universe is the VRI checkpoint this node consumes; the export
+      turns it and the model-input bundle into the recipe XML and the stand
+      fragments. No other layer supplies stands.
+    needs:
+      - reconstruct_young_cohort
+    inputs:
+      model_input_bundle: data/model_input_bundle
+    outputs:
+      patchworks_package: tsa-48_patchworks
+    artifacts:
+      forestmodel_xml: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/forestmodel.xml
+      fragments: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments.shp
+    provenance:
+      stage: patchworks_export
+      invariants:
+        - fragments_are_stands
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments.shp
+      writes_under: output/patchworks_ws4
+    parameters:
+      instance_root: fresh-tsa-portal/full-builds/tsa-48
+      run_config: config/run_profile.tsa-48.yaml
+      tsa: "48"
+      bundle_dir: data/model_input_bundle
+      checkpoint: data/vri_vclr1p_checkpoint7_young.feather
+      output_dir: output/patchworks_ws4
+
+  - id: thlb_overlay
+    provider: femic.run_script
+    name: Map the FAIB THLB onto the stand fragments
+    description: >
+      Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
+      by exact intersection. Nothing is scaled: the summary reports what the
+      fragments carry against the published land base, and the stage fails when
+      the shortfall is over the declared tolerance.
+    needs:
+      - patchworks_export
+    inputs:
+      fragments: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments.shp
+      thlb_layer: spatial-thlb/tsa48/tsa48_thlb.gdb
+    outputs:
+      script_result: tsa-48_thlb_fragments
+    artifacts:
+      fragments: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      summary: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    provenance:
+      stage: thlb_overlay
+      invariants:
+        - source_identity_preserved
+        - land_base_totals_reported
+        - no_attribute_imputation
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/apply_faib_thlb.py
+      args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-48
+        - --thlb
+        - spatial-thlb/tsa48/tsa48_thlb.gdb
+        - --thlb-layer
+        - tsa48_thlb
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments.shp
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - --stand-geometry-out
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --summary-out
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - --target-aflb-ha
+        - "522557.000"
+        - --target-thlb-ha
+        - "172388.000"
+        - --max-deviation-pct
+        - "5.0"
+
+  - id: compile_dataset
+    provider: femic.run_command
+    name: Compile the WS4 dataset
+    description: >
+      Compiles the recipe XML and the split fragments into the canonical
+      dataset. Every fragment row becomes a block.
+    needs:
+      - thlb_overlay
+    inputs:
+      fragments: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+      recipe_xml: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/forestmodel.xml
+    outputs:
+      command_result: tsa-48_dataset
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+    provenance:
+      stage: compile_dataset
+      invariants:
+        - every_fragment_compiled
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr/manifest.json
+    parameters:
+      command: ws4 build
+      args:
+        - --xml
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/forestmodel.xml
+        - --fragments
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+
+  - id: validate_dataset
+    provider: femic.run_command
+    name: Validate the dataset
+    description: >
+      Checks the compiled dataset before anything is run on it.
+    needs:
+      - compile_dataset
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+    outputs:
+      command_result: tsa-48_dataset_validated
+    artifacts:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+    provenance:
+      stage: validate_dataset
+      invariants:
+        - dataset_valid
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr/manifest.json
+    parameters:
+      command: ws4 validate
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+
+  - id: base_case_seed
+    provider: femic.run_script
+    name: Base-case seed schedule
+    description: >
+      The published base-case profile is scheduled on the dataset. The schedule
+      and its summary are written beside the dataset, never inside it.
+    needs:
+      - validate_dataset
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+      profile: tsa-instances-consistent/tsa-48/ws4/targets/base_case_profile.csv
+    outputs:
+      script_result: tsa-48_seed_schedule
+    artifacts:
+      schedule: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/schedule.csv
+      summary: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/seed_summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/seed_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/build_profile_schedule.py
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+        - --profile
+        - tsa-instances-consistent/tsa-48/ws4/targets/base_case_profile.csv
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/schedule.csv
+        - --summary
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/seed_summary.json
+        - --period-years
+        - "10"
+
+  - id: base_case_simulate
+    provider: femic.run_command
+    name: Base-case simulation
+    description: >
+      The seed schedule is simulated over the profile horizon and the run
+      summary records the scheduled and simulated totals and the period ratios.
+    needs:
+      - base_case_seed
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+      schedule: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/schedule.csv
+    outputs:
+      command_result: tsa-48_base_case
+    artifacts:
+      simulation: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/simulation
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/simulation
+    parameters:
+      command: ws4 simulate
+      args:
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+        - --schedule
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/schedule.csv
+        - --years
+        - "200"
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/simulation
+
+  - id: base_case_summary
+    provider: femic.run_script
+    name: Base-case run summary
+    description: >
+      Writes the run summary the instance, the release and the TSR comparison
+      read: the simulated totals, the period ratios and the mean annual
+      increment over the managed area the overlay allocated.
+    needs:
+      - base_case_simulate
+    inputs:
+      run: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr
+      overlay_summary: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    outputs:
+      script_result: tsa-48_run_summary
+    artifacts:
+      summary: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/summary.json
+    provenance:
+      stage: base_case
+      invariants:
+        - outputs_outside_the_dataset
+        - profile_is_the_published_one
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/summarise_base_case_run.py
+      args:
+        - --run
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr
+        - --overlay-summary
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr/summary.json
+
+  - id: instance_geometry
+    provider: femic.run_script
+    name: Block centroids
+    description: >
+      The centroids are written from the stand geometry the overlay produced, so
+      every block has a centroid that belongs to it. A block without one fails
+      the stage.
+    needs:
+      - base_case_summary
+    inputs:
+      stand_geometry: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+    outputs:
+      script_result: tsa-48_geometry
+    artifacts:
+      centroids: fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.geojson
+      summary: fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.summary.json
+    provenance:
+      stage: instance_geometry
+      invariants:
+        - geometry_covers_every_block
+      evidence:
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/build_instance_geometry.py
+      args:
+        - --stand-geometry
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --dataset
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.geojson
+        - --summary
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.summary.json
+
+  - id: import_instance
+    provider: femic.run_script
+    name: Import the instance into the bundle
+    description: >
+      Publishes the built instance into the shared bundle. The harvest series is
+      the base-case run the stages above produced; no diagnostic schedule and no
+      FHOPS pilot are written.
+    needs:
+      - instance_geometry
+    inputs:
+      dataset: fresh-tsa-portal/full-builds/tsa-48/ws4/build/compiled-tsr
+      run: fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr
+      centroids: fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.geojson
+    outputs:
+      script_result: tsa-48_instance
+    artifacts:
+      instance: tsa-instances-consistent/tsa-48/instance.json
+    provenance:
+      stage: import_instance
+      invariants:
+        - no_placeholder_schedule
+        - no_placeholder_pilot
+      evidence:
+        - tsa-instances-consistent/tsa-48/instance.json
+      writes_under: tsa-instances-consistent
+    parameters:
+      script: fresh-tsa-portal/scripts/import_built_full_instance.py
+      args:
+        - --slug
+        - tsa-48
+        - --source-root
+        - fresh-tsa-portal/full-builds/tsa-48
+        - --dataset
+        - compiled-tsr
+        - --run
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/runs/base_case_tsr
+        - --instances-root
+        - tsa-instances-consistent
+        - --geometry
+        - fresh-tsa-portal/full-builds/tsa-48/ws4/geometry/blocks.geojson
+        - --stand-geometry
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
+        - --overlay-summary
+        - fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json

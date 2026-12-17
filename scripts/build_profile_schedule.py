@@ -111,17 +111,27 @@ def _period_targets(profile: pd.Series, period_years: int):
     return targets, float(annual.sum())
 
 
-def _choose_blocks(volumes: np.ndarray, eligible: np.ndarray, target: float, max_overshoot: float):
+def _choose_blocks(
+    volumes: np.ndarray,
+    eligible: np.ndarray,
+    target: float,
+    max_overshoot: float,
+    priorities: np.ndarray | None = None,
+):
     """Pick blocks to approach the target, minimising the worst overshoot.
 
-    Large blocks are tried first while they fit under the band. When a single
-    block is larger than the remaining need, the smallest block that still
-    reaches the target is chosen rather than the largest one.
+    Blocks are tried in priority order while they fit under the band. When
+    a single block is larger than the remaining need, the smallest block that
+    still reaches the target is chosen rather than the largest one. Without
+    explicit priorities the largest block is tried first.
     """
     chosen: list[int] = []
     total = 0.0
     cap = target * (1.0 + max_overshoot)
-    order = eligible[np.argsort(-volumes[eligible], kind="stable")]
+    if priorities is None:
+        order = eligible[np.argsort(-volumes[eligible], kind="stable")]
+    else:
+        order = eligible[np.argsort(priorities[eligible], kind="stable")]
     for block in order:
         volume = float(volumes[block])
         if total + volume > cap:
@@ -155,7 +165,11 @@ def _run(state, period_targets, period_years, max_overshoot=0.05):
     last_harvest = -state["row_age0"].astype(float)
     schedule, achieved, standing_after = [], [], []
     for period, target in enumerate(period_targets):
-        year = period * period_years
+        # A period is a ten-year accounting bin and a schedule may harvest at
+        # any year inside it. Valuing the period at its middle year reflects
+        # the growth a stand carries into the harvest instead of treating every
+        # block as cut on the first day of the decade.
+        year = period * period_years + period_years // 2
         row_ages = (year - last_harvest).astype(int)
         clip_ages = np.clip(row_ages, 0, MAX_AGE)
         row_volume = row_area * lookup[current, clip_ages]
@@ -169,7 +183,22 @@ def _run(state, period_targets, period_years, max_overshoot=0.05):
             achieved.append(0.0)
             standing_after.append(standing_before)
             continue
-        chosen, total = _choose_blocks(block_volume, eligible, target, max_overshoot)
+        # Harvest the stands that grow the least over the next period first:
+        # the ratio of future to current volume is the future standing volume
+        # given up for each cubic metre harvested now. Leaving the faster
+        # growing stands protects the next periods' supply.
+        future_age = np.clip(row_ages + period_years, 0, MAX_AGE)
+        row_future = row_area * lookup[current, future_age]
+        block_future = np.bincount(row_block, weights=row_future, minlength=n_blocks)
+        priorities = np.divide(
+            block_future,
+            block_volume,
+            out=np.full(n_blocks, np.inf, dtype=float),
+            where=block_volume > 0.0,
+        )
+        chosen, total = _choose_blocks(
+            block_volume, eligible, target, max_overshoot, priorities
+        )
         if chosen:
             chosen_mask = np.isin(row_block, np.asarray(chosen, dtype=np.int64))
             last_harvest[chosen_mask] = float(year)

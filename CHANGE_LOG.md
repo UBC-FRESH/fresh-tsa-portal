@@ -451,4 +451,25 @@ Newest entries last. Each milestone gets a dated entry.
 - P16: the TSA 08 and TSA 27 recipes now build into `fresh-tsa-portal/full-builds/`
   and no longer declare an external lane. Both instances are being rebuilt in
   those lanes by the same driver the other 35 use.
+- P17: the base-case seed builder now values each ten-year accounting period at
+  its middle harvest year (the schedule may harvest at any year inside the bin,
+  and the run summary aggregates by year bin) and harvests the stands with the
+  lowest ratio of next-period volume to current volume first, preserving the
+  faster-growing stands for later periods. The base-case stages and import were
+  re-run for all 35 validated instances against the rebuilt datasets. All 35 are
+  feasible and simulation-feasible (minimum period ratio 1.000000, maximum
+  1.025187; TSA 10 0.540425 -> 1.000005, TSA 48 0.489953 -> 1.000018). The
+  three-instance check (TSA 11, 15, 20) and the full run were done through the
+  generated recipes and the shared bundle.
+- Release `bc-scale-v1.6` was rebuilt against dataset `91eba74e`: 35 validated
+  instances, 0 review, 2 screening-only, 0 problems, 35/35 feasible; the
+  verifier passes with no errors or warnings. Dashboard: GREEN on validator,
+  tests, recipes, paths, provenance, release and verify.
+- P18: the maintainer approved publishing the repaired set. PR #45 is merged
+  into `main`; the dataset history was rewritten to remove blobs over 1 MiB
+  after moving larger tracked files to git-annex, and `master` + `git-annex`
+  were pushed to `tsa-instances-consistent` at `91eba74e` with `master` as the
+  default branch. `bc-scale-v1.6` was rebuilt against `91eba74e`. The tag and
+  GitHub Release are republished from the new `main`, and a fresh clone runs
+  the full dashboard green.
 

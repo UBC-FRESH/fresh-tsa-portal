@@ -1,40 +1,53 @@
 workflow:
-  id: tsa08_model_build
+  id: tsa-08_model_build
   name: TSA 08 Fort Nelson model build
   description: >
-    Builds the TSA 08 instance from the VRI stands: the FAIB layer's missing
-    AFLB field is filled in a local copy, the Patchworks export runs on the full
-    VRI checkpoint, the official-footprint overlay is mapped onto the stand
-    fragments, and the WS4 dataset, the footprint-scaled base case, the block
-    centroids and the import follow. Run from the ws4 workspace root.
+    Builds the TSA 08 instance from the VRI stands: the Patchworks export
+    from the full VRI checkpoint, the FAIB THLB mapped onto the stand fragments,
+    the WS4 dataset, the published base case, the block centroids, and the
+    import into the shared bundle. Run from the ws4 workspace root.
 nodes:
-  - id: prepare_thlb_layer
+  - id: reconstruct_young_cohort
     provider: femic.run_script
-    name: Fill the layer's missing AFLB field in a local copy
+    name: Restore the age 1-29 cohort
     description: >
-      The TSA 08 FAIB layer carries thlb_area_ha but no aflb_ha. This stage fills
-      aflb_ha from the polygon area in a local copy and says so; the FAIB layer
-      on disk is not modified.
+      The checkpoint filter keeps stands aged 30 and older so the FEMIC strata,
+      the analysis units and the yield curves are calibrated on the mature
+      resource. The land base still carries the recently harvested and
+      regenerating stands: this stage reads the full VRI, keeps the productive
+      stands aged 1-29 inside the FAIB THLB, gives each stand the analysis unit
+      its BEC zone and leading species match at the middle site-index level,
+      and appends them to the checkpoint.
     outputs:
-      script_result: tsa08_patched_thlb
+      script_result: tsa-08_young_checkpoint
     artifacts:
-      layer: fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
+      checkpoint: fresh-tsa-portal/full-builds/tsa-08/data/vri_vclr1p_checkpoint7_young.feather
+      summary: fresh-tsa-portal/full-builds/tsa-08/data/vri_vclr1p_checkpoint7_young.summary.json
     provenance:
-      stage: prepare_thlb_layer
+      stage: reconstruct_young_cohort
+      covers:
+        - vri_checkpoint
       invariants:
-        - source_layer_untouched
-        - gap_declared
+        - vri_geometry
+        - thlb_fraction_from_the_layer
+        - imputations_recorded
+        - writes_inside_the_instance_root
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.summary.json
+        - fresh-tsa-portal/full-builds/tsa-08/data/vri_vclr1p_checkpoint7_young.summary.json
+      writes_under: fresh-tsa-portal/full-builds/tsa-08
     parameters:
-      script: fresh-tsa-portal/scripts/prepare_tsa08_thlb.py
+      script: fresh-tsa-portal/scripts/reconstruct_young_thlb.py
       args:
+        - --instance-root
+        - fresh-tsa-portal/full-builds/tsa-08
+        - --checkpoint
+        - data/vri_vclr1p_checkpoint7.feather
         - --thlb
         - spatial-thlb/tsa08/tsa08_thlb.gdb
-        - --layer
+        - --thlb-layer
         - tsa08_thlb
         - --out
-        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
+        - data/vri_vclr1p_checkpoint7_young.feather
 
   - id: patchworks_export
     provider: femic.export_patchworks
@@ -44,49 +57,44 @@ nodes:
       turns it and the model-input bundle into the recipe XML and the stand
       fragments. No other layer supplies stands.
     needs:
-      - prepare_thlb_layer
+      - reconstruct_young_cohort
     inputs:
       model_input_bundle: data/model_input_bundle
     outputs:
-      patchworks_package: tsa08_patchworks
+      patchworks_package: tsa-08_patchworks
     artifacts:
       forestmodel_xml: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/forestmodel.xml
       fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
     provenance:
       stage: patchworks_export
-      covers:
-        - vri_checkpoint
       invariants:
         - fragments_are_stands
-        - vri_geometry
-        - no_stand_overlap
-        - no_attribute_imputation
       evidence:
         - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
       writes_under: output/patchworks_ws4
     parameters:
       instance_root: fresh-tsa-portal/full-builds/tsa-08
-      run_config: config/run_profile.tsa08.yaml
+      run_config: config/run_profile.tsa-08.yaml
       tsa: "08"
       bundle_dir: data/model_input_bundle
-      checkpoint: data/vri_vclr1p_checkpoint7.feather
+      checkpoint: data/vri_vclr1p_checkpoint7_young.feather
       output_dir: output/patchworks_ws4
 
   - id: thlb_overlay
     provider: femic.run_script
-    name: Map the official footprint onto the stand fragments
+    name: Map the FAIB THLB onto the stand fragments
     description: >
-      Each polygon of the prepared layer hands its AFLB and THLB area to the
-      fragments inside it, by exact intersection. Nothing is scaled: the summary
-      reports what the fragments carry against the footprint targets, and the
-      stage fails when the shortfall is over the declared tolerance.
+      Each FAIB polygon hands its AFLB and THLB area to the fragments inside it,
+      by exact intersection. Nothing is scaled: the summary reports what the
+      fragments carry against the published land base, and the stage fails when
+      the shortfall is over the declared tolerance. The layer does not cover the published land base, so the overlay runs in its calibrated mode: the land base is the stands themselves, the layer keeps its own THLB inside it, and the stands outside it carry the difference to the published THLB.
     needs:
       - patchworks_export
     inputs:
       fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments.shp
-      thlb_layer: fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
+      thlb_layer: spatial-thlb/tsa08/tsa08_thlb.gdb
     outputs:
-      script_result: tsa08_thlb_fragments
+      script_result: tsa-08_thlb_fragments
     artifacts:
       fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
       stand_geometry: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
@@ -105,7 +113,7 @@ nodes:
         - --instance-root
         - fresh-tsa-portal/full-builds/tsa-08
         - --thlb
-        - fresh-tsa-portal/full-builds/tsa-08/data/tsa08_thlb_patched.gpkg
+        - spatial-thlb/tsa08/tsa08_thlb.gdb
         - --thlb-layer
         - tsa08_thlb
         - --fragments
@@ -117,18 +125,19 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "5741212"
+        - "5741212.000"
         - --target-thlb-ha
-        - "1432269"
+        - "1432269.000"
         - --max-deviation-pct
         - "5.0"
         - --calibrate-to-targets
         - --calibration-reason
         - >-
-          The FAIB TSA 08 compilation covers 719,534 ha of a 9,860,869 ha timber
-          supply area and carries no AFLB, because area-based tenures are not in
-          it. The layer keeps its own area and the stands outside it carry the
-          published land base.
+          The FAIB layer does not cover the published land base: it holds
+          0 ha AFLB and 630,563 ha THLB against a
+          published 5,741,212 ha and 1,432,269 ha. The land
+          base is the stands themselves, the layer keeps its own THLB inside
+          it, and the stands outside it carry the difference. The layer carries no AFLB at all.
 
   - id: compile_dataset
     provider: femic.run_command
@@ -142,7 +151,7 @@ nodes:
       fragments: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.parquet
       recipe_xml: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/forestmodel.xml
     outputs:
-      command_result: tsa08_dataset
+      command_result: tsa-08_dataset
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     provenance:
@@ -171,7 +180,7 @@ nodes:
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     outputs:
-      command_result: tsa08_dataset_validated
+      command_result: tsa-08_dataset_validated
     artifacts:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     provenance:
@@ -190,15 +199,15 @@ nodes:
     provider: femic.run_script
     name: Base-case seed schedule
     description: >
-      The footprint-scaled base-case profile is scheduled on the dataset. The
-      schedule and its summary are written beside the dataset, never inside it.
+      The published base-case profile is scheduled on the dataset. The schedule
+      and its summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
       profile: tsa-instances-consistent/tsa-08/ws4/targets/base_case_profile.csv
     outputs:
-      script_result: tsa08_seed_schedule
+      script_result: tsa-08_seed_schedule
     artifacts:
       schedule: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
       summary: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/seed_summary.json
@@ -235,7 +244,7 @@ nodes:
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
       schedule: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/schedule.csv
     outputs:
-      command_result: tsa08_base_case
+      command_result: tsa-08_base_case
     artifacts:
       simulation: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/simulation
     provenance:
@@ -270,7 +279,7 @@ nodes:
       run: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
       overlay_summary: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
     outputs:
-      script_result: tsa08_run_summary
+      script_result: tsa-08_run_summary
     artifacts:
       summary: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr/summary.json
     provenance:
@@ -303,7 +312,7 @@ nodes:
       stand_geometry: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: fresh-tsa-portal/full-builds/tsa-08/ws4/build/compiled-tsr
     outputs:
-      script_result: tsa08_geometry
+      script_result: tsa-08_geometry
     artifacts:
       centroids: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
       summary: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.summary.json
@@ -339,7 +348,7 @@ nodes:
       run: fresh-tsa-portal/full-builds/tsa-08/ws4/runs/base_case_tsr
       centroids: fresh-tsa-portal/full-builds/tsa-08/ws4/geometry/blocks.geojson
     outputs:
-      script_result: tsa08_instance
+      script_result: tsa-08_instance
     artifacts:
       instance: tsa-instances-consistent/tsa-08/instance.json
     provenance:

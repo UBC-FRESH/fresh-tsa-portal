@@ -96,7 +96,12 @@ def main() -> int:
     parser.add_argument("--instance-root", type=Path, required=True)
     parser.add_argument("--checkpoint", default="data/vri_vclr1p_checkpoint7.feather")
     parser.add_argument("--vri", default="data/external/bc/vri/2025/VEG_COMP_LYR_R1_POLY_2025.gpkg")
-    parser.add_argument("--thlb", required=True, help="the FAIB THLB layer for the TSA")
+    parser.add_argument(
+        "--thlb",
+        required=True,
+        help="the FAIB THLB layer for the TSA, relative to the working directory "
+        "like the overlay's --thlb",
+    )
     parser.add_argument("--thlb-layer", default="tsa07_thlb")
     parser.add_argument("--out", default="data/vri_vclr1p_checkpoint7_em_young.feather")
     args = parser.parse_args()
@@ -122,7 +127,7 @@ def main() -> int:
     young = young.loc[~young["FEATURE_ID"].astype(int).isin(existing_ids)].copy()
     print(f"candidate VRI age 1-29 polygons: {len(young):,} ({young.POLYGON_AREA.sum():,.0f} ha gross)")
 
-    thlb = gpd.read_file(root / args.thlb, layer=args.thlb_layer)
+    thlb = gpd.read_file(args.thlb, layer=args.thlb_layer)
     thlb = thlb[pd.to_numeric(thlb["thlb_area_ha"], errors="coerce").fillna(0) > 0].copy()
     young["THLB_FRAC"] = _thlb_fraction(young, thlb)
     young = young.loc[young["THLB_FRAC"] > 0.01].copy()

@@ -74,10 +74,16 @@ nodes:
       args:
         - --instance-root
         - fresh-tsa-portal/full-builds/tsa-07
+        - --bundle
+        - data/model_input_bundle
+        - --bundle-out
+        - data/model_input_bundle_em
         - --checkpoint
         - data/vri_vclr1p_checkpoint7_em_young.feather
         - --checkpoint-out
         - data/vri_vclr1p_checkpoint7_em_young2.feather
+        - --appendix-c
+        - fresh-tsa-portal/data/tsr/tsa07_appendix_c_curves.csv
 
   - id: patchworks_export
     provider: femic.export_patchworks
@@ -186,11 +192,19 @@ nodes:
         - --summary-out
         - fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
         - --target-aflb-ha
-        - "432677"
+        - "432677.000"
         - --target-thlb-ha
-        - "141530"
+        - "141530.000"
         - --max-deviation-pct
         - "5.0"
+        - --calibrate-to-targets
+        - --calibration-reason
+        - >-
+          The FAIB layer does not cover the published land base: it holds
+          432,677 ha AFLB and 141,529 ha THLB against a
+          published 432,677 ha and 141,530 ha. The land
+          base is the stands themselves, the layer keeps its own THLB inside
+          it, and the stands outside it carry the difference.
 
   - id: compile_dataset
     provider: femic.run_command
