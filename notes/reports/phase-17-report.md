@@ -13,7 +13,7 @@ managed cohort in every instance, a land-base overlay that reaches the
 published AFLB/THLB in both directions, and a base-case seed schedule that works
 on the rebuilt datasets. The 35 validated instances were rebuilt and imported
 into `tsa-instances-consistent`; the release bundle `releases/bc-scale-v1.6`
-was rebuilt against dataset commit `c5c4fa6`.
+was rebuilt against dataset commit `91eba74e`.
 
 ## Fixes landed on the branch
 
@@ -43,7 +43,7 @@ was rebuilt against dataset commit `c5c4fa6`.
   - TSA 10: minimum period ratio 0.540425 -> 1.000005.
   - TSA 48: minimum period ratio 0.489953 -> 1.000018.
 - **Release.** `releases/bc-scale-v1.6` was rebuilt against dataset
-  `c5c4fa6`, with 35 validated instances, 0 review, 2 screening-only, 0
+  `91eba74e`, with 35 validated instances, 0 review, 2 screening-only, 0
   problems, and all 35 base cases feasible.
 
 ## Verification
@@ -82,13 +82,13 @@ verify      GREEN      9.25
 OVERALL: GREEN.
 ```
 
-## What remains
+## Publication (P18, approved 2026-12-17)
 
-- PR #45 is pushed with CI green and is ready to merge. Per the workflow, the
-  merge waits for maintainer approval.
-- The dataset commit `c5c4fa6` is local: pushing `master` to
-  `tsa-instances-consistent` still needs the planned history strip of the
-  multi-gigabyte blobs. The release bundle pins that local commit.
-- Moving the `bc-scale-v1.6` tag and publishing the updated GitHub Release
-  against the merged `main` waits for approval. The local release bundle and
-  verifier are already green.
+- PR #45 is merged into `main`.
+- The dataset history was rewritten to drop blobs over 1 MiB after the older
+  tracked files were moved to git-annex; `master` at `91eba74e` and
+  `git-annex` are pushed to `tsa-instances-consistent`, whose default branch is
+  now `master`.
+- `bc-scale-v1.6` was rebuilt against `91eba74e`; the tag and GitHub Release
+  are republished from the new `main`.
+- The full dashboard is GREEN from a fresh clone of the new `main`.

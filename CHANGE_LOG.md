@@ -461,8 +461,15 @@ Newest entries last. Each milestone gets a dated entry.
   1.025187; TSA 10 0.540425 -> 1.000005, TSA 48 0.489953 -> 1.000018). The
   three-instance check (TSA 11, 15, 20) and the full run were done through the
   generated recipes and the shared bundle.
-- Release `bc-scale-v1.6` was rebuilt against dataset `c5c4fa6`: 35 validated
+- Release `bc-scale-v1.6` was rebuilt against dataset `91eba74e`: 35 validated
   instances, 0 review, 2 screening-only, 0 problems, 35/35 feasible; the
   verifier passes with no errors or warnings. Dashboard: GREEN on validator,
   tests, recipes, paths, provenance, release and verify.
+- P18: the maintainer approved publishing the repaired set. PR #45 is merged
+  into `main`; the dataset history was rewritten to remove blobs over 1 MiB
+  after moving larger tracked files to git-annex, and `master` + `git-annex`
+  were pushed to `tsa-instances-consistent` at `91eba74e` with `master` as the
+  default branch. `bc-scale-v1.6` was rebuilt against `91eba74e`. The tag and
+  GitHub Release are republished from the new `main`, and a fresh clone runs
+  the full dashboard green.
 
