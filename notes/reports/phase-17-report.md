@@ -13,7 +13,7 @@ managed cohort in every instance, a land-base overlay that reaches the
 published AFLB/THLB in both directions, and a base-case seed schedule that works
 on the rebuilt datasets. The 35 validated instances were rebuilt and imported
 into `tsa-instances-consistent`; the release bundle `releases/bc-scale-v1.6`
-was rebuilt against dataset commit `91eba74e`.
+was rebuilt against dataset commit `5943096e`.
 
 ## Fixes landed on the branch
 
@@ -43,7 +43,7 @@ was rebuilt against dataset commit `91eba74e`.
   - TSA 10: minimum period ratio 0.540425 -> 1.000005.
   - TSA 48: minimum period ratio 0.489953 -> 1.000018.
 - **Release.** `releases/bc-scale-v1.6` was rebuilt against dataset
-  `91eba74e`, with 35 validated instances, 0 review, 2 screening-only, 0
+  `5943096e`, with 35 validated instances, 0 review, 2 screening-only, 0
   problems, and all 35 base cases feasible.
 
 ## Verification
@@ -86,9 +86,9 @@ OVERALL: GREEN.
 
 - PR #45 is merged into `main`.
 - The dataset history was rewritten to drop blobs over 1 MiB after the older
-  tracked files were moved to git-annex; `master` at `91eba74e` and
+  tracked files were moved to git-annex; `master` at `5943096e` and
   `git-annex` are pushed to `tsa-instances-consistent`, whose default branch is
   now `master`.
-- `bc-scale-v1.6` was rebuilt against `91eba74e`; the tag and GitHub Release
+- `bc-scale-v1.6` was rebuilt against `5943096e`; the tag and GitHub Release
   are republished from the new `main`.
 - The full dashboard is GREEN from a fresh clone of the new `main`.
