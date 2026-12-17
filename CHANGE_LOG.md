@@ -493,4 +493,10 @@ Newest entries last. Each milestone gets a dated entry.
   was NOT republished against the new dataset and its release gate remains red
   until the profile/AAC or rebuilt-landbase decision is made. No bridge curves
   were reintroduced.
+- P19 provenance correction: every `provenance/instance_provenance.json` now
+  carries the actual known-valid curve source and the new base-case result.
+  The provenance audit records 25 instances validated and 10 explicitly
+  dispositioned review instances (`infeasible_on_known_valid_curves`) instead
+  of falsely keeping 35 validated; the dataset manifest is committed at
+  `5816b9b3`.
 

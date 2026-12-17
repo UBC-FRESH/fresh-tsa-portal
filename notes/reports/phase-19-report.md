@@ -37,6 +37,8 @@ Branch: `feature/p19-tsr-faithful-curves`
   managed curve point in the set is 2,283 m3/ha.
 - 35/35 provenance records report `true_batch_tipsy` with their actual known-valid
   source and max curve value.
+- Provenance manifests updated: audit reports **25 validated** and **10 review
+  dispositioned** (`infeasible_on_known_valid_curves`), not 35 validated.
 - Feasibility on the published profiles with honest TSR/BTC curves: **25/35
   feasible**, **10 infeasible**:
   - TSA 03 min ratio 0.0960
@@ -64,3 +66,12 @@ levels or on the rebuilt landbase/age structure; no bridge fallback was used.
 `bc-scale-v1.6` remains pinned to the previous dataset commit and was not
 republished against this ticket's changed dataset. The release gate will stay red
 until the ten profile gaps are dispositioned and a new release is approved.
+
+## Verification snapshots
+
+- `python scripts/audit_instance_provenance.py --check` reports:
+  `PROVENANCE GATE: 10 review instance(s) explicitly dispositioned; 25 validated`.
+- Dataset gate (`scripts/check_bundle.py` in `tsa-instances-consistent`) reports
+  `instances: 37 / errors: 0` at commit `5816b9b3`.
+- No compiled dataset carries the 3,488 m3/ha curve; the maximum managed curve is
+  2,283 m3/ha at TSA 31.
