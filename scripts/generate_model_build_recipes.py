@@ -263,8 +263,9 @@ nodes:
     provider: femic.run_script
     name: Base-case seed schedule
     description: >
-      The published base-case profile is scheduled on the dataset. The schedule
-      and its summary are written beside the dataset, never inside it.
+      Builds the explicit published-profile seed schedule the scenario solve
+      starts from. The seed is a starting point, not the result; its schedule
+      and summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
@@ -273,7 +274,7 @@ nodes:
     outputs:
       script_result: {slug}_seed_schedule
     artifacts:
-      schedule: {lane}/ws4/runs/base_case_tsr/schedule.csv
+      schedule: {lane}/ws4/runs/base_case_tsr/seed_schedule.csv
       summary: {lane}/ws4/runs/base_case_tsr/seed_summary.json
     provenance:
       stage: base_case
@@ -290,78 +291,69 @@ nodes:
         - --profile
         - {profile}
         - --out
-        - {lane}/ws4/runs/base_case_tsr/schedule.csv
+        - {lane}/ws4/runs/base_case_tsr/seed_schedule.csv
         - --summary
         - {lane}/ws4/runs/base_case_tsr/seed_summary.json
         - --period-years
         - "10"
 
-  - id: base_case_simulate
-    provider: femic.run_command
-    name: Base-case simulation
+  - id: scenario_solve
+    provider: femic.run_script
+    name: Scenario solve with the resident state-watch SA
     description: >
-      The seed schedule is simulated over the profile horizon and the run
-      summary records the scheduled and simulated totals and the period ratios.
+      Starts from the explicit seed schedule, runs the resident state-watch
+      annealer with a dataset-fingerprinted candidate index against the
+      published base-case targets, simulates the solved schedule and writes the
+      target report and run summary. A short result is reported as
+      targets_short, never as infeasible and never as the seed result.
     needs:
       - base_case_seed
     inputs:
       dataset: {lane}/ws4/build/compiled-tsr
-      schedule: {lane}/ws4/runs/base_case_tsr/schedule.csv
+      targets: tsa-instances-consistent/{slug}/ws4/targets/base_case.yaml
+      seed: {lane}/ws4/runs/base_case_tsr/seed_schedule.csv
     outputs:
-      command_result: {slug}_base_case
+      script_result: {slug}_scenario_solve
     artifacts:
+      schedule: {lane}/ws4/runs/base_case_tsr/schedule.csv
+      summary: {lane}/ws4/runs/base_case_tsr/summary.json
+      state_watch: {lane}/ws4/runs/base_case_tsr/state-watch.json
       simulation: {lane}/ws4/runs/base_case_tsr/simulation
+      report_targets: {lane}/ws4/runs/base_case_tsr/report_targets.csv
     provenance:
-      stage: base_case
+      stage: scenario_solve
       invariants:
         - outputs_outside_the_dataset
         - profile_is_the_published_one
+        - seed_is_not_the_result
+        - solver_exact_replay
       evidence:
-        - {lane}/ws4/runs/base_case_tsr/simulation
+        - {lane}/ws4/runs/base_case_tsr/summary.json
+        - {lane}/ws4/runs/base_case_tsr/state-watch.json
+      writes_under: {lane}/ws4/runs/base_case_tsr
     parameters:
-      command: ws4 simulate
+      script: fresh-tsa-portal/scripts/run_scenario_solve.py
       args:
         - --dataset
         - {lane}/ws4/build/compiled-tsr
-        - --schedule
-        - {lane}/ws4/runs/base_case_tsr/schedule.csv
-        - --years
-        - "200"
+        - --targets
+        - tsa-instances-consistent/{slug}/ws4/targets/base_case.yaml
+        - --seed
+        - {lane}/ws4/runs/base_case_tsr/seed_schedule.csv
         - --out
-        - {lane}/ws4/runs/base_case_tsr/simulation
-
-  - id: base_case_summary
-    provider: femic.run_script
-    name: Base-case run summary
-    description: >
-      Writes the run summary the instance, the release and the TSR comparison
-      read: the simulated totals, the period ratios and the mean annual
-      increment over the managed area the overlay allocated.
-    needs:
-      - base_case_simulate
-    inputs:
-      run: {lane}/ws4/runs/base_case_tsr
-      overlay_summary: {lane}/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
-    outputs:
-      script_result: {slug}_run_summary
-    artifacts:
-      summary: {lane}/ws4/runs/base_case_tsr/summary.json
-    provenance:
-      stage: base_case
-      invariants:
-        - outputs_outside_the_dataset
-        - profile_is_the_published_one
-      evidence:
-        - {lane}/ws4/runs/base_case_tsr/summary.json
-    parameters:
-      script: fresh-tsa-portal/scripts/summarise_base_case_run.py
-      args:
-        - --run
         - {lane}/ws4/runs/base_case_tsr
+        - --candidate-index
+        - {lane}/ws4/cache/candidates.npz
+        - --iterations
+        - "1000000"
+        - --max-seconds
+        - "1800"
+        - --years
+        - "{horizon}"
+        - --period-width
+        - "10"
         - --overlay-summary
         - {lane}/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
-        - --out
-        - {lane}/ws4/runs/base_case_tsr/summary.json
 
   - id: instance_geometry
     provider: femic.run_script
@@ -371,7 +363,7 @@ nodes:
       every block has a centroid that belongs to it. A block without one fails
       the stage.
     needs:
-      - base_case_summary
+      - scenario_solve
     inputs:
       stand_geometry: {lane}/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: {lane}/ws4/build/compiled-tsr
@@ -580,7 +572,7 @@ def main(argv: list[str] | None = None) -> int:
 
     calibrate = {slug.strip() for slug in args.calibrate.split(",") if slug.strip()}
     audit = pd.read_csv(AUDIT)
-    validated = audit[audit["base_case_status"] == "validated"]
+    validated = audit[audit["base_case_status"].isin(["validated", "review"])]
     decisions = (
         json.loads(args.decisions.read_text(encoding="utf-8"))
         if args.decisions.is_file()
@@ -594,6 +586,8 @@ def main(argv: list[str] | None = None) -> int:
         target_aflb, target_thlb, source = published_land_base(slug)
         calibrated = slug in calibrate or bool(decisions.get(slug, {}).get("calibrate"))
         reason = decisions.get(slug, {}).get("reason")
+        profile_path = INSTANCES / slug / "ws4" / "targets" / "base_case_profile.csv"
+        horizon = len(pd.read_csv(profile_path)) if profile_path.is_file() else 200
         text = TEMPLATE.format(
             slug=slug,
             code=code,
@@ -604,6 +598,7 @@ def main(argv: list[str] | None = None) -> int:
             target_aflb=f"{target_aflb:.3f}",
             target_thlb=f"{target_thlb:.3f}",
             profile=f"tsa-instances-consistent/{slug}/ws4/targets/base_case_profile.csv",
+            horizon=horizon,
             calibration_note=CALIBRATION_NOTE if calibrated else "",
             calibration_args=(
                 CALIBRATION_ARGS.format(

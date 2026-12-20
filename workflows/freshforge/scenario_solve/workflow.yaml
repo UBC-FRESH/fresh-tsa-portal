@@ -1,0 +1,47 @@
+workflow:
+  id: scenario_solve_${matrix.slug}
+  name: Scenario solve ${matrix.slug}
+  description: >
+    Runs the resident state-watch simulated-annealing solver from the explicit
+    seed schedule on the clean dataset and published base-case targets, then
+    simulates the solved schedule and writes the target report and run summary.
+nodes:
+  - id: scenario_solve
+    provider: femic.run_script
+    name: Solve the published scenario with the resident state-watch SA
+    description: >
+      Starts from the explicit seed schedule, runs the resident state-watch
+      annealer with a dataset-fingerprinted candidate index, simulates the
+      solved schedule and records the target report and exact-match summary.
+      A short result is reported as targets_short, never as infeasible.
+    outputs:
+      script_result: ${matrix.slug}_scenario_solve
+    artifacts:
+      schedule: ${matrix.out}/schedule.csv
+      summary: ${matrix.out}/summary.json
+      state_watch: ${matrix.out}/state-watch.json
+      simulation: ${matrix.out}/simulation/account_values.csv
+      report_targets: ${matrix.out}/report_targets.csv
+    parameters:
+      script: fresh-tsa-portal/scripts/run_scenario_solve.py
+      args:
+        - --dataset
+        - ${matrix.dataset}
+        - --targets
+        - ${matrix.targets}
+        - --seed
+        - ${matrix.seed}
+        - --out
+        - ${matrix.out}
+        - --candidate-index
+        - ${matrix.candidate_index}
+        - --iterations
+        - "${matrix.iterations}"
+        - --max-seconds
+        - "${matrix.max_seconds}"
+        - --years
+        - "${matrix.years}"
+        - --period-width
+        - "10"
+        - --overlay-summary
+        - ${matrix.overlay_summary}

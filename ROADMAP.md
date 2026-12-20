@@ -422,6 +422,8 @@ actual curve source in every instance.
 - [x] P19.2 Rebuild all 35 instances with the known-valid curves
   - [x] Build `data/model_input_bundle_tsr` for all 35 from validated TSR/BTC sources
   - [x] Record the actual curve source in every `instance.json`
-- [ ] P19.3 Resolve the ten published-profile gaps under honest BTC/TSR curves
-  - [ ] TSA 03, 10, 14, 15, 20, 22, 25, 27, 38 and 43 are infeasible or short on the published profile
-  - [ ] Decision required on TSR profile/AAC targets or on the rebuilt landbase/age structure; no bridge fallback
+- [ ] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
+  - [x] Add the FreshForge scenario-solve workflow and the `scenario_solve` stage
+  - [x] Run the resident state-watch SA from the explicit seed on all 35 instances
+  - [ ] TSA 03, 10, 14, 15, 20, 22, 25, 27, 31, 38 and 43 remain `targets_short` after the solver budget (not proven infeasible)
+  - [ ] Continue the solver or decide on TSR profile/AAC targets or the rebuilt landbase/age structure; no bridge fallback

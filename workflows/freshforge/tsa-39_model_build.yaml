@@ -234,8 +234,9 @@ nodes:
     provider: femic.run_script
     name: Base-case seed schedule
     description: >
-      The published base-case profile is scheduled on the dataset. The schedule
-      and its summary are written beside the dataset, never inside it.
+      Builds the explicit published-profile seed schedule the scenario solve
+      starts from. The seed is a starting point, not the result; its schedule
+      and summary are written beside the dataset, never inside it.
     needs:
       - validate_dataset
     inputs:
@@ -244,7 +245,7 @@ nodes:
     outputs:
       script_result: tsa-39_seed_schedule
     artifacts:
-      schedule: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/schedule.csv
+      schedule: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_schedule.csv
       summary: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_summary.json
     provenance:
       stage: base_case
@@ -261,78 +262,69 @@ nodes:
         - --profile
         - tsa-instances-consistent/tsa-39/ws4/targets/base_case_profile.csv
         - --out
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/schedule.csv
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_schedule.csv
         - --summary
         - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_summary.json
         - --period-years
         - "10"
 
-  - id: base_case_simulate
-    provider: femic.run_command
-    name: Base-case simulation
+  - id: scenario_solve
+    provider: femic.run_script
+    name: Scenario solve with the resident state-watch SA
     description: >
-      The seed schedule is simulated over the profile horizon and the run
-      summary records the scheduled and simulated totals and the period ratios.
+      Starts from the explicit seed schedule, runs the resident state-watch
+      annealer with a dataset-fingerprinted candidate index against the
+      published base-case targets, simulates the solved schedule and writes the
+      target report and run summary. A short result is reported as
+      targets_short, never as infeasible and never as the seed result.
     needs:
       - base_case_seed
     inputs:
       dataset: fresh-tsa-portal/full-builds/tsa-39/ws4/build/compiled-tsr
-      schedule: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/schedule.csv
+      targets: tsa-instances-consistent/tsa-39/ws4/targets/base_case.yaml
+      seed: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_schedule.csv
     outputs:
-      command_result: tsa-39_base_case
+      script_result: tsa-39_scenario_solve
     artifacts:
+      schedule: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/schedule.csv
+      summary: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/summary.json
+      state_watch: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/state-watch.json
       simulation: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/simulation
+      report_targets: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/report_targets.csv
     provenance:
-      stage: base_case
+      stage: scenario_solve
       invariants:
         - outputs_outside_the_dataset
         - profile_is_the_published_one
+        - seed_is_not_the_result
+        - solver_exact_replay
       evidence:
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/simulation
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/summary.json
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/state-watch.json
+      writes_under: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr
     parameters:
-      command: ws4 simulate
+      script: fresh-tsa-portal/scripts/run_scenario_solve.py
       args:
         - --dataset
         - fresh-tsa-portal/full-builds/tsa-39/ws4/build/compiled-tsr
-        - --schedule
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/schedule.csv
+        - --targets
+        - tsa-instances-consistent/tsa-39/ws4/targets/base_case.yaml
+        - --seed
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/seed_schedule.csv
+        - --out
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr
+        - --candidate-index
+        - fresh-tsa-portal/full-builds/tsa-39/ws4/cache/candidates.npz
+        - --iterations
+        - "1000000"
+        - --max-seconds
+        - "1800"
         - --years
         - "200"
-        - --out
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/simulation
-
-  - id: base_case_summary
-    provider: femic.run_script
-    name: Base-case run summary
-    description: >
-      Writes the run summary the instance, the release and the TSR comparison
-      read: the simulated totals, the period ratios and the mean annual
-      increment over the managed area the overlay allocated.
-    needs:
-      - base_case_simulate
-    inputs:
-      run: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr
-      overlay_summary: fresh-tsa-portal/full-builds/tsa-39/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
-    outputs:
-      script_result: tsa-39_run_summary
-    artifacts:
-      summary: fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/summary.json
-    provenance:
-      stage: base_case
-      invariants:
-        - outputs_outside_the_dataset
-        - profile_is_the_published_one
-      evidence:
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/summary.json
-    parameters:
-      script: fresh-tsa-portal/scripts/summarise_base_case_run.py
-      args:
-        - --run
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr
+        - --period-width
+        - "10"
         - --overlay-summary
         - fresh-tsa-portal/full-builds/tsa-39/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
-        - --out
-        - fresh-tsa-portal/full-builds/tsa-39/ws4/runs/base_case_tsr/summary.json
 
   - id: instance_geometry
     provider: femic.run_script
@@ -342,7 +334,7 @@ nodes:
       every block has a centroid that belongs to it. A block without one fails
       the stage.
     needs:
-      - base_case_summary
+      - scenario_solve
     inputs:
       stand_geometry: fresh-tsa-portal/full-builds/tsa-39/output/patchworks_ws4/fragments/fragments_faib_thlb.stand_geometry.parquet
       dataset: fresh-tsa-portal/full-builds/tsa-39/ws4/build/compiled-tsr

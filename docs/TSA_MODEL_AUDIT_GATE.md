@@ -52,7 +52,10 @@ step passes. Each step needs a number and a source in the audit table.
 
 - Use the TSA 07 resident `state-watch` path
   (`ws4-public-demo`, `CandidateIndex`, cached seed state), not the generic
-  `ws4 watch` path.
+  `ws4 watch` path. This process is encoded in
+  `scripts/run_scenario_solve.py`, the FreshForge scenario-solve workflow in
+  `workflows/freshforge/scenario_solve/`, and the `scenario_solve` stage of the
+  model-build recipes.
 - Start from the explicit seed schedule; never use `--seed-greedy` and call it a
   result.
 - Targets: published level band, even-flow band, documented TSR stock floor.

@@ -500,3 +500,27 @@ Newest entries last. Each milestone gets a dated entry.
   of falsely keeping 35 validated; the dataset manifest is committed at
   `5816b9b3`.
 
+
+## 2026-12-20
+
+- P19 scenario-solve correction: the previous "10 infeasible" conclusion was
+  produced by simulating a greedy seed schedule, not by solving. That claim is
+  retracted. Added `scripts/run_scenario_solve.py`, the FreshForge workflow
+  `workflows/freshforge/scenario_solve/` (matrix for all 35 lanes), and the
+  `scenario_solve` stage in every generated model-build recipe. The solve node
+  rebuilds stale candidate indexes, runs the resident `ws4-public-demo`
+  `state-watch` SA from the explicit seed against published targets, simulates
+  the solved schedule, reports targets and verifies exact replay.
+- All 35 clean-curve lanes were run through the workflow. **24/35 meet every
+  active published target exactly** (objective 0.0, exact replay). **11/35 are
+  `targets_short`** after the solver budget: TSA 03, 10, 14, 15, 20, 22, 25, 27,
+  31, 38 and 43 (objective 0.0228 to 5.5306; TSA 31 is within 0.8% of the exact
+  levels). `targets_short` is a solver result, not an infeasibility proof.
+  Dataset manifests record 24 validated and 11 review dispositions
+  (`targets_short_under_state_watch_sa`).
+- TSA 15's target file was stale (old 2009 200-year profile, 20 periods). It was
+  regenerated from the published 2023 100-year profile (10 periods); the valid
+  rerun is `targets_short` with objective 2.4619 at 100,000 iterations.
+- `scripts/check_workflow_recipes.py`: 35 recipes, 0 findings; fresh tests cover
+  the scenario-solve workflow matrix, recipe stage and exact-match summary
+  guards. Release `bc-scale-v1.6` was not republished.

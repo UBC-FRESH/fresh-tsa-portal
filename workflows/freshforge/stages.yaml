@@ -230,24 +230,55 @@ stages:
       - the validation output is recorded
 
   - id: base_case
-    name: Base case
+    name: Base-case seed schedule
     purpose: >
-      The published base-case profile is scheduled on the dataset and simulated.
-      Its outputs are written beside the dataset, never inside it.
+      The published base-case profile is scheduled on the dataset to build the
+      explicit seed schedule the scenario solve starts from. The seed is a
+      starting point, not the result; its outputs are written beside the
+      dataset, never inside it.
     consumes:
       - the compiled dataset
       - the published base-case profile
     produces:
-      - the seed schedule
-      - the simulation
-      - the run summary
+      - the explicit seed schedule
+      - the seed summary
     invariants:
       - id: outputs_outside_the_dataset
-        statement: the schedule, the summary and the simulation are written outside the compiled dataset directory
+        statement: the seed schedule and its summary are written outside the compiled dataset directory
       - id: profile_is_the_published_one
         statement: the profile is the published base case, not one invented by the workflow
     evidence:
-      - the run summary records the scheduled and simulated totals and the period ratios
+      - the seed summary records the profile and the seed schedule
+
+  - id: scenario_solve
+    name: Scenario solve
+    purpose: >
+      The explicit seed schedule is handed to the resident state-watch
+      simulated annealer against the published base-case targets. The solved
+      schedule is simulated and reported; the run summary records the solver
+      result, never the seed result and never an infeasibility claim. A short
+      search is reported as targets_short.
+    consumes:
+      - the compiled dataset
+      - the published base-case targets
+      - the explicit seed schedule
+    produces:
+      - the solved schedule
+      - the state-watch summary
+      - the simulation
+      - the target report
+      - the run summary
+    invariants:
+      - id: outputs_outside_the_dataset
+        statement: the solved schedule, state-watch summary, simulation, target report and run summary are written outside the compiled dataset directory
+      - id: profile_is_the_published_one
+        statement: the targets are the published base-case targets, not one invented by the workflow
+      - id: seed_is_not_the_result
+        statement: the run summary records the state-watch solve, not the explicit seed schedule
+      - id: solver_exact_replay
+        statement: the state-watch objective replays exactly against the incremental evaluator
+    evidence:
+      - the state-watch summary and target report record the solver objective, exact match and target statuses
 
   - id: instance_geometry
     name: Instance geometry
