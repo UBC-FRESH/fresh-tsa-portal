@@ -17,6 +17,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-01/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '186466.0'
 - id: tsa-02
   variables:
     slug: tsa-02
@@ -29,18 +30,20 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-02/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '272286.0'
 - id: tsa-03
   variables:
     slug: tsa-03
-    dataset: fresh-tsa-portal/full-builds/tsa-03/ws4/build/compiled-tsr
-    targets: tsa-instances-consistent/tsa-03/ws4/targets/base_case.yaml
-    seed: fresh-tsa-portal/full-builds/tsa-03/ws4/runs/base_case_tsr/seed_schedule.csv
-    out: fresh-tsa-portal/full-builds/tsa-03/ws4/runs/base_case_tsr
-    candidate_index: fresh-tsa-portal/full-builds/tsa-03/ws4/cache/candidates.npz
-    iterations: '1000000'
-    max_seconds: '1800'
+    dataset: tsa-instances-consistent/tsa-03/ws4/build/compiled-35au-gw
+    targets: tsa-instances-consistent/tsa-03/ws4/targets/base_case_tsr.yaml
+    seed: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/seed_schedule.csv
+    out: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw
+    candidate_index: fresh-tsa-portal/full-builds/tsa-03/ws4/cache/candidates-35au-gw.npz
+    iterations: '100000'
+    max_seconds: '900'
     years: '200'
-    overlay_summary: fresh-tsa-portal/full-builds/tsa-03/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    overlay_summary: tsa-instances-consistent/tsa-03/provenance/fragments_thlb.summary.json
+    managed_area_ha: '283510.0'
 - id: tsa-04
   variables:
     slug: tsa-04
@@ -53,6 +56,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-04/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '207581.0'
 - id: tsa-05
   variables:
     slug: tsa-05
@@ -65,6 +69,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-05/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '351764.628'
 - id: tsa-07
   variables:
     slug: tsa-07
@@ -77,6 +82,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-07/output/patchworks_em_young/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '141530.0'
 - id: tsa-08
   variables:
     slug: tsa-08
@@ -89,6 +95,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-08/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '1432269.0'
 - id: tsa-09
   variables:
     slug: tsa-09
@@ -101,6 +108,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-09/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '195613.866'
 - id: tsa-10
   variables:
     slug: tsa-10
@@ -113,6 +121,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-10/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '80820.0'
 - id: tsa-11
   variables:
     slug: tsa-11
@@ -125,6 +134,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-11/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '931373.0'
 - id: tsa-12
   variables:
     slug: tsa-12
@@ -137,6 +147,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-12/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '265619.0'
 - id: tsa-13
   variables:
     slug: tsa-13
@@ -149,6 +160,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-13/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '168500.701'
 - id: tsa-14
   variables:
     slug: tsa-14
@@ -161,6 +173,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-14/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '363194.0'
 - id: tsa-15
   variables:
     slug: tsa-15
@@ -173,6 +186,7 @@ cases:
     max_seconds: '1800'
     years: '100'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-15/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '163040.0'
 - id: tsa-16
   variables:
     slug: tsa-16
@@ -185,6 +199,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-16/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '1500726.0'
 - id: tsa-17
   variables:
     slug: tsa-17
@@ -197,6 +212,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-17/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '132497.0'
 - id: tsa-18
   variables:
     slug: tsa-18
@@ -209,6 +225,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-18/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '592687.0'
 - id: tsa-20
   variables:
     slug: tsa-20
@@ -221,6 +238,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-20/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '648956.0'
 - id: tsa-22
   variables:
     slug: tsa-22
@@ -233,6 +251,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-22/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '760781.5'
 - id: tsa-23
   variables:
     slug: tsa-23
@@ -245,6 +264,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-23/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '670372.031'
 - id: tsa-24
   variables:
     slug: tsa-24
@@ -257,6 +277,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-24/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '3070301.0'
 - id: tsa-25
   variables:
     slug: tsa-25
@@ -269,6 +290,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-25/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '91091.0'
 - id: tsa-26
   variables:
     slug: tsa-26
@@ -281,6 +303,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-26/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '1020699.411'
 - id: tsa-27
   variables:
     slug: tsa-27
@@ -293,6 +316,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-27/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '51454.0'
 - id: tsa-29
   variables:
     slug: tsa-29
@@ -305,6 +329,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-29/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '1660053.0'
 - id: tsa-30
   variables:
     slug: tsa-30
@@ -317,6 +342,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-30/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '250405.0'
 - id: tsa-31
   variables:
     slug: tsa-31
@@ -329,6 +355,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-31/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '93144.017'
 - id: tsa-38
   variables:
     slug: tsa-38
@@ -341,6 +368,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-38/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '54444.0'
 - id: tsa-39
   variables:
     slug: tsa-39
@@ -353,6 +381,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-39/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '222894.0'
 - id: tsa-40
   variables:
     slug: tsa-40
@@ -365,6 +394,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-40/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '1020817.0'
 - id: tsa-41
   variables:
     slug: tsa-41
@@ -377,6 +407,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-41/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '758335.168'
 - id: tsa-43
   variables:
     slug: tsa-43
@@ -389,6 +420,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-43/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '189174.0'
 - id: tsa-44
   variables:
     slug: tsa-44
@@ -401,6 +433,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-44/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '102187.0'
 - id: tsa-45
   variables:
     slug: tsa-45
@@ -413,6 +446,7 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-45/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '86258.0'
 - id: tsa-48
   variables:
     slug: tsa-48
@@ -425,3 +459,4 @@ cases:
     max_seconds: '1800'
     years: '200'
     overlay_summary: fresh-tsa-portal/full-builds/tsa-48/output/patchworks_ws4/fragments/fragments_faib_thlb.summary.json
+    managed_area_ha: '172388.299'

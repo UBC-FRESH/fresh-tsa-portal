@@ -48,51 +48,48 @@ def _stub(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[list[str]]:
     return commands
 
 
-def test_the_driver_stops_at_the_patchworks_export(
+def test_the_driver_stops_at_the_curve_contract_instead_of_running_generic_btc(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The default build is the upstream: no second dataset and no import."""
+    """The driver refuses generic lane-input BTC curves and never imports."""
 
     commands = _stub(monkeypatch, tmp_path)
-    result = batch.build_one(
-        ROW,
-        vri_rows=None,
-        force=False,
-        thlb_split=False,
-        target_strata=8,
-        instance_root=tmp_path / "tsa-99",
-        tipsy_source=tmp_path / "tipsy-database",
-    )
+    with pytest.raises(RuntimeError, match="generic lane-input BTC curve generation has been removed"):
+        batch.build_one(
+            ROW,
+            vri_rows=None,
+            force=False,
+            thlb_split=False,
+            target_strata=8,
+            instance_root=tmp_path / "tsa-99",
+            tipsy_source=tmp_path / "tipsy-database",
+        )
 
-    assert result["status"] == "upstream_built"
     flat = [" ".join(command) for command in commands]
-    assert any("femic export patchworks" in text for text in flat)
+    assert any("femic run" in text for text in flat)
+    assert not any("femic export patchworks" in text for text in flat)
     assert not any(text.startswith("ws4 build") for text in flat)
     assert not any("import_built_full_instance" in text for text in flat)
-    assert not any("prepare_clipped_fragments" in text for text in flat)
 
 
-def test_the_legacy_flag_restores_the_second_dataset_and_the_import(
+def test_the_legacy_flag_cannot_bypass_the_curve_contract_guard(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The old lineage is still reachable, but only when it is asked for."""
+    """The legacy lineage also stops before an unapproved curve source."""
 
     commands = _stub(monkeypatch, tmp_path)
-    result = batch.build_one(
-        ROW,
-        vri_rows=None,
-        force=False,
-        thlb_split=False,
-        target_strata=8,
-        legacy=True,
-        instance_root=tmp_path / "tsa-99",
-        tipsy_source=tmp_path / "tipsy-database",
-    )
-
-    assert result["status"] == "built"
-    flat = [" ".join(command) for command in commands]
-    assert any(text.startswith("ws4 build") for text in flat)
-    assert any("import_built_full_instance" in text for text in flat)
+    with pytest.raises(RuntimeError, match="generic lane-input BTC curve generation has been removed"):
+        batch.build_one(
+            ROW,
+            vri_rows=None,
+            force=False,
+            thlb_split=False,
+            target_strata=8,
+            legacy=True,
+            instance_root=tmp_path / "tsa-99",
+            tipsy_source=tmp_path / "tipsy-database",
+        )
+    assert not any(text.startswith("ws4 build") for text in [" ".join(command) for command in commands])
 
 
 def test_the_driver_refuses_to_run_without_the_tipsy_database(
@@ -142,15 +139,16 @@ def test_a_forced_rebuild_moves_the_lane_aside_instead_of_deleting_it(
     (lane / "reference").mkdir(parents=True)
     (lane / "reference" / "01tsdp16.txt").write_text("the published data package", encoding="utf-8")
 
-    batch.build_one(
-        ROW,
-        vri_rows=None,
-        force=True,
-        thlb_split=False,
-        target_strata=8,
-        instance_root=lane,
-        tipsy_source=tmp_path / "tipsy-database",
-    )
+    with pytest.raises(RuntimeError, match="generic lane-input BTC curve generation has been removed"):
+        batch.build_one(
+            ROW,
+            vri_rows=None,
+            force=True,
+            thlb_split=False,
+            target_strata=8,
+            instance_root=lane,
+            tipsy_source=tmp_path / "tipsy-database",
+        )
 
     kept = list(tmp_path.glob("tsa-99.superseded-*"))
     assert len(kept) == 1

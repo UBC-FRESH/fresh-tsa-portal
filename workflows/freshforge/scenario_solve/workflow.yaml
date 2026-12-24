@@ -45,3 +45,5 @@ nodes:
         - "10"
         - --overlay-summary
         - ${matrix.overlay_summary}
+        - --managed-area-ha
+        - "${matrix.managed_area_ha}"

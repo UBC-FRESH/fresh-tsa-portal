@@ -37,12 +37,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import model_contracts as contracts
+
 PORTAL = Path(__file__).resolve().parents[1]
 WORKSPACE = PORTAL.parent
 INSTANCES = WORKSPACE / "tsa-instances-consistent"
 BUILDS = PORTAL / "full-builds"
 BRIDGE_MAX_Y = 3488.0
 MAX_ALLOWED_Y = 2800.0
+CONTRACTS = contracts.CONTRACTS
 
 
 def _sha256(path: Path) -> str:
@@ -123,104 +126,152 @@ def _display_path(path: Path) -> str:
     return relative.as_posix()
 
 
-def _source(slug: str, lane: Path) -> tuple[str, Path | str, dict[int, tuple[np.ndarray | None, np.ndarray | None]]]:
-    provenance = INSTANCES / slug / "provenance"
-    for name in ("model_input_bundle_tsr", "model_input_bundle_btc"):
-        candidate = provenance / name
-        if (candidate / "au_table.csv").is_file():
-            return name, candidate, _bundle_curves(candidate)
-    if slug == "tsa-01":
-        candidate = PORTAL / "data" / "tsa01_btc_bundle_si156"
-        if (candidate / "au_table.csv").is_file():
-            return "tsa01_btc_bundle_si156", candidate, _bundle_curves(candidate)
-    if slug == "tsa-07":
-        candidate = INSTANCES / slug / "ws4/build/compiled-reconstructed"
-        if (candidate / "tracks.parquet").is_file():
-            return "compiled-reconstructed", candidate, _compiled_curves(candidate)
-    candidate = lane / "data" / "model_input_bundle_btc"
-    if (candidate / "au_table.csv").is_file():
-        return "lane_model_input_bundle_btc", candidate, _bundle_curves(candidate)
-    for name in ("compiled-btc", "compiled-reconstructed"):
-        candidate = INSTANCES / slug / "ws4/build" / name
-        if (candidate / "tracks.parquet").is_file():
-            return name, candidate, _compiled_curves(candidate)
-    raise SystemExit(f"{slug}: no known-valid TSR/BTC curve source exists")
+def _source(slug: str, contract: dict) -> tuple[str, Path | str, dict[int, tuple[np.ndarray | None, np.ndarray | None]]]:
+    """Return the contract's canonical curve source; there is no fallback."""
 
-
-def build(slug: str, lane: Path, out: Path | None = None, summary_path: Path | None = None) -> dict[str, object]:
-    base = lane / "data" / "model_input_bundle"
-    if not (base / "au_table.csv").is_file():
-        raise SystemExit(f"{slug}: missing base model-input bundle at {base}")
-    source_kind, source_path, source_curves = _source(slug, lane)
-    base_au = pd.read_csv(base / "au_table.csv")
-    base_points = pd.read_csv(base / "curve_points_table.csv")
-    target = out or (lane / "data" / "model_input_bundle_tsr")
-
-    replacements: dict[int, np.ndarray] = {}
-    missing: list[int] = []
-    for row in base_au.itertuples(index=False):
-        au_id = int(row.au_id)
-        if au_id not in source_curves:
-            missing.append(au_id)
-            continue
-        natural, treated = source_curves[au_id]
-        if treated is None:
-            missing.append(au_id)
-            continue
-        if treated[:, 1].max() >= BRIDGE_MAX_Y:
-            raise SystemExit(f"{slug}: AU {au_id} carries the forbidden bridge curve value")
-        if treated[:, 1].max() > MAX_ALLOWED_Y:
-            raise SystemExit(f"{slug}: AU {au_id} treated curve exceeds {MAX_ALLOWED_Y} m3/ha")
-        if natural is not None:
-            replacements[int(row.untreated_curve_id)] = natural
-        replacements[int(row.treated_curve_id)] = treated
-    if missing:
+    canonical = contract["canonical"]
+    kind = str(canonical.get("curve_bundle_kind") or "")
+    source_path = contracts.resolve_source_path(str(canonical.get("curve_bundle") or ""))
+    if not source_path.exists():
+        raise SystemExit(f"{slug}: contract curve source is missing: {source_path}")
+    try:
+        digest = contracts.source_digest(kind, source_path)
+    except (FileNotFoundError, ValueError) as exc:
+        raise SystemExit(f"{slug}: {exc}") from exc
+    if digest != canonical.get("curve_bundle_sha256"):
         raise SystemExit(
-            f"{slug}: known-valid source {source_kind} does not cover analysis units {sorted(set(missing))}"
+            f"{slug}: contract curve source fingerprint changed; expected "
+            f"{canonical.get('curve_bundle_sha256')}, got {digest}"
         )
+    label = str(canonical.get("source_label") or source_path.name)
+    if kind == "bundle":
+        return label, source_path, _bundle_curves(source_path)
+    if kind == "compiled_dataset":
+        return label, source_path, _compiled_curves(source_path)
+    raise SystemExit(f"{slug}: unsupported contract curve source kind {kind!r}")
 
-    kept = base_points[~base_points["curve_id"].isin(replacements)].copy()
-    new_rows = []
-    for curve_id, points in sorted(replacements.items()):
-        new_rows.append(
-            pd.DataFrame(
-                {
-                    "curve_id": int(curve_id),
-                    "x": points[:, 0],
-                    "y": points[:, 1],
-                }
+def build(
+    slug: str,
+    lane: Path,
+    out: Path | None = None,
+    summary_path: Path | None = None,
+    contracts_dir: Path | None = None,
+) -> dict[str, object]:
+    """Install the contract's known-valid curves without any fallback source."""
+
+    try:
+        contract = contracts.load_contract(slug, contracts_dir or CONTRACTS)
+    except (FileNotFoundError, ValueError) as exc:
+        raise SystemExit(str(exc)) from exc
+    canonical = contract["canonical"]
+    if contract.get("status") == "lane_generated_unverified":
+        raise SystemExit(
+            f"{slug}: contract curve source is a lane-generated BTC input not verified "
+            "against the TSR regeneration assumptions; refusing to install it"
+        )
+    source_kind, source_path, source_curves = _source(slug, contract)
+    source_label = str(canonical.get("source_label") or source_kind)
+    target = out or (lane / "data" / "model_input_bundle_tsr")
+    mode = str(contract.get("mode") or "merge_into_lane_base")
+    expected_ids = sorted(int(value) for value in (canonical.get("analysis_unit_ids") or []))
+
+    if mode == "canonical_bundle":
+        if canonical.get("curve_bundle_kind") != "bundle":
+            raise SystemExit(f"{slug}: canonical_bundle mode requires a bundle source")
+        source_dir = Path(source_path)
+        source_au = pd.read_csv(source_dir / "au_table.csv")
+        ids = sorted(int(value) for value in source_au["au_id"])
+        if len(ids) != int(canonical.get("analysis_units") or -1) or ids != expected_ids:
+            raise SystemExit(f"{slug}: contract bundle analysis units do not match the contract")
+        if target.exists():
+            shutil.rmtree(target)
+        target.mkdir(parents=True, exist_ok=True)
+        for name in ("au_table.csv", "curve_table.csv", "curve_points_table.csv"):
+            shutil.copy2(source_dir / name, target / name)
+        merged = pd.read_csv(target / "curve_points_table.csv")
+        max_y = float(merged["y"].max())
+        if max_y >= BRIDGE_MAX_Y:
+            raise SystemExit(f"{slug}: output still carries the forbidden high curve")
+        analysis_units = len(ids)
+        replaced_curves = int(2 * len(ids))
+        base_au = source_au
+    else:
+        base = lane / "data" / "model_input_bundle"
+        if not (base / "au_table.csv").is_file():
+            raise SystemExit(f"{slug}: missing base model-input bundle at {base}")
+        base_au = pd.read_csv(base / "au_table.csv")
+        base_ids = sorted(int(value) for value in base_au["au_id"])
+        if expected_ids and base_ids != expected_ids:
+            raise SystemExit(
+                f"{slug}: lane analysis units differ from the contract; refusing to substitute"
             )
-        )
-    merged = pd.concat([kept[["curve_id", "x", "y"]], *new_rows], ignore_index=True)
-    merged = merged.sort_values(["curve_id", "x"]).reset_index(drop=True)
-
-    if target.exists():
-        shutil.rmtree(target)
-    target.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(base / "au_table.csv", target / "au_table.csv")
-    shutil.copy2(base / "curve_table.csv", target / "curve_table.csv")
-    merged.to_csv(target / "curve_points_table.csv", index=False)
-
-    max_y = float(merged["y"].max())
-    if max_y >= BRIDGE_MAX_Y:
-        raise SystemExit(f"{slug}: output still carries a bridge curve value")
+        base_points = pd.read_csv(base / "curve_points_table.csv")
+        replacements: dict[int, np.ndarray] = {}
+        missing: list[int] = []
+        for row in base_au.itertuples(index=False):
+            au_id = int(row.au_id)
+            if au_id not in source_curves:
+                missing.append(au_id)
+                continue
+            natural, treated = source_curves[au_id]
+            if treated is None:
+                missing.append(au_id)
+                continue
+            if treated[:, 1].max() >= BRIDGE_MAX_Y:
+                raise SystemExit(f"{slug}: AU {au_id} carries the forbidden bridge curve value")
+            if treated[:, 1].max() > MAX_ALLOWED_Y:
+                raise SystemExit(f"{slug}: AU {au_id} treated curve exceeds {MAX_ALLOWED_Y} m3/ha")
+            if natural is not None:
+                replacements[int(row.untreated_curve_id)] = natural
+            replacements[int(row.treated_curve_id)] = treated
+        if missing:
+            raise SystemExit(
+                f"{slug}: contract source {source_label} does not cover analysis units {sorted(set(missing))}"
+            )
+        kept = base_points[~base_points["curve_id"].isin(replacements)].copy()
+        new_rows = []
+        for curve_id, points in sorted(replacements.items()):
+            new_rows.append(
+                pd.DataFrame(
+                    {
+                        "curve_id": int(curve_id),
+                        "x": points[:, 0],
+                        "y": points[:, 1],
+                    }
+                )
+            )
+        merged = pd.concat([kept[["curve_id", "x", "y"]], *new_rows], ignore_index=True)
+        merged = merged.sort_values(["curve_id", "x"]).reset_index(drop=True)
+        if target.exists():
+            shutil.rmtree(target)
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(base / "au_table.csv", target / "au_table.csv")
+        shutil.copy2(base / "curve_table.csv", target / "curve_table.csv")
+        merged.to_csv(target / "curve_points_table.csv", index=False)
+        max_y = float(merged["y"].max())
+        if max_y >= BRIDGE_MAX_Y:
+            raise SystemExit(f"{slug}: output still carries a bridge curve value")
+        analysis_units = len(base_au)
+        replaced_curves = len(replacements)
 
     payload = {
         "slug": slug,
+        "contract": contracts.contract_path(slug, contracts_dir or CONTRACTS).name,
+        "mode": mode,
         "source": {
-            "kind": source_kind,
-            "path": _display_path(source_path),
+            "kind": source_label,
+            "path": _display_path(Path(source_path)),
         },
-        "analysis_units": int(len(base_au)),
-        "replaced_curves": int(len(replacements)),
+        "analysis_units": int(analysis_units),
+        "replaced_curves": int(replaced_curves),
         "max_curve_y": round(max_y, 1),
         "target": _display_path(target),
         "curve_points_sha256": _sha256(target / "curve_points_table.csv"),
         "curve_source": {
             "type": "true_batch_tipsy",
             "bundle": f"fresh-tsa-portal/full-builds/{slug}/data/model_input_bundle_tsr",
-            "known_valid_source": source_kind,
-            "source_path": _display_path(source_path),
+            "known_valid_source": source_label,
+            "source_path": _display_path(Path(source_path)),
             "max_curve_y": round(max_y, 1),
         },
     }

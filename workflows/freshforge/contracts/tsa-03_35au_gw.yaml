@@ -1,0 +1,65 @@
+workflow:
+  id: tsa-03_35au_gw_model
+  name: TSA 03 canonical 35-AU OAF1-5% genetic-worth model
+  description: >
+    Verifies the documented TSA 03 35-AU model contract (official 45,627-block
+    THLB universe, Table 26 managed curves with OAF1 5%/OAF2 5%, Table 27 net
+    genetic worth Pli 7% / Sx 8%, Table 28 regeneration assumptions, TSR
+    802,470/752,400/881,290 profile) and solves the published scenario with the
+    resident state-watch annealer. The 21-AU lane-input model is not accepted.
+nodes:
+  - id: verify_contract
+    provider: femic.run_script
+    name: Verify the TSA 03 model contract
+    description: >
+      Fails unless the canonical compiled-35au-gw dataset, 35-AU bundle
+      fingerprint, target profile, OAF/genetic-worth rules and instance paths
+      match the documented TSA 03 contract.
+    outputs:
+      script_result: tsa03_contract_check
+    parameters:
+      script: fresh-tsa-portal/scripts/check_model_contracts.py
+      args:
+        - --slug
+        - tsa-03
+  - id: scenario_solve
+    provider: femic.run_script
+    name: Solve the TSA 03 published scenario
+    description: >
+      Runs the resident state-watch SA from the explicit seed schedule on the
+      canonical compiled-35au-gw dataset and the TSR base-case targets, then
+      simulates, reports and verifies exact replay.
+    needs:
+      - verify_contract
+    outputs:
+      script_result: tsa03_scenario_solve
+    artifacts:
+      schedule: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/schedule.csv
+      summary: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/summary.json
+      state_watch: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/state-watch.json
+      report_targets: tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/report_targets.csv
+    parameters:
+      script: fresh-tsa-portal/scripts/run_scenario_solve.py
+      args:
+        - --dataset
+        - tsa-instances-consistent/tsa-03/ws4/build/compiled-35au-gw
+        - --targets
+        - tsa-instances-consistent/tsa-03/ws4/targets/base_case_tsr.yaml
+        - --seed
+        - tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw/seed_schedule.csv
+        - --out
+        - tsa-instances-consistent/tsa-03/ws4/runs/base_case_tsr_35au_gw
+        - --candidate-index
+        - fresh-tsa-portal/full-builds/tsa-03/ws4/cache/candidates-35au-gw.npz
+        - --iterations
+        - "100000"
+        - --max-seconds
+        - "900"
+        - --years
+        - "200"
+        - --period-width
+        - "10"
+        - --overlay-summary
+        - tsa-instances-consistent/tsa-03/provenance/fragments_thlb.summary.json
+        - --managed-area-ha
+        - "283510"

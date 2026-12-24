@@ -1,0 +1,91 @@
+schema_version: 1
+slug: tsa-29
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-29/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: da23d6df8ae88c3ad35fe538e1fd906850f62fc91738c1d016a7ebd51cdb73d4
+  analysis_units: 69
+  analysis_unit_ids:
+  - 2901000
+  - 2901001
+  - 2901002
+  - 2901003
+  - 2901004
+  - 2901005
+  - 2901006
+  - 2901007
+  - 2901008
+  - 2901009
+  - 2901010
+  - 2901011
+  - 2901012
+  - 2901013
+  - 2901014
+  - 2901015
+  - 2901016
+  - 2901017
+  - 2901018
+  - 2901019
+  - 2901020
+  - 2901021
+  - 2901022
+  - 2902000
+  - 2902001
+  - 2902002
+  - 2902003
+  - 2902004
+  - 2902005
+  - 2902006
+  - 2902007
+  - 2902008
+  - 2902009
+  - 2902010
+  - 2902011
+  - 2902012
+  - 2902013
+  - 2902014
+  - 2902015
+  - 2902016
+  - 2902017
+  - 2902018
+  - 2902019
+  - 2902020
+  - 2902021
+  - 2902022
+  - 2903000
+  - 2903001
+  - 2903002
+  - 2903003
+  - 2903004
+  - 2903005
+  - 2903006
+  - 2903007
+  - 2903008
+  - 2903009
+  - 2903010
+  - 2903011
+  - 2903012
+  - 2903013
+  - 2903014
+  - 2903015
+  - 2903016
+  - 2903017
+  - 2903018
+  - 2903019
+  - 2903020
+  - 2903021
+  - 2903022
+  thlb_ha: 1660053.0
+  blocks: 375851
+  profile_total_m3: 524185000.0
+  source_label: model_input_bundle_tsr
+mode: merge_into_lane_base

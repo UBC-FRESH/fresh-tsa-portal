@@ -6,6 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
+
+import model_contracts
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_known_curve_bundle.py"
 spec = importlib.util.spec_from_file_location("build_known_curve_bundle", SCRIPT)
@@ -36,10 +39,7 @@ def _bundle(root: Path, *, treated_y: list[float], au_rows: list[int]) -> None:
         ]
     ).to_csv(root / "au_table.csv", index=False)
     pd.DataFrame(
-        [
-            {"curve_id": au_id, "curve_type": "untreated"}
-            for au_id in au_rows
-        ]
+        [{"curve_id": au_id, "curve_type": "untreated"} for au_id in au_rows]
         + [{"curve_id": au_id + 20000, "curve_type": "treated"} for au_id in au_rows]
     ).to_csv(root / "curve_table.csv", index=False)
     rows = []
@@ -51,14 +51,53 @@ def _bundle(root: Path, *, treated_y: list[float], au_rows: list[int]) -> None:
     pd.DataFrame(rows).to_csv(root / "curve_points_table.csv", index=False)
 
 
-def test_known_curve_bundle_replaces_only_the_managed_curves(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(builder, "INSTANCES", tmp_path / "instances")
-    monkeypatch.setattr(builder, "WORKSPACE", tmp_path)
-    _bundle(tmp_path / "instances" / "tsa-99" / "provenance" / "model_input_bundle_tsr", treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+def _contract(
+    contracts_dir: Path,
+    *,
+    slug: str,
+    source: Path,
+    au_ids: list[int],
+    status: str = "canonical",
+    mode: str = "merge_into_lane_base",
+) -> None:
+    contracts_dir.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": 1,
+        "slug": slug,
+        "status": status,
+        "mode": mode,
+        "canonical": {
+            "curve_bundle": str(source),
+            "curve_bundle_kind": "bundle",
+            "curve_bundle_sha256": model_contracts.source_digest("bundle", source),
+            "source_label": "test_bundle",
+            "analysis_units": len(au_ids),
+            "analysis_unit_ids": au_ids,
+        },
+    }
+    (contracts_dir / f"{slug}.yaml").write_text(yaml.safe_dump(payload), encoding="utf-8")
+
+
+def test_known_curve_bundle_requires_a_contract(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(builder, "CONTRACTS", tmp_path / "contracts")
+    lane = tmp_path / "lane"
+    _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 100.0, 200.0, 250.0], au_rows=[99000])
+    with pytest.raises(SystemExit, match="no model contract"):
+        builder.build("tsa-99", lane)
+
+
+def test_known_curve_bundle_replaces_only_the_managed_curves(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000])
     lane = tmp_path / "lane"
     _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 3488.0, 3488.0, 3488.0], au_rows=[99000])
     payload = builder.build("tsa-99", lane)
-    assert payload["source"]["kind"] == "model_input_bundle_tsr"
+    assert payload["source"]["kind"] == "test_bundle"
     assert payload["replaced_curves"] == 2
     points = pd.read_csv(lane / "data" / "model_input_bundle_tsr" / "curve_points_table.csv")
     treated = points[points["curve_id"] == 119000].sort_values("x")["y"].to_list()
@@ -66,21 +105,74 @@ def test_known_curve_bundle_replaces_only_the_managed_curves(tmp_path: Path, mon
     assert (lane / "data" / "model_input_bundle_tsr.summary.json").is_file()
 
 
-def test_known_curve_bundle_fails_when_source_misses_an_au(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(builder, "INSTANCES", tmp_path / "instances")
-    monkeypatch.setattr(builder, "WORKSPACE", tmp_path)
-    _bundle(tmp_path / "instances" / "tsa-99" / "provenance" / "model_input_bundle_tsr", treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+def test_known_curve_bundle_fails_when_source_misses_an_au(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000, 99001])
     lane = tmp_path / "lane"
     _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 100.0, 200.0, 250.0], au_rows=[99000, 99001])
-    with pytest.raises(SystemExit, match="does not cover"):
+    with pytest.raises(SystemExit, match="does not cover analysis units"):
         builder.build("tsa-99", lane)
 
 
-def test_known_curve_bundle_refuses_the_forbidden_bridge_value(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(builder, "INSTANCES", tmp_path / "instances")
-    monkeypatch.setattr(builder, "WORKSPACE", tmp_path)
-    _bundle(tmp_path / "instances" / "tsa-99" / "provenance" / "model_input_bundle_tsr", treated_y=[0.0, 100.0, 3488.0, 3488.0], au_rows=[99000])
+def test_known_curve_bundle_refuses_the_forbidden_bridge_value(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 100.0, 3488.0, 3488.0], au_rows=[99000])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000])
     lane = tmp_path / "lane"
     _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 100.0, 200.0, 250.0], au_rows=[99000])
     with pytest.raises(SystemExit, match="forbidden bridge"):
         builder.build("tsa-99", lane)
+
+
+def test_known_curve_bundle_refuses_a_lane_generated_unverified_contract(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000], status="lane_generated_unverified")
+    lane = tmp_path / "lane"
+    _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 100.0, 200.0, 250.0], au_rows=[99000])
+    with pytest.raises(SystemExit, match="lane-generated BTC input"):
+        builder.build("tsa-99", lane)
+
+
+def test_known_curve_bundle_refuses_a_changed_source_fingerprint(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000])
+    _bundle(source, treated_y=[0.0, 301.0, 501.0, 601.0], au_rows=[99000])
+    lane = tmp_path / "lane"
+    _bundle(lane / "data" / "model_input_bundle", treated_y=[0.0, 100.0, 200.0, 250.0], au_rows=[99000])
+    with pytest.raises(SystemExit, match="fingerprint changed"):
+        builder.build("tsa-99", lane)
+
+
+def test_canonical_bundle_mode_copies_the_whole_contract_bundle(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    contracts = tmp_path / "contracts"
+    monkeypatch.setattr(builder, "CONTRACTS", contracts)
+    source = tmp_path / "source"
+    _bundle(source, treated_y=[0.0, 300.0, 500.0, 600.0], au_rows=[99000, 99001])
+    _contract(contracts, slug="tsa-99", source=source, au_ids=[99000, 99001], mode="canonical_bundle")
+    lane = tmp_path / "lane"
+    payload = builder.build("tsa-99", lane)
+    assert payload["analysis_units"] == 2
+    assert payload["mode"] == "canonical_bundle"
+    out = lane / "data" / "model_input_bundle_tsr"
+    assert len(pd.read_csv(out / "au_table.csv")) == 2

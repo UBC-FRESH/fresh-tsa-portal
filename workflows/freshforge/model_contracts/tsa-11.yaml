@@ -1,0 +1,82 @@
+schema_version: 1
+slug: tsa-11
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-11/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 5d72a21d5d49d37ac55e9f4a9ffb58b7b8c5791aafd423789d9c52a7765de32c
+  analysis_units: 60
+  analysis_unit_ids:
+  - 1101000
+  - 1101001
+  - 1101002
+  - 1101003
+  - 1101004
+  - 1101005
+  - 1101006
+  - 1101007
+  - 1101008
+  - 1101009
+  - 1101010
+  - 1101011
+  - 1101012
+  - 1101013
+  - 1101014
+  - 1101015
+  - 1101016
+  - 1101017
+  - 1101018
+  - 1101019
+  - 1102000
+  - 1102001
+  - 1102002
+  - 1102003
+  - 1102004
+  - 1102005
+  - 1102006
+  - 1102007
+  - 1102008
+  - 1102009
+  - 1102010
+  - 1102011
+  - 1102012
+  - 1102013
+  - 1102014
+  - 1102015
+  - 1102016
+  - 1102017
+  - 1102018
+  - 1102019
+  - 1103000
+  - 1103001
+  - 1103002
+  - 1103003
+  - 1103004
+  - 1103005
+  - 1103006
+  - 1103007
+  - 1103008
+  - 1103009
+  - 1103010
+  - 1103011
+  - 1103012
+  - 1103013
+  - 1103014
+  - 1103015
+  - 1103016
+  - 1103017
+  - 1103018
+  - 1103019
+  thlb_ha: 931373.0
+  blocks: 271015
+  profile_total_m3: 408400000.0
+  source_label: model_input_bundle_tsr
+mode: merge_into_lane_base

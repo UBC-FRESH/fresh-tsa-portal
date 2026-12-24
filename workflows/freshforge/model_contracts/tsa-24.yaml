@@ -1,0 +1,55 @@
+schema_version: 1
+slug: tsa-24
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-24/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: b9b3adde1456df4d74c3085f211100627abd971876c9de40eb3edaf37f974954
+  analysis_units: 33
+  analysis_unit_ids:
+  - 2401000
+  - 2401001
+  - 2401002
+  - 2401003
+  - 2401004
+  - 2401005
+  - 2401006
+  - 2401007
+  - 2401008
+  - 2401009
+  - 2401010
+  - 2402000
+  - 2402001
+  - 2402002
+  - 2402003
+  - 2402004
+  - 2402005
+  - 2402006
+  - 2402007
+  - 2402008
+  - 2402009
+  - 2402010
+  - 2403000
+  - 2403001
+  - 2403002
+  - 2403003
+  - 2403004
+  - 2403005
+  - 2403006
+  - 2403007
+  - 2403008
+  - 2403009
+  - 2403010
+  thlb_ha: 3070301.0
+  blocks: 784063
+  profile_total_m3: 1759500000.0
+  source_label: model_input_bundle_tsr
+mode: merge_into_lane_base

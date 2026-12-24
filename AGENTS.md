@@ -142,3 +142,8 @@ Record the result in the changelog entry for the milestone.
 - **The WS4 instance is the model of record.** A constraint is applied by adding
   a feature attribute and a target to the instance's recipe, not by a separate
   planning model.
+- **The model contract is the source of truth.** Each TSA's canonical dataset,
+  curves, targets and profile are pinned in
+  `workflows/freshforge/model_contracts/<slug>.yaml` and checked by the
+  `contracts` gate. A curve or dataset change must update the contract and pass
+  its fingerprint/AU/OAF/genetic-worth checks; no generic lane fallback.

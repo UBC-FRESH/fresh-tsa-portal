@@ -85,10 +85,14 @@ all 35 instances were recompiled from known-valid TSR/BTC curves and their
 `instance.json` records the actual curve source. The base case is solved by the
 resident `state-watch` simulated annealer from the explicit seed schedule via
 the FreshForge scenario-solve workflow and the `scenario_solve` build stage.
-On the clean curves 24 of 35 instances meet every active published target
-exactly; the other 11 are reported as `targets_short` after the solver budget
-(TSA 03, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43). `targets_short` is a solver
-outcome, not a feasibility proof; the bridge was not used as a fallback.
+On the canonical 35-AU TSA 03 model and the other clean-curve models, 25 of 35
+instances meet every active published target exactly; the other 10 are reported
+as `targets_short` after the solver budget (TSA 10, 14, 15, 20, 22, 25, 27, 31,
+38, 43). `targets_short` is a solver outcome, not a feasibility proof. TSA 03
+was restored to its documented 35-AU OAF1-5%/genetic-worth model after the P19
+rebuild had wrongly substituted the obsolete 21-AU lane input; all 35 models are
+pinned by contracts in `workflows/freshforge/model_contracts/` (see
+`docs/MODEL_CONTRACTS.md`).
 
 ## Validated models (35)
 

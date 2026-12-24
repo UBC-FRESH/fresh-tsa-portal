@@ -425,5 +425,10 @@ actual curve source in every instance.
 - [ ] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
   - [x] Add the FreshForge scenario-solve workflow and the `scenario_solve` stage
   - [x] Run the resident state-watch SA from the explicit seed on all 35 instances
-  - [ ] TSA 03, 10, 14, 15, 20, 22, 25, 27, 31, 38 and 43 remain `targets_short` after the solver budget (not proven infeasible)
+  - [ ] TSA 10, 14, 15, 20, 22, 25, 27, 31, 38 and 43 remain `targets_short` after the solver budget (not proven infeasible)
   - [ ] Continue the solver or decide on TSR profile/AAC targets or the rebuilt landbase/age structure; no bridge fallback
+- [x] P19.4 Enforce canonical TSA model contracts and remove the generic lane shortcut
+  - [x] Add machine-readable contracts for all 35 TSAs and the `contracts` dashboard gate
+  - [x] Restore TSA 03 to the documented 35-AU OAF1-5%/genetic-worth model (`compiled-35au-gw`)
+  - [x] Remove `scripts/run_btc_curves.py` and generic lane-input curve generation; encode TSA 03's canonical FreshForge workflow
+  - [ ] Verify or rebuild the six flagged lane-generated BTC instances (TSA 02, 04, 17, 22, 25, 30)

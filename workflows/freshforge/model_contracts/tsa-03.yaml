@@ -1,0 +1,71 @@
+schema_version: 1
+slug: tsa-03
+status: canonical
+documented_in:
+- docs/BC_SCALE.md#calibrated-universe-restoration
+- docs/TSA03_CONSTRAINTS.md
+workflow: documented TSA 03 35-AU OAF1-5% + Table 27 genetic-worth + Table 28 regeneration
+  workflow on the official 45,627-block THLB universe
+canonical:
+  dataset: ws4/build/compiled-35au-gw
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr_35au_gw
+  summary: ws4/runs/base_case_tsr_35au_gw/summary.json
+  profile: ws4/targets/base_case_tsr_profile.csv
+  targets: ws4/targets/base_case_tsr.yaml
+  curve_bundle: tsa-instances-consistent/tsa-03/provenance/model_input_bundle_35au_gw
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 0f535145d8f15fe04214a8099456d9aa065893e3dc2ee9d2c922e5ae557f8bb1
+  analysis_units: 35
+  analysis_unit_ids:
+  - 21000
+  - 21001
+  - 21002
+  - 21003
+  - 21004
+  - 21005
+  - 21006
+  - 21007
+  - 21008
+  - 21009
+  - 21010
+  - 21011
+  - 21012
+  - 21013
+  - 21014
+  - 21015
+  - 21016
+  - 21017
+  - 21018
+  - 21019
+  - 21020
+  - 21021
+  - 21022
+  - 21023
+  - 21024
+  - 21025
+  - 21026
+  - 21027
+  - 21028
+  - 21029
+  - 21030
+  - 21031
+  - 21032
+  - 21033
+  - 21034
+  thlb_ha: 283510.0
+  blocks: 45627
+  profile_total_m3: 162580800.0
+  curve_rules:
+    oaf1: 0.95
+    oaf2: 0.95
+    genetic_worth:
+      Pli: 0.07
+      Sx: 0.08
+    regeneration_source: TSR Table 28; managed yield Table 26; net genetic worth Table
+      27
+  base_case_status: validated
+  thlb_blocks: 45627
+  aflb_ha: 500034.0
+  source_label: model_input_bundle_35au_gw
+mode: canonical_bundle

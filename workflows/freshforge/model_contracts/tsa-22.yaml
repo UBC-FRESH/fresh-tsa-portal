@@ -1,0 +1,91 @@
+schema_version: 1
+slug: tsa-22
+status: lane_generated_unverified
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: fresh-tsa-portal/full-builds/tsa-22/data/model_input_bundle_btc
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 98684d74b8c69b1bc61d1a8a17e07325f206e346f0d12a226b24a337f78757f3
+  analysis_units: 69
+  analysis_unit_ids:
+  - 2201000
+  - 2201001
+  - 2201002
+  - 2201003
+  - 2201004
+  - 2201005
+  - 2201006
+  - 2201007
+  - 2201008
+  - 2201009
+  - 2201010
+  - 2201011
+  - 2201012
+  - 2201013
+  - 2201014
+  - 2201015
+  - 2201016
+  - 2201017
+  - 2201018
+  - 2201019
+  - 2201020
+  - 2201021
+  - 2201022
+  - 2202000
+  - 2202001
+  - 2202002
+  - 2202003
+  - 2202004
+  - 2202005
+  - 2202006
+  - 2202007
+  - 2202008
+  - 2202009
+  - 2202010
+  - 2202011
+  - 2202012
+  - 2202013
+  - 2202014
+  - 2202015
+  - 2202016
+  - 2202017
+  - 2202018
+  - 2202019
+  - 2202020
+  - 2202021
+  - 2202022
+  - 2203000
+  - 2203001
+  - 2203002
+  - 2203003
+  - 2203004
+  - 2203005
+  - 2203006
+  - 2203007
+  - 2203008
+  - 2203009
+  - 2203010
+  - 2203011
+  - 2203012
+  - 2203013
+  - 2203014
+  - 2203015
+  - 2203016
+  - 2203017
+  - 2203018
+  - 2203019
+  - 2203020
+  - 2203021
+  - 2203022
+  thlb_ha: 760781.5
+  blocks: 356766
+  profile_total_m3: 496966000.0
+  source_label: lane_model_input_bundle_btc
+mode: merge_into_lane_base

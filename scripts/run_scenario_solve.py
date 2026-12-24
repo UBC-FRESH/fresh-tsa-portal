@@ -26,6 +26,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -457,6 +458,8 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     simulation = out / "simulation"
+    if simulation.exists():
+        shutil.rmtree(simulation)
     _run(
         [
             sys.executable,

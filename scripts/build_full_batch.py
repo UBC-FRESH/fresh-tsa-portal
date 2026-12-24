@@ -370,16 +370,10 @@ def build_one(
             f"the TIPSY database is not set: export {TIPSY_SOURCE_ENV} or pass "
             "--tipsy-source"
         )
-    _run(
-        [
-            sys.executable,
-            str(ROOT / "scripts" / "run_btc_curves.py"),
-            "--instance-root", ".",
-            "--tsa", code,
-            "--tipsy-source", str(tipsy_source),
-        ],
-        cwd=root,
-        log=log,
+    raise RuntimeError(
+        "generic lane-input BTC curve generation has been removed: use the TSA model "
+        "contract in workflows/freshforge/model_contracts and the declared FreshForge "
+        "curve workflow for this TSA"
     )
     _run(
         ["femic", "tsa", "post-tipsy", "--instance-root", ".", "--run-config", f"config/run_profile.{slug}.yaml", "--tsa", code],

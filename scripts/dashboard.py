@@ -97,6 +97,11 @@ def gates(python: str) -> tuple[Gate, ...]:
             "no tracked code carries an absolute machine path",
         ),
         Gate(
+            "contracts",
+            (python, "scripts/check_model_contracts.py"),
+            "every instance matches its documented canonical model contract",
+        ),
+        Gate(
             "provenance",
             (python, "scripts/audit_instance_provenance.py", "--check"),
             "every instance is validated or screening",

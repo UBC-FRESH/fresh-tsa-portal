@@ -56,6 +56,11 @@ step passes. Each step needs a number and a source in the audit table.
   `scripts/run_scenario_solve.py`, the FreshForge scenario-solve workflow in
   `workflows/freshforge/scenario_solve/`, and the `scenario_solve` stage of the
   model-build recipes.
+- Follow the TSA's machine-readable model contract in
+  `workflows/freshforge/model_contracts/<slug>.yaml` (documented in
+  `docs/MODEL_CONTRACTS.md`). There is no generic lane-input curve fallback;
+  TSA 03's canonical 35-AU OAF1-5%/genetic-worth workflow is
+  `workflows/freshforge/contracts/tsa-03_35au_gw.yaml`.
 - Start from the explicit seed schedule; never use `--seed-greedy` and call it a
   result.
 - Targets: published level band, even-flow band, documented TSR stock floor.

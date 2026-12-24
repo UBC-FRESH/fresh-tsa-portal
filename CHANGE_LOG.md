@@ -524,3 +524,30 @@ Newest entries last. Each milestone gets a dated entry.
 - `scripts/check_workflow_recipes.py`: 35 recipes, 0 findings; fresh tests cover
   the scenario-solve workflow matrix, recipe stage and exact-match summary
   guards. Release `bc-scale-v1.6` was not republished.
+
+## 2026-12-24
+
+- P19.4 model-contract correction: every TSA now has a machine-readable
+  contract in `workflows/freshforge/model_contracts/<slug>.yaml` and a
+  `contracts` dashboard gate (`scripts/check_model_contracts.py`). The contract
+  pins the canonical dataset/run/targets/profile, curve source fingerprint,
+  analysis units, land base and documented special rules.
+- TSA 03 is restored to its documented canonical model: 35 Table 2 AUs on the
+  official 45,627-block / 283,510 ha THLB universe, Table 26 managed curves
+  with OAF1 5% / OAF2 5% and Table 27 net genetic worth (Pli 7%, Sx 8%),
+  `compiled-35au-gw` and `base_case_tsr_35au_gw`. State-watch SA from the
+  explicit seed met all 20 targets (162,617,002 m3 vs 162,580,800 m3,
+  objective 0.0, exact replay, min ratio 1.000015, MAI 2.868). The obsolete
+  21-AU / OAF1 ~0.61 lane input and its `targets_short` result are rejected.
+- Removed the generic lane-input shortcut `scripts/run_btc_curves.py` and its
+  caller in `scripts/build_full_batch.py`. `scripts/build_known_curve_bundle.py`
+  now requires the TSA contract, verifies the exact source fingerprint, refuses
+  `lane_generated_unverified` sources and supports the canonical full-bundle
+  mode for TSA 03. Added the TSA 03 canonical FreshForge workflow
+  `workflows/freshforge/contracts/tsa-03_35au_gw.yaml`.
+- Contract audit recorded 27 canonical provenance bundles/compiled sources,
+  2 documented special workflows (TSA 01, TSA 07), TSA 03 restored, and **6
+  `lane_generated_unverified`** instances (TSA 02, 04, 17, 22, 25, 30) flagged
+  by the contracts gate pending verification against their TSR regeneration
+  inputs. Provenance audit now records 25 validated and 10 review dispositions.
+

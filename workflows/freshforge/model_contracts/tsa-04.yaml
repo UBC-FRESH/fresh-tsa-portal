@@ -1,0 +1,55 @@
+schema_version: 1
+slug: tsa-04
+status: lane_generated_unverified
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: fresh-tsa-portal/full-builds/tsa-04/data/model_input_bundle_btc
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: f664ec0631719c8eed68b667ec60f2d9fbec4b7ce9683ace42cd6755c512007b
+  analysis_units: 33
+  analysis_unit_ids:
+  - 401000
+  - 401001
+  - 401002
+  - 401003
+  - 401004
+  - 401005
+  - 401006
+  - 401007
+  - 401008
+  - 401009
+  - 401010
+  - 402000
+  - 402001
+  - 402002
+  - 402003
+  - 402004
+  - 402005
+  - 402006
+  - 402007
+  - 402008
+  - 402009
+  - 402010
+  - 403000
+  - 403001
+  - 403002
+  - 403003
+  - 403004
+  - 403005
+  - 403006
+  - 403007
+  - 403008
+  - 403009
+  - 403010
+  thlb_ha: 207581.0
+  blocks: 371181
+  profile_total_m3: 33120000.0
+  source_label: lane_model_input_bundle_btc
+mode: merge_into_lane_base
