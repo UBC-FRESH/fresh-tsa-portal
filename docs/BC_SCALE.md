@@ -1,26 +1,29 @@
 # BC-scale TSA model status
 
-> **BTC/TSR + calibrated evenflow schedules: all 34 non-TSA-07 instances validated.**
-> The 34 non-TSA-07 full instances are all `tsr_faithful` validated. TSA 08,
-> 17, 22, 27 and 45 were re-audited against their target-calibrated evenflow
-> schedules and official landbases; each meets its actual 200-year profile in
-> all 20 periods.
-> The provincial site-productivity layer is now used for managed-stand SI.
-> The 90% final-stock column is a diagnostic, not binding: TSA 07 itself ends
-> at 0.129 of initial stock. See `data/tsr/tsr_fidelity_audit.md`.
+> **Contract-governed TSR/BTC models: 24/35 meet active published targets exactly; 11 `targets_short` dispositions recorded.**
+> The resident `state-watch` scenario solve, from the explicit seed schedule via
+> the FreshForge scenario-solve workflow, meets every active target on 24 of 35
+> instances after the P19.4 TSA 03 restoration and the P19.5 TSR regeneration
+> rebuild of six formerly lane-generated curve bundles. The other 11 are
+> `targets_short` (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43) with
+> continuation results and required target/AAC/landbase decisions recorded in
+> `notes/reports/phase-19-shortfall-dispositions.md`; this is not a proof of
+> infeasibility. All 35 contracts are canonical or documented-special and the
+> `contracts` gate passes. See `docs/MODEL_CONTRACTS.md` and
+> `notes/reports/phase-19-report.md`.
 
-Thirty-five instances are validated including TSA 07. No full instance remains
-in review. The two Great Bear Rainforest instances (TSA 46/47) are
-screening-only and excluded from the gate. The gate passes when every
-non-screening instance is validated or explicitly dispositioned; a disposition
-is not a validation.
+Thirty-five instances have documented curve provenance: 24 validated and 11
+explicitly dispositioned review instances. The two Great Bear Rainforest
+instances (TSA 46/47) are screening-only and excluded from the gate. The
+provenance gate passes when every non-screening instance is validated or
+explicitly dispositioned; a disposition is not a validation.
 
 ## Governance
 
 ```text
-PROVENANCE GATE: 0 review; 35 validated
-base_case_validated              35   TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
-base_case_review_dispositioned   0   none
+PROVENANCE GATE: 11 review dispositioned; 24 validated
+base_case_validated              24   TSA 01, 03, 04, 05, 07, 08, 09, 11, 12, 13, 16, 17, 18, 23, 24, 26, 29, 30, 39, 40, 41, 44, 45, 48
+base_case_review_dispositioned   11   TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43
 screening_only                   2   TSA 46, 47
 ```
 
@@ -85,16 +88,21 @@ all 35 instances were recompiled from known-valid TSR/BTC curves and their
 `instance.json` records the actual curve source. The base case is solved by the
 resident `state-watch` simulated annealer from the explicit seed schedule via
 the FreshForge scenario-solve workflow and the `scenario_solve` build stage.
-On the canonical 35-AU TSA 03 model and the other clean-curve models, 25 of 35
-instances meet every active published target exactly; the other 10 are reported
-as `targets_short` after the solver budget (TSA 10, 14, 15, 20, 22, 25, 27, 31,
-38, 43). `targets_short` is a solver outcome, not a feasibility proof. TSA 03
-was restored to its documented 35-AU OAF1-5%/genetic-worth model after the P19
-rebuild had wrongly substituted the obsolete 21-AU lane input; all 35 models are
-pinned by contracts in `workflows/freshforge/model_contracts/` (see
-`docs/MODEL_CONTRACTS.md`).
+On the canonical 35-AU TSA 03 model and the contract-governed clean-curve
+models, 24 of 35 instances meet every active published target exactly; the
+other 11 are reported as `targets_short` after the solver budget (TSA 02, 10,
+14, 15, 20, 22, 25, 27, 31, 38, 43). `targets_short` is a solver outcome, not a
+feasibility proof; continuation results and required TSR target/AAC/landbase
+decisions are recorded in `notes/reports/phase-19-shortfall-dispositions.md`.
+TSA 03 was restored to its documented 35-AU OAF1-5%/genetic-worth model after
+the P19 rebuild had wrongly substituted the obsolete 21-AU lane input. P19.5
+subsequently rebuilt TSA 02, 04, 17, 22, 25 and 30 from their published TSR
+regeneration tables and provincial site-productivity layer: TSA 04, 17 and 30
+meet their targets; TSA 02, 22 and 25 remain `targets_short` under the corrected
+curves. All 35 models are pinned by contracts in
+`workflows/freshforge/model_contracts/` (see `docs/MODEL_CONTRACTS.md`).
 
-## Validated models (35)
+## Model universe summary (35 TSAs)
 
 ```text
 TSA   Name             Blocks      AFLB ha

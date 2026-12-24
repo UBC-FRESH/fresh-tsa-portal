@@ -25,6 +25,7 @@ import model_contracts as contracts
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT.parent / "tsa-instances-consistent"
+REGENERATION_CONTRACTS = {"tsa-02", "tsa-04", "tsa-17", "tsa-22", "tsa-25", "tsa-30"}
 
 
 def check_contract(slug: str) -> tuple[list[str], list[str]]:
@@ -107,6 +108,22 @@ def check_contract(slug: str) -> tuple[list[str], list[str]]:
             f"{slug}: curve source is a lane-generated BTC input not verified against the "
             "TSR regeneration assumptions"
         )
+    declaration = canonical.get("regeneration_rebuild")
+    if slug in REGENERATION_CONTRACTS and not isinstance(declaration, dict):
+        errors.append(f"{slug}: contract is missing its regeneration_rebuild declaration")
+    if isinstance(declaration, dict):
+        if not str(declaration.get("builder") or "").startswith("build_tsa_"):
+            errors.append(f"{slug}: regeneration_rebuild has no contract-declared builder")
+        assumptions = declaration.get("assumptions_file")
+        if not assumptions or not (ROOT / str(assumptions)).is_file():
+            errors.append(f"{slug}: regeneration_rebuild assumptions file is missing: {assumptions}")
+        if not declaration.get("caveats"):
+            errors.append(f"{slug}: regeneration_rebuild must record its residual caveats")
+        crosswalk = instance_root / "provenance" / "tsr_regeneration" / "crosswalk.json"
+        if not crosswalk.is_file():
+            errors.append(f"{slug}: missing regeneration crosswalk {crosswalk}")
+        if str(canonical.get("source_label") or "").startswith("lane_"):
+            errors.append(f"{slug}: contract still names a lane curve source")
     if slug == "tsa-03":
         if canonical.get("dataset") != "ws4/build/compiled-35au-gw":
             errors.append("tsa-03: canonical dataset must be compiled-35au-gw")

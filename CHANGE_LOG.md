@@ -551,3 +551,23 @@ Newest entries last. Each milestone gets a dated entry.
   by the contracts gate pending verification against their TSR regeneration
   inputs. Provenance audit now records 25 validated and 10 review dispositions.
 
+- P19.5 curve regeneration source rebuild: added `scripts/extract_tsr_regeneration_assumptions.py` and
+  `data/tsr_regeneration_assumptions/` for TSA 02, 04, 17, 22, 25 and 30:
+  Boundary Table 21/22, Cassiar Table 29, Robson Valley Appendix A, Okanagan
+  TSR 2022 rationale/2017 DP defaults plus provincial site-productivity samples,
+  Haida Gwaii Table 19 plus provincial site-productivity samples, and Fraser
+  Table 17.
+- Added `scripts/rebuild_tsr_regeneration_bundle.py` and the FreshForge
+  workflow `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`.
+  The builder reads the contract's `regeneration_rebuild` declaration, runs
+  BatchTIPSY per model AU, validates and aggregates multi-method regimes,
+  preserves VDYP natural curves and installs canonical
+  `provenance/model_input_bundle_tsr` bundles. It refuses contracts without the
+  declaration and does not read the old generic lane `03_input`/`tipsy_params`.
+- Rebuilt all six bundles and synced their compiled-tsr feature/product curves
+  with `scripts/sync_compiled_curves.py --allow-full-rewrite`; all six contracts
+  are now `canonical` with explicit residual caveats and the `contracts` gate
+  passes all 35 (no `lane_generated_unverified` findings). The old generic
+  lane files remain unused scratch only.
+- P19.5 results: rebuilt six lanes re-solved through the FreshForge scenario-solve workflow with new compiled curves (the lane mirror was synced to the instance dataset before solving). TSA 04 (33,178,082 / 33,120,000 m3), TSA 17 (84,973,101 / 68,350,000 m3; over-performance free) and TSA 30 (254,046,322 / 252,000,000 m3) meet active targets; TSA 02 (139,306,721 / 145,440,000 m3, objective 0.7623), TSA 22 (466,307,079 / 496,966,000 m3, objective 1.1394) and TSA 25 (103,715,711 / 96,061,000 m3, objective 0.1320) remain `targets_short` after continuation (TSA 02 improved to 0.5441). Overall **24/35 meet all active targets exactly; 11/35 `targets_short`** (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43). Continuation results and required TSR target/AAC/landbase/curve dispositions are recorded in `notes/reports/phase-19-shortfall-dispositions.md` and each provenance manifest; provenance audit is **24 validated / 11 review dispositioned**. Dashboard gates are GREEN except `release`, which stays pinned to the previous dataset until maintainer approval.
+

@@ -1,8 +1,10 @@
 schema_version: 1
 slug: tsa-30
-status: lane_generated_unverified
+status: canonical
 documented_in:
 - docs/BC_SCALE.md
+- docs/MODEL_CONTRACTS.md
+- notes/reports/model-contract-audit.md
 canonical:
   dataset: ws4/build/compiled-tsr
   dataset_kind: compiled_dataset
@@ -10,9 +12,9 @@ canonical:
   summary: ws4/runs/base_case_tsr/summary.json
   profile: ws4/targets/base_case_profile.csv
   targets: ws4/targets/base_case.yaml
-  curve_bundle: fresh-tsa-portal/full-builds/tsa-30/data/model_input_bundle_btc
+  curve_bundle: tsa-instances-consistent/tsa-30/provenance/model_input_bundle_tsr
   curve_bundle_kind: bundle
-  curve_bundle_sha256: 8c77d4ff18e56e39889d12da1a92fabab1659a22f67cec4a88a0680b4caaf793
+  curve_bundle_sha256: 530c7ee37140292533d2304dfaa65d92a7266cfec7a003324f2cd5dbe8ca3bbc
   analysis_units: 48
   analysis_unit_ids:
   - 3001000
@@ -66,5 +68,17 @@ canonical:
   thlb_ha: 250405.0
   blocks: 152674
   profile_total_m3: 252000000.0
-  source_label: lane_model_input_bundle_btc
+  source_label: tsr_regeneration_tsa30
+  regeneration_rebuild:
+    builder: build_tsa_30
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-30_table17.json
+    mapping: 'Fraser TSR Table 17: leading species and area-weighted VRI site index
+      select the regeneration regime (Cedar age-based rows selected by AU mean stand
+      age); species, density, method, delay and OAF are Table 17 values; 2% average
+      genetic gain is applied to planted Cedar/Fir/Spruce stock per Section 6.3.5.'
+    caveats:
+    - Cedar age-based rows differ only in regeneration delay; mean stand age selects
+      them.
+    - Both CWH_DR and CWH_MB use the published Alder regime because Table 17 has no
+      separate broadleaf regime.
 mode: merge_into_lane_base

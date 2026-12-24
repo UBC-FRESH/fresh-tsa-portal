@@ -422,13 +422,17 @@ actual curve source in every instance.
 - [x] P19.2 Rebuild all 35 instances with the known-valid curves
   - [x] Build `data/model_input_bundle_tsr` for all 35 from validated TSR/BTC sources
   - [x] Record the actual curve source in every `instance.json`
-- [ ] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
+- [x] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
   - [x] Add the FreshForge scenario-solve workflow and the `scenario_solve` stage
   - [x] Run the resident state-watch SA from the explicit seed on all 35 instances
-  - [ ] TSA 10, 14, 15, 20, 22, 25, 27, 31, 38 and 43 remain `targets_short` after the solver budget (not proven infeasible)
-  - [ ] Continue the solver or decide on TSR profile/AAC targets or the rebuilt landbase/age structure; no bridge fallback
+  - [x] 24/35 meet every active published target exactly; 11 are `targets_short` (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43; not proven infeasible)
+  - [x] Run continuations from the solved schedules and record the required TSR target/AAC/landbase/curve or continuation decisions for every shortfall in `notes/reports/phase-19-shortfall-dispositions.md` and the provenance manifests; no bridge fallback
 - [x] P19.4 Enforce canonical TSA model contracts and remove the generic lane shortcut
   - [x] Add machine-readable contracts for all 35 TSAs and the `contracts` dashboard gate
   - [x] Restore TSA 03 to the documented 35-AU OAF1-5%/genetic-worth model (`compiled-35au-gw`)
   - [x] Remove `scripts/run_btc_curves.py` and generic lane-input curve generation; encode TSA 03's canonical FreshForge workflow
-  - [ ] Verify or rebuild the six flagged lane-generated BTC instances (TSA 02, 04, 17, 22, 25, 30)
+- [x] P19.5 Rebuild the six flagged lane-generated curve sources from published TSR regeneration assumptions
+  - [x] Extract the published TSR regeneration tables into `data/tsr_regeneration_assumptions/` (plus TSA 22/25 provincial site-productivity AU samples)
+  - [x] Add the contract-declared builder `scripts/rebuild_tsr_regeneration_bundle.py`, the FreshForge workflow `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`, and contract `regeneration_rebuild` declarations with residual caveats
+  - [x] Rebuild canonical `provenance/model_input_bundle_tsr` bundles for TSA 02, 04, 17, 22, 25 and 30, sync their compiled-tsr curves, and clear all `lane_generated_unverified` statuses
+  - [x] Re-solve the six rebuilt lanes via FreshForge: TSA 04, 17 and 30 meet active targets; TSA 02, 22 and 25 remain `targets_short` with continuation results and recorded decisions; contracts gate green

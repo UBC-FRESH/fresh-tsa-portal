@@ -61,6 +61,11 @@ step passes. Each step needs a number and a source in the audit table.
   `docs/MODEL_CONTRACTS.md`). There is no generic lane-input curve fallback;
   TSA 03's canonical 35-AU OAF1-5%/genetic-worth workflow is
   `workflows/freshforge/contracts/tsa-03_35au_gw.yaml`.
+- For the six formerly lane-generated TSAs (02, 04, 17, 22, 25, 30), the
+  contract-declared rebuild is
+  `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`; it reads the
+  published tables in `data/tsr_regeneration_assumptions/` and records residual
+  caveats in each contract and `provenance/tsr_regeneration/crosswalk.json`.
 - Start from the explicit seed schedule; never use `--seed-greedy` and call it a
   result.
 - Targets: published level band, even-flow band, documented TSR stock floor.

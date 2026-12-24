@@ -62,6 +62,7 @@ def sync(
     dry_run: bool,
     dataset_rel: str = "ws4/build/compiled-tsr",
     bundle: Path | None = None,
+    allow_full_rewrite: bool = False,
 ) -> dict[str, object]:
     """Rewrite the compiled curves that no longer equal the bundle's treated curves."""
 
@@ -136,7 +137,7 @@ def sync(
         curves = curves[curves["curve_id"] != int(row.curve_id)]
         curves = pd.concat([curves, replacement], ignore_index=True)
 
-    if not matched:
+    if not matched and not allow_full_rewrite:
         raise ValueError(f"{dataset}: no compiled curve matched its bundle curve; mapping is wrong")
     curves = curves.sort_values(["curve_id", "x"]).reset_index(drop=True)
     non_finite = int((~np.isfinite(curves["y"].to_numpy(dtype=float))).sum())
@@ -179,9 +180,19 @@ def main() -> int:
     parser.add_argument("--dataset", default="ws4/build/compiled-tsr")
     parser.add_argument("--bundle", type=Path, default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--allow-full-rewrite",
+        action="store_true",
+        help="allow replacing every planted curve when the bundle changed wholesale",
+    )
     args = parser.parse_args()
     for code in args.codes:
-        print(json.dumps(sync(code.zfill(2), args.dry_run, args.dataset, args.bundle), indent=2))
+        print(
+            json.dumps(
+                sync(code.zfill(2), args.dry_run, args.dataset, args.bundle, args.allow_full_rewrite),
+                indent=2,
+            )
+        )
     return 0
 
 

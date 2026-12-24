@@ -1,0 +1,1989 @@
+{
+  "slug": "tsa-17",
+  "source": "fresh-tsa-portal/full-builds/tsa-17/reference/robson_valley_tsa_data_package.pdf",
+  "table": "Appendix A. Silviculture Analysis Units - Robson Valley TSA",
+  "pages": [
+    48,
+    49
+  ],
+  "rows": [
+    {
+      "au": 1,
+      "unit": "S_1_ESSF",
+      "letter": "S",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 17.1,
+      "regen_delay": 1.0,
+      "stocking": 1250,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 72
+        },
+        {
+          "species": "BL",
+          "percent": 20
+        },
+        {
+          "species": "PL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 3.5,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 2,
+      "unit": "S_2_ESSF",
+      "letter": "S",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 17.4,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 75
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 8
+        },
+        {
+          "species": "CW",
+          "percent": 1
+        }
+      ],
+      "spc1_gw": 1.22,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 3,
+      "unit": "S_3_ESSF",
+      "letter": "S",
+      "number": 3,
+      "zone": "ESSF",
+      "site_index": 17.4,
+      "regen_delay": 2.0,
+      "stocking": 1650,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 100
+        }
+      ],
+      "spc1_gw": 10.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 4,
+      "unit": "P_1_ESSF",
+      "letter": "P",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 16.8,
+      "regen_delay": 0.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 5,
+      "unit": "P_2_ESSF",
+      "letter": "P",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 21.6,
+      "regen_delay": 1.0,
+      "stocking": 1350,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 59
+        },
+        {
+          "species": "SW",
+          "percent": 32
+        },
+        {
+          "species": "BL",
+          "percent": 9
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 6,
+      "unit": "P_3_ESSF",
+      "letter": "P",
+      "number": 3,
+      "zone": "ESSF",
+      "site_index": 17.7,
+      "regen_delay": 1.0,
+      "stocking": 1000,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 7,
+      "unit": "B_1_ESSF",
+      "letter": "B",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 15.7,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 66
+        },
+        {
+          "species": "BL",
+          "percent": 25
+        },
+        {
+          "species": "PL",
+          "percent": 9
+        }
+      ],
+      "spc1_gw": 2.79,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 8,
+      "unit": "B_2_ESSF",
+      "letter": "B",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 16.3,
+      "regen_delay": 1.0,
+      "stocking": 1400,
+      "composition": [
+        {
+          "species": "BL",
+          "percent": 43
+        },
+        {
+          "species": "SW",
+          "percent": 39
+        },
+        {
+          "species": "PL",
+          "percent": 18
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 2.3,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 9,
+      "unit": "B_3_ESSF",
+      "letter": "B",
+      "number": 3,
+      "zone": "ESSF",
+      "site_index": 16.0,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 10,
+      "unit": "C_1_ESSF",
+      "letter": "C",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 16.5,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 11,
+      "unit": "C_2_ESSF",
+      "letter": "C",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 17.7,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 12,
+      "unit": "F_1_ESSF",
+      "letter": "F",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 15.8,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 13,
+      "unit": "F_2_ESSF",
+      "letter": "F",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 17.3,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 14,
+      "unit": "F_3_ESSF",
+      "letter": "F",
+      "number": 3,
+      "zone": "ESSF",
+      "site_index": 15.9,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 15,
+      "unit": "H_1_ESSF",
+      "letter": "H",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 17.7,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 16,
+      "unit": "H_2_ESSF",
+      "letter": "H",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 16.8,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 17,
+      "unit": "D_1_ESSF",
+      "letter": "D",
+      "number": 1,
+      "zone": "ESSF",
+      "site_index": 15.7,
+      "regen_delay": 1.0,
+      "stocking": 1500,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 74
+        },
+        {
+          "species": "BL",
+          "percent": 26
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 18,
+      "unit": "D_2_ESSF",
+      "letter": "D",
+      "number": 2,
+      "zone": "ESSF",
+      "site_index": 17.3,
+      "regen_delay": 2.0,
+      "stocking": 1750,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 82
+        },
+        {
+          "species": "BL",
+          "percent": 14
+        },
+        {
+          "species": "PL",
+          "percent": 3
+        },
+        {
+          "species": "FD",
+          "percent": 1
+        }
+      ],
+      "spc1_gw": 8.62,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 19,
+      "unit": "D_3_ESSF",
+      "letter": "D",
+      "number": 3,
+      "zone": "ESSF",
+      "site_index": 16.4,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 68
+        },
+        {
+          "species": "BL",
+          "percent": 16
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 20,
+      "unit": "S_1_ICH",
+      "letter": "S",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 20.7,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 70
+        },
+        {
+          "species": "PL",
+          "percent": 14
+        },
+        {
+          "species": "BL",
+          "percent": 10
+        },
+        {
+          "species": "CW",
+          "percent": 6
+        }
+      ],
+      "spc1_gw": 0.37,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 21,
+      "unit": "S_2_ICH",
+      "letter": "S",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 20.9,
+      "regen_delay": 1.0,
+      "stocking": 1250,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 63
+        },
+        {
+          "species": "PL",
+          "percent": 15
+        },
+        {
+          "species": "BL",
+          "percent": 11
+        },
+        {
+          "species": "FD",
+          "percent": 11
+        }
+      ],
+      "spc1_gw": 0.11,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 22,
+      "unit": "S_3_ICH",
+      "letter": "S",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 21.2,
+      "regen_delay": 1.0,
+      "stocking": 1300,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 72
+        },
+        {
+          "species": "PL",
+          "percent": 10
+        },
+        {
+          "species": "CW",
+          "percent": 10
+        },
+        {
+          "species": "FD",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 4.3,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 23,
+      "unit": "P_1_ICH",
+      "letter": "P",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 21.3,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 63
+        },
+        {
+          "species": "PL",
+          "percent": 16
+        },
+        {
+          "species": "BL",
+          "percent": 15
+        },
+        {
+          "species": "CW",
+          "percent": 6
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 24,
+      "unit": "P_2_ICH",
+      "letter": "P",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 21.7,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 58
+        },
+        {
+          "species": "SW",
+          "percent": 14
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "BL",
+          "percent": 11
+        }
+      ],
+      "spc1_gw": 0.47,
+      "spc2_gw": 1.9,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 25,
+      "unit": "P_3_ICH",
+      "letter": "P",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 22.1,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 55
+        },
+        {
+          "species": "CW",
+          "percent": 18
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "BL",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 26,
+      "unit": "B_1_ICH",
+      "letter": "B",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 20.3,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 82
+        },
+        {
+          "species": "PL",
+          "percent": 10
+        },
+        {
+          "species": "BL",
+          "percent": 6
+        },
+        {
+          "species": "FD",
+          "percent": 1
+        }
+      ],
+      "spc1_gw": 0.59,
+      "spc2_gw": 1.5,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 27,
+      "unit": "B_2_ICH",
+      "letter": "B",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 21.6,
+      "regen_delay": 0.0,
+      "stocking": 1250,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 36
+        },
+        {
+          "species": "SW",
+          "percent": 34
+        },
+        {
+          "species": "BL",
+          "percent": 27
+        },
+        {
+          "species": "HW",
+          "percent": 3
+        }
+      ],
+      "spc1_gw": 0.38,
+      "spc2_gw": 0.1,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 28,
+      "unit": "B_3_ICH",
+      "letter": "B",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 22.0,
+      "regen_delay": 1.0,
+      "stocking": 1400,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 50
+        },
+        {
+          "species": "BL",
+          "percent": 30
+        },
+        {
+          "species": "SW",
+          "percent": 20
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 29,
+      "unit": "C_1_ICH",
+      "letter": "C",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 21.8,
+      "regen_delay": 1.0,
+      "stocking": 1100,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 56
+        },
+        {
+          "species": "HW",
+          "percent": 19
+        },
+        {
+          "species": "CW",
+          "percent": 14
+        },
+        {
+          "species": "PL",
+          "percent": 11
+        }
+      ],
+      "spc1_gw": 1.06,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 30,
+      "unit": "C_2_ICH",
+      "letter": "C",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 16.3,
+      "regen_delay": 2.0,
+      "stocking": 1250,
+      "composition": [
+        {
+          "species": "CW",
+          "percent": 37
+        },
+        {
+          "species": "SW",
+          "percent": 26
+        },
+        {
+          "species": "FD",
+          "percent": 20
+        },
+        {
+          "species": "PL",
+          "percent": 9
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 2.1,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 31,
+      "unit": "C_3_ICH",
+      "letter": "C",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 16.3,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "CW",
+          "percent": 36
+        },
+        {
+          "species": "SW",
+          "percent": 24
+        },
+        {
+          "species": "FD",
+          "percent": 21
+        },
+        {
+          "species": "PL",
+          "percent": 19
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 32,
+      "unit": "F_1_ICH",
+      "letter": "F",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 20.9,
+      "regen_delay": 0.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 37
+        },
+        {
+          "species": "PL",
+          "percent": 29
+        },
+        {
+          "species": "FD",
+          "percent": 24
+        },
+        {
+          "species": "CW",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 33,
+      "unit": "F_2_ICH",
+      "letter": "F",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 22.0,
+      "regen_delay": 1.0,
+      "stocking": 900,
+      "composition": [
+        {
+          "species": "FD",
+          "percent": 34
+        },
+        {
+          "species": "PL",
+          "percent": 32
+        },
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "BL",
+          "percent": 4
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 34,
+      "unit": "F_3_ICH",
+      "letter": "F",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 24.2,
+      "regen_delay": 0.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "FD",
+          "percent": 41
+        },
+        {
+          "species": "SW",
+          "percent": 36
+        },
+        {
+          "species": "BL",
+          "percent": 15
+        },
+        {
+          "species": "PL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 2.3,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 35,
+      "unit": "H_1_ICH",
+      "letter": "H",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 21.9,
+      "regen_delay": 1.0,
+      "stocking": 1350,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 33
+        },
+        {
+          "species": "CW",
+          "percent": 26
+        },
+        {
+          "species": "SW",
+          "percent": 20
+        },
+        {
+          "species": "FD",
+          "percent": 14
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 36,
+      "unit": "H_2_ICH",
+      "letter": "H",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 21.3,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 50
+        },
+        {
+          "species": "PL",
+          "percent": 21
+        },
+        {
+          "species": "CW",
+          "percent": 11
+        },
+        {
+          "species": "HW",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 1.6,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 37,
+      "unit": "H_3_ICH",
+      "letter": "H",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 21.6,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 49
+        },
+        {
+          "species": "PL",
+          "percent": 19
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "CW",
+          "percent": 15
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 38,
+      "unit": "D_1_ICH",
+      "letter": "D",
+      "number": 1,
+      "zone": "ICH",
+      "site_index": 20.1,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 49
+        },
+        {
+          "species": "PL",
+          "percent": 19
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "CW",
+          "percent": 15
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 39,
+      "unit": "D_2_ICH",
+      "letter": "D",
+      "number": 2,
+      "zone": "ICH",
+      "site_index": 21.8,
+      "regen_delay": 1.0,
+      "stocking": 1400,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 47
+        },
+        {
+          "species": "PL",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 12
+        },
+        {
+          "species": "BL",
+          "percent": 11
+        }
+      ],
+      "spc1_gw": 3.46,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 40,
+      "unit": "D_3_ICH",
+      "letter": "D",
+      "number": 3,
+      "zone": "ICH",
+      "site_index": 21.9,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 53
+        },
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 13
+        },
+        {
+          "species": "CW",
+          "percent": 4
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.2,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 41,
+      "unit": "S_1_SBS",
+      "letter": "S",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 19.1,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 69
+        },
+        {
+          "species": "PL",
+          "percent": 18
+        },
+        {
+          "species": "BL",
+          "percent": 13
+        }
+      ],
+      "spc1_gw": 3.88,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 42,
+      "unit": "S_2_SBS",
+      "letter": "S",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 19.3,
+      "regen_delay": 0.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 73
+        },
+        {
+          "species": "BL",
+          "percent": 14
+        },
+        {
+          "species": "PL",
+          "percent": 10
+        },
+        {
+          "species": "FD",
+          "percent": 3
+        }
+      ],
+      "spc1_gw": 11.3,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 43,
+      "unit": "S_3_SBS",
+      "letter": "S",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 19.8,
+      "regen_delay": 1.0,
+      "stocking": 1150,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 64
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "PL",
+          "percent": 12
+        },
+        {
+          "species": "BL",
+          "percent": 7
+        }
+      ],
+      "spc1_gw": 5.78,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 44,
+      "unit": "P_1_SBS",
+      "letter": "P",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 18.6,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 31
+        },
+        {
+          "species": "PL",
+          "percent": 24
+        },
+        {
+          "species": "BL",
+          "percent": 15
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 45,
+      "unit": "P_2_SBS",
+      "letter": "P",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 21.8,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 49
+        },
+        {
+          "species": "SW",
+          "percent": 23
+        },
+        {
+          "species": "FD",
+          "percent": 15
+        },
+        {
+          "species": "BL",
+          "percent": 13
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.5,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 46,
+      "unit": "P_3_SBS",
+      "letter": "P",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 22.1,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 45
+        },
+        {
+          "species": "FD",
+          "percent": 30
+        },
+        {
+          "species": "SW",
+          "percent": 15
+        },
+        {
+          "species": "CW",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.38,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 47,
+      "unit": "B_1_SBS",
+      "letter": "B",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 18.7,
+      "regen_delay": 1.0,
+      "stocking": 1400,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 95
+        },
+        {
+          "species": "BL",
+          "percent": 5
+        }
+      ],
+      "spc1_gw": 12.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 48,
+      "unit": "B_2_SBS",
+      "letter": "B",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 18.9,
+      "regen_delay": 1.0,
+      "stocking": 1100,
+      "composition": [
+        {
+          "species": "BL",
+          "percent": 40
+        },
+        {
+          "species": "SW",
+          "percent": 29
+        },
+        {
+          "species": "FD",
+          "percent": 17
+        },
+        {
+          "species": "PL",
+          "percent": 14
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 49,
+      "unit": "B_3_SBS",
+      "letter": "B",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 18.8,
+      "regen_delay": 0.0,
+      "stocking": 1400,
+      "composition": [
+        {
+          "species": "BL",
+          "percent": 70
+        },
+        {
+          "species": "CW",
+          "percent": 10
+        },
+        {
+          "species": "SW",
+          "percent": 10
+        },
+        {
+          "species": "PL",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 50,
+      "unit": "C_1_SBS",
+      "letter": "C",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 20.5,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 24
+        },
+        {
+          "species": "BL",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 51,
+      "unit": "C_2_SBS",
+      "letter": "C",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 15.9,
+      "regen_delay": 1.0,
+      "stocking": 1350,
+      "composition": [
+        {
+          "species": "CW",
+          "percent": 50
+        },
+        {
+          "species": "FD",
+          "percent": 30
+        },
+        {
+          "species": "BL",
+          "percent": 10
+        },
+        {
+          "species": "SW",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 52,
+      "unit": "C_3_SBS",
+      "letter": "C",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 20.4,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 24
+        },
+        {
+          "species": "BL",
+          "percent": 10
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 53,
+      "unit": "F_1_SBS",
+      "letter": "F",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 23.1,
+      "regen_delay": 2.0,
+      "stocking": 1250,
+      "composition": [
+        {
+          "species": "PL",
+          "percent": 62
+        },
+        {
+          "species": "FD",
+          "percent": 30
+        },
+        {
+          "species": "SW",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 12.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 54,
+      "unit": "F_2_SBS",
+      "letter": "F",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 24.3,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "FD",
+          "percent": 43
+        },
+        {
+          "species": "PL",
+          "percent": 25
+        },
+        {
+          "species": "SW",
+          "percent": 20
+        },
+        {
+          "species": "CW",
+          "percent": 12
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 55,
+      "unit": "F_3_SBS",
+      "letter": "F",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 24.1,
+      "regen_delay": 1.0,
+      "stocking": 1100,
+      "composition": [
+        {
+          "species": "FD",
+          "percent": 40
+        },
+        {
+          "species": "PL",
+          "percent": 35
+        },
+        {
+          "species": "CW",
+          "percent": 14
+        },
+        {
+          "species": "BL",
+          "percent": 11
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.1,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 56,
+      "unit": "H_1_SBS",
+      "letter": "H",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 19.1,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 26
+        },
+        {
+          "species": "BL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 57,
+      "unit": "H_2_SBS",
+      "letter": "H",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 19.5,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 26
+        },
+        {
+          "species": "BL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 58,
+      "unit": "H_3_SBS",
+      "letter": "H",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 19.5,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 26
+        },
+        {
+          "species": "BL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 59,
+      "unit": "D_1_SBS",
+      "letter": "D",
+      "number": 1,
+      "zone": "SBS",
+      "site_index": 19.3,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 30
+        },
+        {
+          "species": "FD",
+          "percent": 36
+        },
+        {
+          "species": "PL",
+          "percent": 26
+        },
+        {
+          "species": "BL",
+          "percent": 8
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 60,
+      "unit": "D_2_SBS",
+      "letter": "D",
+      "number": 2,
+      "zone": "SBS",
+      "site_index": 19.8,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "SW",
+          "percent": 55
+        },
+        {
+          "species": "PL",
+          "percent": 35
+        },
+        {
+          "species": "FD",
+          "percent": 9
+        },
+        {
+          "species": "BL",
+          "percent": 1
+        }
+      ],
+      "spc1_gw": 0.22,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    },
+    {
+      "au": 61,
+      "unit": "D_3_SBS",
+      "letter": "D",
+      "number": 3,
+      "zone": "SBS",
+      "site_index": 19.9,
+      "regen_delay": 1.0,
+      "stocking": 1200,
+      "composition": [
+        {
+          "species": "FD",
+          "percent": 58
+        },
+        {
+          "species": "SW",
+          "percent": 23
+        },
+        {
+          "species": "PL",
+          "percent": 10
+        },
+        {
+          "species": "BL",
+          "percent": 9
+        }
+      ],
+      "spc1_gw": 0.0,
+      "spc2_gw": 0.0,
+      "util": 17.5,
+      "oaf1": 0.85,
+      "oaf2": 0.95,
+      "method": "P"
+    }
+  ],
+  "notes": [
+    "Species, composition, stocking, regeneration delay, site index, genetic worth and OAF values are the published Appendix A values.",
+    "The spatial spruce-weevil and Armillaria OAFs discussed in Sections 6.5.8.1-6.5.8.2 are not tabulated per unit; Appendix A's published OAF1 .85 / OAF2 .95 per unit is used and the residual is recorded in the contract caveats."
+  ]
+}

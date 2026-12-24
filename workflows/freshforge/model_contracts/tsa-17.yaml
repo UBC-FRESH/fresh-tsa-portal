@@ -1,8 +1,10 @@
 schema_version: 1
 slug: tsa-17
-status: lane_generated_unverified
+status: canonical
 documented_in:
 - docs/BC_SCALE.md
+- docs/MODEL_CONTRACTS.md
+- notes/reports/model-contract-audit.md
 canonical:
   dataset: ws4/build/compiled-tsr
   dataset_kind: compiled_dataset
@@ -10,9 +12,9 @@ canonical:
   summary: ws4/runs/base_case_tsr/summary.json
   profile: ws4/targets/base_case_profile.csv
   targets: ws4/targets/base_case.yaml
-  curve_bundle: fresh-tsa-portal/full-builds/tsa-17/data/model_input_bundle_btc
+  curve_bundle: tsa-instances-consistent/tsa-17/provenance/model_input_bundle_tsr
   curve_bundle_kind: bundle
-  curve_bundle_sha256: 1819412fd951bcf5d71326be5d056585ae09ded261126abc1e3fdc4d76e7f825
+  curve_bundle_sha256: c3d768593dcace7d159a055b45e1dcc74038574e9857b46ceace064b6930a9a5
   analysis_units: 23
   analysis_unit_ids:
   - 1701000
@@ -41,5 +43,15 @@ canonical:
   thlb_ha: 132497.0
   blocks: 60396
   profile_total_m3: 68350000.0
-  source_label: lane_model_input_bundle_btc
+  source_label: tsr_regeneration_tsa17
+  regeneration_rebuild:
+    builder: build_tsa_17
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-17_appendix_a.json
+    mapping: 'Robson Valley TSR Appendix A: BEC zone + leading-species letter crosswalk;
+      model SI levels L/M/H map to Appendix A silviculture units sorted by published
+      site index; composition, stocking, regeneration delay, site index, genetic worth
+      and OAF are the Appendix A values.'
+    caveats:
+    - Sections 6.5.8.1-6.5.8.2 spatial spruce-weevil and Armillaria OAFs are not tabulated
+      per unit; Appendix A OAF1 0.85 / OAF2 0.95 is used and the residual is recorded.
 mode: merge_into_lane_base

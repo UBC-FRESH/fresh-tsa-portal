@@ -1,0 +1,205 @@
+{
+  "slug": "tsa-25",
+  "source": "fresh-tsa-portal/full-builds/tsa-25/reference/Haida_Gwaii_TSR_data_package_nov_2011.pdf",
+  "table": "Table 19. Regeneration model for existing and future managed stands",
+  "page": 50,
+  "rows": [
+    {
+      "species": "CW",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 918,
+      "average_site_index": 12.0
+    },
+    {
+      "species": "CW",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 1144,
+      "average_site_index": 21.0
+    },
+    {
+      "species": "CY",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 951,
+      "average_site_index": 13.0
+    },
+    {
+      "species": "DR",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 795,
+      "average_site_index": 23.0
+    },
+    {
+      "species": "HM",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 903,
+      "average_site_index": 10.0
+    },
+    {
+      "species": "HW",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 931,
+      "average_site_index": 23.0
+    },
+    {
+      "species": "HW",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 1018,
+      "average_site_index": 12.0
+    },
+    {
+      "species": "PL",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 589,
+      "average_site_index": 21.0
+    },
+    {
+      "species": "PL",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 882,
+      "average_site_index": 10.0
+    },
+    {
+      "species": "PLC",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 1085,
+      "average_site_index": 22.0
+    },
+    {
+      "species": "PLC",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 540,
+      "average_site_index": 13.0
+    },
+    {
+      "species": "SS",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 943,
+      "average_site_index": 24.0
+    },
+    {
+      "species": "SS",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 899,
+      "average_site_index": 13.0
+    },
+    {
+      "species": "YC",
+      "site_index_class": "21to25",
+      "average_stems_per_ha": 677,
+      "average_site_index": 25.0
+    },
+    {
+      "species": "YC",
+      "site_index_class": "10to15",
+      "average_stems_per_ha": 781,
+      "average_site_index": 12.0
+    },
+    {
+      "species": "CW",
+      "site_index_class": "26to30",
+      "average_stems_per_ha": 909,
+      "average_site_index": 28.0
+    },
+    {
+      "species": "CW",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 929,
+      "average_site_index": 19.0
+    },
+    {
+      "species": "DR",
+      "site_index_class": "26to30",
+      "average_stems_per_ha": 996,
+      "average_site_index": 28.0
+    },
+    {
+      "species": "CY",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 945,
+      "average_site_index": 17.0
+    },
+    {
+      "species": "HW",
+      "site_index_class": "26to30",
+      "average_stems_per_ha": 908,
+      "average_site_index": 28.0
+    },
+    {
+      "species": "DR",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 934,
+      "average_site_index": 20.0
+    },
+    {
+      "species": "SS",
+      "site_index_class": "26to30",
+      "average_stems_per_ha": 942,
+      "average_site_index": 29.0
+    },
+    {
+      "species": "HW",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 938,
+      "average_site_index": 20.0
+    },
+    {
+      "species": "CW",
+      "site_index_class": "31to40",
+      "average_stems_per_ha": 673,
+      "average_site_index": 35.0
+    },
+    {
+      "species": "PL",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 916,
+      "average_site_index": 16.0
+    },
+    {
+      "species": "DR",
+      "site_index_class": "31to40",
+      "average_stems_per_ha": 1004,
+      "average_site_index": 32.0
+    },
+    {
+      "species": "PLC",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 870,
+      "average_site_index": 17.0
+    },
+    {
+      "species": "HW",
+      "site_index_class": "31to40",
+      "average_stems_per_ha": 1073,
+      "average_site_index": 32.0
+    },
+    {
+      "species": "SS",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 907,
+      "average_site_index": 19.0
+    },
+    {
+      "species": "SS",
+      "site_index_class": "31to40",
+      "average_stems_per_ha": 919,
+      "average_site_index": 32.0
+    },
+    {
+      "species": "YC",
+      "site_index_class": "16to20",
+      "average_stems_per_ha": 945,
+      "average_site_index": 18.0
+    },
+    {
+      "species": "PL",
+      "site_index_class": "SI5",
+      "average_stems_per_ha": 948,
+      "average_site_index": 5.0
+    }
+  ],
+  "notes": [
+    "Table 19 explicitly says its values are grouped by site-index class for reporting purposes only; the rebuild uses it as the published species/site-class density model for the coarse model analysis units.",
+    "OAF1 0.85 / OAF2 0.95, regeneration delay 0, planted regeneration and no genetic worth (Sections 6.0, 5.0 and 'Gene resources-use of select seed').",
+    "Site index is sampled from the provincial site-productivity layer per TSR Section 5.0 (SIBEC/TEM/SIA schema), not from the low VRI inventory site index."
+  ]
+}

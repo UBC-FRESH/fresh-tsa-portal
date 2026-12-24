@@ -2,24 +2,15 @@
 """Build a model-input bundle from the known-valid TSR/BTC yield curves.
 
 The legacy TIPSY bridge is not used. Every managed curve installed into the
-bundle comes from a validated BatchTIPSY/TSR source and is mapped to the
-current lane's analysis units by ``au_id``. The current lane bundle supplies the
-analysis-unit table and the VDYP natural curves that accompany them.
+bundle comes from the source declared in the TSA's model contract
+(``workflows/freshforge/model_contracts/<slug>.yaml``). There is no source
+precedence list or generic lane fallback.
 
-Source precedence for a TSA:
-
-1. ``tsa-instances-consistent/<slug>/provenance/model_input_bundle_tsr``
-2. ``tsa-instances-consistent/<slug>/provenance/model_input_bundle_btc``
-3. ``fresh-tsa-portal/data/tsa01_btc_bundle_si156`` for TSA 01
-4. the validated TSA 07 compiled-reconstructed curves for TSA 07
-5. the lane's prepared ``data/model_input_bundle_btc`` (known-valid BatchTIPSY
-   output already integrated for the current analysis units)
-6. a previous compiled BTC dataset under the instance's ``ws4/build``
-
-The stage writes ``data/model_input_bundle_tsr`` plus a provenance summary. It
-fails when a current analysis unit has no known-valid treated curve or when a
-curve is non-finite, degenerate, all zero, or carries the bridge's impossible
-3,488 m3/ha value.
+The contract source must exist and its content fingerprint must match the
+contract exactly. Every current analysis unit must have a curve in the source;
+the stage fails when a curve is non-finite, degenerate, all zero, or carries the
+bridge's impossible 3,488 m3/ha value. Contracts marked
+``lane_generated_unverified`` are refused.
 
 Usage:
     python scripts/build_known_curve_bundle.py --slug tsa-48

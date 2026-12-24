@@ -1,8 +1,10 @@
 schema_version: 1
 slug: tsa-22
-status: lane_generated_unverified
+status: canonical
 documented_in:
 - docs/BC_SCALE.md
+- docs/MODEL_CONTRACTS.md
+- notes/reports/model-contract-audit.md
 canonical:
   dataset: ws4/build/compiled-tsr
   dataset_kind: compiled_dataset
@@ -10,9 +12,9 @@ canonical:
   summary: ws4/runs/base_case_tsr/summary.json
   profile: ws4/targets/base_case_profile.csv
   targets: ws4/targets/base_case.yaml
-  curve_bundle: fresh-tsa-portal/full-builds/tsa-22/data/model_input_bundle_btc
+  curve_bundle: tsa-instances-consistent/tsa-22/provenance/model_input_bundle_tsr
   curve_bundle_kind: bundle
-  curve_bundle_sha256: 98684d74b8c69b1bc61d1a8a17e07325f206e346f0d12a226b24a337f78757f3
+  curve_bundle_sha256: 99eb003260d582e33df80c5f91a10f38de9b9fb260d5d443088baff0e54ef85d
   analysis_units: 69
   analysis_unit_ids:
   - 2201000
@@ -87,5 +89,19 @@ canonical:
   thlb_ha: 760781.5
   blocks: 356766
   profile_total_m3: 496966000.0
-  source_label: lane_model_input_bundle_btc
+  source_label: tsr_regeneration_tsa22
+  regeneration_rebuild:
+    builder: build_tsa_22
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-22_documented_defaults.json
+    mapping: 'Okanagan TSR 2022 documented defaults: TIPSY 4.4/BatchTipsy, OAF1 0.85
+      / OAF2 0.95, planted regeneration, 1-year delay, 1200 stems/ha, model AU leading
+      VRI species; site index from the provincial site-productivity raster sampled
+      at model-universe centroids (data/tsr_regeneration_assumptions/tsa-22_siteprod_au_si.csv).'
+    caveats:
+    - TSR 2022 does not publish per-AU RESULTS species composition, RESULTS density
+      or SPAR genetic worth; the rebuild uses the model AU leading species, 1200 stems/ha
+      and genetic worth 0.
+    - The 2022 base case used standard OAF2 5%; the Armillaria 10% OAF2 estimate was
+      an identified overestimation accounted for in the Chief Forester reasons for
+      decision.
 mode: merge_into_lane_base
