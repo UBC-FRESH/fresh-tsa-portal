@@ -3,11 +3,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import yaml
+from fresh_tipsy.btc import CurvePoint
 
 import model_contracts
 from scripts import rebuild_tsr_regeneration_bundle as rebuild  # type: ignore[attr-defined]
+from scripts import sync_compiled_curves as curve_sync  # type: ignore[attr-defined]
 
 PORTAL = Path(__file__).resolve().parents[1]
 DATA = PORTAL / "data" / "tsr_regeneration_assumptions"
@@ -85,3 +88,53 @@ def test_all_six_contracts_declare_a_regeneration_builder() -> None:
         assert declaration["builder"] in rebuild.BUILDERS
         assert (PORTAL / declaration["assumptions_file"]).is_file()
         assert "lane_generated" not in contract["status"]
+
+
+def test_curve_cmai_and_treatment_min_age_match_patchworks_rule() -> None:
+    # Yield is low at first and reaches 8000 at age 80, then flattens: CMAI
+    # peaks at age 80 and the Patchworks CC minimum age is CMAI - 20 = 60.
+    points = [
+        CurvePoint(curve_id=1, x=0.0, y=0.0),
+        CurvePoint(curve_id=1, x=10.0, y=1.0),
+        CurvePoint(curve_id=1, x=80.0, y=8000.0),
+        CurvePoint(curve_id=1, x=120.0, y=8000.0),
+    ]
+    assert curve_sync.curve_cmai_age(points) == 80
+    assert curve_sync.treatment_min_age(points) == 60
+
+
+def test_rebuilt_datasets_have_treatment_ages_derived_from_their_curves() -> None:
+    root = PORTAL.parent / "tsa-instances-consistent"
+    if not root.is_dir():
+        pytest.skip("consistent instance bundle not available")
+    for code in ("02", "04", "17", "22", "25", "30"):
+        dataset = root / f"tsa-{code}" / "ws4" / "build" / "compiled-tsr"
+        if not dataset.is_dir():
+            pytest.skip(f"missing dataset {dataset}")
+        treatments = pd.read_parquet(dataset / "treatments.parquet")
+        tracks = pd.read_parquet(dataset / "tracks.parquet")
+        features = pd.read_parquet(dataset / "features.parquet")
+        curves = pd.read_parquet(dataset / "curves.parquet")
+        names = tracks.set_index("track_id")["name"].astype(str)
+        yield_ids = (
+            features[features["label"] == "feature.Yield.managed.Total"]
+            .set_index("track_id")["curve_id"]
+            .astype(int)
+            .to_dict()
+        )
+        expected: dict[int, int] = {}
+        for track_id, name in names.items():
+            if "ORIGIN(planted)" not in name or "RETENTION(0)" not in name:
+                continue
+            curve_id = int(yield_ids[int(track_id)])
+            rows = curves[curves["curve_id"] == curve_id].sort_values("x")
+            points = [
+                CurvePoint(curve_id=curve_id, x=float(row.x), y=float(row.y))
+                for row in rows.itertuples(index=False)
+            ]
+            au = int(name.split("AU(")[1].split(")")[0])
+            expected[au] = curve_sync.treatment_min_age(points)
+        for row in treatments.itertuples(index=False):
+            name = names.loc[int(row.track_id)]
+            au = int(name.split("AU(")[1].split(")")[0])
+            assert int(row.begin) == expected[au], (code, au, row.track_id, row.begin, expected[au])

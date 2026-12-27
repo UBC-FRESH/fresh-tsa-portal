@@ -1,6 +1,6 @@
 # Model contract audit
 
-Date: 2026-12-24
+Date: 2026-12-27
 
 Every TSA now has a machine-readable model contract in
 `workflows/freshforge/model_contracts/<slug>.yaml`, checked by
@@ -55,13 +55,20 @@ documents, not unverified lane substitutions. The old generic lane
 `03_input-tsaXX.csv` / `tipsy_params_tsaXX.xlsx` files are no longer used.
 
 After syncing the compiled-tsr curves, the six lanes were re-solved through the
-FreshForge scenario-solve workflow: TSA 04 (33,178,082 / 33,120,000 m3), TSA 17
-(84,973,101 / 68,350,000 m3; over-performance free) and TSA 30 (254,046,322 /
-252,000,000 m3) meet active targets; TSA 02 (139,306,721 / 145,440,000 m3,
-objective 0.7623), TSA 22 (466,307,079 / 496,966,000 m3, objective 1.1394) and
-TSA 25 (103,715,711 / 96,061,000 m3, objective 0.1320) remain `targets_short`
-with continuation results and recorded decisions (TSA 02 continuation improved
-to objective 0.5441; TSA 22/25 unchanged).
+FreshForge scenario-solve workflow. The first P19.5 pass exposed a sync defect:
+`scripts/sync_compiled_curves.py` replaced the compiled curves but left each CC
+treatment minimum harvest age derived from the previous curves (Patchworks sets
+`begin = CMAI age - 20`), so TSA 02 could not harvest regenerated stands on the
+correct schedule and showed a 56% minimum period ratio. The sync now refreshes
+those curve-derived treatment ages as well (recorded per AU in the dataset
+manifest), and all six lanes were re-solved after re-syncing the datasets. All
+six now meet their active targets exactly: TSA 02 (145,482,584 / 145,440,000
+m3), TSA 04 (33,148,102 / 33,120,000 m3), TSA 17 (68,551,095 / 68,350,000 m3;
+over-performance free), TSA 22 (497,087,796 / 496,966,000 m3), TSA 25
+(96,101,752 / 96,061,000 m3) and TSA 30 (252,101,181 / 252,000,000 m3), all with
+objective 0.0 and exact replay. Overall 27/35 lanes meet every active target;
+8 remain `targets_short` (TSA 10, 14, 15, 20, 27, 31, 38, 43) with recorded
+dispositions.
 
 ## Other instances
 
@@ -95,5 +102,7 @@ analysis units, blocks, THLB and profile total) is in
   generation must use the contract-declared FreshForge workflow.
 - `scripts/sync_compiled_curves.py`: can replace all planted curves when a
   contract bundle changed wholesale (`--allow-full-rewrite`), leaving natural
-  curves untouched.
+  curves untouched; it also refreshes the CC minimum harvest age
+  (`CMAI age - 20`) derived from each rebuilt curve so the compiled model does
+  not keep the previous curve's harvest schedule.
 - Dashboard gate `contracts` added.

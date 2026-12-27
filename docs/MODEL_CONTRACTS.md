@@ -43,7 +43,11 @@ source of truth for:
   curves are rewritten with `scripts/sync_compiled_curves.py --codes ... --allow-full-rewrite`
   (the natural curves are left untouched) and the full-builds lane
   `compiled-tsr` mirror is kept identical to the instance dataset before the
-  scenario solve. The TSA 03 canonical workflow is
+  scenario solve. The sync also refreshes every CC treatment's curve-derived
+  minimum harvest age (`CMAI age - 20`, matching the FEMIC Patchworks export)
+  and records the per-AU changes in the dataset manifest; syncing curves
+  without the treatment ages leaves the compiled model harvesting on the old
+  curve's schedule. The TSA 03 canonical workflow is
   `workflows/freshforge/contracts/tsa-03_35au_gw.yaml`; the obsolete 21-AU /
   OAF1 ~0.61 TSA 03 model is explicitly rejected.
 

@@ -10,6 +10,12 @@ grid with :func:`interpolate_curve`, and a curve that is not usable
 (:func:`curve_is_usable`) is replaced outright rather than interpolated onto a
 degenerate grid. The track-to-curve mapping is a dataset concern and stays here.
 
+The compiled dataset also derives each CC treatment's minimum age from the
+culmination mean annual increment (CMAI) of its managed total curve
+(``begin = CMAI age - 20``, matching the FEMIC Patchworks export).  Replacing a
+curve without refreshing that derived minimum age leaves the dataset harvesting
+on the old curve's schedule, so both are updated together.
+
 Usage:
     python scripts/sync_compiled_curves.py --codes 12 13 41 43
     python scripts/sync_compiled_curves.py --codes 30 --dataset ws4/build/compiled-btc \
@@ -38,6 +44,53 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT.parent / "tsa-instances-consistent"
 YIELD_LABEL = "feature.Yield.managed.Total"
 AU_PATTERN = re.compile(r"AU\((\d+)\)")
+HORIZON_YEARS = 300
+CMAI_MIN_AGE_OFFSET = 20
+
+
+def _curve_value_at_x(points: list[CurvePoint], x: float) -> float:
+    """Evaluate a curve at an age with the Patchworks interpolation rule."""
+
+    finite = [
+        (float(point.x), float(point.y))
+        for point in points
+        if np.isfinite(float(point.x)) and np.isfinite(float(point.y))
+    ]
+    if not finite:
+        return 0.0
+    if len(finite) == 1:
+        return finite[0][1]
+    finite.sort(key=lambda item: item[0])
+    ages = np.array([item[0] for item in finite], dtype=float)
+    values = np.array([item[1] for item in finite], dtype=float)
+    return float(np.interp(float(x), ages, values, left=values[0], right=values[-1]))
+
+
+def curve_cmai_age(points: list[CurvePoint], *, horizon_years: int = HORIZON_YEARS) -> int:
+    """Return the age of culmination mean annual increment (CMAI)."""
+
+    finite_x = [
+        float(point.x)
+        for point in points
+        if np.isfinite(float(point.x)) and np.isfinite(float(point.y))
+    ]
+    max_curve_age = int(max(finite_x, default=float(horizon_years)))
+    max_eval_age = max(200, int(horizon_years), max_curve_age, 1)
+    best_age = 1
+    best_mai = -1.0
+    for age in range(1, max_eval_age + 1):
+        value = max(0.0, _curve_value_at_x(points, float(age)))
+        mai = value / float(age)
+        if mai > best_mai:
+            best_mai = mai
+            best_age = age
+    return int(best_age)
+
+
+def treatment_min_age(points: list[CurvePoint], *, horizon_years: int = HORIZON_YEARS) -> int:
+    """Return the Patchworks CC minimum age derived from a managed curve."""
+
+    return max(0, curve_cmai_age(points, horizon_years=horizon_years) - CMAI_MIN_AGE_OFFSET)
 
 
 def _au_of_track(name: str) -> int | None:
@@ -71,18 +124,21 @@ def sync(
     curves = pd.read_parquet(dataset / "curves.parquet")
     features = pd.read_parquet(dataset / "features.parquet")
     tracks = pd.read_parquet(dataset / "tracks.parquet")
-    au_table = pd.read_csv(
-        (bundle.parent / "au_table.csv")
-        if bundle is not None
-        else (root / "provenance" / "model_input_bundle" / "au_table.csv")
-    )
-    bundle_points = bundle_points_by_curve(
-        read_curve_points(
-            bundle
-            if bundle is not None
-            else root / "provenance" / "model_input_bundle_tsr" / "curve_points_table.csv"
-        )
-    )
+    treatments = pd.read_parquet(dataset / "treatments.parquet")
+    if bundle is not None:
+        au_table_path = bundle.parent / "au_table.csv"
+        points_path = bundle
+    else:
+        canonical_bundle = root / "provenance" / "model_input_bundle_tsr"
+        if canonical_bundle.is_dir():
+            au_table_path = canonical_bundle / "au_table.csv"
+            points_path = canonical_bundle / "curve_points_table.csv"
+        else:
+            base_bundle = root / "provenance" / "model_input_bundle"
+            au_table_path = base_bundle / "au_table.csv"
+            points_path = base_bundle / "curve_points_table.csv"
+    au_table = pd.read_csv(au_table_path)
+    bundle_points = bundle_points_by_curve(read_curve_points(points_path))
 
     au_of = {int(row.track_id): _au_of_track(row.name) for row in tracks.itertuples(index=False)}
     treated = {int(row.au_id): int(row.treated_curve_id) for row in au_table.itertuples(index=False)}
@@ -144,8 +200,50 @@ def sync(
     if non_finite:
         raise ValueError(f"{dataset}: {non_finite} non-finite curve points after sync")
 
-    if changed and not dry_run:
-        curves.to_parquet(dataset / "curves.parquet", index=False)
+    # Rebuild the CC minimum harvest age from each AU's new managed curve.  The
+    # compiled dataset was exported from the old bundle, so its treatments still
+    # carry the old curve's CMAI-derived minimum age unless refreshed here.
+    track_au = {
+        int(row.track_id): _au_of_track(row.name)
+        for row in tracks.itertuples(index=False)
+    }
+    new_begin_by_au: dict[int, tuple[int, int]] = {}
+    for au_id in sorted(treated):
+        points = list(bundle_points.get(treated[au_id], ()))
+        if not points:
+            raise ValueError(f"bundle has no treated curve {treated[au_id]} for AU {au_id}")
+        cmai = curve_cmai_age(points)
+        new_begin_by_au[au_id] = (cmai, max(0, cmai - CMAI_MIN_AGE_OFFSET))
+    treatment_changes: list[dict[str, object]] = []
+    for index, row in treatments.iterrows():
+        if str(row.get("treatment", "")).strip().upper() != "CC":
+            continue
+        au_id = track_au.get(int(row["track_id"]))
+        if au_id is None or au_id not in new_begin_by_au:
+            continue
+        cmai, new_begin = new_begin_by_au[au_id]
+        new_begin = min(new_begin, int(row["end"]))
+        old_begin = int(row["begin"])
+        if new_begin == old_begin:
+            continue
+        treatment_changes.append(
+            {
+                "track_id": int(row["track_id"]),
+                "au_id": int(au_id),
+                "old_begin": old_begin,
+                "new_begin": new_begin,
+                "cmai_age": cmai,
+            }
+        )
+        treatments.at[index, "begin"] = new_begin
+    if treatment_changes:
+        treatments["begin"] = treatments["begin"].astype("int64")
+
+    if (changed or treatment_changes) and not dry_run:
+        if changed:
+            curves.to_parquet(dataset / "curves.parquet", index=False)
+        if treatment_changes:
+            treatments.to_parquet(dataset / "treatments.parquet", index=False)
         manifest_path = dataset / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         metadata = manifest.setdefault("metadata", {})
@@ -157,6 +255,7 @@ def sync(
                 else "provenance/model_input_bundle_tsr/curve_points_table.csv",
                 "matched_tracks": matched,
                 "rewritten": changed,
+                "treatment_begin_updates": treatment_changes,
             }
         )
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -168,6 +267,7 @@ def sync(
         "natural_tracks_left_alone": untouched,
         "rewritten_curves": len({item["compiled_curve_id"] for item in changed}),
         "rewritten_tracks": len(changed),
+        "treatments_updated": len(treatment_changes),
         "non_finite_remaining": non_finite,
     }
 

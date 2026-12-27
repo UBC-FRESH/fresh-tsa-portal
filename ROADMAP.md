@@ -425,7 +425,7 @@ actual curve source in every instance.
 - [x] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
   - [x] Add the FreshForge scenario-solve workflow and the `scenario_solve` stage
   - [x] Run the resident state-watch SA from the explicit seed on all 35 instances
-  - [x] 24/35 meet every active published target exactly; 11 are `targets_short` (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43; not proven infeasible)
+  - [x] After P19.6: 27/35 meet every active published target exactly; 8 are `targets_short` (TSA 10, 14, 15, 20, 27, 31, 38, 43; not proven infeasible)
   - [x] Run continuations from the solved schedules and record the required TSR target/AAC/landbase/curve or continuation decisions for every shortfall in `notes/reports/phase-19-shortfall-dispositions.md` and the provenance manifests; no bridge fallback
 - [x] P19.4 Enforce canonical TSA model contracts and remove the generic lane shortcut
   - [x] Add machine-readable contracts for all 35 TSAs and the `contracts` dashboard gate
@@ -435,4 +435,7 @@ actual curve source in every instance.
   - [x] Extract the published TSR regeneration tables into `data/tsr_regeneration_assumptions/` (plus TSA 22/25 provincial site-productivity AU samples)
   - [x] Add the contract-declared builder `scripts/rebuild_tsr_regeneration_bundle.py`, the FreshForge workflow `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`, and contract `regeneration_rebuild` declarations with residual caveats
   - [x] Rebuild canonical `provenance/model_input_bundle_tsr` bundles for TSA 02, 04, 17, 22, 25 and 30, sync their compiled-tsr curves, and clear all `lane_generated_unverified` statuses
-  - [x] Re-solve the six rebuilt lanes via FreshForge: TSA 04, 17 and 30 meet active targets; TSA 02, 22 and 25 remain `targets_short` with continuation results and recorded decisions; contracts gate green
+  - [x] Re-solve the six rebuilt lanes via FreshForge: initially TSA 04, 17 and 30 met targets while TSA 02, 22 and 25 were `targets_short` (the P19.5 curve sync left stale curve-derived treatment ages); after P19.6 all six meet active targets and contracts gate green
+- [x] P19.6 Refresh curve-derived CC minimum harvest ages after the six-lane curve sync
+  - [x] Fix `scripts/sync_compiled_curves.py` to recompute `treatments.begin = CMAI age - 20` from each rebuilt treated curve and record per-AU updates in the dataset manifest
+  - [x] Re-sync the six datasets, regenerate seed schedules and re-solve through the scenario-solve workflow: TSA 02, 04, 17, 22, 25 and 30 all `targets_met` (objective 0.0, exact replay); overall 27/35 `targets_met`, 8 `targets_short` (TSA 10, 14, 15, 20, 27, 31, 38, 43)

@@ -571,3 +571,30 @@ Newest entries last. Each milestone gets a dated entry.
   lane files remain unused scratch only.
 - P19.5 results: rebuilt six lanes re-solved through the FreshForge scenario-solve workflow with new compiled curves (the lane mirror was synced to the instance dataset before solving). TSA 04 (33,178,082 / 33,120,000 m3), TSA 17 (84,973,101 / 68,350,000 m3; over-performance free) and TSA 30 (254,046,322 / 252,000,000 m3) meet active targets; TSA 02 (139,306,721 / 145,440,000 m3, objective 0.7623), TSA 22 (466,307,079 / 496,966,000 m3, objective 1.1394) and TSA 25 (103,715,711 / 96,061,000 m3, objective 0.1320) remain `targets_short` after continuation (TSA 02 improved to 0.5441). Overall **24/35 meet all active targets exactly; 11/35 `targets_short`** (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43). Continuation results and required TSR target/AAC/landbase/curve dispositions are recorded in `notes/reports/phase-19-shortfall-dispositions.md` and each provenance manifest; provenance audit is **24 validated / 11 review dispositioned**. Dashboard gates are GREEN except `release`, which stays pinned to the previous dataset until maintainer approval.
 
+## 2026-12-27
+
+- P19.6 correction: the P19.5 `targets_short` results for rebuilt TSA 02, 22 and
+  25 were caused by `scripts/sync_compiled_curves.py` replacing compiled yield
+  curves without refreshing the curve-derived CC minimum harvest ages. The
+  Patchworks export sets each CC treatment `begin = CMAI age - 20` from the
+  managed total curve; the six synced datasets still carried the previous
+  curves' ages (TSA 02: 42/48 AUs stale, mean +27 years, max +90 years), which
+  delayed the managed-stand transition and produced the 55.8% minimum period
+  ratio at TSA 02 despite the corrected TSR regeneration curves.
+- `scripts/sync_compiled_curves.py` now recomputes `treatments.begin` from each
+  rebuilt treated curve, writes `treatments.parquet`, and records per-AU
+  updates in the dataset manifest `curve_sync` history; tests assert the
+  rebuilt six datasets match the Patchworks CMAI rule. The script also now
+  defaults its AU table and curve points to the canonical
+  `provenance/model_input_bundle_tsr` bundle (falling back only when absent).
+- Re-synced TSA 02, 04, 17, 22, 25 and 30 in both the instance bundle and the
+  FreshForge lane mirror, regenerated their seed schedules and re-ran the
+  scenario solve. All six meet their active targets exactly (objective 0.0,
+  exact replay): TSA 02 145,482,584 / 145,440,000 m3; TSA 04 33,148,102 /
+  33,120,000 m3; TSA 17 68,551,095 / 68,350,000 m3; TSA 22 497,087,796 /
+  496,966,000 m3; TSA 25 96,101,752 / 96,061,000 m3; TSA 30 252,101,181 /
+  252,000,000 m3. Overall **27/35 meet every active target; 8/35 are
+  `targets_short`** (TSA 10, 14, 15, 20, 27, 31, 38, 43), all dispositioned.
+  Provenance audit: **27 validated / 8 review dispositioned**. The contracts
+  gate remains 35 checked, 0 findings. Release `bc-scale-v1.6` remains pinned
+  pending maintainer approval; no release/tag was created.

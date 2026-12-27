@@ -8,8 +8,8 @@ instance is a validated reproduction of its TSR base case.
 
 - Instances audited: **37**
 - Documented curve-source manifests: **37**
-- Base cases validated: **24**
-- Review instances explicitly dispositioned: **11**
+- Base cases validated: **27**
+- Review instances explicitly dispositioned: **8**
 
 Geometry status:
 
@@ -22,9 +22,9 @@ Base-case status:
 
 | Status | Instances |
 |---|---:|
-| `review` | 11 |
+| `review` | 8 |
 | `screening_only` | 2 |
-| `validated` | 24 |
+| `validated` | 27 |
 
 A `blocked` geometry means the stand universe was built from a
 land-base/official polygon layer rather than the AFLB/VRI stand
@@ -40,7 +40,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | TSA | Name | Blocks | Area ha | Max block ha | >1,000 ha | Universe | Geometry | Curve source | Base case | Disposition |
 |---|---|---:|---:|---:|---:|---|---|---|---|---|
 | tsa-01 | Arrow | 84520 | 501246.0 | 6215.8 | 33 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
-| tsa-02 | Boundary | 105392 | 405916.0 | 459.2 | 0 | raw_vri_stands | validated | documented | review | targets_short_under_state_watch_sa |
+| tsa-02 | Boundary | 105392 | 405916.0 | 459.2 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-03 | Bulkley | 84864 | 500034.0 | 11224.2 | 27 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-04 | Cassiar | 162287 | 3023269.4 | 3717.0 | 5 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-05 | Cranbrook | 124098 | 782343.8 | 607.3 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
@@ -57,10 +57,10 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-17 | Robson Valley | 52203 | 462280.0 | 1842.9 | 2 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-18 | Merritt | 120881 | 805857.0 | 532.3 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-20 | Morice | 141682 | 932612.0 | 15004.4 | 45 | raw_vri_stands | validated | documented | review | targets_short_under_state_watch_sa |
-| tsa-22 | Okanagan | 240950 | 1505437.2 | 575.6 | 0 | raw_vri_stands | validated | documented | review | targets_short_under_state_watch_sa |
+| tsa-22 | Okanagan | 240950 | 1505437.2 | 575.6 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-23 | 100 Mile House | 126661 | 839789.1 | 735.4 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-24 | Prince George | 294873 | 4762224.0 | 25.0 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
-| tsa-25 | Haida Gwaii | 425714 | 286964.0 | 1080.8 | 1 | raw_vri_stands | validated | documented | review | targets_short_under_state_watch_sa |
+| tsa-25 | Haida Gwaii | 425714 | 286964.0 | 1080.8 | 1 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-26 | Quesnel | 134955 | 1375612.9 | 1278.4 | 2 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-27 | Revelstoke | 35683 | 216217.0 | 177.5 | 0 | raw_vri_stands | validated | documented | review | targets_short_under_state_watch_sa |
 | tsa-29 | Williams Lake | 294997 | 3237879.3 | 12013.9 | 23 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
