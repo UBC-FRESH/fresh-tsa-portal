@@ -598,3 +598,29 @@ Newest entries last. Each milestone gets a dated entry.
   Provenance audit: **27 validated / 8 review dispositioned**. The contracts
   gate remains 35 checked, 0 findings. Release `bc-scale-v1.6` remains pinned
   pending maintainer approval; no release/tag was created.
+
+## 2026-12-28
+
+- P19.7 remaining-eight TSR regeneration rebuild: added
+  `scripts/extract_remaining_tsr_regeneration_assumptions.py` and recorded the
+  published assumptions for TSA 10 (updated March 2010 DP Table 23), 14 (Tables
+  21/22 and 4/5), 15 (2021 DP documented defaults, Table 38/42), 20 (July 2013
+  DP Table 16), 27 (Tables 32/38/40), 31 (Table 17 plus 2011 SIA), 38 (Tables
+  27/28 and Table 5), and 43 (2001 analysis report Table A-9) in
+  `data/tsr_regeneration_assumptions/`, with species-band provincial
+  site-productivity samples for TSA 14/15/20/38.
+- Added eight contract-declared builders to `scripts/rebuild_tsr_regeneration_bundle.py`,
+  contract `regeneration_rebuild` declarations/caveats, and workflow nodes;
+  rebuilt canonical `model_input_bundle_tsr` bundles for all eight and synced
+  compiled-tsr curves/treatments. Added untreated-curve reuse for TSA 10
+  cottonwood/low-site AUs, TIPSY 4500 -> 4444 stem cap recording, TSA 31
+  UNK_SX AU 3103007 remapping to Cw/Sx Good/Medium, TSA 38 planted regeneration
+  method correction, TSA 15 SX band fallback, and published TSA 15 Table 38 /
+  TSA 27 Table 40 minimum harvest ages recorded in crosswalk and sync updates.
+- Re-solved all eight lanes through the FreshForge state-watch scenario solve:
+  all eight `targets_met` with objective 0.0 and exact replay. Overall 35/35 meet
+  every active target; provenance 35 validated / 0 review; contracts gate 35
+  checked / 0 findings. Full pytest, ruff, machine-path, workflow and recipe
+  checks pass. Release `bc-scale-v1.6` remains pinned pending maintainer
+  approval; no release or tag was created.
+

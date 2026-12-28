@@ -25,7 +25,10 @@ import model_contracts as contracts
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ROOT.parent / "tsa-instances-consistent"
-REGENERATION_CONTRACTS = {"tsa-02", "tsa-04", "tsa-17", "tsa-22", "tsa-25", "tsa-30"}
+REGENERATION_CONTRACTS = {
+    "tsa-02", "tsa-04", "tsa-10", "tsa-14", "tsa-15", "tsa-17", "tsa-20", "tsa-22",
+    "tsa-25", "tsa-27", "tsa-30", "tsa-31", "tsa-38", "tsa-43",
+}
 
 
 def check_contract(slug: str) -> tuple[list[str], list[str]]:

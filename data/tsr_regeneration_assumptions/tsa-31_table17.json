@@ -1,0 +1,187 @@
+{
+  "slug": "tsa-31",
+  "source": "Soo TSA TSR Data Package September 2008 Table 17 (p. 30), Table 4 (p. 18), section 6.3.5 p. 31; Soo AAC Rationale May 2011 pp. 17, 31",
+  "table": "Table 17. Regeneration regimes for managed stands",
+  "pages": [
+    18,
+    30,
+    31
+  ],
+  "rows": [
+    {
+      "unit": "FD Good",
+      "group": "FD",
+      "rating": "good",
+      "site_index": 30.0,
+      "regen_delay": 1,
+      "planted_density": 1200,
+      "natural_density": 250,
+      "total_density": 1450,
+      "planted_composition": {
+        "FDC": 80,
+        "CW": 20
+      },
+      "composition": {
+        "FDC": 65,
+        "CW": 20,
+        "HW": 15
+      }
+    },
+    {
+      "unit": "FD Medium",
+      "group": "FD",
+      "rating": "medium",
+      "site_index": 23.0,
+      "regen_delay": 1,
+      "planted_density": 1000,
+      "natural_density": 216,
+      "total_density": 1216,
+      "planted_composition": {
+        "FDC": 80,
+        "CW": 20
+      },
+      "composition": {
+        "FDC": 67,
+        "CW": 17,
+        "HW": 9,
+        "BA": 7
+      }
+    },
+    {
+      "unit": "FD Poor",
+      "group": "FD",
+      "rating": "poor",
+      "site_index": 16.0,
+      "regen_delay": 1,
+      "planted_density": 1000,
+      "natural_density": 866,
+      "total_density": 1866,
+      "planted_composition": {
+        "FDC": 86,
+        "CW": 14
+      },
+      "composition": {
+        "FDC": 85,
+        "CW": 9,
+        "HW": 6
+      }
+    },
+    {
+      "unit": "Cw/SX Good/Medium",
+      "group": "Cw/Sx",
+      "rating": "good_medium",
+      "site_index": 26.0,
+      "regen_delay": 1,
+      "planted_density": 600,
+      "natural_density": 1200,
+      "total_density": 1802,
+      "planted_composition": {
+        "CW": 50,
+        "FDC": 20,
+        "BA": 9,
+        "SX": 21
+      },
+      "composition": {
+        "CW": 37,
+        "FDC": 22,
+        "BA": 21,
+        "HW": 20
+      }
+    },
+    {
+      "unit": "Cw/Sx Poor",
+      "group": "Cw/Sx",
+      "rating": "poor",
+      "site_index": 16.0,
+      "regen_delay": 1,
+      "planted_density": 600,
+      "natural_density": 1913,
+      "total_density": 2913,
+      "planted_composition": {
+        "SX": 84,
+        "CW": 7,
+        "YC": 5,
+        "FDC": 4
+      },
+      "composition": {
+        "SX": 46,
+        "BA": 41,
+        "CW": 8,
+        "HW": 5
+      }
+    },
+    {
+      "unit": "Hw/Ba Good",
+      "group": "Hw/Ba",
+      "rating": "good",
+      "site_index": 29.0,
+      "regen_delay": 1,
+      "planted_density": 350,
+      "natural_density": 2707,
+      "total_density": 3057,
+      "planted_composition": {
+        "BA": 70,
+        "FDC": 5,
+        "CW/YC": 25
+      },
+      "composition": {
+        "BA": 28,
+        "HW": 28,
+        "FDC": 21,
+        "CW/YC": 23
+      }
+    },
+    {
+      "unit": "Hw/Ba Medium",
+      "group": "Hw/Ba",
+      "rating": "medium",
+      "site_index": 21.0,
+      "regen_delay": 1,
+      "planted_density": 400,
+      "natural_density": 1938,
+      "total_density": 2338,
+      "planted_composition": {
+        "BA": 76,
+        "YC/CW": 7,
+        "FDC": 8,
+        "SX": 9
+      },
+      "composition": {
+        "BA": 50,
+        "YC": 20,
+        "FDC": 15,
+        "SX/HW": 15
+      }
+    },
+    {
+      "unit": "Hw/Ba Poor",
+      "group": "Hw/Ba",
+      "rating": "poor",
+      "site_index": 16.0,
+      "regen_delay": 2,
+      "planted_density": 600,
+      "natural_density": 2396,
+      "total_density": 2996,
+      "planted_composition": {
+        "BA": 79,
+        "SX": 6,
+        "YC": 15
+      },
+      "composition": {
+        "BA": 61,
+        "SX": 18,
+        "YC": 11,
+        "HM/HW": 10
+      }
+    }
+  ],
+  "site_index_adjustment": {
+    "note": "2011 rationale p. 17: SIA-adjusted site index increased regenerated Douglas-fir by 7.8 m and western hemlock by 7.2 m; Table 17 average site index values already reflect the adjusted managed-stand levels."
+  },
+  "notes": [
+    "Table 17 reports planted stems/ha, natural ingress stems/ha, total stems/ha, and final species composition percentages; the rebuild uses total stems/ha and final composition as the TIPSY mixed-species regime.",
+    "OAF1/OAF2 are not printed in Table 17; standard 0.85/0.95 is used and recorded as a residual caveat.",
+    "Section 6.3.5 says Class A seed will be used for Cedar, Fir and Spruce but numeric genetic gains were deferred to the final analysis report (not in the public data package); zero genetic worth is used and recorded as a residual caveat.",
+    "The current model has 33 generic AUs from 11 strata x 3 SI levels; they are mapped to the 8 published regimes by leading species group and AU SI level. AU 3103007 (MH_B high) contains 2,770 UNK_SX polygons (SX, SI 21, 11,890 ha THLB) and is mapped to Cw/Sx Good/Medium rather than balsam."
+  ]
+}

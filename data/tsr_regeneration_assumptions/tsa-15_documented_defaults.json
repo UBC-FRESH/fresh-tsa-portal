@@ -1,0 +1,43 @@
+{
+  "slug": "tsa-15",
+  "source": "Lillooet TSA TSR Data Package January 2021 sections 5.3.3 (pp. 23-24), 5.15.1-5.15.2 (pp. 50-51), 6.3.1 (pp. 55-56), 6.3.2 volume table types; AAC Rationale 2023 p. 10",
+  "table": "No per-AU regeneration table published; documented defaults and Table 42 genetic gain",
+  "pages": [
+    23,
+    24,
+    50,
+    51,
+    55,
+    56
+  ],
+  "defaults": {
+    "model": "TIPSY 4.4 / BatchTipsy",
+    "oaf1": 0.85,
+    "oaf2": 0.95,
+    "regen_delay": 1,
+    "planting_density": 1200,
+    "method": "planted",
+    "site_index_source": "provincial site productivity layer (biophysical model for Lillooet because PEM failed accuracy checks), area-weighted at model-universe stand centroids by species band"
+  },
+  "genetic_worth_pct_by_species": {
+    "Fdc": 2.0,
+    "Fdi": 0.3,
+    "Lw": 16.7,
+    "Pl": 1.7,
+    "Se": 7.1,
+    "Ss": 0.6,
+    "Sw": 10.5
+  },
+  "minimum_harvest_age": {
+    "source": "January 2021 Data Package Table 38 (p. 43): Pine minimum harvest age 60 years; Non-pine minimum harvest age 80 years.",
+    "Pine": 60,
+    "Non-pine": 80
+  },
+  "notes": [
+    "Section 5.15.1 says future managed stand composition and density come from RESULTS summaries; RESULTS is not in the public package. The rebuild uses the model AU's leading VRI species, 1200 stems/ha, planted, 1-year delay (documented default), with the caveat recorded in the contract.",
+    "Section 5.3.3/5.3.3 (p. 24) says the provincial biophysical site-productivity layer supplies site indices for managed stands; raw VRI SI is not used.",
+    "Standard OAF1 0.85 / OAF2 0.95 (section 6.3.1 p. 56).",
+    "Table 42 average net genetic gain by species is applied to the corresponding leading species; unlisted species get zero.",
+    "Table 38 p. 43 sets the minimum harvest age at 60 years for Pine-leading units and 80 years for Non-pine units; the compiled treatment ages use these published values rather than a CMAI-derived age."
+  ]
+}

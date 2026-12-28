@@ -1,30 +1,24 @@
 # BC-scale TSA model status
 
-> **Contract-governed TSR/BTC models: 27/35 meet active published targets exactly; 8 `targets_short` dispositions recorded.**
+> **Contract-governed TSR/BTC models: 35/35 meet active published targets exactly.**
 > The resident `state-watch` scenario solve, from the explicit seed schedule via
-> the FreshForge scenario-solve workflow, meets every active target on 27 of 35
+> the FreshForge scenario-solve workflow, meets every active target on all 35
 > instances after the P19.4 TSA 03 restoration, the P19.5 TSR regeneration
-> rebuild of six formerly lane-generated curve bundles, and the P19.6 refresh of
-> curve-derived CC minimum harvest ages. The other 8 are `targets_short`
-> (TSA 10, 14, 15, 20, 27, 31, 38, 43) with continuation results and required
-> target/AAC/landbase decisions recorded in
-> `notes/reports/phase-19-shortfall-dispositions.md`; this is not a proof of
-> infeasibility. All 35 contracts are canonical or documented-special and the
-> `contracts` gate passes. See `docs/MODEL_CONTRACTS.md` and
-> `notes/reports/phase-19-report.md`.
+> rebuild of six formerly lane-generated curve bundles, the P19.6 refresh of
+> curve-derived CC minimum harvest ages, and the P19.7 rebuild of the remaining
+> eight generic fallback lanes (TSA 10, 14, 15, 20, 27, 31, 38, 43). All 35
+> contracts are canonical or documented-special and the `contracts` gate
+> passes. See `docs/MODEL_CONTRACTS.md` and `notes/reports/phase-19-report.md`.
 
-Thirty-five instances have documented curve provenance: 27 validated and 8
-explicitly dispositioned review instances. The two Great Bear Rainforest
-instances (TSA 46/47) are screening-only and excluded from the gate. The
-provenance gate passes when every non-screening instance is validated or
-explicitly dispositioned; a disposition is not a validation.
+Thirty-five instances have documented curve provenance and validated base
+cases; there are no dispositioned review instances. The two Great Bear
+Rainforest instances (TSA 46/47) are screening-only and excluded from the gate.
 
 ## Governance
 
 ```text
-PROVENANCE GATE: 8 review dispositioned; 27 validated
-base_case_validated              27   TSA 01, 02, 03, 04, 05, 07, 08, 09, 11, 12, 13, 16, 17, 18, 22, 23, 24, 25, 26, 29, 30, 39, 40, 41, 44, 45, 48
-base_case_review_dispositioned   8   TSA 10, 14, 15, 20, 27, 31, 38, 43
+PROVENANCE GATE: 35 validated; 0 review
+base_case_validated              35   TSA 01, 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 38, 39, 40, 41, 43, 44, 45, 48
 screening_only                   2   TSA 46, 47
 ```
 
@@ -89,20 +83,19 @@ all 35 instances were recompiled from known-valid TSR/BTC curves and their
 `instance.json` records the actual curve source. The base case is solved by the
 resident `state-watch` simulated annealer from the explicit seed schedule via
 the FreshForge scenario-solve workflow and the `scenario_solve` build stage.
-On the canonical 35-AU TSA 03 model and the contract-governed clean-curve
-models, 27 of 35 instances meet every active published target exactly; the
-other 8 are reported as `targets_short` after the solver budget (TSA 10, 14, 15,
-20, 27, 31, 38, 43). `targets_short` is a solver outcome, not a feasibility
-proof; continuation results and required TSR target/AAC/landbase decisions are
-recorded in `notes/reports/phase-19-shortfall-dispositions.md`.
-TSA 03 was restored to its documented 35-AU OAF1-5%/genetic-worth model after
-the P19 rebuild had wrongly substituted the obsolete 21-AU lane input. P19.5
-subsequently rebuilt TSA 02, 04, 17, 22, 25 and 30 from their published TSR
-regeneration tables and provincial site-productivity layer. The P19.6 refresh
-of curve-derived CC minimum harvest ages (`begin = CMAI age - 20`) fixed the
-transition delay that had made TSA 02, 22 and 25 appear short; all six rebuilt
-lanes now meet their targets. All 35 models are pinned by contracts in
-`workflows/freshforge/model_contracts/` (see `docs/MODEL_CONTRACTS.md`).
+All 35 instances meet every active published target exactly (objective 0.0,
+exact replay). TSA 03 was restored to its documented 35-AU OAF1-5% /
+genetic-worth model after the P19 rebuild had wrongly substituted the obsolete
+21-AU lane input. P19.5 rebuilt TSA 02, 04, 17, 22, 25 and 30 from their
+published TSR regeneration tables and provincial site-productivity layer. The
+P19.6 refresh of curve-derived CC minimum harvest ages (`begin = CMAI age - 20`)
+fixed the transition delay that had made TSA 02, 22 and 25 appear short. P19.7
+rebuilt the remaining eight lanes from their published TSR regeneration
+assumptions, corrected TSA 31's UNK_SX curve mapping, corrected TSA 38's
+planted regeneration method, and applied the published TSA 15/27 minimum
+harvest ages; all eight now meet their targets exactly. All 35 models are
+pinned by contracts in `workflows/freshforge/model_contracts/` (see
+`docs/MODEL_CONTRACTS.md`).
 
 ## Model universe summary (35 TSAs)
 

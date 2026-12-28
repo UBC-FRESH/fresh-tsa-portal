@@ -139,6 +139,62 @@ def _siteprod_by_au(slug: str) -> dict[int, float]:
     return result
 
 
+SPECIES_BAND = {
+    "Fdi": "FD", "Fd": "FD", "Fdc": "FD",
+    "Pl": "PL", "Pli": "PL", "Py": "PY",
+    "Sx": "SX", "Sw": "SW", "Se": "SE", "Ss": "SS",
+    "Bl": "BL", "Ba": "BA", "B": "BL",
+    "Hw": "HW", "Hm": "HM",
+    "Cw": "CW", "Yc": "YC", "Cy": "YC",
+    "Pw": "PW", "Lw": "LW", "Dr": "DR", "Pa": "PA", "At": "AT",
+}
+
+
+def _siteprod_species_by_au(slug: str) -> dict[int, dict[str, float]]:
+    path = DATA / f"{slug}_siteprod_au_species_si.csv"
+    if not path.is_file():
+        raise SystemExit(f"missing species site-productivity sample: {path}")
+    frame = pd.read_csv(path)
+    result: dict[int, dict[str, float]] = {}
+    for row in frame.itertuples(index=False):
+        if pd.notna(row.siteprod_si) and float(row.siteprod_si) > 0:
+            result.setdefault(int(row.au_id), {})[str(row.band).upper()] = float(row.siteprod_si)
+    return result
+
+
+def _site_for_species(
+    species_si: dict[int, dict[str, float]],
+    au_id: int,
+    code: str,
+    fallback: float,
+) -> float:
+    band = SPECIES_BAND.get(code, code[:2].upper())
+    candidates = [band]
+    if code in ("Sw", "Se", "Sx", "Ss"):
+        candidates.append("SX")
+    if code in ("Pa", "Py"):
+        candidates.extend(["PL", "FD"])
+    values = species_si.get(int(au_id), {})
+    for candidate in candidates:
+        value = values.get(candidate)
+        if value is not None and np.isfinite(value) and value > 0:
+            return float(value)
+    return float(fallback)
+
+
+def _site_class(value: float, thresholds: dict[str, list[float | None]]) -> str:
+    for label in ("good", "medium", "poor", "low"):
+        if label not in thresholds:
+            continue
+        low, high = thresholds[label]
+        if low is not None and value < float(low):
+            continue
+        if high is not None and value > float(high):
+            continue
+        return label
+    raise SystemExit(f"cannot classify site index {value} against {thresholds}")
+
+
 def _blank_row() -> Row:
     return {column: "" for column in COLUMNS}
 
@@ -174,6 +230,7 @@ def _add_method(
     oaf2: float,
     genetic_worth: list[float] | None = None,
 ) -> Row:
+    is_planted = str(method).lower().startswith("plant")
     row.update(
         {
             "feature_id": feature_id,
@@ -185,10 +242,10 @@ def _add_method(
             "opening_id": feature_id,
             "vri_ref_age": 0,
             "vri_ref_sph": 0,
-            "planted_percent": 100 if method == "planted" else 0,
+            "planted_percent": 100 if is_planted else 0,
         }
     )
-    prefix = "planted" if method == "planted" else "natural"
+    prefix = "planted" if is_planted else "natural"
     for slot in range(1, 6):
         if slot <= len(species) and species[slot - 1]:
             row[f"{prefix}_species{slot}"] = species[slot - 1]
@@ -665,13 +722,738 @@ def build_tsa_30() -> tuple[list[Row], list[dict]]:
     return input_rows, crosswalk
 
 
+def build_tsa_10() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-10_table23.json")
+    rows = assumptions["rows"]
+    by_key = {(row["group"], row["site_class"]): row for row in rows}
+    thresholds = assumptions["site_index_thresholds"]
+    aus = _au_frame("tsa-10")
+    root = INSTANCES / "tsa-10"
+    universe = pd.read_feather(next((root / "provenance" / "model_universe").glob("*.feather")))
+    area = pd.to_numeric(universe["AREA_HA"], errors="coerce").fillna(0.0)
+    si = pd.to_numeric(universe["SITE_INDEX"], errors="coerce")
+    age_col = "F_AGE" if "F_AGE" in universe.columns else "PROJ_AGE_1"
+    age = pd.to_numeric(universe[age_col], errors="coerce")
+    group_of = {
+        "CWH_AC": "cottonwood",
+        "CWH_BA": "balsam",
+        "CWH_H": "western_hemlock",
+        "CWH_HW": "western_hemlock",
+        "CWH_HM": "mountain_hemlock",
+        "MH_H": "mountain_hemlock",
+        "MH_HW": "mountain_hemlock",
+        "MH_HM": "mountain_hemlock",
+    }
+    raw_by_au = {
+        int(au_id): (
+            area.loc[group.index].to_numpy(dtype=float),
+            si.loc[group.index].to_numpy(dtype=float),
+            age.loc[group.index].to_numpy(dtype=float),
+        )
+        for au_id, group in universe.groupby("au_id")
+    }
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        stratum = str(record.stratum_code)
+        group = group_of.get(stratum)
+        if group is None:
+            raise SystemExit(f"tsa-10: no published group mapping for stratum {stratum}")
+        area_values, si_values, age_values = raw_by_au.get(au_id, (None, None, None))
+        if area_values is None:
+            adjusted_values = np.array([float(record.mean_si)])
+            area_values = np.array([1.0])
+        else:
+            adjusted_values = si_values.copy()
+            if stratum in ("CWH_HW", "CWH_H"):
+                mask = np.isfinite(age_values) & (age_values > 140.0)
+                adjusted_values = np.where(mask, adjusted_values + 10.0, adjusted_values)
+        ok = np.isfinite(adjusted_values) & (area_values > 0)
+        adjusted_si = (
+            float(np.average(adjusted_values[ok], weights=area_values[ok]))
+            if ok.any()
+            else float(record.mean_si)
+        )
+        if not np.isfinite(adjusted_si):
+            raise SystemExit(f"tsa-10: no site index for AU {au_id}")
+        site_class = "all" if group == "cottonwood" else _site_class(adjusted_si, thresholds[group])
+        published = by_key.get((group, site_class))
+        if published is None:
+            raise SystemExit(f"tsa-10: no Table 23 row for {group}/{site_class}")
+        if published.get("use_untreated"):
+            crosswalk.append(
+                {
+                    "au_id": au_id,
+                    "stratum_code": stratum,
+                    "si_level": record.si_level,
+                    "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                    "adjusted_si": round(adjusted_si, 2),
+                    "tsr_unit": published["unit"],
+                    "site_class": site_class,
+                    "use_untreated": True,
+                    "reason": "published Table 23 directs cottonwood/low-site units to existing natural yield tables",
+                }
+            )
+            continue
+        composition = [
+            (entry["species"], entry["species"], float(entry["percent"]))
+            for entry in published["composition"]
+        ]
+        published_density = int(published["density"])
+        density = min(published_density, 4444)
+        densities = _split_density(density, [(code, pct) for _raw, code, pct in composition])
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=str(record.stratum_code).split("_")[0],
+            method=str(published["method"]).lower(),
+            species=[code for _raw, code, _pct in composition],
+            densities=densities,
+            site_indexes={code: adjusted_si for _raw, code, _pct in composition},
+            delay=float(published["regen_delay"]),
+            oaf1=1.0 - float(published["oaf1_pct"]) / 100.0,
+            oaf2=1.0 - float(published["oaf2_pct"]) / 100.0,
+            genetic_worth=[0.0] * len(composition),
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": stratum,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "adjusted_si": round(adjusted_si, 2),
+                "tsr_unit": published["unit"],
+                "site_class": site_class,
+                "composition": [{"species": code, "percent": pct} for _raw, code, pct in composition],
+                "published_density": published_density,
+                "density": density,
+                "density_capped_to_model_max": density < published_density,
+                "regen_delay": float(published["regen_delay"]),
+                "method": published["method"],
+                "oaf1": round(1.0 - float(published["oaf1_pct"]) / 100.0, 4),
+                "oaf2": round(1.0 - float(published["oaf2_pct"]) / 100.0, 4),
+                "genetic_worth": [0.0] * len(composition),
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_14() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-14_tables21_22.json")
+    regimes = {row["id"]: row for row in assumptions["rows"]}
+    weights = assumptions["future_weights"]
+    gw_map = assumptions["genetic_worth_pct_by_species"]
+    site = _siteprod_species_by_au("tsa-14")
+    aus = _au_frame("tsa-14")
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        zone, token = str(record.stratum_code).split("_", 1)
+        token = token.upper()
+        if token in ("PLI", "PL", "PY"):
+            group = "P"
+        elif token in ("SX", "SE", "SW", "S"):
+            group = "S"
+        else:
+            group = "B"
+        fallback = float(record.mean_si) if pd.notna(record.mean_si) else 15.0
+        features: list[list[object]] = []
+        method_records: list[dict] = []
+        for index, item in enumerate(weights[group], start=1):
+            regime = regimes[item["regime"]]
+            composition = [
+                (entry["species"], entry["species"], float(entry["percent"]))
+                for entry in regime["composition"]
+            ]
+            densities = _split_density(
+                int(regime["density"]),
+                [(code, pct) for _raw, code, pct in composition],
+            )
+            species = [code for _raw, code, _pct in composition]
+            si_map = {
+                code: _site_for_species(site, au_id, code, fallback)
+                for code in species
+            }
+            planted = str(regime["method"]).lower().startswith("plant")
+            gw = [float(gw_map.get(code, 0.0)) if planted else 0.0 for code in species]
+            feature_id = au_id * 100 + index
+            row = _blank_row()
+            _add_method(
+                row,
+                feature_id=feature_id,
+                bec_zone=zone,
+                method="planted" if planted else "natural",
+                species=species,
+                densities=densities,
+                site_indexes=si_map,
+                delay=float(regime["regen_delay"]),
+                oaf1=1.0 - float(regime["oaf1_pct"]) / 100.0,
+                oaf2=1.0 - float(regime["oaf2_pct"]) / 100.0,
+                genetic_worth=gw,
+            )
+            input_rows.append(row)
+            features.append([feature_id, float(item["weight"])])
+            method_records.append(
+                {
+                    "regime": regime["id"],
+                    "composition_code": regime["composition_code"],
+                    "weight": float(item["weight"]),
+                    "density": int(regime["density"]),
+                    "regen_delay": float(regime["regen_delay"]),
+                    "method": regime["method"],
+                    "oaf1": round(1.0 - float(regime["oaf1_pct"]) / 100.0, 4),
+                    "oaf2": round(1.0 - float(regime["oaf2_pct"]) / 100.0, 4),
+                    "genetic_worth": gw,
+                    "species": species,
+                    "densities": densities,
+                    "feature_id": feature_id,
+                }
+            )
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": record.stratum_code,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "fallback_si": round(fallback, 2),
+                "leading_group": group,
+                "methods": method_records,
+                "features": features,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_15() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-15_documented_defaults.json")
+    defaults = assumptions["defaults"]
+    gw_map = assumptions["genetic_worth_pct_by_species"]
+    site = _siteprod_species_by_au("tsa-15")
+    aus = _au_frame("tsa-15")
+    species_map = {
+        "FDI": "Fdi", "FD": "Fdi", "PLI": "Pl", "PL": "Pl", "PY": "Py",
+        "BL": "Bl", "B": "Bl", "SE": "Se", "SX": "Sw", "SW": "Sw", "SS": "Ss",
+        "PA": "Pa", "LW": "Lw", "FDC": "Fdc",
+    }
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        zone, token = str(record.stratum_code).split("_", 1)
+        code = species_map.get(token.upper())
+        if code is None:
+            raise SystemExit(f"tsa-15: no species mapping for stratum {record.stratum_code}")
+        fallback = float(record.mean_si) if pd.notna(record.mean_si) else 10.0
+        si = _site_for_species(site, au_id, code, fallback)
+        gw = float(gw_map.get(code, 0.0))
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=zone,
+            method=str(defaults["method"]),
+            species=[code],
+            densities=[int(defaults["planting_density"])],
+            site_indexes={code: si},
+            delay=float(defaults["regen_delay"]),
+            oaf1=float(defaults["oaf1"]),
+            oaf2=float(defaults["oaf2"]),
+            genetic_worth=[gw],
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": record.stratum_code,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "siteprod_si": round(si, 2),
+                "species": code,
+                "density": int(defaults["planting_density"]),
+                "regen_delay": float(defaults["regen_delay"]),
+                "oaf1": float(defaults["oaf1"]),
+                "oaf2": float(defaults["oaf2"]),
+                "genetic_worth": gw,
+                "minimum_harvest_age": int(
+                    assumptions["minimum_harvest_age"]["Pine"]
+                    if code == "Pl"
+                    else assumptions["minimum_harvest_age"]["Non-pine"]
+                ),
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_20() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-20_table16.json")
+    by_leading = assumptions["rows_by_leading"]
+    gw_map = assumptions["genetic_worth_pct_by_species"]
+    site = _siteprod_species_by_au("tsa-20")
+    aus = _au_frame("tsa-20")
+    group_of = {
+        "SX": "spruce", "SW": "spruce", "SE": "spruce", "S": "spruce",
+        "PLI": "pine", "PL": "pine", "PY": "pine",
+        "BL": "balsam", "BA": "balsam", "B": "balsam",
+        "AT": "spruce", "AC": "spruce", "EP": "spruce",
+    }
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        zone, token = str(record.stratum_code).split("_", 1)
+        group = group_of.get(token.upper())
+        if group is None:
+            raise SystemExit(f"tsa-20: no leading-group mapping for {record.stratum_code}")
+        fallback = float(record.mean_si) if pd.notna(record.mean_si) else 10.0
+        features: list[list[object]] = []
+        method_records: list[dict] = []
+        for index, item in enumerate(by_leading[group], start=1):
+            composition = [
+                (entry["species"], entry["species"], float(entry["percent"]))
+                for entry in item["composition"]
+            ]
+            densities = _split_density(
+                int(item["density"]),
+                [(code, pct) for _raw, code, pct in composition],
+            )
+            species = [code for _raw, code, _pct in composition]
+            si_map = {
+                code: _site_for_species(site, au_id, code, fallback)
+                for code in species
+            }
+            gw = [float(gw_map.get(code, 0.0)) for code in species]
+            feature_id = au_id * 100 + index
+            row = _blank_row()
+            _add_method(
+                row,
+                feature_id=feature_id,
+                bec_zone=zone,
+                method=str(item["method"]).lower(),
+                species=species,
+                densities=densities,
+                site_indexes=si_map,
+                delay=float(item["regen_delay"]),
+                oaf1=1.0 - float(item["oaf1_pct"]) / 100.0,
+                oaf2=1.0 - float(item["oaf2_pct"]) / 100.0,
+                genetic_worth=gw,
+            )
+            input_rows.append(row)
+            fraction = float(item["weight_pct"]) / 100.0
+            features.append([feature_id, fraction])
+            method_records.append(
+                {
+                    "composition_code": item["composition_code"],
+                    "weight": fraction,
+                    "density": int(item["density"]),
+                    "regen_delay": float(item["regen_delay"]),
+                    "method": item["method"],
+                    "oaf1": round(1.0 - float(item["oaf1_pct"]) / 100.0, 4),
+                    "oaf2": round(1.0 - float(item["oaf2_pct"]) / 100.0, 4),
+                    "genetic_worth": gw,
+                    "species": species,
+                    "densities": densities,
+                    "feature_id": feature_id,
+                }
+            )
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": record.stratum_code,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "siteprod_fallback_si": round(fallback, 2),
+                "leading_group": group,
+                "methods": method_records,
+                "features": features,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_27() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-27_table32.json")
+    rows = assumptions["rows"]
+    gw_map = assumptions["genetic_worth_pct_by_species"]
+    aus = _au_frame("tsa-27")
+    by_group: dict[str, list[dict]] = {}
+    for row in rows:
+        by_group.setdefault(row["group"], []).append(row)
+    for group_rows in by_group.values():
+        group_rows.sort(
+            key=lambda row: sum(row["published_site_index_values"]) / len(row["published_site_index_values"])
+        )
+    group_of = {
+        "FDI": "fdi", "FD": "fdi",
+        "CW": "cw",
+        "HW": "hw", "HM": "hw",
+        "SX": "spruce_mixed",
+        "BL": "balsam_spruce", "SE": "balsam_spruce",
+    }
+    rank_of = {"L": 0, "M": 1, "H": 2}
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        zone, token = str(record.stratum_code).split("_", 1)
+        group = group_of.get(token.upper())
+        if group is None:
+            raise SystemExit(f"tsa-27: no group mapping for stratum {record.stratum_code}")
+        candidates = by_group[group]
+        rank = rank_of.get(str(record.si_level), 1)
+        pick = candidates[min(rank, len(candidates) - 1)]
+        composition = [
+            (entry["species"], entry["species"], float(entry["percent"]))
+            for entry in pick["composition"]
+        ]
+        densities = _split_density(
+            int(pick["density"]),
+            [(code, pct) for _raw, code, pct in composition],
+        )
+        species = [code for _raw, code, _pct in composition]
+        si = float(sum(pick["published_site_index_values"]) / len(pick["published_site_index_values"]))
+        gw = [float(gw_map.get(code, 0.0)) for code in species]
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=zone,
+            method=str(pick["method"]).lower(),
+            species=species,
+            densities=densities,
+            site_indexes={code: si for code in species},
+            delay=float(pick["regen_delay"]),
+            oaf1=1.0 - float(pick["oaf1_pct"]) / 100.0,
+            oaf2=1.0 - float(pick["oaf2_pct"]) / 100.0,
+            genetic_worth=gw,
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": record.stratum_code,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "tsr_group": group,
+                "tsr_future_au": pick["future_au"],
+                "tsr_description": pick["description"],
+                "published_site_index_values": pick["published_site_index_values"],
+                "tsr_si": round(si, 2),
+                "composition": [{"species": code, "percent": pct} for _raw, code, pct in composition],
+                "density": int(pick["density"]),
+                "regen_delay": float(pick["regen_delay"]),
+                "oaf1": round(1.0 - float(pick["oaf1_pct"]) / 100.0, 4),
+                "oaf2": round(1.0 - float(pick["oaf2_pct"]) / 100.0, 4),
+                "genetic_worth": gw,
+                "minimum_harvest_age": int(pick["managed_minimum_harvest_age"]),
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_31() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-31_table17.json")
+    rows_by_unit = {row["unit"]: row for row in assumptions["rows"]}
+    code_map = {
+        "FDC": "Fdc", "CW": "Cw", "HW": "Hw", "BA": "Ba", "SX": "Sx",
+        "YC": "Yc", "HM": "Hm",
+    }
+    aus = _au_frame("tsa-31")
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        stratum = str(record.stratum_code)
+        zone, token = stratum.split("_", 1)
+        token = token.upper()
+        special_unk_sx = au_id == 3103007 or (stratum == "MH_B" and str(record.si_level) == "H")
+        if special_unk_sx:
+            unit = "Cw/SX Good/Medium"
+        elif token in ("FDC", "FD"):
+            rating = {"L": "Poor", "M": "Medium", "H": "Good"}[str(record.si_level)]
+            unit = f"FD {rating}"
+        elif token == "CW":
+            unit = "Cw/Sx Poor" if str(record.si_level) == "L" else "Cw/SX Good/Medium"
+        else:
+            rating = {"L": "Poor", "M": "Medium", "H": "Good"}[str(record.si_level)]
+            unit = f"Hw/Ba {rating}"
+        pick = rows_by_unit.get(unit)
+        if pick is None:
+            raise SystemExit(f"tsa-31: no Table 17 row for {unit}")
+        expanded: list[tuple[str, float]] = []
+        for raw_code, percent in pick["composition"].items():
+            parts = str(raw_code).split("/")
+            share = float(percent) / len(parts)
+            for part in parts:
+                code = code_map.get(part.upper())
+                if code is None:
+                    raise SystemExit(f"tsa-31: unknown species code {part!r} in {unit}")
+                expanded.append((code, share))
+        merged: dict[str, float] = {}
+        for code, percent in expanded:
+            merged[code] = merged.get(code, 0.0) + percent
+        composition = [
+            (code, code, percent) for code, percent in sorted(merged.items(), key=lambda item: (-item[1], item[0]))
+        ]
+        if len(composition) > 5:
+            raise SystemExit(f"tsa-31: more than five species in {unit}")
+        densities = _split_density(
+            int(pick["total_density"]),
+            [(code, pct) for _raw, code, pct in composition],
+        )
+        species = [code for _raw, code, _pct in composition]
+        si = float(pick["site_index"])
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=zone,
+            method="planted",
+            species=species,
+            densities=densities,
+            site_indexes={code: si for code in species},
+            delay=float(pick["regen_delay"]),
+            oaf1=0.85,
+            oaf2=0.95,
+            genetic_worth=[0.0] * len(species),
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": stratum,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "tsr_unit": unit,
+                "special_unk_sx_mapping": bool(special_unk_sx),
+                "published_site_index": si,
+                "composition": [{"species": code, "percent": pct} for _raw, code, pct in composition],
+                "density": int(pick["total_density"]),
+                "regen_delay": float(pick["regen_delay"]),
+                "oaf1": 0.85,
+                "oaf2": 0.95,
+                "genetic_worth": [0.0] * len(species),
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_38() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-38_table27.json")
+    rows = assumptions["rows"]
+    by_key = {(row["zone"], row["leading"], row["rating"]): row for row in rows}
+    gw_map = assumptions["genetic_worth_pct_future_effective"]
+    rating_thresholds = assumptions["growth_rating_site_index"]
+    site = _siteprod_species_by_au("tsa-38")
+    aus = _au_frame("tsa-38")
+    species_map = {"Cy": "Yc", "B": "Ba"}
+    rating_code = {"good": "G", "medium": "M", "poor": "P"}
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        stratum = str(record.stratum_code)
+        zone_name, token = stratum.split("_", 1)
+        token = token.upper()
+        if zone_name.upper() == "CDF":
+            zone = "East"
+        elif stratum == "CWH_YC":
+            zone = "Clayoquot"
+        else:
+            zone = "West"
+        if token in ("FDC", "FD"):
+            leading = "Douglas-fir"
+            lead_code = "Fd"
+            threshold_key = "douglas_fir"
+        elif token in ("CW", "YC"):
+            leading = "Cedar"
+            lead_code = "Cw" if token == "CW" else "Yc"
+            threshold_key = "cedar"
+        elif token in ("HW", "BA", "B"):
+            leading = "Hemlock/Balsam"
+            lead_code = "Hw" if token == "HW" else "Ba"
+            threshold_key = "hemlock_balsam"
+        else:
+            raise SystemExit(f"tsa-38: no leading-species mapping for {stratum}")
+        fallback = float(record.mean_si) if pd.notna(record.mean_si) else 15.0
+        lead_si = _site_for_species(site, au_id, lead_code, fallback)
+        thresholds = rating_thresholds[threshold_key]
+        rating_class = _site_class(
+            lead_si,
+            {
+                key: thresholds[key]
+                for key in ("good", "medium", "poor")
+                if key in thresholds
+            },
+        )
+        rating = rating_code[rating_class]
+        pick = by_key.get((zone, leading, rating))
+        if pick is None:
+            raise SystemExit(f"tsa-38: no Table 27 row for {zone}/{leading}/{rating}")
+        merged: dict[str, float] = {}
+        for entry in pick["composition"]:
+            raw = str(entry["species"])
+            code = species_map.get(raw, raw)
+            merged[code] = merged.get(code, 0.0) + float(entry["percent"])
+        total_pct = sum(merged.values())
+        composition = []
+        for code, percent in merged.items():
+            normalized = percent * 100.0 / total_pct
+            composition.append((code, code, normalized))
+        composition.sort(key=lambda item: (-item[2], item[1]))
+        top, dropped = _top_five(composition)
+        densities = _split_density(
+            int(pick["density"]),
+            [(code, pct) for _raw, code, pct in top],
+        )
+        species = [code for _raw, code, _pct in top]
+        si_map = {
+            code: _site_for_species(site, au_id, code, fallback)
+            for code in species
+        }
+        gw = [float(gw_map.get(code, 0.0)) for code in species]
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=zone_name,
+            method=str(pick["method"]).lower(),
+            species=species,
+            densities=densities,
+            site_indexes=si_map,
+            delay=float(pick["regen_delay"]),
+            oaf1=1.0 - float(pick["oaf1_pct"]) / 100.0,
+            oaf2=1.0 - float(pick["oaf2_pct"]) / 100.0,
+            genetic_worth=gw,
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": stratum,
+                "si_level": record.si_level,
+                "mean_vri_si": round(float(record.mean_si), 2) if pd.notna(record.mean_si) else None,
+                "zone": zone,
+                "leading_species_group": leading,
+                "rating": rating,
+                "rating_siteprod_si": round(lead_si, 2),
+                "composition_code": pick["composition_code"],
+                "composition": [{"species": code, "percent": round(pct, 4)} for _raw, code, pct in top],
+                "dropped_minor_species": dropped,
+                "density": int(pick["density"]),
+                "regen_delay": float(pick["regen_delay"]),
+                "method": pick["method"],
+                "oaf1": round(1.0 - float(pick["oaf1_pct"]) / 100.0, 4),
+                "oaf2": round(1.0 - float(pick["oaf2_pct"]) / 100.0, 4),
+                "genetic_worth": gw,
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
+def build_tsa_43() -> tuple[list[Row], list[dict]]:
+    assumptions = _load_json("tsa-43_table_a9.json")
+    managed_units = assumptions["managed_analysis_units"]
+    managed_rows: dict[str, dict] = {}
+    for row in assumptions["rows"]:
+        for unit in row["units"]:
+            if str(unit) in managed_units:
+                managed_rows[str(unit)] = row
+    for unit in managed_units:
+        if unit not in managed_rows:
+            raise SystemExit(f"tsa-43: missing managed unit {unit}")
+    gw_map = assumptions["genetic_worth_pct_by_species"]
+    aus = _au_frame("tsa-43")
+    input_rows: list[Row] = []
+    crosswalk: list[dict] = []
+    for record in aus.itertuples(index=False):
+        au_id = int(record.au_id)
+        zone, token = str(record.stratum_code).split("_", 1)
+        token = token.upper()
+        mean_si = float(record.mean_si) if pd.notna(record.mean_si) else 10.0
+        if token in ("HW", "HM"):
+            unit = "201" if mean_si < 16.0 else "203"
+        elif token in ("BL", "B", "BA"):
+            unit = "205" if mean_si < 16.0 else "207"
+        else:
+            unit = "205" if mean_si < 16.0 else "207"
+        pick = managed_rows[unit]
+        composition = [
+            (entry["species"], entry["species"], float(entry["percent"]))
+            for entry in pick["composition_species"]
+        ]
+        densities = _split_density(
+            int(pick["initial_density"]),
+            [(code, pct) for _raw, code, pct in composition],
+        )
+        species = [code for _raw, code, _pct in composition]
+        gw = [float(gw_map.get(code, 0.0)) for code in species]
+        row = _blank_row()
+        _add_method(
+            row,
+            feature_id=au_id,
+            bec_zone=zone,
+            method=str(pick["method"]).lower(),
+            species=species,
+            densities=densities,
+            site_indexes={code: mean_si for code in species},
+            delay=float(pick["regen_delay"]),
+            oaf1=1.0 - float(pick["oaf1_pct"]) / 100.0,
+            oaf2=1.0 - float(pick["oaf2_pct"]) / 100.0,
+            genetic_worth=gw,
+        )
+        input_rows.append(row)
+        crosswalk.append(
+            {
+                "au_id": au_id,
+                "stratum_code": record.stratum_code,
+                "si_level": record.si_level,
+                "mean_vri_si": round(mean_si, 2),
+                "tsr_managed_unit": unit,
+                "tsr_unit": pick["name"],
+                "free_growing_density": pick["free_growing_density"],
+                "composition": [{"species": code, "percent": pct} for _raw, code, pct in composition],
+                "density": int(pick["initial_density"]),
+                "regen_delay": int(pick["regen_delay"]),
+                "method": pick["method"],
+                "oaf1": round(1.0 - float(pick["oaf1_pct"]) / 100.0, 4),
+                "oaf2": round(1.0 - float(pick["oaf2_pct"]) / 100.0, 4),
+                "genetic_worth": gw,
+                "features": [[au_id, 1.0]],
+                "feature_id": au_id,
+            }
+        )
+    return input_rows, crosswalk
+
+
 BUILDERS: dict[str, Callable[[], tuple[list[Row], list[dict]]]] = {
     "build_tsa_02": build_tsa_02,
     "build_tsa_04": build_tsa_04,
+    "build_tsa_10": build_tsa_10,
+    "build_tsa_14": build_tsa_14,
+    "build_tsa_15": build_tsa_15,
     "build_tsa_17": build_tsa_17,
+    "build_tsa_20": build_tsa_20,
     "build_tsa_22": build_tsa_22,
     "build_tsa_25": build_tsa_25,
+    "build_tsa_27": build_tsa_27,
     "build_tsa_30": build_tsa_30,
+    "build_tsa_31": build_tsa_31,
+    "build_tsa_38": build_tsa_38,
+    "build_tsa_43": build_tsa_43,
 }
 
 
@@ -704,6 +1486,8 @@ def _aggregate_curves(
 ) -> dict[int, dict[int, float]]:
     curves: dict[int, dict[int, float]] = {}
     for item in crosswalk:
+        if item.get("use_untreated"):
+            continue
         au_id = int(item["au_id"])
         if "features" in item:
             features = [(int(fid), float(fraction)) for fid, fraction in item["features"]]
@@ -722,9 +1506,42 @@ def _aggregate_curves(
     return curves
 
 
+def _base_bundle(slug: str) -> Path:
+    instance_base = INSTANCES / slug / "provenance" / "model_input_bundle"
+    if (instance_base / "au_table.csv").is_file():
+        return instance_base
+    return BUILDS / slug / "data" / "model_input_bundle"
+
+
+def _untreated_curves(slug: str, crosswalk: list[dict]) -> dict[int, dict[int, float]]:
+    requested = {int(item["au_id"]) for item in crosswalk if item.get("use_untreated")}
+    if not requested:
+        return {}
+    base = _base_bundle(slug)
+    au = pd.read_csv(base / "au_table.csv")
+    points = pd.read_csv(base / "curve_points_table.csv")
+    curves: dict[int, dict[int, float]] = {}
+    for row in au.itertuples(index=False):
+        au_id = int(row.au_id)
+        if au_id not in requested:
+            continue
+        curve_id = int(row.untreated_curve_id)
+        frame = points[points["curve_id"] == curve_id].sort_values("x")
+        if frame.empty:
+            raise SystemExit(f"{slug}: base bundle has no untreated curve {curve_id} for AU {au_id}")
+        curves[au_id] = {
+            age: float(np.interp(age, frame["x"].to_numpy(dtype=float), frame["y"].to_numpy(dtype=float)))
+            for age in AGES
+        }
+    missing = requested - set(curves)
+    if missing:
+        raise SystemExit(f"{slug}: base bundle is missing untreated curves for {sorted(missing)}")
+    return curves
+
+
 def _install_bundle(slug: str, curves: dict[int, dict[int, float]]) -> dict[str, object]:
     lane = BUILDS / slug
-    base = lane / "data" / "model_input_bundle"
+    base = _base_bundle(slug)
     if not (base / "au_table.csv").is_file():
         raise SystemExit(f"{slug}: missing base model-input bundle at {base}")
     au = pd.read_csv(base / "au_table.csv")
@@ -831,6 +1648,7 @@ def rebuild(slug: str, *, dry_run: bool = False, btc_install: Path | None = None
     validate_btc_output(output_rows, error_rows=error_rows, ages=AGES)
     volumes = _volume_table(output_csv)
     curves = _aggregate_curves(crosswalk, volumes)
+    curves.update(_untreated_curves(slug, crosswalk))
     installed = _install_bundle(slug, curves)
     summary.update(
         {

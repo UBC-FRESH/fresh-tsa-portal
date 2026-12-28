@@ -41,10 +41,18 @@ def test_extracted_assumption_tables_have_the_published_rows() -> None:
     [
         ("build_tsa_02", 48, 48),
         ("build_tsa_04", 45, 33),
+        ("build_tsa_10", 12, 24),
+        ("build_tsa_14", 87, 24),
+        ("build_tsa_15", 27, 27),
         ("build_tsa_17", 24, 24),
+        ("build_tsa_20", 48, 18),
         ("build_tsa_22", 69, 69),
         ("build_tsa_25", 9, 9),
+        ("build_tsa_27", 21, 21),
         ("build_tsa_30", 48, 48),
+        ("build_tsa_31", 33, 33),
+        ("build_tsa_38", 21, 21),
+        ("build_tsa_43", 18, 18),
     ],
 )
 def test_regeneration_builders_are_complete(builder: str, features: int, analysis_units: int) -> None:
@@ -61,12 +69,50 @@ def test_regeneration_builders_are_complete(builder: str, features: int, analysi
         assert float(row["oaf1"]) > 0 and float(row["oaf2"]) > 0
 
 
+def test_remaining_eight_assumption_files_are_complete() -> None:
+    counts = {
+        "tsa-10_table23.json": 25,
+        "tsa-14_tables21_22.json": 10,
+        "tsa-27_table32.json": 15,
+        "tsa-31_table17.json": 8,
+        "tsa-38_table27.json": 38,
+        "tsa-43_table_a9.json": 20,
+    }
+    for name, expected in counts.items():
+        payload = json.loads((DATA / name).read_text(encoding="utf-8"))
+        assert len(payload["rows"]) == expected, name
+    tsa20 = json.loads((DATA / "tsa-20_table16.json").read_text(encoding="utf-8"))
+    for leading, rows in tsa20["rows_by_leading"].items():
+        assert sum(float(row["weight_pct"]) for row in rows) == pytest.approx(100.0), leading
+        for row in rows:
+            assert sum(float(item["percent"]) for item in row["composition"]) == pytest.approx(100.0)
+    tsa15 = json.loads((DATA / "tsa-15_documented_defaults.json").read_text(encoding="utf-8"))
+    assert tsa15["defaults"]["oaf1"] == 0.85
+    assert tsa15["genetic_worth_pct_by_species"]["Sw"] == 10.5
+
+
 def test_tsa_04_multi_method_regime_weights_sum_to_one() -> None:
     _rows, crosswalk = rebuild.build_tsa_04()
     multi = [item for item in crosswalk if len(item["features"]) > 1]
     assert multi
     for item in multi:
         assert sum(fraction for _fid, fraction in item["features"]) == pytest.approx(1.0)
+
+
+def test_published_minimum_harvest_ages_and_tsa38_methods() -> None:
+    rows15, crosswalk15 = rebuild.build_tsa_15()
+    assert {int(item["minimum_harvest_age"]) for item in crosswalk15} == {60, 80}
+    assert all(row["planted_percent"] == 100 for row in rows15)
+
+    _rows27, crosswalk27 = rebuild.build_tsa_27()
+    ages = [int(item["minimum_harvest_age"]) for item in crosswalk27]
+    assert min(ages) == 65 and max(ages) == 120
+
+    rows38, crosswalk38 = rebuild.build_tsa_38()
+    assert all(row["planted_percent"] == 100 for row in rows38)
+    assert all(float(row["planted_density1"]) > 0 for row in rows38)
+    assert all(item["composition"] for item in crosswalk38)
+    assert any(item["rating"] in {"G", "M", "P"} for item in crosswalk38)
 
 
 def test_rebuild_requires_a_contract_declaration(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -80,8 +126,11 @@ def test_rebuild_requires_a_contract_declaration(monkeypatch: pytest.MonkeyPatch
         rebuild.rebuild("tsa-99", dry_run=True)
 
 
-def test_all_six_contracts_declare_a_regeneration_builder() -> None:
-    for slug in ("tsa-02", "tsa-04", "tsa-17", "tsa-22", "tsa-25", "tsa-30"):
+def test_all_rebuilt_contracts_declare_a_regeneration_builder() -> None:
+    for slug in (
+        "tsa-02", "tsa-04", "tsa-10", "tsa-14", "tsa-15", "tsa-17", "tsa-20",
+        "tsa-22", "tsa-25", "tsa-27", "tsa-30", "tsa-31", "tsa-38", "tsa-43",
+    ):
         contract = model_contracts.load_contract(slug)
         assert contract["status"] == "canonical"
         declaration = contract["canonical"]["regeneration_rebuild"]
@@ -107,7 +156,10 @@ def test_rebuilt_datasets_have_treatment_ages_derived_from_their_curves() -> Non
     root = PORTAL.parent / "tsa-instances-consistent"
     if not root.is_dir():
         pytest.skip("consistent instance bundle not available")
-    for code in ("02", "04", "17", "22", "25", "30"):
+    for code in (
+        "02", "04", "10", "14", "15", "17", "20", "22", "25", "27", "30",
+        "31", "38", "43",
+    ):
         dataset = root / f"tsa-{code}" / "ws4" / "build" / "compiled-tsr"
         if not dataset.is_dir():
             pytest.skip(f"missing dataset {dataset}")
@@ -134,7 +186,14 @@ def test_rebuilt_datasets_have_treatment_ages_derived_from_their_curves() -> Non
             ]
             au = int(name.split("AU(")[1].split(")")[0])
             expected[au] = curve_sync.treatment_min_age(points)
+        crosswalk_path = root / f"tsa-{code}" / "provenance" / "tsr_regeneration" / "crosswalk.json"
+        published = {}
+        if crosswalk_path.is_file():
+            for item in json.loads(crosswalk_path.read_text(encoding="utf-8")):
+                if item.get("minimum_harvest_age") is not None:
+                    published[int(item["au_id"])] = int(item["minimum_harvest_age"])
         for row in treatments.itertuples(index=False):
             name = names.loc[int(row.track_id)]
             au = int(name.split("AU(")[1].split(")")[0])
-            assert int(row.begin) == expected[au], (code, au, row.track_id, row.begin, expected[au])
+            target = published.get(au, expected[au])
+            assert int(row.begin) == target, (code, au, row.track_id, row.begin, target)

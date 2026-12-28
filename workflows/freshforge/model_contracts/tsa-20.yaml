@@ -12,7 +12,7 @@ canonical:
   targets: ws4/targets/base_case.yaml
   curve_bundle: tsa-instances-consistent/tsa-20/provenance/model_input_bundle_tsr
   curve_bundle_kind: bundle
-  curve_bundle_sha256: f86742303430379450975ad50c2089180f0c53a0692e0bc3d4060efeee530b96
+  curve_bundle_sha256: bd8cd032e09819b8aea788e7f5a7a1e0622f725430e4ed9406cacdcc9f86dbec
   analysis_units: 18
   analysis_unit_ids:
   - 2001000
@@ -36,5 +36,14 @@ canonical:
   thlb_ha: 648956.0
   blocks: 128687
   profile_total_m3: 373225000.0
-  source_label: model_input_bundle_tsr
+  source_label: tsr_regeneration_tsa20
+  regeneration_rebuild:
+    builder: build_tsa_20
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-20_table16.json
+    mapping: 'Morice July 2013 DP Table 16: area-weighted mixtures of the Table 16 regimes within Balsam/Spruce/Pine leading groups (1400 stems/ha, planted, delay 2, OAF2 5%, OAF1 20% for pine-bearing mixtures), future GW pine 7.176% and spruce 17.23%, provincial site-productivity-layer SI per species band.'
+    caveats:
+    - 'The full-builds reference directory pins the obsolete April 2006 data package; the rebuild uses the July 2013 Table 16 and p. 24 notes in data/tsr_reference/tsa-20/20tsdp13.pdf matching the 2015 rationale target.'
+    - "The Table 16 'Site index' column is blank in the published table; the 2015 rationale states unadjusted SIBEC SI was used, and the rebuild uses the provincial site-productivity layer species bands as the available SIBEC/biophysical source."
+    - "The model's SBS_AT AUs (alder-leading, about 14,257 ha THLB) have no separate published Table 16 group and are mapped to the Spruce-leading mixture with this caveat."
+    - "The model's 18 generic AUs aggregate the published leading-group/SI analysis units; composition weights within each leading group are preserved exactly."
 mode: merge_into_lane_base

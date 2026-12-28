@@ -12,7 +12,7 @@ canonical:
   targets: ws4/targets/base_case.yaml
   curve_bundle: tsa-instances-consistent/tsa-43/provenance/model_input_bundle_tsr
   curve_bundle_kind: bundle
-  curve_bundle_sha256: 26c6c52f82f61825b041b5e4ac26a1d93196a5838ca6405723f791e570e76124
+  curve_bundle_sha256: 650430a6d9f2c0fcae53a31592efa1eeec716c11c13b0641ea6b589288b2d191
   analysis_units: 18
   analysis_unit_ids:
   - 4301000
@@ -36,5 +36,14 @@ canonical:
   thlb_ha: 189174.0
   blocks: 46711
   profile_total_m3: 95689660.0
-  source_label: model_input_bundle_tsr
+  source_label: tsr_regeneration_tsa43
+  regeneration_rebuild:
+    builder: build_tsa_43
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-43_table_a9.json
+    mapping: 'Nass 2001 analysis report Table A-9 managed-regeneration rows 201/203/205/207: planted 100%, 3-year delay, OAF 15/5, mixed Hw/Pl/Sx/Bl composition, published initial density (1100 hemlock / 1000 balsam), 2% pine genetic worth, and inventory-based site index per 2002 section A.3.2.1.'
+    caveats:
+    - "The 2013 Chief Forester order kept the 2002 AAC/landbase in effect; the 2019 data package's proposed PSL SI and RESULTS-based assumptions were not adopted for the 2002 target profile."
+    - 'Table A-9 prints two density values (free-growing results and assumed initial density); the rebuild uses the initial density (1100/1000) as the TIPSY input and records both in the crosswalk.'
+    - 'The 2002 analysis report used SiteTools species conversions from leading inventory site index; the rebuild uses the AU area-weighted inventory site index for all species in the regime because the species-conversion table is not in the public report.'
+    - "The model's 18 generic AUs represent only pure hemlock/mountain hemlock and pure balsam strata; the published managed rows for pine, spruce-mix and H/B/Cw leading types are not separately represented."
 mode: merge_into_lane_base

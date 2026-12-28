@@ -207,13 +207,30 @@ def sync(
         int(row.track_id): _au_of_track(row.name)
         for row in tracks.itertuples(index=False)
     }
-    new_begin_by_au: dict[int, tuple[int, int]] = {}
+    crosswalk_path = root / "provenance" / "tsr_regeneration" / "crosswalk.json"
+    published_min_age: dict[int, int] = {}
+    if crosswalk_path.is_file():
+        for item in json.loads(crosswalk_path.read_text(encoding="utf-8")):
+            if item.get("minimum_harvest_age") is not None and str(item.get("au_id", "")).strip():
+                published_min_age[int(item["au_id"])] = int(item["minimum_harvest_age"])
+    new_begin_by_au: dict[int, tuple[int, int, str]] = {}
     for au_id in sorted(treated):
         points = list(bundle_points.get(treated[au_id], ()))
         if not points:
             raise ValueError(f"bundle has no treated curve {treated[au_id]} for AU {au_id}")
         cmai = curve_cmai_age(points)
-        new_begin_by_au[au_id] = (cmai, max(0, cmai - CMAI_MIN_AGE_OFFSET))
+        if au_id in published_min_age:
+            new_begin_by_au[au_id] = (
+                cmai,
+                max(0, published_min_age[au_id]),
+                "published_tsr_minimum_harvest_age",
+            )
+        else:
+            new_begin_by_au[au_id] = (
+                cmai,
+                max(0, cmai - CMAI_MIN_AGE_OFFSET),
+                "cmai_minus_20",
+            )
     treatment_changes: list[dict[str, object]] = []
     for index, row in treatments.iterrows():
         if str(row.get("treatment", "")).strip().upper() != "CC":
@@ -221,7 +238,7 @@ def sync(
         au_id = track_au.get(int(row["track_id"]))
         if au_id is None or au_id not in new_begin_by_au:
             continue
-        cmai, new_begin = new_begin_by_au[au_id]
+        cmai, new_begin, policy = new_begin_by_au[au_id]
         new_begin = min(new_begin, int(row["end"]))
         old_begin = int(row["begin"])
         if new_begin == old_begin:
@@ -233,6 +250,7 @@ def sync(
                 "old_begin": old_begin,
                 "new_begin": new_begin,
                 "cmai_age": cmai,
+                "policy": policy,
             }
         )
         treatments.at[index, "begin"] = new_begin

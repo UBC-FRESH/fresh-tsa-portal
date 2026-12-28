@@ -1,0 +1,491 @@
+{
+  "slug": "tsa-10",
+  "source": "Kalum TSA TSR Updated Data Package March 2010 Table 23 (pp. 29, 32-33); Kalum AAC Rationale February 2011 p. 10",
+  "table": "Table 23. Regeneration assumptions by analysis unit (updated March 2010)",
+  "pages": [
+    29,
+    32,
+    33
+  ],
+  "site_index_thresholds": {
+    "balsam": {
+      "good": [
+        25.0,
+        null
+      ],
+      "medium": [
+        17.0,
+        24.99
+      ],
+      "poor": [
+        11.0,
+        16.99
+      ],
+      "low": [
+        null,
+        10.99
+      ]
+    },
+    "western_hemlock": {
+      "good": [
+        21.0,
+        null
+      ],
+      "medium": [
+        16.0,
+        20.99
+      ],
+      "poor": [
+        9.0,
+        15.99
+      ],
+      "low": [
+        null,
+        8.99
+      ]
+    },
+    "mountain_hemlock": {
+      "good": [
+        21.0,
+        null
+      ],
+      "medium": [
+        16.0,
+        20.99
+      ],
+      "poor": [
+        9.0,
+        15.99
+      ],
+      "low": [
+        null,
+        8.99
+      ]
+    }
+  },
+  "ogsi": {
+    "adjustment_m": 10.0,
+    "age_threshold_years": 140.0,
+    "applies_to": [
+      "CWH_HW",
+      "CWH_H"
+    ],
+    "note": "Updated DP p. 32 and p. 33: +10 m is applied to CWH western-hemlock-leading stands currently older than 140 years after harvest; the 2009 draft used a different threshold wording and is superseded. Cottonwood and low-site coniferous units use the corresponding existing natural yield table because TIPSY requires SI >= 10 (p. 33)."
+  },
+  "genetic_worth_pct_by_species": {},
+  "rows": [
+    {
+      "unit": "A1-A3",
+      "group": "cottonwood",
+      "site_class": "all",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Ac",
+          "percent": 100
+        }
+      ],
+      "density": 800,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "B1",
+      "group": "balsam",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Ba",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "B2",
+      "group": "balsam",
+      "site_class": "medium",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Ba",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "B3",
+      "group": "balsam",
+      "site_class": "poor",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Ba",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "B4",
+      "group": "balsam",
+      "site_class": "low",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Ba",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "C1",
+      "group": "cedar",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "C2",
+      "group": "cedar",
+      "site_class": "medium",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "C3",
+      "group": "cedar",
+      "site_class": "poor",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "C4",
+      "group": "cedar",
+      "site_class": "low",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "H1",
+      "group": "western_hemlock",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "H2",
+      "group": "western_hemlock",
+      "site_class": "medium",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "H3",
+      "group": "western_hemlock",
+      "site_class": "poor",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "H4",
+      "group": "western_hemlock",
+      "site_class": "low",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "M1",
+      "group": "mountain_hemlock",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "M2",
+      "group": "mountain_hemlock",
+      "site_class": "medium",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "M3",
+      "group": "mountain_hemlock",
+      "site_class": "poor",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "M4",
+      "group": "mountain_hemlock",
+      "site_class": "low",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 4500,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "P1",
+      "group": "pine",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1400,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "P2",
+      "group": "pine",
+      "site_class": "medium",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1400,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "P3",
+      "group": "pine",
+      "site_class": "poor",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1400,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "P4",
+      "group": "pine",
+      "site_class": "low",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1400,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    },
+    {
+      "unit": "S1",
+      "group": "spruce",
+      "site_class": "good",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "S2",
+      "group": "spruce",
+      "site_class": "medium",
+      "method": "planted",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 1,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "S3",
+      "group": "spruce",
+      "site_class": "poor",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "unit": "S4",
+      "group": "spruce",
+      "site_class": "low",
+      "method": "natural",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 100
+        }
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "use_untreated": true
+    }
+  ],
+  "notes": [
+    "The March 2010 updated data package supersedes the May 2009 draft (10ts09dp.pdf) Table 19.",
+    "Regeneration delays are applied in TIPSY in the updated package (p. 29 footnote a).",
+    "No genetic worth is applied: the updated package states limited Class A seed is available and tree improvement was not factored into yield curves.",
+    "Low-site coniferous and cottonwood AUs are assigned the corresponding existing natural yield table rather than a TIPSY managed curve."
+  ]
+}

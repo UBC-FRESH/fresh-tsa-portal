@@ -1,0 +1,188 @@
+{
+  "slug": "tsa-20",
+  "source": "Morice TSA TSR Data Package July 2013 Table 16 (p. 23) and p. 24 notes; Morice AAC Rationale March 2015 pp. 14, 21",
+  "table": "Table 16. Regeneration assumptions for future managed stands",
+  "pages": [
+    23,
+    24
+  ],
+  "rows_by_leading": {
+    "balsam": [
+      {
+        "composition_code": "S5P5",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 50.0
+          },
+          {
+            "species": "Pl",
+            "percent": 50.0
+          }
+        ],
+        "weight_pct": 16.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 20,
+        "oaf2_pct": 5,
+        "method": "planted"
+      },
+      {
+        "composition_code": "S8P2",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 80.0
+          },
+          {
+            "species": "Pl",
+            "percent": 20.0
+          }
+        ],
+        "weight_pct": 23.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 15,
+        "oaf2_pct": 5,
+        "method": "planted"
+      },
+      {
+        "composition_code": "S75P20B05",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 75.0
+          },
+          {
+            "species": "Pl",
+            "percent": 20.0
+          },
+          {
+            "species": "Bl",
+            "percent": 5.0
+          }
+        ],
+        "weight_pct": 61.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 15,
+        "oaf2_pct": 5,
+        "method": "planted"
+      }
+    ],
+    "spruce": [
+      {
+        "composition_code": "P6S3B1",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 30.0
+          },
+          {
+            "species": "Pl",
+            "percent": 60.0
+          },
+          {
+            "species": "Bl",
+            "percent": 10.0
+          }
+        ],
+        "weight_pct": 10.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 20,
+        "oaf2_pct": 5,
+        "method": "planted"
+      },
+      {
+        "composition_code": "S6P4",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 60.0
+          },
+          {
+            "species": "Pl",
+            "percent": 40.0
+          }
+        ],
+        "weight_pct": 55.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 15,
+        "oaf2_pct": 5,
+        "method": "planted"
+      },
+      {
+        "composition_code": "S5P5",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 50.0
+          },
+          {
+            "species": "Pl",
+            "percent": 50.0
+          }
+        ],
+        "weight_pct": 35.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 20,
+        "oaf2_pct": 5,
+        "method": "planted"
+      }
+    ],
+    "pine": [
+      {
+        "composition_code": "S5P5",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 50.0
+          },
+          {
+            "species": "Pl",
+            "percent": 50.0
+          }
+        ],
+        "weight_pct": 49.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 20,
+        "oaf2_pct": 5,
+        "method": "planted"
+      },
+      {
+        "composition_code": "S6P4",
+        "composition": [
+          {
+            "species": "Sx",
+            "percent": 60.0
+          },
+          {
+            "species": "Pl",
+            "percent": 40.0
+          }
+        ],
+        "weight_pct": 51.0,
+        "density": 1400,
+        "regen_delay": 2,
+        "oaf1_pct": 15,
+        "oaf2_pct": 5,
+        "method": "planted"
+      }
+    ]
+  },
+  "genetic_worth_pct_by_species": {
+    "Pl": 7.176,
+    "Sx": 17.23,
+    "Bl": 0.0
+  },
+  "notes": [
+    "Table 16 values 16/23/61, 10/55/35 and 49/51 sum to 100 within each leading group and are method-area weights, not site index or density.",
+    "All planted, 2-year regen delay, 1400 stems/ha, OAF2 5%; OAF1 increases to 20% where the unit has at least 50% pine (p. 24).",
+    "Genetic gain for pine is 10.4% x 69% = 7.176% (~7.2% per 2015 rationale p. 21); spruce 17.23%; unadjusted SIBEC site index for future managed stands (2015 rationale p. 21).",
+    "The full-builds reference folder currently points to the April 2006 data package; the July 2013 package in data/tsr_reference/tsa-20/20tsdp13.pdf is the matching source for the 2015 rationale target."
+  ]
+}

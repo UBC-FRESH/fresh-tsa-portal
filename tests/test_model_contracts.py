@@ -7,7 +7,10 @@ import model_contracts
 
 PORTAL = Path(__file__).resolve().parents[1]
 CONTRACTS = PORTAL / "workflows" / "freshforge" / "model_contracts"
-REBUILT = ("tsa-02", "tsa-04", "tsa-17", "tsa-22", "tsa-25", "tsa-30")
+REBUILT = (
+    "tsa-02", "tsa-04", "tsa-10", "tsa-14", "tsa-15", "tsa-17", "tsa-20",
+    "tsa-22", "tsa-25", "tsa-27", "tsa-30", "tsa-31", "tsa-38", "tsa-43",
+)
 
 
 def test_every_contract_is_present_and_well_formed() -> None:

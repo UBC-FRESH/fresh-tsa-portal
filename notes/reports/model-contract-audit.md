@@ -1,6 +1,6 @@
 # Model contract audit
 
-Date: 2026-12-27
+Date: 2026-12-28
 
 Every TSA now has a machine-readable model contract in
 `workflows/freshforge/model_contracts/<slug>.yaml`, checked by
@@ -66,14 +66,47 @@ six now meet their active targets exactly: TSA 02 (145,482,584 / 145,440,000
 m3), TSA 04 (33,148,102 / 33,120,000 m3), TSA 17 (68,551,095 / 68,350,000 m3;
 over-performance free), TSA 22 (497,087,796 / 496,966,000 m3), TSA 25
 (96,101,752 / 96,061,000 m3) and TSA 30 (252,101,181 / 252,000,000 m3), all with
-objective 0.0 and exact replay. Overall 27/35 lanes meet every active target;
-8 remain `targets_short` (TSA 10, 14, 15, 20, 27, 31, 38, 43) with recorded
-dispositions.
+objective 0.0 and exact replay. Overall 27/35 lanes met every active target; the remaining eight (TSA 10, 14,
+15, 20, 27, 31, 38, 43) were subsequently rebuilt in P19.7 below.
+
+## Remaining eight generic fallback lanes rebuilt P19.7
+
+The other eight lanes still pointed at their pre-rebuild generic single-species
+1200 stems/ha, 1-year-delay, raw-VRI-SI bundles. They now have canonical
+`provenance/model_input_bundle_tsr` bundles built by
+`scripts/rebuild_tsr_regeneration_bundle.py`, assumptions recorded by
+`scripts/extract_remaining_tsr_regeneration_assumptions.py` under
+`data/tsr_regeneration_assumptions/`, and contract `regeneration_rebuild`
+declarations. All eight compiled datasets were synced with
+`scripts/sync_compiled_curves.py --allow-full-rewrite`, mirrored to the lane
+`compiled-tsr` dataset, seeded, and re-solved through the FreshForge
+scenario-solve workflow. All eight now meet their active targets exactly.
+
+| TSA | Published TSR source | Result | Main correction | Residual limitation |
+|---|---|---|---|---|
+| 10 | Updated March 2010 DP Table 23; p. 32-33 notes | `targets_met` 80,317,401 / 80,237,060 m3 | 4500 stems/ha Hw/Ba (capped to TIPSY max 4444), 2000 Cw/Sx, 1400 Pl, 800 Ac; planted good / natural medium-poor; +10 m CWH hemlock OGSI; low-site/cottonwood existing natural curves | 24 generic AUs crosswalked to updated regimes; OGSI stand-weighted across ages; 2009 draft reference superseded. |
+| 14 | June 2018 DP Tables 21/22 and 4/5; §8.3-8.5 | `targets_met` 157,855,615 / 157,750,000 m3 | Table 22 weighted mixed regimes, densities 1066-1555, delay 2/7, OAF 15/5, GW spruce 20% / pine 9%, provincial SIBEC SI | S50P40B10 uses B3 density 1509; SBS_AT alder mapped to balsam/DF mixture (published excludes deciduous-leading). |
+| 15 | January 2021 DP §§5.3.3, 5.15.1-5.15.2, 6.3.1; Table 42; 2023 rationale p. 10 | `targets_met` 31,135,902 / 31,135,900 m3 | Provincial biophysical PSL SI per AU/species band; Table 42 GW; Table 38 min harvest ages 60 pine / 80 non-pine | RESULTS composition/density unavailable; leading species, 1200 stems/ha, planted, 1-year delay documented defaults; unlisted species GW zero. |
+| 20 | July 2013 DP Table 16 p. 23 and p. 24; 2015 rationale pp. 14, 21 | `targets_met` 373,346,765 / 373,225,000 m3 | Table 16 weighted mixtures, 1400 stems/ha, delay 2, OAF2 5%, OAF1 20% pine-bearing; GW pine 7.176% / spruce 17.23%; PSL SI; obsolete 2006 reference replaced | Table 16 SI column blank (unadjusted SIBEC used); SBS_AT mapped to Spruce-leading mixture. |
+| 27 | November 2009 DP Table 32, Table 38, Table 40; 2011 rationale p. 10 | `targets_met` 42,388,005 / 42,388,000 m3 | Table 32 2000 stems/ha mixtures, delay 2, OAF 15/5, paired average SI, GW Fdi 8.9/Lw 28/Sx 13.2%, Table 40 managed minimum harvest ages | Existing managed 500/600 series collapsed; 21 AUs mapped by rank to 15 future regimes; ESSF Hm mapped to Hemlock. |
+| 31 | September 2008 DP Table 17, Table 4, §6.3.5; 2011 rationale pp. 17, 31 | `targets_met` 113,615,002 / 113,520,000 m3 | Table 17 total stems/ha mixed regimes, published SIA-adjusted SI, delay 1/2; AU 3103007 UNK_SX remapped from balsam to Cw/Sx Good/Medium; flow-feasible seed ramp | Table 17 omits OAF and numeric GW; standard 0.85/0.95 and zero GW used; combined species labels split evenly. |
+| 38 | September 2015 DP Tables 27/28, Table 5; 2018 rationale p. 11 | `targets_met` 79,100,009 / 79,100,000 m3 | Table 27 zone/species/rating planted mixtures, density 1000, delay 2, OAF2 10% East DF / 5% else, future effective GW Fd11/Cw9.5/Hw14/Yc10.08%, PSL SI; corrected planted regeneration method | Zone collapse (CDF East, CWH_YC Clayoquot, other CWH West); Tables 25/26 old/contemporary collapsed to Table 27; six-species rows keep top five. |
+| 43 | June 2001 analysis report Table A-9 and p. 115; 2002 rationale p. 13; 2013 postponement | `targets_met` 95,822,800 / 95,689,660 m3 | Table A-9 managed rows 201/203/205/207: mixed Hw/Pl/Sx/Bl, initial density 1100/1000, delay 3, OAF 15/5, 2% pine GW, inventory SI | Species SiteTools conversions unavailable; AU-weighted inventory SI used; generic 18 AUs cover only pure hemlock/balsam strata; 2019 PSL/RESULTS proposal not adopted. |
+
+For TSA 15 and 27, `scripts/sync_compiled_curves.py` uses the published minimum
+harvest ages recorded in the crosswalk (Table 38 60/80 and Table 40 managed
+ages) instead of the CMAI-20 rule, and records the policy on each treatment
+update. A non-declining seed ramp of +50 m3/yr per decade was used only to
+start TSA 31's strict NDY flow target from a flow-feasible schedule; the solver
+and recorded targets remain the official published profile. All eight solves
+replay exactly with objective 0.0. The full pytest suite, ruff, machine-path
+check, workflow validator and contracts gate pass; the provenance ledger now
+records **35 validated, 0 review** non-screening instances.
 
 ## Other instances
 
-- 33 `canonical`: curated provenance bundles/compiled datasets (27 previously
-  canonical plus the six rebuilt above).
+- 33 `canonical`: curated provenance bundles/compiled datasets (the six P19.5
+  and eight P19.7 rebuilt lanes among them).
 - 2 `documented_special_workflow`: TSA 01 (SI_c1=1.56 BTC bundle) and TSA 07
   (Golden Appendix C / compiled-reconstructed).
 
@@ -88,12 +121,14 @@ analysis units, blocks, THLB and profile total) is in
 - `scripts/check_model_contracts.py`: contract gate; also runnable per TSA
   (`--slug tsa-03`).
 - `scripts/extract_tsr_regeneration_assumptions.py` and
-  `data/tsr_regeneration_assumptions/`: reproducible extraction of the six TSR
-  regeneration sources plus the TSA 22/25 provincial site-productivity AU
-  samples.
+  `scripts/extract_remaining_tsr_regeneration_assumptions.py` with
+  `data/tsr_regeneration_assumptions/`: reproducible extraction of all fourteen
+  TSR regeneration sources plus the TSA 14/15/20/38 species-band and TSA 22/25
+  single-band provincial site-productivity samples.
 - `scripts/rebuild_tsr_regeneration_bundle.py`: contract-declared BatchTIPSY
-  rebuild, validation, multi-method aggregation and canonical bundle install;
-  refuses missing declarations.
+  rebuild, validation, multi-method aggregation, untreated-curve reuse for
+  low-site/cottonwood TSA 10 units, and canonical bundle install; refuses
+  missing declarations.
 - `scripts/build_known_curve_bundle.py`: contract is mandatory; source is the
   exact contract source, not a precedence fallback; lane-generated unverified
   sources are refused; canonical bundle mode copies the complete 35-AU TSA 03
@@ -102,7 +137,7 @@ analysis units, blocks, THLB and profile total) is in
   generation must use the contract-declared FreshForge workflow.
 - `scripts/sync_compiled_curves.py`: can replace all planted curves when a
   contract bundle changed wholesale (`--allow-full-rewrite`), leaving natural
-  curves untouched; it also refreshes the CC minimum harvest age
-  (`CMAI age - 20`) derived from each rebuilt curve so the compiled model does
-  not keep the previous curve's harvest schedule.
+  curves untouched; it also refreshes the CC minimum harvest age from each
+  rebuilt curve (`CMAI age - 20`) or from the published TSR minimum-age value
+  recorded in the crosswalk (TSA 15/27), recording the policy per treatment.
 - Dashboard gate `contracts` added.
