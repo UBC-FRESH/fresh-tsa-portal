@@ -24,8 +24,8 @@ the legacy TIPSY bridge was never restored.
 | tsa-38 | 75,706,905 / 79,100,000 m3 | Table 27 zone/species/rating planted mixtures and effective future Table 28 GW, provincial PSL SI, corrected planted regeneration method (Plant rows had been normalized to natural) | `targets_met` 79,100,009 / 79,100,000 m3 (20/20, objective 0.0, exact replay) |
 | tsa-43 | 93,798,049 / 95,689,660 m3 | Table A-9 managed rows 201/203/205/207 (mixed Hw/Pl/Sx/Bl, density 1100/1000, delay 3, OAF 15/5, 2% pine GW, inventory SI) replacing generic 1200/delay1/GW0/raw SI | `targets_met` 95,822,800 / 95,689,660 m3 (20/20, objective 0.0, exact replay) |
 
-## Not a release decision
+## Release closure
 
-No release was rebuilt from this state. `bc-scale-v1.6` remains pinned to the
-previous dataset; publishing a new release or tag requires explicit maintainer
-approval. No feature is labelled "infeasible".
+The maintainer approved the Phase 19 close-out and the v1.7 release on
+2026-12-29. `bc-scale-v1.7` pins dataset `4300f2aa` and is now the release read
+by the dashboard and verifier. No feature is labelled "infeasible".

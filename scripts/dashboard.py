@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "releases/bc-scale-v1.6"
+RELEASE = "releases/bc-scale-v1.7"
 
 
 @dataclass(frozen=True)

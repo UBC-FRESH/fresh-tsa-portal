@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}BC-scale v1 release · BC Open Wood Supply Portal{% endblock %}
+{% block title %}BC-scale v1.7 release · BC Open Wood Supply Portal{% endblock %}
 {% block content %}
 <section class="hero">
   <p class="eyebrow">Release</p>
-  <h1>BC-scale v1.<br><em>35 validated TSA base cases.</em></h1>
+  <h1>BC-scale v1.7.<br><em>35 validated TSA base cases.</em></h1>
   {% if release.available %}
   <p class="lede">
     Generated {{ release.manifest.generated_utc }}. The provenance gate passed with
@@ -71,7 +71,7 @@
     <li>Portal commit: <code>{{ release.manifest.portal_git_commit or "unknown" }}</code></li>
     <li>Instances commit: <code>{{ release.manifest.instances_git_commit or "unknown" }}</code></li>
     <li>Problems recorded: {{ release.manifest.problems|length }}</li>
-    <li><code>python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1</code></li>
+    <li><code>python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.7</code></li>
   </ul>
 </section>
 

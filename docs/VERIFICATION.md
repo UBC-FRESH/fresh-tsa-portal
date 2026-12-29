@@ -123,26 +123,25 @@ non-finite, all-zero or one-point managed yield curve. Per-instance results and 
 `docs/NDY_STOCK_ROLLOUT.md`. The 50%/70% capacity probe in `docs/CALIBRATION.md` is a
 diagnostic, not a gate.
 
-## Release v1.2
+## Release v1.7
 
 ```bash
-python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.6
+python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.7
 ```
 
 ```text
 {
-  "release": "bc-scale-v1.6",
+  "release": "bc-scale-v1.7",
   "gate_passed": true,
   "validated": 35,
   "review": 0,
   "screening_only": 2,
   "instances": 35,
-  "screening_instances": 2,
-  "aac_total_m3_per_year": 42738644.0,
-  "aflb_total_ha": 41143217.355,
-  "thlb_total_ha": 18193231.621,
-  "initial_managed_stock_m3": 4657072036.956,
-  "ending_managed_stock_m3": 5060822533.934,
+  "aac_total_m3_per_year": 42757376.0,
+  "aflb_total_ha": 39125115.895,
+  "thlb_total_ha": 18180524.904,
+  "initial_managed_stock_m3": 2850447674.771,
+  "ending_managed_stock_m3": 3042141018.157,
   "errors": [],
   "warnings": []
 }
@@ -175,7 +174,7 @@ The TSA 46/47 pages show the spatial THLB card, 100% geometry coverage, the
   route summary, spatial THLB reconstruction, block geometry and THLB surface.
 - `pytest`: portal, catalog, release, scenario-lab, instance-contract and QA-contract tests.
 - `make check-provenance`: 37-instance ledger; 35 validated, 2 screening-only.
-- `verify_bc_scale_release.py`: v1.2 manifest, gate report, screening rows,
+- `verify_bc_scale_release.py`: v1.7 manifest, gate report, screening rows,
   instance pin checksums and release `SHA256SUMS`.
 
 ## Limits

@@ -22,7 +22,7 @@ record; this file carries the phases.
 | P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | complete |
 | P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | complete |
 | P16 One consistent instance set, tracked | #40 | `feature/p16-consistent-instance-set` | active |
-| P19 Make the instance curves TSR/BTC-faithful | #47 | `feature/p19-tsr-faithful-curves` | active |
+| P19 Make the instance curves TSR/BTC-faithful | #47 | `feature/p19-tsr-faithful-curves` | complete |
 
 ## Phase 1: Instances repository hygiene
 
@@ -409,7 +409,7 @@ Acceptance criteria:
 
 Parent issue: #47
 Branch: `feature/p19-tsr-faithful-curves`
-Status: active
+Status: complete
 
 Goal: remove the legacy TIPSY bridge from the build path and replace every
 instance's managed yield curves with known-valid TSR/BTC curves, recording the
@@ -444,3 +444,8 @@ actual curve source in every instance.
   - [x] Add eight contract-declared builders, `regeneration_rebuild` declarations/caveats, and workflow nodes
   - [x] Rebuild canonical bundles, sync compiled-tsr curves/treatments, apply published TSA 15/27 minimum harvest ages, correct TSA 38 planted method and TSA 31 UNK_SX mapping, and re-solve all eight
   - [x] All eight `targets_met` (objective 0.0, exact replay); overall 35/35 `targets_met`, provenance 35 validated / 0 review
+
+- [x] P19.8 Close out Phase 19 and rebuild the release for the dashboard
+  - [x] Rebuild `bc-scale-v1.7` against dataset `4300f2aa` with 35 validated, 0 review, 2 screening-only and no problems
+  - [x] Point `scripts/dashboard.py`, the Makefile, CI, the portal release page and the analytics dashboard inputs at `bc-scale-v1.7`
+  - [x] Record the close-out, regenerate the dashboard payload and verify every portal gate GREEN

@@ -13,6 +13,7 @@ from scripts import rebuild_tsr_regeneration_bundle as rebuild  # type: ignore[a
 from scripts import sync_compiled_curves as curve_sync  # type: ignore[attr-defined]
 
 PORTAL = Path(__file__).resolve().parents[1]
+DATASET = PORTAL.parent / "tsa-instances-consistent"
 DATA = PORTAL / "data" / "tsr_regeneration_assumptions"
 
 
@@ -55,6 +56,7 @@ def test_extracted_assumption_tables_have_the_published_rows() -> None:
         ("build_tsa_43", 18, 18),
     ],
 )
+@pytest.mark.skipif(not DATASET.is_dir(), reason="consistent instance bundle not available")
 def test_regeneration_builders_are_complete(builder: str, features: int, analysis_units: int) -> None:
     rows, crosswalk = rebuild.BUILDERS[builder]()
     assert len(rows) == features
@@ -91,6 +93,7 @@ def test_remaining_eight_assumption_files_are_complete() -> None:
     assert tsa15["genetic_worth_pct_by_species"]["Sw"] == 10.5
 
 
+@pytest.mark.skipif(not DATASET.is_dir(), reason="consistent instance bundle not available")
 def test_tsa_04_multi_method_regime_weights_sum_to_one() -> None:
     _rows, crosswalk = rebuild.build_tsa_04()
     multi = [item for item in crosswalk if len(item["features"]) > 1]
@@ -99,6 +102,7 @@ def test_tsa_04_multi_method_regime_weights_sum_to_one() -> None:
         assert sum(fraction for _fid, fraction in item["features"]) == pytest.approx(1.0)
 
 
+@pytest.mark.skipif(not DATASET.is_dir(), reason="consistent instance bundle not available")
 def test_published_minimum_harvest_ages_and_tsa38_methods() -> None:
     rows15, crosswalk15 = rebuild.build_tsa_15()
     assert {int(item["minimum_harvest_age"]) for item in crosswalk15} == {60, 80}
@@ -153,7 +157,7 @@ def test_curve_cmai_and_treatment_min_age_match_patchworks_rule() -> None:
 
 
 def test_rebuilt_datasets_have_treatment_ages_derived_from_their_curves() -> None:
-    root = PORTAL.parent / "tsa-instances-consistent"
+    root = DATASET
     if not root.is_dir():
         pytest.skip("consistent instance bundle not available")
     for code in (

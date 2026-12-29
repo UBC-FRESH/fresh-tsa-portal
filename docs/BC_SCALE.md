@@ -34,20 +34,21 @@ The two screening instances are the Great Bear Rainforest North/South models.
 Their benchmark is the GBR Order (550,032 ha managed forest, 2,500,000 m3/yr
 cap), not a TSR base case, so they are reported but not gated.
 
-## BC-scale v1.1 release
+## BC-scale v1.7 release
 
 ```text
-bundle          releases/bc-scale-v1.1
-instances      6966cd9
+bundle          releases/bc-scale-v1.7
+instances      4300f2aa
 gate            passed (35 validated, 0 review, 2 screening-only)
-aac             42,738,644 m3/yr
-AFLB            41,797,007 ha
-THLB            18,441,507 ha
-target (200 y)  9.288B m3   (46.48M m3/yr)
-simulated       9.295B m3   (46.48M m3/yr)
-initial stock   4.657B m3
-ending stock    5.061B m3
-minimum stock   3.888B m3
+aac             42,757,376 m3/yr
+AFLB            39,125,116 ha
+THLB            18,180,525 ha
+target (200 y)  9.221B m3
+scheduled       9.225B m3   (46.12M m3/yr)
+simulated       9.225B m3   (46.12M m3/yr)
+initial stock   2.850B m3
+ending stock    3.042B m3
+minimum stock   1.857B m3
 over-scheduled  0 instances
 ```
 
@@ -56,46 +57,30 @@ CSV, gate report and `SHA256SUMS`. Verify with:
 
 ```bash
 make release-check
-python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1
+python scripts/verify_bc_scale_release.py --release releases/bc-scale-v1.7
 ```
 
-**v1.1 fix and correction:** the seed builder now values each stand with the
-simulator's CC product curve, follows the dataset's ``new_track`` transition
-after harvest, and fits the smallest block that reaches the target instead of
-the largest block that overshoots it.
-
-An earlier audit wrongly reported TSA 07 as infeasible. TSA 07's schedule
-harvests at arbitrary years, and the audit summed only offsets divisible by 10,
-ignoring harvests at years 1-9, 11-19, and so on. Aggregated by period bin, the
-existing TSA 07 even-flow run realizes **5.13M m3 per period, 102.65M total**,
-exactly the 513k m3/yr profile.
-
-The quality audit (`data/model_quality_audit.md`) now separates the standards:
-
-```text
-tsr_faithful        1   TSA 07
-existing_managed    1   TSA 27
-bridge_curves      33
-```
+`bc-scale-v1.7` is built from the P19 contract-governed, TSR/BTC-faithful
+instances at dataset commit `4300f2aa`; 35/35 validated instances meet every
+active published target exactly (objective 0.0, exact replay). `bc-scale-v1.6`
+and earlier bundles remain recorded in `releases/` as historical snapshots.
 
 The legacy bridge-curve path has been removed from the build workflow (P19):
 all 35 instances were recompiled from known-valid TSR/BTC curves and their
 `instance.json` records the actual curve source. The base case is solved by the
 resident `state-watch` simulated annealer from the explicit seed schedule via
 the FreshForge scenario-solve workflow and the `scenario_solve` build stage.
-All 35 instances meet every active published target exactly (objective 0.0,
-exact replay). TSA 03 was restored to its documented 35-AU OAF1-5% /
-genetic-worth model after the P19 rebuild had wrongly substituted the obsolete
-21-AU lane input. P19.5 rebuilt TSA 02, 04, 17, 22, 25 and 30 from their
-published TSR regeneration tables and provincial site-productivity layer. The
-P19.6 refresh of curve-derived CC minimum harvest ages (`begin = CMAI age - 20`)
-fixed the transition delay that had made TSA 02, 22 and 25 appear short. P19.7
-rebuilt the remaining eight lanes from their published TSR regeneration
-assumptions, corrected TSA 31's UNK_SX curve mapping, corrected TSA 38's
-planted regeneration method, and applied the published TSA 15/27 minimum
-harvest ages; all eight now meet their targets exactly. All 35 models are
-pinned by contracts in `workflows/freshforge/model_contracts/` (see
-`docs/MODEL_CONTRACTS.md`).
+TSA 03 was restored to its documented 35-AU OAF1-5% / genetic-worth model after
+the P19 rebuild had wrongly substituted the obsolete 21-AU lane input. P19.5
+rebuilt TSA 02, 04, 17, 22, 25 and 30 from their published TSR regeneration
+tables and provincial site-productivity layer. The P19.6 refresh of
+curve-derived CC minimum harvest ages (`begin = CMAI age - 20`) fixed the
+transition delay that had made TSA 02, 22 and 25 appear short. P19.7 rebuilt
+the remaining eight lanes from their published TSR regeneration assumptions,
+corrected TSA 31's UNK_SX curve mapping, corrected TSA 38's planted regeneration
+method, and applied the published TSA 15/27 minimum harvest ages; all eight now
+meet their targets exactly. All 35 models are pinned by contracts in
+`workflows/freshforge/model_contracts/` (see `docs/MODEL_CONTRACTS.md`).
 
 ## Model universe summary (35 TSAs)
 

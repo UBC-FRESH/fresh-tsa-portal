@@ -624,3 +624,23 @@ Newest entries last. Each milestone gets a dated entry.
   checks pass. Release `bc-scale-v1.6` remains pinned pending maintainer
   approval; no release or tag was created.
 
+## 2026-12-29
+
+- P19.8 Phase 19 close-out and `bc-scale-v1.7` release: the maintainer approved
+  closing Phase 19 and updating the dashboard to the v1.7 release. The release
+  bundle `releases/bc-scale-v1.7` is built against dataset `4300f2aa` with
+  `ws4_simulate` stock metrics and 35 validated, 0 review, 2 screening-only,
+  zero problems and 35/35 feasible instance rows; the verifier reports no errors
+  and no warnings. Provincial totals: AAC 42,757,376 m3/yr, AFLB 39,125,116 ha,
+  THLB 18,180,525 ha, scheduled/simulated 200-year harvest 9.2247B m3
+  (46,123,554 m3/yr), initial managed stock 2.850B m3 and ending managed stock
+  3.042B m3.
+- Updated `scripts/dashboard.py`, `Makefile`, `.github/workflows/ci.yml`,
+  `portal/app.py`, the release page, `scripts/build_portal_dashboard.py`,
+  `data/portal_dashboard.json` and the release/verification/dashboard/status
+  docs to read `bc-scale-v1.7`. Dataset-dependent contract and regeneration
+  tests skip when the sibling dataset is absent so hosted CI passes on a
+  portal-only checkout. Full `python scripts/dashboard.py` is GREEN on
+  validator, tests, recipes, paths, contracts, provenance, release and verify.
+  Phase 19 is complete in `ROADMAP.md`; dataset Phase 3 is complete in
+  `tsa-instances-consistent` at `4300f2aa`.

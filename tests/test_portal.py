@@ -85,9 +85,9 @@ def test_validated_model_endpoint_is_200() -> None:
 
 
 def test_release_page_renders() -> None:
-    release = Path(__file__).resolve().parents[1] / "releases" / "bc-scale-v1.1" / "release_manifest.json"
+    release = Path(__file__).resolve().parents[1] / "releases" / "bc-scale-v1.7" / "release_manifest.json"
     if not release.is_file():
-        pytest.skip("bc-scale-v1.1 release bundle is not built")
+        pytest.skip("bc-scale-v1.7 release bundle is not built")
     client = TestClient(app)
     page = client.get("/release")
     assert page.status_code == 200
@@ -182,7 +182,7 @@ def test_dashboard_page_and_api() -> None:
     assert len(payload["regions"]) == 8
     assert len(payload["districts"]) == 23
     assert payload["totals"]["tsas"] == 37
-    assert abs(payload["totals"]["aac_m3_per_year"] - 44372144.0) < 1
+    assert abs(payload["totals"]["aac_m3_per_year"] - 44390876.0) < 1
     assert abs(payload["totals"]["net_50"] - 163392639.8) < 1
     assert payload["ladder"][0]["level_pct"] == 50
     assert payload["ladder"][-1]["level_pct"] == 75

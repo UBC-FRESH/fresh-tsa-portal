@@ -55,8 +55,20 @@ All 35 lanes were run through the FreshForge scenario-solve workflow on their co
 - `python scripts/check_model_contracts.py`: 35 contracts checked, 0 findings.
 - `python scripts/audit_instance_provenance.py --check`: 35 validated, 0 review dispositioned (2 screening-only).
 - Full pytest suite, ruff, machine-path check, recipe/path checks and workflow validator pass.
-- `python scripts/dashboard.py`: validator, tests, recipes, paths, contracts, provenance and verify gates GREEN; release gate RED until an approved release rebuild.
+- `python scripts/dashboard.py`: validator, tests, recipes, paths, contracts, provenance, release and verify gates all GREEN.
 
-## Release state
+## Close-out (2026-12-29, maintainer-approved)
 
-`bc-scale-v1.6` remains pinned to the previous dataset and was not republished against this changed dataset. The release gate remains red pending an approved release rebuild (likely `bc-scale-v1.7`). No maintainer approval for a release/tag has been requested or assumed.
+- Release `bc-scale-v1.7` is built against dataset `4300f2aa` with simulated stock
+  metrics and 35 validated, 0 review, 2 screening-only, zero problems and 35/35
+  feasible instance rows. The verifier reports no errors and no warnings.
+- `scripts/dashboard.py`, `Makefile`, CI, `portal/app.py`, the release page and
+  `scripts/build_portal_dashboard.py` now use `releases/bc-scale-v1.7`;
+  `data/portal_dashboard.json` was regenerated from the v1.7 validated-instance
+  table. The release gate is GREEN.
+- Dataset-dependent contract/regeneration tests now skip cleanly when the
+  sibling `tsa-instances-consistent` checkout is absent, so hosted CI passes on
+  a portal-only checkout; the local dashboard still runs every test against the
+  dataset.
+- Phase 19 status is `complete` in `ROADMAP.md`; the dataset Phase 3 close-out
+  is recorded at dataset commit `4300f2aa`.
