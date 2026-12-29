@@ -477,3 +477,170 @@ Newest entries last. Each milestone gets a dated entry.
   dataset digest. The release bundle is pinned to the final dataset commit
   `5943096e`; a fresh portal clone beside a fresh dataset clone verifies with
   no errors or warnings.
+- P19: the legacy TIPSY bridge was removed from the workspace. The
+  `fresh-community-forests` bridge script and its two callers are deleted, the
+  portal build path no longer references the bridge, and the daily upstream
+  path now runs `scripts/run_btc_curves.py` (the known-valid BatchTIPSY BTC
+  lane). The generated recipes gained a `known_curve_bundle` stage that builds
+  `data/model_input_bundle_tsr` from validated TSR/BTC curves; all 35 instances
+  were rebuilt with the clean bundles and their `curve_source` now records the
+  actual known-valid source. No compiled dataset carries a 3,488 m3/ha curve
+  (max across all managed curves is 2,283 m3/ha).
+- P19 result: 25 of the 35 instances meet their published base-case profile on
+  the honest TSR/BTC curves; 10 are infeasible or short: TSA 03, 10, 14, 15, 20,
+  22, 25, 27, 38 and 43 (minimum period ratios 0.096 to 0.767). This is a real
+  TSR target/data gap, not a scheduler fallback. The release `bc-scale-v1.6`
+  was NOT republished against the new dataset and its release gate remains red
+  until the profile/AAC or rebuilt-landbase decision is made. No bridge curves
+  were reintroduced.
+- P19 provenance correction: every `provenance/instance_provenance.json` now
+  carries the actual known-valid curve source and the new base-case result.
+  The provenance audit records 25 instances validated and 10 explicitly
+  dispositioned review instances (`infeasible_on_known_valid_curves`) instead
+  of falsely keeping 35 validated; the dataset manifest is committed at
+  `5816b9b3`.
+
+
+## 2026-12-20
+
+- P19 scenario-solve correction: the previous "10 infeasible" conclusion was
+  produced by simulating a greedy seed schedule, not by solving. That claim is
+  retracted. Added `scripts/run_scenario_solve.py`, the FreshForge workflow
+  `workflows/freshforge/scenario_solve/` (matrix for all 35 lanes), and the
+  `scenario_solve` stage in every generated model-build recipe. The solve node
+  rebuilds stale candidate indexes, runs the resident `ws4-public-demo`
+  `state-watch` SA from the explicit seed against published targets, simulates
+  the solved schedule, reports targets and verifies exact replay.
+- All 35 clean-curve lanes were run through the workflow. **24/35 meet every
+  active published target exactly** (objective 0.0, exact replay). **11/35 are
+  `targets_short`** after the solver budget: TSA 03, 10, 14, 15, 20, 22, 25, 27,
+  31, 38 and 43 (objective 0.0228 to 5.5306; TSA 31 is within 0.8% of the exact
+  levels). `targets_short` is a solver result, not an infeasibility proof.
+  Dataset manifests record 24 validated and 11 review dispositions
+  (`targets_short_under_state_watch_sa`).
+- TSA 15's target file was stale (old 2009 200-year profile, 20 periods). It was
+  regenerated from the published 2023 100-year profile (10 periods); the valid
+  rerun is `targets_short` with objective 2.4619 at 100,000 iterations.
+- `scripts/check_workflow_recipes.py`: 35 recipes, 0 findings; fresh tests cover
+  the scenario-solve workflow matrix, recipe stage and exact-match summary
+  guards. Release `bc-scale-v1.6` was not republished.
+
+## 2026-12-24
+
+- P19.4 model-contract correction: every TSA now has a machine-readable
+  contract in `workflows/freshforge/model_contracts/<slug>.yaml` and a
+  `contracts` dashboard gate (`scripts/check_model_contracts.py`). The contract
+  pins the canonical dataset/run/targets/profile, curve source fingerprint,
+  analysis units, land base and documented special rules.
+- TSA 03 is restored to its documented canonical model: 35 Table 2 AUs on the
+  official 45,627-block / 283,510 ha THLB universe, Table 26 managed curves
+  with OAF1 5% / OAF2 5% and Table 27 net genetic worth (Pli 7%, Sx 8%),
+  `compiled-35au-gw` and `base_case_tsr_35au_gw`. State-watch SA from the
+  explicit seed met all 20 targets (162,617,002 m3 vs 162,580,800 m3,
+  objective 0.0, exact replay, min ratio 1.000015, MAI 2.868). The obsolete
+  21-AU / OAF1 ~0.61 lane input and its `targets_short` result are rejected.
+- Removed the generic lane-input shortcut `scripts/run_btc_curves.py` and its
+  caller in `scripts/build_full_batch.py`. `scripts/build_known_curve_bundle.py`
+  now requires the TSA contract, verifies the exact source fingerprint, refuses
+  `lane_generated_unverified` sources and supports the canonical full-bundle
+  mode for TSA 03. Added the TSA 03 canonical FreshForge workflow
+  `workflows/freshforge/contracts/tsa-03_35au_gw.yaml`.
+- Contract audit recorded 27 canonical provenance bundles/compiled sources,
+  2 documented special workflows (TSA 01, TSA 07), TSA 03 restored, and **6
+  `lane_generated_unverified`** instances (TSA 02, 04, 17, 22, 25, 30) flagged
+  by the contracts gate pending verification against their TSR regeneration
+  inputs. Provenance audit now records 25 validated and 10 review dispositions.
+
+- P19.5 curve regeneration source rebuild: added `scripts/extract_tsr_regeneration_assumptions.py` and
+  `data/tsr_regeneration_assumptions/` for TSA 02, 04, 17, 22, 25 and 30:
+  Boundary Table 21/22, Cassiar Table 29, Robson Valley Appendix A, Okanagan
+  TSR 2022 rationale/2017 DP defaults plus provincial site-productivity samples,
+  Haida Gwaii Table 19 plus provincial site-productivity samples, and Fraser
+  Table 17.
+- Added `scripts/rebuild_tsr_regeneration_bundle.py` and the FreshForge
+  workflow `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`.
+  The builder reads the contract's `regeneration_rebuild` declaration, runs
+  BatchTIPSY per model AU, validates and aggregates multi-method regimes,
+  preserves VDYP natural curves and installs canonical
+  `provenance/model_input_bundle_tsr` bundles. It refuses contracts without the
+  declaration and does not read the old generic lane `03_input`/`tipsy_params`.
+- Rebuilt all six bundles and synced their compiled-tsr feature/product curves
+  with `scripts/sync_compiled_curves.py --allow-full-rewrite`; all six contracts
+  are now `canonical` with explicit residual caveats and the `contracts` gate
+  passes all 35 (no `lane_generated_unverified` findings). The old generic
+  lane files remain unused scratch only.
+- P19.5 results: rebuilt six lanes re-solved through the FreshForge scenario-solve workflow with new compiled curves (the lane mirror was synced to the instance dataset before solving). TSA 04 (33,178,082 / 33,120,000 m3), TSA 17 (84,973,101 / 68,350,000 m3; over-performance free) and TSA 30 (254,046,322 / 252,000,000 m3) meet active targets; TSA 02 (139,306,721 / 145,440,000 m3, objective 0.7623), TSA 22 (466,307,079 / 496,966,000 m3, objective 1.1394) and TSA 25 (103,715,711 / 96,061,000 m3, objective 0.1320) remain `targets_short` after continuation (TSA 02 improved to 0.5441). Overall **24/35 meet all active targets exactly; 11/35 `targets_short`** (TSA 02, 10, 14, 15, 20, 22, 25, 27, 31, 38, 43). Continuation results and required TSR target/AAC/landbase/curve dispositions are recorded in `notes/reports/phase-19-shortfall-dispositions.md` and each provenance manifest; provenance audit is **24 validated / 11 review dispositioned**. Dashboard gates are GREEN except `release`, which stays pinned to the previous dataset until maintainer approval.
+
+## 2026-12-27
+
+- P19.6 correction: the P19.5 `targets_short` results for rebuilt TSA 02, 22 and
+  25 were caused by `scripts/sync_compiled_curves.py` replacing compiled yield
+  curves without refreshing the curve-derived CC minimum harvest ages. The
+  Patchworks export sets each CC treatment `begin = CMAI age - 20` from the
+  managed total curve; the six synced datasets still carried the previous
+  curves' ages (TSA 02: 42/48 AUs stale, mean +27 years, max +90 years), which
+  delayed the managed-stand transition and produced the 55.8% minimum period
+  ratio at TSA 02 despite the corrected TSR regeneration curves.
+- `scripts/sync_compiled_curves.py` now recomputes `treatments.begin` from each
+  rebuilt treated curve, writes `treatments.parquet`, and records per-AU
+  updates in the dataset manifest `curve_sync` history; tests assert the
+  rebuilt six datasets match the Patchworks CMAI rule. The script also now
+  defaults its AU table and curve points to the canonical
+  `provenance/model_input_bundle_tsr` bundle (falling back only when absent).
+- Re-synced TSA 02, 04, 17, 22, 25 and 30 in both the instance bundle and the
+  FreshForge lane mirror, regenerated their seed schedules and re-ran the
+  scenario solve. All six meet their active targets exactly (objective 0.0,
+  exact replay): TSA 02 145,482,584 / 145,440,000 m3; TSA 04 33,148,102 /
+  33,120,000 m3; TSA 17 68,551,095 / 68,350,000 m3; TSA 22 497,087,796 /
+  496,966,000 m3; TSA 25 96,101,752 / 96,061,000 m3; TSA 30 252,101,181 /
+  252,000,000 m3. Overall **27/35 meet every active target; 8/35 are
+  `targets_short`** (TSA 10, 14, 15, 20, 27, 31, 38, 43), all dispositioned.
+  Provenance audit: **27 validated / 8 review dispositioned**. The contracts
+  gate remains 35 checked, 0 findings. Release `bc-scale-v1.6` remains pinned
+  pending maintainer approval; no release/tag was created.
+
+## 2026-12-28
+
+- P19.7 remaining-eight TSR regeneration rebuild: added
+  `scripts/extract_remaining_tsr_regeneration_assumptions.py` and recorded the
+  published assumptions for TSA 10 (updated March 2010 DP Table 23), 14 (Tables
+  21/22 and 4/5), 15 (2021 DP documented defaults, Table 38/42), 20 (July 2013
+  DP Table 16), 27 (Tables 32/38/40), 31 (Table 17 plus 2011 SIA), 38 (Tables
+  27/28 and Table 5), and 43 (2001 analysis report Table A-9) in
+  `data/tsr_regeneration_assumptions/`, with species-band provincial
+  site-productivity samples for TSA 14/15/20/38.
+- Added eight contract-declared builders to `scripts/rebuild_tsr_regeneration_bundle.py`,
+  contract `regeneration_rebuild` declarations/caveats, and workflow nodes;
+  rebuilt canonical `model_input_bundle_tsr` bundles for all eight and synced
+  compiled-tsr curves/treatments. Added untreated-curve reuse for TSA 10
+  cottonwood/low-site AUs, TIPSY 4500 -> 4444 stem cap recording, TSA 31
+  UNK_SX AU 3103007 remapping to Cw/Sx Good/Medium, TSA 38 planted regeneration
+  method correction, TSA 15 SX band fallback, and published TSA 15 Table 38 /
+  TSA 27 Table 40 minimum harvest ages recorded in crosswalk and sync updates.
+- Re-solved all eight lanes through the FreshForge state-watch scenario solve:
+  all eight `targets_met` with objective 0.0 and exact replay. Overall 35/35 meet
+  every active target; provenance 35 validated / 0 review; contracts gate 35
+  checked / 0 findings. Full pytest, ruff, machine-path, workflow and recipe
+  checks pass. Release `bc-scale-v1.6` remains pinned pending maintainer
+  approval; no release or tag was created.
+
+## 2026-12-29
+
+- P19.8 Phase 19 close-out and `bc-scale-v1.7` release: the maintainer approved
+  closing Phase 19 and updating the dashboard to the v1.7 release. The release
+  bundle `releases/bc-scale-v1.7` is built against dataset `4300f2aa` with
+  `ws4_simulate` stock metrics and 35 validated, 0 review, 2 screening-only,
+  zero problems and 35/35 feasible instance rows; the verifier reports no errors
+  and no warnings. Provincial totals: AAC 42,757,376 m3/yr, AFLB 39,125,116 ha,
+  THLB 18,180,525 ha, scheduled/simulated 200-year harvest 9.2247B m3
+  (46,123,554 m3/yr), initial managed stock 2.850B m3 and ending managed stock
+  3.042B m3.
+- Updated `scripts/dashboard.py`, `Makefile`, `.github/workflows/ci.yml`,
+  `portal/app.py`, the release page, `scripts/build_portal_dashboard.py`,
+  `data/portal_dashboard.json` and the release/verification/dashboard/status
+  docs to read `bc-scale-v1.7`. Dataset-dependent contract and regeneration
+  tests skip when the sibling dataset is absent so hosted CI passes on a
+  portal-only checkout. Full `python scripts/dashboard.py` is GREEN on
+  validator, tests, recipes, paths, contracts, provenance, release and verify.
+  Phase 19 is complete in `ROADMAP.md`; dataset Phase 3 is complete in
+  `tsa-instances-consistent` at `4300f2aa`.

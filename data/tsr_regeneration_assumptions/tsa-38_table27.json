@@ -1,0 +1,1190 @@
+{
+  "slug": "tsa-38",
+  "source": "Arrowsmith TSA TSR Data Package September 2015 Table 27 (pp. 39-41), Table 28 (p. 42), pp. 18, 38-43; AAC Rationale 2018 p. 11",
+  "table": "Table 27. Regeneration assumptions for future managed stands",
+  "pages": [
+    18,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "rows": [
+    {
+      "zone": "East",
+      "leading": "Cedar",
+      "rating": "G",
+      "composition_code": "Cw60Fd20Hw10Pw3.5Ss3.5Ba3",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 60.0
+        },
+        {
+          "species": "Fd",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        },
+        {
+          "species": "Pw",
+          "percent": 3.5
+        },
+        {
+          "species": "Ss",
+          "percent": 3.5
+        },
+        {
+          "species": "Ba",
+          "percent": 3.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Cedar",
+      "rating": "M",
+      "composition_code": "Cw60Fd20Hw10Pw3.5Ss3.5Ba3",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 60.0
+        },
+        {
+          "species": "Fd",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        },
+        {
+          "species": "Pw",
+          "percent": 3.5
+        },
+        {
+          "species": "Ss",
+          "percent": 3.5
+        },
+        {
+          "species": "Ba",
+          "percent": 3.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Cedar",
+      "rating": "P",
+      "composition_code": "Cw70Hw20Hw10",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 70.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Douglas-fir",
+      "rating": "G",
+      "composition_code": "Fd80Hw10Cw8Pw1Ss1",
+      "composition": [
+        {
+          "species": "Fd",
+          "percent": 80.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        },
+        {
+          "species": "Cw",
+          "percent": 8.0
+        },
+        {
+          "species": "Pw",
+          "percent": 1.0
+        },
+        {
+          "species": "Ss",
+          "percent": 1.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 10,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Douglas-fir",
+      "rating": "M",
+      "composition_code": "Fdc80Hw15Cw3Pw2",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 80.0
+        },
+        {
+          "species": "Hw",
+          "percent": 15.0
+        },
+        {
+          "species": "Cw",
+          "percent": 3.0
+        },
+        {
+          "species": "Pw",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 10,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Douglas-fir",
+      "rating": "P",
+      "composition_code": "Fdc75Hw20Cw3Pw1Pl1",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 75.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        },
+        {
+          "species": "Cw",
+          "percent": 3.0
+        },
+        {
+          "species": "Pw",
+          "percent": 1.0
+        },
+        {
+          "species": "Pl",
+          "percent": 1.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 10,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Hemlock/Balsam",
+      "rating": "G",
+      "composition_code": "Hw75Cw15Fdc5Ba5",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 75.0
+        },
+        {
+          "species": "Cw",
+          "percent": 15.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 5.0
+        },
+        {
+          "species": "Ba",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Hemlock/Balsam",
+      "rating": "M",
+      "composition_code": "Hw75Cw15Fdc5Ba5",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 75.0
+        },
+        {
+          "species": "Cw",
+          "percent": 15.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 5.0
+        },
+        {
+          "species": "Ba",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Hemlock/Balsam",
+      "rating": "P",
+      "composition_code": "Hw60Cw25Ba10Fdc5",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 60.0
+        },
+        {
+          "species": "Cw",
+          "percent": 25.0
+        },
+        {
+          "species": "Ba",
+          "percent": 10.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Spruce",
+      "rating": "G",
+      "composition_code": "Hw60Cw30Fdc5Ss5",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 60.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 5.0
+        },
+        {
+          "species": "Ss",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "East",
+      "leading": "Red Alder",
+      "rating": "M",
+      "composition_code": "Dr75Cw10Hw10Fdc4Ss1",
+      "composition": [
+        {
+          "species": "Dr",
+          "percent": 75.0
+        },
+        {
+          "species": "Cw",
+          "percent": 10.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 4.0
+        },
+        {
+          "species": "Ss",
+          "percent": 1.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1600
+    },
+    {
+      "zone": "East",
+      "leading": "Pine/Other",
+      "rating": "M",
+      "composition_code": "Fdc50Pl40Hw5Cw5",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 50.0
+        },
+        {
+          "species": "Pl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 5.0
+        },
+        {
+          "species": "Cw",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Cedar",
+      "rating": "G",
+      "composition_code": "Cw60Hw30Ba5Cy4Ss1",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 60.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Ba",
+          "percent": 5.0
+        },
+        {
+          "species": "Cy",
+          "percent": 4.0
+        },
+        {
+          "species": "Ss",
+          "percent": 1.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Cedar",
+      "rating": "M",
+      "composition_code": "Cw65Hw25B5Cy4Ss1",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 65.0
+        },
+        {
+          "species": "Hw",
+          "percent": 25.0
+        },
+        {
+          "species": "B",
+          "percent": 5.0
+        },
+        {
+          "species": "Cy",
+          "percent": 4.0
+        },
+        {
+          "species": "Ss",
+          "percent": 1.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Cedar",
+      "rating": "P",
+      "composition_code": "Cw70Hw20Ba5Cy5",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 70.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        },
+        {
+          "species": "Ba",
+          "percent": 5.0
+        },
+        {
+          "species": "Cy",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Douglas-fir",
+      "rating": "G",
+      "composition_code": "Fd65Hw25Cw10",
+      "composition": [
+        {
+          "species": "Fd",
+          "percent": 65.0
+        },
+        {
+          "species": "Hw",
+          "percent": 25.0
+        },
+        {
+          "species": "Cw",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Douglas-fir",
+      "rating": "M",
+      "composition_code": "Fdc60Hw25Cw15",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 60.0
+        },
+        {
+          "species": "Hw",
+          "percent": 25.0
+        },
+        {
+          "species": "Cw",
+          "percent": 15.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Douglas-fir",
+      "rating": "P",
+      "composition_code": "Fdc55Hw25Cw20",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 55.0
+        },
+        {
+          "species": "Hw",
+          "percent": 25.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Hemlock/Balsam",
+      "rating": "G",
+      "composition_code": "Hw65Cw18Ba15Fdc2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 65.0
+        },
+        {
+          "species": "Cw",
+          "percent": 18.0
+        },
+        {
+          "species": "Ba",
+          "percent": 15.0
+        },
+        {
+          "species": "Fdc",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Hemlock/Balsam",
+      "rating": "M",
+      "composition_code": "Hw70Cw18Ba10Cy2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 18.0
+        },
+        {
+          "species": "Ba",
+          "percent": 10.0
+        },
+        {
+          "species": "Cy",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Hemlock/Balsam",
+      "rating": "P",
+      "composition_code": "Hw70Cw20Ba10",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        },
+        {
+          "species": "Ba",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Spruce",
+      "rating": "G",
+      "composition_code": "Hw70cw20Ba8Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        },
+        {
+          "species": "Ba",
+          "percent": 8.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Spruce",
+      "rating": "M",
+      "composition_code": "Hw70cw20Ba8Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        },
+        {
+          "species": "Ba",
+          "percent": 8.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Red Alder",
+      "rating": "M",
+      "composition_code": "Dr70Hw20Cw10",
+      "composition": [
+        {
+          "species": "Dr",
+          "percent": 70.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        },
+        {
+          "species": "Cw",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "West",
+      "leading": "Pine/Other",
+      "rating": "M",
+      "composition_code": "Cw50Hw30Cy15Pl5",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cy",
+          "percent": 15.0
+        },
+        {
+          "species": "Pl",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Cedar",
+      "rating": "G",
+      "composition_code": "Cw60Hw30Cy5Ss5",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 60.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cy",
+          "percent": 5.0
+        },
+        {
+          "species": "Ss",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Cedar",
+      "rating": "M",
+      "composition_code": "Cw50Hw30Cy15Ss5",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cy",
+          "percent": 15.0
+        },
+        {
+          "species": "Ss",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Cedar",
+      "rating": "P",
+      "composition_code": "Cy30Cw30Hw25Ss5",
+      "composition": [
+        {
+          "species": "Cy",
+          "percent": 30.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Hw",
+          "percent": 25.0
+        },
+        {
+          "species": "Ss",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Douglas-fir",
+      "rating": "G",
+      "composition_code": "Fdc50Hw30Cw20",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 50.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Douglas-fir",
+      "rating": "M",
+      "composition_code": "Fdc40Hw30Cw30",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Douglas-fir",
+      "rating": "P",
+      "composition_code": "Fdc40Hw30Cw30",
+      "composition": [
+        {
+          "species": "Fdc",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Hemlock/Balsam",
+      "rating": "G",
+      "composition_code": "Hw50Cw30Cy10Ba8Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cy",
+          "percent": 10.0
+        },
+        {
+          "species": "Ba",
+          "percent": 8.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Hemlock/Balsam",
+      "rating": "M",
+      "composition_code": "Hw50Cw30Cy10Ba8Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Cy",
+          "percent": 10.0
+        },
+        {
+          "species": "Ba",
+          "percent": 8.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Hemlock/Balsam",
+      "rating": "P",
+      "composition_code": "Hw55Cy20Ba15Cw10",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 55.0
+        },
+        {
+          "species": "Cy",
+          "percent": 20.0
+        },
+        {
+          "species": "Ba",
+          "percent": 15.0
+        },
+        {
+          "species": "Cw",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Spruce",
+      "rating": "G",
+      "composition_code": "Hw70Cw28Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 28.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Spruce",
+      "rating": "M",
+      "composition_code": "Hw70Cw28Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 28.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Red Alder",
+      "rating": "M",
+      "composition_code": "Hw70Cw28Ss2",
+      "composition": [
+        {
+          "species": "Hw",
+          "percent": 70.0
+        },
+        {
+          "species": "Cw",
+          "percent": 28.0
+        },
+        {
+          "species": "Ss",
+          "percent": 2.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1600
+    },
+    {
+      "zone": "Clayoquot",
+      "leading": "Pine/Other",
+      "rating": "M",
+      "composition_code": "Cw50Pl40Cy5Hw5",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Pl",
+          "percent": 40.0
+        },
+        {
+          "species": "Cy",
+          "percent": 5.0
+        },
+        {
+          "species": "Hw",
+          "percent": 5.0
+        }
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "method": "planted",
+      "density": 1000
+    }
+  ],
+  "growth_rating_site_index": {
+    "cedar": {
+      "site_index_source": "provincial",
+      "good": [
+        22.0,
+        null
+      ],
+      "medium": [
+        15.0,
+        21.99
+      ],
+      "poor": [
+        null,
+        14.99
+      ]
+    },
+    "douglas_fir": {
+      "site_index_source": "provincial",
+      "good": [
+        33.0,
+        null
+      ],
+      "medium": [
+        30.5,
+        32.99
+      ],
+      "poor": [
+        null,
+        30.49
+      ]
+    },
+    "hemlock_balsam": {
+      "site_index_source": "provincial",
+      "good": [
+        27.5,
+        null
+      ],
+      "medium": [
+        24.0,
+        27.49
+      ],
+      "poor": [
+        null,
+        23.99
+      ]
+    },
+    "spruce": {
+      "site_index_source": "provincial",
+      "good": [
+        29.5,
+        null
+      ],
+      "medium": [
+        null,
+        29.49
+      ]
+    }
+  },
+  "genetic_worth_pct_future_effective": {
+    "Fd": 11.0,
+    "Fdc": 11.0,
+    "Cw": 9.5,
+    "Hw": 14.0,
+    "Yc": 10.08,
+    "Ss": 0.0,
+    "Ba": 0.0,
+    "Pw": 0.0,
+    "Pl": 0.0,
+    "Dr": 0.0
+  },
+  "notes": [
+    "Table 27 future managed regimes: all planted, 2-year delay, OAF1 15; OAF2 10% for East Douglas-fir and 5% otherwise; densities 1000 (1600 red alder).",
+    "Future effective genetic worth = Table 28 genetic worth x select-seed availability: Fd 11% x 100% = 11%; Cw 10% x 95% = 9.5%; Hw 14% x 100% = 14%; Yc 21% x 48% = 10.08%; spruce/balsam 0%.",
+    "The model AUs do not carry East/West/Clayoquot TSB zone; the rebuild maps CDF_FDC to East, CWH_YC to Clayoquot Cedar, and other CWH AUs to West, and records the zone collapse as a caveat.",
+    "Table 27 East Cedar P prints Cw70Hw20Hw10; duplicate Hw entries are combined to Hw30 (sum 100).",
+    "Table 25/26 old/contemporary regimes are not separately represented in the single-treated-curve lane model; the future Table 27 curve is used for the managed transition with a caveat."
+  ]
+}

@@ -50,6 +50,13 @@ def _drop_inherited_acl(path: Path) -> None:
     subprocess.run([setfacl, "-R", "-b", str(path)], capture_output=True, text=True)
 
 
+def _unlink_if_present(path: Path) -> None:
+    """Remove an existing file or symlink before replacing it in the bundle."""
+
+    if path.is_symlink() or path.exists():
+        path.unlink()
+
+
 def _workspace_relative(path: Path) -> str:
     """Return a path relative to the workspace when it lies inside it."""
 
@@ -109,6 +116,7 @@ def import_built(
     stand_geometry: Path | None = None,
     allow_boundary_map: bool = False,
     overlay_summary: Path | None = None,
+    curve_provenance: Path | None = None,
 ) -> dict[str, object]:
     source_root = source_root.resolve()
     dataset = source_root / "ws4" / "build" / dataset_name
@@ -131,6 +139,7 @@ def import_built(
     schedules.mkdir(parents=True, exist_ok=True)
 
     empty = schedules / "empty.csv"
+    _unlink_if_present(empty)
     pd.DataFrame(columns=["block_id", "treatment", "offset"]).to_csv(empty, index=False)
     standing_dir = ws4_root / "runs" / "full_standing"
     _run(
@@ -149,6 +158,7 @@ def import_built(
         schedule_name = "base_case.csv"
         optimized = True
         schedule_path_out = schedules / schedule_name
+        _unlink_if_present(schedule_path_out)
         schedule.to_csv(schedule_path_out, index=False)
         summary = json.loads(run_summary.read_text(encoding="utf-8"))
         # the run itself is copied into the instance, so the record can point at it
@@ -163,6 +173,7 @@ def import_built(
         schedule_name = "optimized.csv"
         optimized = True
         schedule_path_out = schedules / schedule_name
+        _unlink_if_present(schedule_path_out)
         schedule.to_csv(schedule_path_out, index=False)
         harvest_dir = ws4_root / "runs" / "full_harvest"
         _run(
@@ -176,6 +187,7 @@ def import_built(
         schedule_name = "full_sample.csv"
         optimized = False
         schedule_path_out = schedules / schedule_name
+        _unlink_if_present(schedule_path_out)
         schedule.to_csv(schedule_path_out, index=False)
         harvest_dir = ws4_root / "runs" / "full_harvest"
         _run(
@@ -193,11 +205,13 @@ def import_built(
     standing = _parse_run(standing_dir).get("standing_volume_m3")
     summary["standing_volume_m3"] = standing
     summary["scheduled_blocks"] = int(schedule["block_id"].nunique())
+    _unlink_if_present(ws4_root / "summary.json")
     (ws4_root / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
     schedule_payload: dict[str, object] = {}
     if schedule_summary is not None and schedule_summary.exists():
+        _unlink_if_present(ws4_root / "schedule_summary.json")
         shutil.copy2(schedule_summary, ws4_root / "schedule_summary.json")
         schedule_payload = json.loads(schedule_summary.read_text(encoding="utf-8"))
 
@@ -224,8 +238,11 @@ def import_built(
         if not geometry.is_file():
             raise SystemExit(f"the geometry {geometry} does not exist")
         geometry_root.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(geometry, geometry_root / "blocks.geojson")
-        _drop_inherited_acl(geometry_root / "blocks.geojson")
+        geometry_target = geometry_root / "blocks.geojson"
+        if geometry_target.is_symlink() or geometry_target.exists():
+            geometry_target.unlink()
+        shutil.copy2(geometry, geometry_target)
+        _drop_inherited_acl(geometry_target)
     elif not allow_missing_geometry:
         raise SystemExit(
             "no block geometry: pass --geometry with the centroids the workflow "
@@ -259,8 +276,7 @@ def import_built(
             crs="EPSG:3005",
         )
         map_path = ws4_root / "fragments_map_source.gpkg"
-        if map_path.exists():
-            map_path.unlink()
+        _unlink_if_present(map_path)
         map_frame.to_file(map_path, layer="fragments", driver="GPKG")
         _drop_inherited_acl(map_path)
         map_source = {"geometry": None, "fragments": map_path}
@@ -276,8 +292,12 @@ def import_built(
             )
     map_count = _full_map(instance, map_source, ws4_root / "fragments.geojson")
 
-    instance.update(
-        {
+    curve_payload = (
+        json.loads(curve_provenance.read_text(encoding="utf-8"))
+        if curve_provenance is not None and curve_provenance.is_file()
+        else {}
+    )
+    update: dict[str, object] = {
             "model_status": "full",
             "model_tier": "full",
             "model_note": (
@@ -375,8 +395,10 @@ def import_built(
                     "Do not use for AAC decisions without a full TSA analysis.",
                 ]
             ),
-        }
-    )
+    }
+    if curve_payload.get("curve_source"):
+        update["curve_source"] = curve_payload["curve_source"]
+    instance.update(update)
     instance_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
     _drop_inherited_acl(instance_path)
     print(
@@ -434,6 +456,12 @@ def main(argv: list[str] | None = None) -> int:
         help="the summary the THLB overlay wrote; the instance takes its land base from it",
     )
     parser.add_argument(
+        "--curve-provenance",
+        type=Path,
+        default=None,
+        help="the known-curve bundle summary; sets the instance curve_source",
+    )
+    parser.add_argument(
         "--stand-geometry",
         type=Path,
         default=None,
@@ -472,6 +500,7 @@ def main(argv: list[str] | None = None) -> int:
         stand_geometry=args.stand_geometry,
         allow_boundary_map=args.allow_boundary_map,
         overlay_summary=args.overlay_summary,
+        curve_provenance=args.curve_provenance,
     )
     return 0
 

@@ -1,0 +1,657 @@
+{
+  "slug": "tsa-02",
+  "source": "fresh-tsa-portal/full-builds/tsa-02/reference/02ts11dp.pdf",
+  "table": "Table 21. Regeneration assumptions for managed stand analysis units",
+  "pages": [
+    34,
+    35
+  ],
+  "rows": [
+    {
+      "name": "ESSFdc1_FL",
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density": 1333,
+      "composition": {
+        "Fd": 4,
+        "B": 30,
+        "S": 13,
+        "P": 43,
+        "Lw": 10
+      }
+    },
+    {
+      "name": "ESSFdc1_P",
+      "site_index": 14.4,
+      "regen_delay": 1.9,
+      "density": 1248,
+      "composition": {
+        "Fd": 1,
+        "B": 21,
+        "S": 15,
+        "P": 60,
+        "Lw": 3
+      }
+    },
+    {
+      "name": "ESSFdc1_SB",
+      "site_index": 13.5,
+      "regen_delay": 1.4,
+      "density": 1160,
+      "composition": {
+        "B": 29,
+        "S": 21,
+        "P": 49,
+        "Lw": 1
+      }
+    },
+    {
+      "name": "ESSFdc1_O",
+      "site_index": 13.5,
+      "regen_delay": 1.4,
+      "density": 1160,
+      "composition": {
+        "B": 29,
+        "S": 21,
+        "P": 49,
+        "Lw": 1
+      }
+    },
+    {
+      "name": "ESSFdcw_FL",
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density": 1333,
+      "composition": {
+        "Fd": 4,
+        "B": 30,
+        "S": 13,
+        "P": 43,
+        "Lw": 10
+      }
+    },
+    {
+      "name": "ESSFdcw_P",
+      "site_index": 19.5,
+      "regen_delay": 2.0,
+      "density": 631,
+      "composition": {
+        "B": 18,
+        "S": 9,
+        "P": 73
+      }
+    },
+    {
+      "name": "ESSFdcw_SB",
+      "site_index": 13.3,
+      "regen_delay": 1.1,
+      "density": 1158,
+      "composition": {
+        "B": 42,
+        "S": 11,
+        "P": 48
+      }
+    },
+    {
+      "name": "ESSFwc1_FL",
+      "site_index": 15.4,
+      "regen_delay": 2.0,
+      "density": 1382,
+      "composition": {
+        "B": 12,
+        "S": 50,
+        "P": 38
+      }
+    },
+    {
+      "name": "ESSFwc1_P",
+      "site_index": 15.3,
+      "regen_delay": 1.2,
+      "density": 363,
+      "composition": {
+        "B": 34,
+        "S": 22,
+        "P": 44
+      }
+    },
+    {
+      "name": "ESSFwc1_SB",
+      "site_index": 15.9,
+      "regen_delay": 1.7,
+      "density": 739,
+      "composition": {
+        "B": 17,
+        "S": 51,
+        "P": 32
+      }
+    },
+    {
+      "name": "ESSFwc1_O",
+      "site_index": 15.9,
+      "regen_delay": 1.7,
+      "density": 739,
+      "composition": {
+        "B": 17,
+        "S": 51,
+        "P": 32
+      }
+    },
+    {
+      "name": "ESSFwc4_FL",
+      "site_index": 14.1,
+      "regen_delay": 1.9,
+      "density": 1333,
+      "composition": {
+        "Fd": 4,
+        "B": 30,
+        "S": 13,
+        "P": 43,
+        "Lw": 10
+      }
+    },
+    {
+      "name": "ESSFwc4_P",
+      "site_index": 15.3,
+      "regen_delay": 1.5,
+      "density": 124,
+      "composition": {
+        "B": 70,
+        "S": 10,
+        "P": 30
+      }
+    },
+    {
+      "name": "ESSFwc4_SB",
+      "site_index": 14.7,
+      "regen_delay": 1.5,
+      "density": 1252,
+      "composition": {
+        "B": 17,
+        "S": 54,
+        "P": 30
+      }
+    },
+    {
+      "name": "ESSFwcw_P",
+      "site_index": 15.3,
+      "regen_delay": 1.5,
+      "density": 124,
+      "composition": {
+        "B": 69,
+        "S": 6,
+        "P": 25
+      }
+    },
+    {
+      "name": "ESSFwcw_SB",
+      "site_index": 14.7,
+      "regen_delay": 1.5,
+      "density": 1252,
+      "composition": {
+        "B": 17,
+        "S": 54,
+        "P": 30
+      }
+    },
+    {
+      "name": "ICHdw1_FL",
+      "site_index": 20.9,
+      "regen_delay": 2.4,
+      "density": 803,
+      "composition": {
+        "Fd": 24,
+        "Cw": 9,
+        "Hw": 1,
+        "S": 12,
+        "P": 35,
+        "Lw": 15,
+        "Decid": 3
+      }
+    },
+    {
+      "name": "ICHdw1_P",
+      "site_index": 18.8,
+      "regen_delay": 0.4,
+      "density": 300,
+      "composition": {
+        "Fd": 26,
+        "Cw": 31,
+        "S": 8,
+        "P": 20,
+        "Lw": 11,
+        "Decid": 5
+      }
+    },
+    {
+      "name": "ICHdw1_SB",
+      "site_index": 20.4,
+      "regen_delay": 4.8,
+      "density": 724,
+      "composition": {
+        "Fd": 10,
+        "Cw": 1,
+        "B": 6,
+        "S": 1,
+        "P": 59,
+        "Lw": 19,
+        "Decid": 4
+      }
+    },
+    {
+      "name": "ICHdw1_O",
+      "site_index": 23.6,
+      "regen_delay": 1.1,
+      "density": 1092,
+      "composition": {
+        "Fd": 1,
+        "Cw": 3,
+        "Hw": 1,
+        "S": 18,
+        "P": 30,
+        "Lw": 29,
+        "Decid": 19
+      }
+    },
+    {
+      "name": "ICHdw2_FL",
+      "site_index": 20.9,
+      "regen_delay": 1.8,
+      "density": 1093,
+      "composition": {
+        "Fd": 17,
+        "Cw": 2,
+        "B": 1,
+        "S": 6,
+        "P": 42,
+        "Lw": 26,
+        "Decid": 6
+      }
+    },
+    {
+      "name": "ICHdw2_P",
+      "site_index": 20.8,
+      "regen_delay": 2.1,
+      "density": 1154,
+      "composition": {
+        "Fd": 13,
+        "Cw": 2,
+        "B": 1,
+        "S": 6,
+        "P": 48,
+        "Lw": 23,
+        "Decid": 8
+      }
+    },
+    {
+      "name": "ICHdw2_SB",
+      "site_index": 20.4,
+      "regen_delay": 4.8,
+      "density": 724,
+      "composition": {
+        "Fd": 10,
+        "Cw": 1,
+        "B": 6,
+        "S": 1,
+        "P": 59,
+        "Lw": 19,
+        "Decid": 4
+      }
+    },
+    {
+      "name": "ICHdw2_O",
+      "site_index": 22.1,
+      "regen_delay": 1.9,
+      "density": 1175,
+      "composition": {
+        "Fd": 1,
+        "Cw": 2,
+        "S": 12,
+        "P": 42,
+        "Lw": 19,
+        "Decid": 23
+      }
+    },
+    {
+      "name": "ICHmk1_FL",
+      "site_index": 20.6,
+      "regen_delay": 2.7,
+      "density": 1082,
+      "composition": {
+        "Fd": 11,
+        "Cw": 3,
+        "B": 3,
+        "S": 9,
+        "P": 38,
+        "Lw": 26,
+        "Decid": 9
+      }
+    },
+    {
+      "name": "ICHmk1_P",
+      "site_index": 20.2,
+      "regen_delay": 1.9,
+      "density": 1163,
+      "composition": {
+        "Fd": 9,
+        "Cw": 2,
+        "B": 3,
+        "S": 8,
+        "P": 45,
+        "Lw": 26,
+        "Decid": 7
+      }
+    },
+    {
+      "name": "ICHmk1_SB",
+      "site_index": 19.3,
+      "regen_delay": 2.0,
+      "density": 1117,
+      "composition": {
+        "Fd": 4,
+        "Cw": 5,
+        "B": 5,
+        "S": 28,
+        "P": 31,
+        "Lw": 25,
+        "Decid": 2
+      }
+    },
+    {
+      "name": "ICHmk1_O",
+      "site_index": 20.2,
+      "regen_delay": 2.3,
+      "density": 891,
+      "composition": {
+        "Fd": 25,
+        "Cw": 9,
+        "S": 21,
+        "P": 12,
+        "Lw": 28,
+        "Decid": 4
+      }
+    },
+    {
+      "name": "ICHmw2_FL",
+      "site_index": 20.9,
+      "regen_delay": 2.0,
+      "density": 1042,
+      "composition": {
+        "Fd": 19,
+        "Cw": 11,
+        "Hw": 1,
+        "B": 4,
+        "S": 6,
+        "P": 29,
+        "Lw": 23,
+        "Decid": 7
+      }
+    },
+    {
+      "name": "ICHmw2_P",
+      "site_index": 20.4,
+      "regen_delay": 1.8,
+      "density": 1214,
+      "composition": {
+        "Fd": 13,
+        "Cw": 2,
+        "B": 9,
+        "S": 15,
+        "P": 38,
+        "Lw": 22
+      }
+    },
+    {
+      "name": "ICHmw2_SB",
+      "site_index": 21.3,
+      "regen_delay": 2.0,
+      "density": 268,
+      "composition": {
+        "Fd": 7,
+        "Cw": 12,
+        "B": 14,
+        "S": 22,
+        "P": 31,
+        "Lw": 14
+      }
+    },
+    {
+      "name": "ICHmw2_O",
+      "site_index": 22.3,
+      "regen_delay": 1.1,
+      "density": 807,
+      "composition": {
+        "Fd": 6,
+        "Cw": 7,
+        "Hw": 4,
+        "B": 21,
+        "S": 22,
+        "P": 28,
+        "Lw": 11,
+        "Decid": 1
+      }
+    },
+    {
+      "name": "IDFdm1_FL",
+      "site_index": 17.3,
+      "regen_delay": 1.7,
+      "density": 871,
+      "composition": {
+        "Fd": 38,
+        "S": 4,
+        "P": 31,
+        "Lw": 24,
+        "Decid": 3
+      }
+    },
+    {
+      "name": "IDFdm1_P",
+      "site_index": 18.0,
+      "regen_delay": 1.7,
+      "density": 1061,
+      "composition": {
+        "Fd": 18,
+        "S": 4,
+        "P": 47,
+        "Lw": 27,
+        "Decid": 4
+      }
+    },
+    {
+      "name": "IDFdm1_SB",
+      "site_index": 17.0,
+      "regen_delay": 0.1,
+      "density": 827,
+      "composition": {
+        "Fd": 11,
+        "S": 68,
+        "P": 11,
+        "Decid": 10
+      }
+    },
+    {
+      "name": "IDFdm1_O",
+      "site_index": 16.5,
+      "regen_delay": 0.1,
+      "density": 570,
+      "composition": {
+        "Fd": 63,
+        "P": 31,
+        "Lw": 5,
+        "Decid": 1
+      }
+    },
+    {
+      "name": "IDFxh4_FL",
+      "site_index": 19.3,
+      "regen_delay": 2.3,
+      "density": 586,
+      "composition": {
+        "Fd": 48,
+        "B": 1,
+        "S": 3,
+        "P": 31,
+        "Lw": 17
+      }
+    },
+    {
+      "name": "IDFxh4_P",
+      "site_index": 17.6,
+      "regen_delay": 2.3,
+      "density": 627,
+      "composition": {
+        "Fd": 49,
+        "Cw": 1,
+        "P": 34,
+        "Lw": 16
+      }
+    },
+    {
+      "name": "IDFxh4_SB",
+      "site_index": 17.9,
+      "regen_delay": 0.1,
+      "density": 827,
+      "composition": {
+        "Fd": 11,
+        "S": 68,
+        "P": 11,
+        "Decid": 10
+      }
+    },
+    {
+      "name": "IDFxh4_O",
+      "site_index": 16.5,
+      "regen_delay": 0.1,
+      "density": 570,
+      "composition": {
+        "Fd": 63,
+        "P": 31,
+        "Lw": 5,
+        "Decid": 1
+      }
+    },
+    {
+      "name": "MSdm1_FL",
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density": 1553,
+      "composition": {
+        "Fd": 10,
+        "S": 6,
+        "P": 47,
+        "Lw": 33,
+        "Decid": 3
+      }
+    },
+    {
+      "name": "MSdm1_P",
+      "site_index": 19.4,
+      "regen_delay": 2.1,
+      "density": 1084,
+      "composition": {
+        "Fd": 6,
+        "B": 1,
+        "S": 6,
+        "P": 61,
+        "Lw": 24,
+        "Decid": 2
+      }
+    },
+    {
+      "name": "MSdm1_SB",
+      "site_index": 19.1,
+      "regen_delay": 3.0,
+      "density": 1155,
+      "composition": {
+        "Fd": 6,
+        "B": 10,
+        "S": 8,
+        "P": 59,
+        "Lw": 17
+      }
+    },
+    {
+      "name": "MSdm1_O",
+      "site_index": 21.4,
+      "regen_delay": 1.4,
+      "density": 805,
+      "composition": {
+        "Fd": 3,
+        "S": 9,
+        "P": 39,
+        "Lw": 20,
+        "Decid": 28
+      }
+    },
+    {
+      "name": "MSdm1a_FL",
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density": 1553,
+      "composition": {
+        "Fd": 10,
+        "S": 6,
+        "P": 47,
+        "Lw": 33,
+        "Decid": 3
+      }
+    },
+    {
+      "name": "MSdm1a_P",
+      "site_index": 19.4,
+      "regen_delay": 2.1,
+      "density": 1084,
+      "composition": {
+        "Fd": 6,
+        "B": 1,
+        "S": 6,
+        "P": 61,
+        "Lw": 24,
+        "Decid": 2
+      }
+    },
+    {
+      "name": "MSdm1a_SB",
+      "site_index": 19.1,
+      "regen_delay": 3.0,
+      "density": 1155,
+      "composition": {
+        "Fd": 6,
+        "B": 10,
+        "S": 8,
+        "P": 59,
+        "Lw": 17
+      }
+    },
+    {
+      "name": "PPxh3_FL",
+      "site_index": 19.1,
+      "regen_delay": 2.1,
+      "density": 1553,
+      "composition": {
+        "Fd": 10,
+        "S": 6,
+        "P": 47,
+        "Lw": 33,
+        "Decid": 3
+      }
+    },
+    {
+      "name": "PPxh3_O",
+      "site_index": 21.4,
+      "regen_delay": 1.4,
+      "density": 805,
+      "composition": {
+        "Fd": 3,
+        "S": 9,
+        "P": 39,
+        "Lw": 20,
+        "Decid": 28
+      }
+    }
+  ],
+  "notes": [
+    "Species percentages are parsed by PDF x-coordinate against the Fd/Cw/Hw/B/S/P/Lw/Decid columns.",
+    "OAF1 15% and OAF2 5% are the standard base-case values (Section 7.3.4); Table 22 gives proportionate genetic worth Fdi 2.3%, Lw 20.4%, Pli 6.4%, Sx 10.1%.",
+    "The TSR states a moderate Armillaria supplement for ICH Douglas-fir-leading stands but publishes no numerical OAF; that residual is recorded in the contract caveats."
+  ]
+}

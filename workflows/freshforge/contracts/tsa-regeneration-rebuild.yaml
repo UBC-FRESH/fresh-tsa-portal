@@ -1,0 +1,295 @@
+workflow:
+  id: tsa_regeneration_rebuild
+  name: TSR regeneration-owned managed-curve rebuild for the flagged TSAs
+  description: >
+    Rebuilds the managed yield curves for TSA 02, 04, 10, 14, 15, 17, 20, 22, 25, 27, 30, 31, 38 and 43 from
+    the TSR regeneration assumptions recorded in data/tsr_regeneration_assumptions
+    and the contract-declared builder for each TSA. Each node runs BatchTIPSY,
+    writes the canonical provenance bundle and records the input/crosswalk/output
+    under provenance/tsr_regeneration; the final node rechecks the contracts.
+nodes:
+  - id: rebuild_tsa_02
+    provider: femic.run_script
+    name: Rebuild tsa-02 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-02 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_02_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-02/provenance/tsr_regeneration/03_input_tsa-02_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-02/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-02/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-02/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-02
+  - id: rebuild_tsa_04
+    provider: femic.run_script
+    name: Rebuild tsa-04 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-04 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_04_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-04/provenance/tsr_regeneration/03_input_tsa-04_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-04/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-04/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-04/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-04
+  - id: rebuild_tsa_17
+    provider: femic.run_script
+    name: Rebuild tsa-17 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-17 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_17_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-17/provenance/tsr_regeneration/03_input_tsa-17_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-17/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-17/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-17/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-17
+  - id: rebuild_tsa_22
+    provider: femic.run_script
+    name: Rebuild tsa-22 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-22 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_22_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-22/provenance/tsr_regeneration/03_input_tsa-22_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-22/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-22/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-22/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-22
+  - id: rebuild_tsa_25
+    provider: femic.run_script
+    name: Rebuild tsa-25 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-25 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_25_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-25/provenance/tsr_regeneration/03_input_tsa-25_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-25/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-25/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-25/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-25
+  - id: rebuild_tsa_30
+    provider: femic.run_script
+    name: Rebuild tsa-30 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-30 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_30_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-30/provenance/tsr_regeneration/03_input_tsa-30_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-30/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-30/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-30/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-30
+  - id: rebuild_tsa_10
+    provider: femic.run_script
+    name: Rebuild tsa-10 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-10 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_10_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-10/provenance/tsr_regeneration/03_input_tsa-10_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-10/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-10/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-10/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-10
+
+  - id: rebuild_tsa_14
+    provider: femic.run_script
+    name: Rebuild tsa-14 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-14 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_14_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-14/provenance/tsr_regeneration/03_input_tsa-14_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-14/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-14/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-14/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-14
+
+  - id: rebuild_tsa_15
+    provider: femic.run_script
+    name: Rebuild tsa-15 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-15 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_15_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-15/provenance/tsr_regeneration/03_input_tsa-15_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-15/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-15/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-15/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-15
+
+  - id: rebuild_tsa_20
+    provider: femic.run_script
+    name: Rebuild tsa-20 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-20 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_20_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-20/provenance/tsr_regeneration/03_input_tsa-20_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-20/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-20/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-20/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-20
+
+  - id: rebuild_tsa_27
+    provider: femic.run_script
+    name: Rebuild tsa-27 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-27 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_27_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-27/provenance/tsr_regeneration/03_input_tsa-27_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-27/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-27/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-27/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-27
+
+  - id: rebuild_tsa_31
+    provider: femic.run_script
+    name: Rebuild tsa-31 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-31 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_31_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-31/provenance/tsr_regeneration/03_input_tsa-31_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-31/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-31/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-31/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-31
+
+  - id: rebuild_tsa_38
+    provider: femic.run_script
+    name: Rebuild tsa-38 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-38 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_38_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-38/provenance/tsr_regeneration/03_input_tsa-38_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-38/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-38/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-38/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-38
+
+  - id: rebuild_tsa_43
+    provider: femic.run_script
+    name: Rebuild tsa-43 curves from TSR regeneration assumptions
+    description: >
+      Runs the contract-declared tsa-43 regeneration builder, BatchTIPSY and
+      bundle installation without reading the generic lane 03_input/tipsy_params.
+    outputs:
+      script_result: tsa_43_regeneration_rebuild
+    artifacts:
+      input: tsa-instances-consistent/tsa-43/provenance/tsr_regeneration/03_input_tsa-43_tsr_regeneration.csv
+      output: tsa-instances-consistent/tsa-43/provenance/tsr_regeneration/04_output_tsr_regeneration.csv
+      crosswalk: tsa-instances-consistent/tsa-43/provenance/tsr_regeneration/crosswalk.json
+      rebuild_summary: tsa-instances-consistent/tsa-43/provenance/tsr_regeneration/rebuild_summary.json
+    parameters:
+      script: fresh-tsa-portal/scripts/rebuild_tsr_regeneration_bundle.py
+      args:
+        - --slug
+        - tsa-43
+  - id: verify_contracts
+    provider: femic.run_script
+    name: Verify all model contracts after the regeneration rebuild
+    description: >
+      Runs the contracts gate and requires every instance, bundle digest,
+      dataset/run path, profile and analysis unit to match its contract.
+    needs:
+      - rebuild_tsa_02
+      - rebuild_tsa_04
+      - rebuild_tsa_10
+      - rebuild_tsa_14
+      - rebuild_tsa_15
+      - rebuild_tsa_17
+      - rebuild_tsa_20
+      - rebuild_tsa_22
+      - rebuild_tsa_25
+      - rebuild_tsa_27
+      - rebuild_tsa_30
+      - rebuild_tsa_31
+      - rebuild_tsa_38
+      - rebuild_tsa_43
+    outputs:
+      script_result: regenerated_contracts_check
+    parameters:
+      script: fresh-tsa-portal/scripts/check_model_contracts.py
+      args: []

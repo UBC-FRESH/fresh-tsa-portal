@@ -1,0 +1,27 @@
+{
+  "slug": "tsa-22",
+  "source": "fresh-tsa-portal/data/tsr_reference/tsa-22/22tsra_2022.pdf; fresh-tsa-portal/full-builds/tsa-22/reference/22ts_dp_2017_Dec_22.pdf",
+  "table": "TSR 2022 AAC Rationale growth-and-yield/OAF sections; 2017 data package Sections 8.2.3-8.6",
+  "pages": [
+    16,
+    17,
+    50,
+    51,
+    52
+  ],
+  "defaults": {
+    "model": "TIPSY 4.4 / BatchTipsy",
+    "oaf1": 0.85,
+    "oaf2": 0.95,
+    "genetic_worth": 0.0,
+    "regen_delay": 1,
+    "planting_density": 1200,
+    "method": "planted",
+    "site_index_source": "provincial site productivity layer (siteprod.tif) at model-universe stand centroids, area-weighted by species band"
+  },
+  "notes": [
+    "TSR 2022 does not publish a per-analysis-unit regeneration table: managed yields come from the FAIB MSYT process using RESULTS species records and the provincial site-productivity layer.",
+    "The rebuild applies the published TSR 2022 standard OAFs (OAF1 15% = 0.85, OAF2 5% = 0.95), planted regeneration, the 2017 data package's average regeneration delay (~1 year after one-year-old stock) and 1200 stems/ha planting density; species is the model AU's leading VRI species because RESULTS species records are not in the public package.",
+    "The rationale notes Armillaria root rot in ICH/IDF moist warm Douglas-fir-leading stands and says staff estimated OAF2 10%; the 2022 base case used the standard 5% OAF2 and the chief forester accounted for the overestimation in the decision. Residual genetic-worth and RESULTS-composition gaps are recorded in the contract caveats."
+  ]
+}

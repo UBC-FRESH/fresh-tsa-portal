@@ -1,0 +1,283 @@
+{
+  "slug": "tsa-14",
+  "source": "Lakes TSA TSR Data Package June 2018 Tables 21/22 (pp. 52-53), Tables 4/5 (pp. 20-22), sections 7.3.2, 8.3-8.5; Lakes AAC Rationale 2019 p. 9",
+  "tables": [
+    "Table 22 (young/future managed inputs)",
+    "Tables 4/5 (future method weights)"
+  ],
+  "pages": [
+    20,
+    21,
+    22,
+    52,
+    53,
+    74,
+    75
+  ],
+  "rows": [
+    {
+      "id": "B1",
+      "original_composition": "B",
+      "composition_code": "P50S50",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 50
+        },
+        {
+          "species": "Sx",
+          "percent": 50
+        }
+      ],
+      "density": 1509,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "B2",
+      "original_composition": "B",
+      "composition_code": "S70P30",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 70
+        },
+        {
+          "species": "Pl",
+          "percent": 30
+        }
+      ],
+      "density": 1509,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "B3",
+      "original_composition": "B",
+      "composition_code": "S50P40B10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 50
+        },
+        {
+          "species": "Pl",
+          "percent": 40
+        },
+        {
+          "species": "Bl",
+          "percent": 10
+        }
+      ],
+      "density": 1509,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "S1",
+      "original_composition": "S",
+      "composition_code": "P50S50",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 50
+        },
+        {
+          "species": "Sx",
+          "percent": 50
+        }
+      ],
+      "density": 1555,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "S2",
+      "original_composition": "S",
+      "composition_code": "S100",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 100
+        }
+      ],
+      "density": 1555,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "S3",
+      "original_composition": "S",
+      "composition_code": "P70S30",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 70
+        },
+        {
+          "species": "Sx",
+          "percent": 30
+        }
+      ],
+      "density": 940,
+      "regen_delay": 7,
+      "method": "natural",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "S4",
+      "original_composition": "S",
+      "composition_code": "S70P30",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 70
+        },
+        {
+          "species": "Pl",
+          "percent": 30
+        }
+      ],
+      "density": 1555,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "P1",
+      "original_composition": "P",
+      "composition_code": "P50S50",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 50
+        },
+        {
+          "species": "Sx",
+          "percent": 50
+        }
+      ],
+      "density": 1555,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "P2",
+      "original_composition": "P",
+      "composition_code": "P100",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1066,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "id": "P3",
+      "original_composition": "P",
+      "composition_code": "P90S10",
+      "composition": [
+        {
+          "species": "Pl",
+          "percent": 90
+        },
+        {
+          "species": "Sx",
+          "percent": 10
+        }
+      ],
+      "density": 940,
+      "regen_delay": 7,
+      "method": "natural",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    }
+  ],
+  "future_weights": {
+    "B": [
+      {
+        "regime": "B1",
+        "weight": 0.8
+      },
+      {
+        "regime": "B2",
+        "weight": 0.15
+      },
+      {
+        "regime": "B3",
+        "weight": 0.05
+      }
+    ],
+    "S": [
+      {
+        "regime": "S1",
+        "weight": 0.85
+      },
+      {
+        "regime": "S4",
+        "weight": 0.12
+      },
+      {
+        "regime": "B3",
+        "weight": 0.02
+      },
+      {
+        "regime": "S2",
+        "weight": 0.01
+      }
+    ],
+    "P": [
+      {
+        "regime": "P1",
+        "weight": 0.85
+      },
+      {
+        "regime": "S3",
+        "weight": 0.07
+      },
+      {
+        "regime": "P2",
+        "weight": 0.01
+      },
+      {
+        "regime": "P3",
+        "weight": 0.07
+      }
+    ]
+  },
+  "future_weight_source_note": "B weights are Table 4 natural balsam/Douglas-fir future composition; S and P weights are Table 5 managed-stand future composition (Table 5 prints P70S30 and P90S10 for pine-leading stands, represented by Table 22 S3 natural P70S30 and P3 natural P90S10).",
+  "genetic_worth_pct_by_species": {
+    "Sx": 20.0,
+    "Pl": 9.0,
+    "Bl": 0.0
+  },
+  "warnings": [
+    "Table 5 Spruce-leading future weights include S50P40B10 (2%) whose only Table 22 row is B3 at density 1509; retained as published.",
+    "Table 22 S2 prints '2s' for delay; treated as 2 years (the planted delay in Table 22).",
+    "Deciduous-leading stands are excluded from the published managed AU definition (p. 20); the model's SBS_AT AUs are mapped to the balsam/Douglas-fir future mixture with a caveat."
+  ],
+  "notes": [
+    "Standard OAF1 15% / OAF2 5% for all regimes (sections 7.3.2 and 8.5).",
+    "Genetic worth is applied only to planted spruce (20%) and planted pine (9%); natural regimes get no genetic gain (section 8.4).",
+    "Site index comes from the provincial site-productivity layer (PEM-SIBEC), section 8.3."
+  ]
+}

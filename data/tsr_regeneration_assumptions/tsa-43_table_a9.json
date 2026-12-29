@@ -1,0 +1,627 @@
+{
+  "slug": "tsa-43",
+  "source": "Nass TSA TSR Analysis Report June 2001 Table A-9 (p. 114), section A.3.2.3 (p. 115); AAC Rationale 2002 p. 13; 2013 postponement order (2002 AAC/landbase remain in effect)",
+  "table": "Table A-9. Regeneration assumptions for existing stand analysis unit",
+  "pages": [
+    114,
+    115
+  ],
+  "rows": [
+    {
+      "units": [
+        1,
+        201
+      ],
+      "name": "Pure Hemlock Poor/Med Thrifty",
+      "composition": {
+        "H": 50,
+        "Pl": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Pl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        2
+      ],
+      "name": "Pure Hemlock Poor/Med Old",
+      "composition": {
+        "H": 40,
+        "B": 40,
+        "S": 10,
+        "Pl": 10
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 10.0
+        },
+        {
+          "species": "Pl",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        3,
+        203
+      ],
+      "name": "Pure Hemlock Good Thrifty",
+      "composition": {
+        "H": 40,
+        "B": 40,
+        "S": 10,
+        "Pl": 10
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 10.0
+        },
+        {
+          "species": "Pl",
+          "percent": 10.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        4
+      ],
+      "name": "Pure Hemlock Good Old",
+      "composition": {
+        "H": 50,
+        "Pl": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Pl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        5,
+        21,
+        205
+      ],
+      "name": "Pure Balsam Poor/Med Thrifty",
+      "composition": {
+        "B": 40,
+        "H": 40,
+        "S": 20
+      },
+      "free_growing_density": 850,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        6,
+        22
+      ],
+      "name": "Pure Balsam Poor/Med Old",
+      "composition": {
+        "B": 40,
+        "H": 40,
+        "S": 20
+      },
+      "free_growing_density": 850,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        7,
+        23,
+        207
+      ],
+      "name": "Pure Balsam Good Thrifty",
+      "composition": {
+        "B": 40,
+        "S": 40,
+        "H": 20
+      },
+      "free_growing_density": 850,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        8,
+        24
+      ],
+      "name": "Pure Balsam Good Old",
+      "composition": {
+        "B": 40,
+        "S": 40,
+        "H": 20
+      },
+      "free_growing_density": 850,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        9,
+        209
+      ],
+      "name": "Pure Pine Poor/Med Thrifty",
+      "composition": {
+        "Pl": 50,
+        "S": 50
+      },
+      "free_growing_density": 1000,
+      "initial_density": 1200,
+      "composition_species": [
+        {
+          "species": "Pl",
+          "percent": 50.0
+        },
+        {
+          "species": "Sx",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        10
+      ],
+      "name": "Pure Pine Poor/Med Old",
+      "composition": {
+        "Pl": 100
+      },
+      "free_growing_density": 1000,
+      "initial_density": 1200,
+      "composition_species": [
+        {
+          "species": "Pl",
+          "percent": 100.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        11,
+        211
+      ],
+      "name": "Pure Pine Good Thrifty",
+      "composition": {
+        "Pl": 40,
+        "H": 40,
+        "S": 20
+      },
+      "free_growing_density": 1000,
+      "initial_density": 1200,
+      "composition_species": [
+        {
+          "species": "Pl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        12
+      ],
+      "name": "Pure Pine Good Old",
+      "composition": {
+        "Pl": 40,
+        "H": 40,
+        "S": 20
+      },
+      "free_growing_density": 1000,
+      "initial_density": 1200,
+      "composition_species": [
+        {
+          "species": "Pl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        13,
+        25,
+        213
+      ],
+      "name": "H/B/Cw Poor/Med Thrifty",
+      "composition": {
+        "H": 50,
+        "B": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Bl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        14,
+        26
+      ],
+      "name": "H/B/Cw Poor/Med Old",
+      "composition": {
+        "H": 50,
+        "B": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1100,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 50.0
+        },
+        {
+          "species": "Bl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        15,
+        27,
+        215
+      ],
+      "name": "H/B/Cw Good Thrifty",
+      "composition": {
+        "H": 40,
+        "B": 40,
+        "S": 20
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        16,
+        28
+      ],
+      "name": "H/B/Cw Good Old",
+      "composition": {
+        "H": 40,
+        "B": 40,
+        "S": 20
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Hw",
+          "percent": 40.0
+        },
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        17,
+        217
+      ],
+      "name": "Spruce mix P/M/G Thrifty",
+      "composition": {
+        "S": 50,
+        "B": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Sx",
+          "percent": 50.0
+        },
+        {
+          "species": "Bl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        18
+      ],
+      "name": "Spruce mix P/M/G Old",
+      "composition": {
+        "S": 50,
+        "B": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Sx",
+          "percent": 50.0
+        },
+        {
+          "species": "Bl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        19,
+        219
+      ],
+      "name": "Pine mix P/M/G Thrifty",
+      "composition": {
+        "S": 40,
+        "B": 40,
+        "H": 20
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Bl",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 20.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    },
+    {
+      "units": [
+        20
+      ],
+      "name": "Pine mix P/M/G Old",
+      "composition": {
+        "S": 50,
+        "B": 50
+      },
+      "free_growing_density": 900,
+      "initial_density": 1000,
+      "composition_species": [
+        {
+          "species": "Sx",
+          "percent": 50.0
+        },
+        {
+          "species": "Bl",
+          "percent": 50.0
+        }
+      ],
+      "regen_delay": 3,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5
+    }
+  ],
+  "managed_analysis_units": {
+    "201": 1,
+    "203": 3,
+    "205": 5,
+    "207": 7
+  },
+  "genetic_worth_pct_by_species": {
+    "Pl": 2.0,
+    "Hw": 0.0,
+    "Bl": 0.0,
+    "Sx": 0.0
+  },
+  "notes": [
+    "All Table A-9 rows are Plant 100%, 3-year regeneration delay, OAF1 15% / OAF2 5%; densities are initial-density values (second number; first is free-growing results density).",
+    "2002 analysis report p. 115: only planted pine has genetic worth, 2% applied to the pine component.",
+    "2002 analysis report section A.3.2.1 says managed stand SI came from inventory site index with SiteTools species conversions, no OGSI adjustment; the 2019 data package proposes the provincial biophysical layer and RESULTS, but docs/TSR_NASS.md records that the 2013 postponement kept the 2002 AAC/landbase in effect.",
+    "Managed rows 201/203 (pure Hw/Hm) and 205/207 (pure Ba/Bl) are used for the model's hemlock and balsam strata; the model's 6 generic strata do not separately represent pine, spruce mix, or H/B/Cw leading types."
+  ]
+}

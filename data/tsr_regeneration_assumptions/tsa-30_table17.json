@@ -1,0 +1,178 @@
+{
+  "slug": "tsa-30",
+  "source": "fresh-tsa-portal/full-builds/tsa-30/reference/30ts03dp.pdf",
+  "table": "Table 17. Regeneration assumptions by analysis unit",
+  "page": 18,
+  "rows": [
+    {
+      "analysis_unit": "Fir leading",
+      "site_index_band": "< 20",
+      "regen_delay": 2.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Fd",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Fir leading",
+      "site_index_band": "21+",
+      "regen_delay": 3.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Fd",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Cedar \u2013 < 100 years",
+      "site_index_band": "All",
+      "regen_delay": 2.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Cedar \u2013 100+ years",
+      "site_index_band": "All",
+      "regen_delay": 3.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Cw",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Hemlock/Balsam",
+      "site_index_band": "< 14",
+      "regen_delay": 4.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "natural",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 1700
+    },
+    {
+      "analysis_unit": "Hemlock/Balsam",
+      "site_index_band": "15-21",
+      "regen_delay": 3.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "natural",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 1700
+    },
+    {
+      "analysis_unit": "Hemlock/Balsam",
+      "site_index_band": "> 21",
+      "regen_delay": 2.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "natural",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Hw",
+          "percent": 100
+        }
+      ],
+      "density": 1700
+    },
+    {
+      "analysis_unit": "Pine/Larch",
+      "site_index_band": "All",
+      "regen_delay": 2.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Pl",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Spruce",
+      "site_index_band": "All",
+      "regen_delay": 3.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Sw",
+          "percent": 100
+        }
+      ],
+      "density": 1200
+    },
+    {
+      "analysis_unit": "Alder",
+      "site_index_band": "All",
+      "regen_delay": 2.0,
+      "oaf1_pct": 15.0,
+      "oaf2_pct": 5.0,
+      "method": "plant",
+      "method_percent": 100.0,
+      "species": [
+        {
+          "code": "Fd",
+          "percent": 75
+        },
+        {
+          "code": "Dr",
+          "percent": 25
+        }
+      ],
+      "density": 1200
+    }
+  ],
+  "notes": [
+    "Site-index bands and leading species select the row; the model AU's area-weighted VRI site index is passed to TIPSY.",
+    "Cedar has two published age-based rows (<100 years, 100+ years) differing only in regeneration delay; the model AU mean stand age selects the row.",
+    "Section 6.3.5 applies the 2% average genetic gain to Cedar, Fir and Spruce planted stock.",
+    "Alder is planted Fd 75% / Dr 25% at 1200 stems/ha; natural Hemlock/Balsam regeneration is Hw 100% at 1700 stems/ha."
+  ]
+}

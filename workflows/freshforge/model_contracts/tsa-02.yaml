@@ -1,0 +1,89 @@
+schema_version: 1
+slug: tsa-02
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+- docs/MODEL_CONTRACTS.md
+- notes/reports/model-contract-audit.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-02/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: cb3bc91218f558cbc603669b6f2a4f89de80ddaef9b349f83565e3a8ce64e01a
+  analysis_units: 48
+  analysis_unit_ids:
+  - 201000
+  - 201001
+  - 201002
+  - 201003
+  - 201004
+  - 201005
+  - 201006
+  - 201007
+  - 201008
+  - 201009
+  - 201010
+  - 201011
+  - 201012
+  - 201013
+  - 201014
+  - 201015
+  - 202000
+  - 202001
+  - 202002
+  - 202003
+  - 202004
+  - 202005
+  - 202006
+  - 202007
+  - 202008
+  - 202009
+  - 202010
+  - 202011
+  - 202012
+  - 202013
+  - 202014
+  - 202015
+  - 203000
+  - 203001
+  - 203002
+  - 203003
+  - 203004
+  - 203005
+  - 203006
+  - 203007
+  - 203008
+  - 203009
+  - 203010
+  - 203011
+  - 203012
+  - 203013
+  - 203014
+  - 203015
+  thlb_ha: 272286.0
+  blocks: 111825
+  profile_total_m3: 145440000.0
+  source_label: tsr_regeneration_tsa02
+  regeneration_rebuild:
+    builder: build_tsa_02
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-02_table21.json
+    mapping: 'Boundary TSR Table 21: BEC zone + leading-species group crosswalk, nearest
+      Table 21 site index to AU area-weighted VRI site index, top-5 species composition
+      retained and renormalized, Table 22 proportionate genetic worth, standard OAF1
+      0.85 / OAF2 0.95; no generic lane input.'
+    caveats:
+    - TSR Section 7.3.4 states a moderate Armillaria supplement for ICH Douglas-fir-leading
+      stands without a numeric OAF; standard 0.85/0.95 is used and the residual is
+      recorded.
+    - BatchTIPSY has five species slots; rows with more than five species retain the
+      top five by published percentage, renormalized to 100%, and dropped minor species
+      are recorded in provenance/tsr_regeneration/crosswalk.json.
+    - Some published Table 21 species rows print sums of 99/101 (and ESSFwc4_P prints
+      110); the builder normalizes the retained composition rather than treating those
+      rounding/typo totals as exact.
+mode: merge_into_lane_base

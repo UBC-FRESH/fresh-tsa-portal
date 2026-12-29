@@ -4,11 +4,15 @@ The state of the work for the next session. Read `AGENTS.md` first.
 
 ## Where the repository is
 
-- `main` carries one current release bundle, `bc-scale-v1.6`, with the tag and a
-  GitHub Release. `bc-scale-v1` and `bc-scale-v1.1` are in the tree and marked
-  withdrawn.
+- The current release bundle is `bc-scale-v1.7`, built against dataset
+  `4300f2aa` after the P19 TSR/BTC curve rebuild. `bc-scale-v1.6` and earlier
+  bundles remain in `releases/` as historical snapshots.
+- Phase 19 is complete: 35/35 contract-governed instances meet every active
+  published target exactly (objective 0.0, exact replay), with 35 validated /
+  0 review provenance. Dataset Phase 3 is complete at `4300f2aa`.
 - The gates are green: the validator reports 0 errors and 0 warnings, and the
-  dashboard is GREEN on validator, tests, provenance, release and verify.
+  dashboard is GREEN on validator, tests, recipes, paths, contracts, provenance,
+  release and verify.
 
 ## Phases
 
@@ -19,6 +23,7 @@ The state of the work for the next session. Read `AGENTS.md` first.
 | P3 Release and workflow housekeeping | #3 | `feature/p3-release-housekeeping` | complete |
 | P4 Committed-tree parity | #4 | `feature/p4-committed-parity` | active |
 | P5 Release surface and repository hygiene | #6 | `feature/p5-release-surface` | active |
+| P19 Make the instance curves TSR/BTC-faithful | #47 | `feature/p19-tsr-faithful-curves` | complete |
 
 ## What is outstanding
 

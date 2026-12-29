@@ -22,6 +22,7 @@ record; this file carries the phases.
 | P14 Build workflow hygiene | #33 | `feature/p14-build-workflow-hygiene` | complete |
 | P15 Machine-path ratchet | #35 | `feature/p15-machine-path-ratchet` | complete |
 | P16 One consistent instance set, tracked | #40 | `feature/p16-consistent-instance-set` | active |
+| P19 Make the instance curves TSR/BTC-faithful | #47 | `feature/p19-tsr-faithful-curves` | complete |
 
 ## Phase 1: Instances repository hygiene
 
@@ -403,3 +404,48 @@ Acceptance criteria:
 - The instance dataset carries `AGENTS.md`, `ROADMAP.md`, `CHANGE_LOG.md` and a
   gate that can fail, and holds no untracked work.
 - The release pins the dataset's new commit and its verifier passes.
+
+## Phase 19: Make the instance curves TSR/BTC-faithful
+
+Parent issue: #47
+Branch: `feature/p19-tsr-faithful-curves`
+Status: complete
+
+Goal: remove the legacy TIPSY bridge from the build path and replace every
+instance's managed yield curves with known-valid TSR/BTC curves, recording the
+actual curve source in every instance.
+
+- [x] P19.1 Remove the bridge from the build path
+  - [x] Delete `fresh-community-forests/scripts/tipsy_bridge.py` and its callers
+  - [x] Add `scripts/run_btc_curves.py` and `scripts/build_known_curve_bundle.py`
+  - [x] Add the `known_curve_bundle` stage to the recipe contract and recipes
+- [x] P19.2 Rebuild all 35 instances with the known-valid curves
+  - [x] Build `data/model_input_bundle_tsr` for all 35 from validated TSR/BTC sources
+  - [x] Record the actual curve source in every `instance.json`
+- [x] P19.3 Resolve the published-profile gaps under honest BTC/TSR curves
+  - [x] Add the FreshForge scenario-solve workflow and the `scenario_solve` stage
+  - [x] Run the resident state-watch SA from the explicit seed on all 35 instances
+  - [x] After P19.7: 35/35 meet every active published target exactly (objective 0.0, exact replay); 0 `targets_short`
+  - [x] Run continuations from the solved schedules and record the required TSR target/AAC/landbase/curve or continuation decisions for every shortfall in `notes/reports/phase-19-shortfall-dispositions.md` and the provenance manifests; no bridge fallback
+- [x] P19.4 Enforce canonical TSA model contracts and remove the generic lane shortcut
+  - [x] Add machine-readable contracts for all 35 TSAs and the `contracts` dashboard gate
+  - [x] Restore TSA 03 to the documented 35-AU OAF1-5%/genetic-worth model (`compiled-35au-gw`)
+  - [x] Remove `scripts/run_btc_curves.py` and generic lane-input curve generation; encode TSA 03's canonical FreshForge workflow
+- [x] P19.5 Rebuild the six flagged lane-generated curve sources from published TSR regeneration assumptions
+  - [x] Extract the published TSR regeneration tables into `data/tsr_regeneration_assumptions/` (plus TSA 22/25 provincial site-productivity AU samples)
+  - [x] Add the contract-declared builder `scripts/rebuild_tsr_regeneration_bundle.py`, the FreshForge workflow `workflows/freshforge/contracts/tsa-regeneration-rebuild.yaml`, and contract `regeneration_rebuild` declarations with residual caveats
+  - [x] Rebuild canonical `provenance/model_input_bundle_tsr` bundles for TSA 02, 04, 17, 22, 25 and 30, sync their compiled-tsr curves, and clear all `lane_generated_unverified` statuses
+  - [x] Re-solve the six rebuilt lanes via FreshForge: initially TSA 04, 17 and 30 met targets while TSA 02, 22 and 25 were `targets_short` (the P19.5 curve sync left stale curve-derived treatment ages); after P19.6 all six meet active targets and contracts gate green
+- [x] P19.6 Refresh curve-derived CC minimum harvest ages after the six-lane curve sync
+  - [x] Fix `scripts/sync_compiled_curves.py` to recompute `treatments.begin = CMAI age - 20` from each rebuilt treated curve and record per-AU updates in the dataset manifest
+  - [x] Re-sync the six datasets, regenerate seed schedules and re-solve through the scenario-solve workflow: TSA 02, 04, 17, 22, 25 and 30 all `targets_met` (objective 0.0, exact replay)
+- [x] P19.7 Rebuild the remaining eight generic fallback lanes
+  - [x] Add `scripts/extract_remaining_tsr_regeneration_assumptions.py` and published assumptions/defaults for TSA 10, 14, 15, 20, 27, 31, 38 and 43 plus species-band provincial site-productivity samples
+  - [x] Add eight contract-declared builders, `regeneration_rebuild` declarations/caveats, and workflow nodes
+  - [x] Rebuild canonical bundles, sync compiled-tsr curves/treatments, apply published TSA 15/27 minimum harvest ages, correct TSA 38 planted method and TSA 31 UNK_SX mapping, and re-solve all eight
+  - [x] All eight `targets_met` (objective 0.0, exact replay); overall 35/35 `targets_met`, provenance 35 validated / 0 review
+
+- [x] P19.8 Close out Phase 19 and rebuild the release for the dashboard
+  - [x] Rebuild `bc-scale-v1.7` against dataset `4300f2aa` with 35 validated, 0 review, 2 screening-only and no problems
+  - [x] Point `scripts/dashboard.py`, the Makefile, CI, the portal release page and the analytics dashboard inputs at `bc-scale-v1.7`
+  - [x] Record the close-out, regenerate the dashboard payload and verify every portal gate GREEN

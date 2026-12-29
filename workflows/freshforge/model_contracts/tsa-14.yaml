@@ -1,0 +1,55 @@
+schema_version: 1
+slug: tsa-14
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-14/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 26138ca42163eddf6ca8c6262ca36d4f88b6c05370e121589095862024a97ae6
+  analysis_units: 24
+  analysis_unit_ids:
+  - 1401000
+  - 1401001
+  - 1401002
+  - 1401003
+  - 1401004
+  - 1401005
+  - 1401006
+  - 1401007
+  - 1402000
+  - 1402001
+  - 1402002
+  - 1402003
+  - 1402004
+  - 1402005
+  - 1402006
+  - 1402007
+  - 1403000
+  - 1403001
+  - 1403002
+  - 1403003
+  - 1403004
+  - 1403005
+  - 1403006
+  - 1403007
+  thlb_ha: 363194.0
+  blocks: 184686
+  profile_total_m3: 157750000.0
+  source_label: tsr_regeneration_tsa14
+  regeneration_rebuild:
+    builder: build_tsa_14
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-14_tables21_22.json
+    mapping: 'Lakes June 2018 DP Tables 22 and 4/5: future managed stands are area-weighted mixtures of Table 22 regimes by original leading-species group; planted spruce GW 20%, planted pine 9%, natural zero; OAF 15/5; delay 2 planted / 7 natural; site index sampled from the provincial site-productivity layer per species band.'
+    caveats:
+    - 'Table 5 Spruce-leading future weights include S50P40B10 (2%), whose only Table 22 row is B3 at 1509 stems/ha; this is retained as published.'
+    - "Table 22 S2 delay is printed '2s' and treated as 2 years."
+    - "Deciduous-leading stands are excluded from the published managed AU definition; the model's SBS_AT AUs (about 9,365 ha THLB) are mapped to the balsam/Douglas-fir future mixture."
+    - "The model's 24 generic species x SI-level AUs aggregate the published managed stand analysis units by leading-species group; SI is the provincial-layer area-weighted species band value, not the inventory-only classification used to name the published site class."
+mode: merge_into_lane_base

@@ -1,0 +1,53 @@
+schema_version: 1
+slug: tsa-38
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-38/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: a7e44a1e4872dcacb414038b8b84b643269847febbd5601a0b4259c9d93de145
+  analysis_units: 21
+  analysis_unit_ids:
+  - 3801000
+  - 3801001
+  - 3801002
+  - 3801003
+  - 3801004
+  - 3801005
+  - 3801006
+  - 3802000
+  - 3802001
+  - 3802002
+  - 3802003
+  - 3802004
+  - 3802005
+  - 3802006
+  - 3803000
+  - 3803001
+  - 3803002
+  - 3803003
+  - 3803004
+  - 3803005
+  - 3803006
+  thlb_ha: 54444.0
+  blocks: 155829
+  profile_total_m3: 79100000.0
+  source_label: tsr_regeneration_tsa38
+  regeneration_rebuild:
+    builder: build_tsa_38
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-38_table27.json
+    mapping: 'Arrowsmith September 2015 DP Table 27 future managed stands: zone/leading/rating mixed composition, density 1000 (1600 red alder), delay 2, OAF1 15, OAF2 10% East Douglas-fir else 5%, future effective Table 28 GW (Fd 11%, Cw 9.5%, Hw 14%, Yc 10.08%), provincial site-productivity SI by species band.'
+    caveats:
+    - 'The model AUs do not carry East/West/Clayoquot TSB zones; the crosswalk maps CDF_FDC to East, CWH_YC to Clayoquot Cedar, and other CWH AUs to West, and records the zone collapse.'
+    - 'The single-treated-curve lane model cannot separate Table 25 old-plantation and Table 26 contemporary-plantation curves from Table 27 future curves; Table 27 is used for the managed transition.'
+    - 'Table 27 East Cedar P prints Cw70Hw20Hw10; duplicate Hw entries are combined to Hw30 to sum to 100%.'
+    - 'Table 27 compositions with six species discard the smallest component(s) beyond five TIPSY slots and renormalize the retained top five, recording dropped species in the crosswalk.'
+    - "Rating is assigned from the provincial site-productivity layer SI using Table 5 PSL thresholds per leading-species group; the model's 21 AUs aggregate the published zone/rating units."
+mode: merge_into_lane_base

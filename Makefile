@@ -1,9 +1,9 @@
 SHELL := /bin/bash
 PYTHON ?= python
 PORT ?= 8794
-RELEASE ?= bc-scale-v1.6
+RELEASE ?= bc-scale-v1.7
 JOBS ?= 6
-RELEASE_FLAGS ?= --skip-simulate
+RELEASE_FLAGS ?=
 NDY_SECONDS ?= 600
 
 .PHONY: all catalog instances full thlb qa package serve serve-public check-deploy test verify provenance check-provenance release release-check ci clean ndy-rollout ndy-publish ndy-check

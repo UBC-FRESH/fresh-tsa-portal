@@ -1,0 +1,51 @@
+schema_version: 1
+slug: tsa-27
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-27/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 7cac47f3fbb19c780094447ff01855ef4fcb865c3d17be3752b2f447f40e1a7f
+  analysis_units: 21
+  analysis_unit_ids:
+  - 2701000
+  - 2701001
+  - 2701002
+  - 2701003
+  - 2701004
+  - 2701005
+  - 2701006
+  - 2702000
+  - 2702001
+  - 2702002
+  - 2702003
+  - 2702004
+  - 2702005
+  - 2702006
+  - 2703000
+  - 2703001
+  - 2703002
+  - 2703003
+  - 2703004
+  - 2703005
+  - 2703006
+  thlb_ha: 51454.0
+  blocks: 28243
+  profile_total_m3: 42388000.0
+  source_label: tsr_regeneration_tsa27
+  regeneration_rebuild:
+    builder: build_tsa_27
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-27_table32.json
+    mapping: 'Revelstoke November 2009 DP Table 32: 200-series future managed regimes by leading-species group and site class, all planted 2000 stems/ha, delay 2, OAF 15/5, published mixed composition, published paired average SI, and Table 38 future net GW Fdi 8.9% / Lw 28.0% / Sx 13.2%, and Table 40 managed minimum harvest ages; no generic lane input.'
+    caveats:
+    - 'Table 32 publishes paired average site-index values per regime (e.g. 22.1 / 21.3); the rebuild uses their mean for the generic model AU that aggregates the paired inventory-site classes.'
+    - 'Existing managed 500/600-series establishments are not separately represented by the single-treated-curve lane model; the future 200-series Table 32 curve is used for the managed transition.'
+    - 'The generic model has 21 species x SI-level AUs mapped by rank to the 15 published future managed regimes; ESSF mountain hemlock is mapped to the Hemlock group and ESSF Engelmann spruce/subalpine fir to Balsam/Spruce group.'
+mode: merge_into_lane_base

@@ -1,0 +1,335 @@
+{
+  "slug": "tsa-04",
+  "source": "fresh-tsa-portal/full-builds/tsa-04/reference/04tsdp13.pdf",
+  "table": "Table 29. Regeneration assumptions by analysis unit",
+  "page": 49,
+  "rows": [
+    {
+      "analysis_units": [
+        1,
+        2,
+        21,
+        22
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 100,
+          "composition": [
+            {
+              "species": "Sw",
+              "percent": 60
+            },
+            {
+              "species": "Pl",
+              "percent": 40
+            }
+          ],
+          "initial_density": 1200
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        3,
+        23
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 100,
+          "composition": [
+            {
+              "species": "Sw",
+              "percent": 80
+            },
+            {
+              "species": "Pl",
+              "percent": 20
+            }
+          ],
+          "initial_density": 1200
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        4,
+        5,
+        24,
+        25
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 100,
+          "composition": [
+            {
+              "species": "Pl",
+              "percent": 50
+            },
+            {
+              "species": "Sw",
+              "percent": 50
+            }
+          ],
+          "initial_density": 1200
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        6,
+        26
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 60,
+          "composition": [
+            {
+              "species": "Pl",
+              "percent": 100
+            }
+          ],
+          "initial_density": 1200
+        },
+        {
+          "method": "Natural",
+          "percent": 40,
+          "composition": [
+            {
+              "species": "Pl",
+              "percent": 100
+            }
+          ],
+          "initial_density": 5000
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        7,
+        8,
+        9,
+        27,
+        28,
+        29
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 100,
+          "composition": [
+            {
+              "species": "Sw",
+              "percent": 50
+            },
+            {
+              "species": "Pl",
+              "percent": 50
+            }
+          ],
+          "initial_density": 1200
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        10,
+        11
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 80,
+          "composition": [
+            {
+              "species": "Sw",
+              "percent": 80
+            },
+            {
+              "species": "Pl",
+              "percent": 20
+            }
+          ],
+          "initial_density": 1200
+        },
+        {
+          "method": "Natural",
+          "percent": 20,
+          "composition": [
+            {
+              "species": "Hw",
+              "percent": 80
+            },
+            {
+              "species": "Bl",
+              "percent": 20
+            }
+          ],
+          "initial_density": 4000
+        }
+      ]
+    },
+    {
+      "analysis_units": [
+        12
+      ],
+      "regen_delay": 2,
+      "oaf1_pct": 18,
+      "oaf2_pct": 5,
+      "methods": [
+        {
+          "method": "Plant",
+          "percent": 80,
+          "composition": [
+            {
+              "species": "Sw",
+              "percent": 100
+            }
+          ],
+          "initial_density": 1200
+        },
+        {
+          "method": "Natural",
+          "percent": 20,
+          "composition": [
+            {
+              "species": "Hw",
+              "percent": 100
+            }
+          ],
+          "initial_density": 4000
+        }
+      ]
+    }
+  ],
+  "table8_classes": {
+    "coastal": {
+      "Spruce": {
+        "good": [
+          25.1,
+          null
+        ],
+        "medium": [
+          17.1,
+          25.0
+        ],
+        "poor": [
+          null,
+          17.0
+        ]
+      },
+      "Pine": {
+        "good": [
+          19.1,
+          null
+        ],
+        "medium": [
+          14.6,
+          19.0
+        ],
+        "poor": [
+          null,
+          14.5
+        ]
+      },
+      "Balsam": {
+        "good": [
+          16.1,
+          null
+        ],
+        "medium": [
+          13.1,
+          16.0
+        ],
+        "poor": [
+          null,
+          13.0
+        ]
+      },
+      "Hemlock": {
+        "good": [
+          17.1,
+          null
+        ],
+        "medium": [
+          14.1,
+          17.0
+        ],
+        "poor": [
+          null,
+          14.0
+        ]
+      }
+    },
+    "interior": {
+      "Spruce": {
+        "good": [
+          25.1,
+          null
+        ],
+        "medium": [
+          17.1,
+          25.0
+        ],
+        "poor": [
+          null,
+          17.0
+        ]
+      },
+      "Pine": {
+        "good": [
+          19.1,
+          null
+        ],
+        "medium": [
+          14.6,
+          19.0
+        ],
+        "poor": [
+          null,
+          14.5
+        ]
+      },
+      "Balsam": {
+        "good": [
+          16.1,
+          null
+        ],
+        "medium": [
+          13.1,
+          16.0
+        ],
+        "poor": [
+          null,
+          13.0
+        ]
+      }
+    }
+  },
+  "notes": [
+    "The published table prints unit 29 twice with different regeneration delays (row 9,29 says 2 years; the final duplicate row says 3 years). The first occurrence (2 years) is used and the duplicate is recorded as a TSR table anomaly.",
+    "For multi-species natural rows the first-line density is treated as the method total split by the published species percentages; this keeps the published 80/20 composition (Hw/Bl) and the Table 29 comment range of 2000-5000 total stems/ha.",
+    "OAF1 18% (0.82) and OAF2 5% (0.95) as published; no genetic gain (Section 7.3.2 states no Class A seedlots transfer to Cassiar)."
+  ]
+}

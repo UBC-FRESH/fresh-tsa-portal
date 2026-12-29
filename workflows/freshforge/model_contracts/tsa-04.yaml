@@ -1,0 +1,68 @@
+schema_version: 1
+slug: tsa-04
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+- docs/MODEL_CONTRACTS.md
+- notes/reports/model-contract-audit.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-04/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: e0ca4e32cee0897123ed50e73bb469eb4b58f1bb77dea019ffbb1e58b09e5d05
+  analysis_units: 33
+  analysis_unit_ids:
+  - 401000
+  - 401001
+  - 401002
+  - 401003
+  - 401004
+  - 401005
+  - 401006
+  - 401007
+  - 401008
+  - 401009
+  - 401010
+  - 402000
+  - 402001
+  - 402002
+  - 402003
+  - 402004
+  - 402005
+  - 402006
+  - 402007
+  - 402008
+  - 402009
+  - 402010
+  - 403000
+  - 403001
+  - 403002
+  - 403003
+  - 403004
+  - 403005
+  - 403006
+  - 403007
+  - 403008
+  - 403009
+  - 403010
+  thlb_ha: 207581.0
+  blocks: 371181
+  profile_total_m3: 33120000.0
+  source_label: tsr_regeneration_tsa04
+  regeneration_rebuild:
+    builder: build_tsa_04
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-04_table29.json
+    mapping: 'Cassiar TSR Table 8/29: coastal-transitional vs interior species group
+      and site-index class from AU area-weighted VRI site index, Table 29 regeneration
+      regime, OAF1 0.82 / OAF2 0.95, no genetic worth; multiply-regeneration-method
+      rows are run separately and aggregated by published method percentages.'
+    caveats:
+    - Table 29 prints unit 29 twice with delays 2 and 3 years; the first occurrence
+      (2 years) is used and the duplicate anomaly is recorded.
+    - Natural Hw 80 / Bl 20 uses the first-line 4000 stems/ha total split by composition.
+mode: merge_into_lane_base

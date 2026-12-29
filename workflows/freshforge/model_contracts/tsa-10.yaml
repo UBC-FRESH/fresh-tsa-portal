@@ -1,0 +1,54 @@
+schema_version: 1
+slug: tsa-10
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-10/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 41ff7b37d7dadd07847a3f23dc552581b9469538fe49aba0992a194cd4cdcb1f
+  analysis_units: 24
+  analysis_unit_ids:
+  - 1001000
+  - 1001001
+  - 1001002
+  - 1001003
+  - 1001004
+  - 1001005
+  - 1001006
+  - 1001007
+  - 1002000
+  - 1002001
+  - 1002002
+  - 1002003
+  - 1002004
+  - 1002005
+  - 1002006
+  - 1002007
+  - 1003000
+  - 1003001
+  - 1003002
+  - 1003003
+  - 1003004
+  - 1003005
+  - 1003006
+  - 1003007
+  thlb_ha: 80820.0
+  blocks: 85080
+  profile_total_m3: 80237060.0
+  source_label: tsr_regeneration_tsa10
+  regeneration_rebuild:
+    builder: build_tsa_10
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-10_table23.json
+    mapping: 'Kalum updated March 2010 DP Table 23: leading species group + site class from AU area-weighted inventory site index (with +10 m CWH hemlock OGSI adjustment for stands >140 years), published species/density/delay/method/OAF; cottonwood and low-site coniferous AUs reuse the existing natural yield table per p. 33; no genetic worth.'
+    caveats:
+    - "The 2009 draft 10ts09dp.pdf Table 19 is superseded by the updated March 2010 Data Package Table 23; the model's 24 generic AUs are crosswalked to the updated species/site-class regimes rather than reproducing 25 published analysis units one-for-one."
+    - 'The model AU is an aggregate of stands across ages; the CWH hemlock +10 m OGSI adjustment is applied stand-weighted to stands older than 140 years within the AU before area-weighting the TIPSY site index.'
+    - 'Low-site coniferous and cottonwood AUs reuse the base bundle untreated natural curve as directed by Table 23 p. 33 because TIPSY requires SI >= 10.'
+mode: merge_into_lane_base

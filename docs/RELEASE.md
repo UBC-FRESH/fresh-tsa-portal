@@ -11,15 +11,15 @@ commit and source-file checksum.
 make release
 ```
 
-The default release is `bc-scale-v1.6`, built from the instances the portal
-serves (`tsa-instances-consistent` at `47ffab3`). It
+The default release is `bc-scale-v1.7`, built from the instances the portal
+serves (`tsa-instances-consistent` at `4300f2aa`). It
 runs `scripts/build_bc_scale_release.py --version $(RELEASE)`:
 
 1. runs the provenance gate (`audit_instance_provenance.py --check`);
 2. reads the 35 validated instances from `data/tsr/instance_provenance_audit.csv`;
 3. simulates each base-case schedule with `ws4 simulate` for 200 years and
    records initial, minimum and ending managed stock;
-4. writes the provincial rollup and the release files;
+4. writes the provincial rollup and the release files (with simulated stock metrics);
 5. writes `SHA256SUMS`.
 
 Use `--skip-simulate` for a fast metadata-only rebuild.
@@ -38,7 +38,7 @@ the per-instance source-file checksums.
 ## Bundle contents
 
 ```text
-releases/bc-scale-v1.6/
+releases/bc-scale-v1.7/
   README.md
   release_manifest.json
   provincial_summary.json
@@ -54,8 +54,8 @@ releases/bc-scale-v1.6/
 After the release files are committed:
 
 ```bash
-git tag -a bc-scale-v1.6 -m "BC-scale v1.2: stock-NDY scenario with the repaired TSR/BTC curves"
-git push origin bc-scale-v1.6
+git tag -a bc-scale-v1.7 -m "BC-scale v1.7: contract-governed TSR/BTC curves with 35/35 targets met"
+git push origin bc-scale-v1.7
 ```
 
 Tag both repositories:
@@ -67,8 +67,11 @@ Tag both repositories:
 - `bc-scale-v1` and `bc-scale-v1.1` are withdrawn. Each bundle carries a
   `WITHDRAWN.md` explaining why; they must not be used as TSR base-case
   reproductions.
-- `bc-scale-v1.6` is the current release. It covers the 35 validated TSAs plus
-  the two GBR screening instances (TSA 46 and 47) and the stock-NDY scenario.
+- `bc-scale-v1.7` is the current release. It covers the 35 validated TSAs plus
+  the two GBR screening instances (TSA 46 and 47), with contract-governed
+  TSR/BTC curves, 35/35 active targets met, and simulated stock metrics.
+- `bc-scale-v1.6` is the previous release, pinned to dataset `5943096e` before
+  the P19 curve rebuild.
 - `bc-scale-v1.2` to `bc-scale-v1.5` are earlier snapshots, built between
   2026-12-08 and 2026-12-12. They are not part of the release surface; their
   bytes are preserved in this repository's history at commit `cfadff4`, pinned

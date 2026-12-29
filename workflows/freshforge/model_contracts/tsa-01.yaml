@@ -1,0 +1,73 @@
+schema_version: 1
+slug: tsa-01
+status: documented_special_workflow
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: fresh-tsa-portal/data/tsa01_btc_bundle_si156
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 67ba85eba450175064b6df812a67118fe1d5ab42dfa0af928bd2d98a7ca84b61
+  analysis_units: 51
+  analysis_unit_ids:
+  - 101000
+  - 101001
+  - 101002
+  - 101003
+  - 101004
+  - 101005
+  - 101006
+  - 101007
+  - 101008
+  - 101009
+  - 101010
+  - 101011
+  - 101012
+  - 101013
+  - 101014
+  - 101015
+  - 101016
+  - 102000
+  - 102001
+  - 102002
+  - 102003
+  - 102004
+  - 102005
+  - 102006
+  - 102007
+  - 102008
+  - 102009
+  - 102010
+  - 102011
+  - 102012
+  - 102013
+  - 102014
+  - 102015
+  - 102016
+  - 103000
+  - 103001
+  - 103002
+  - 103003
+  - 103004
+  - 103005
+  - 103006
+  - 103007
+  - 103008
+  - 103009
+  - 103010
+  - 103011
+  - 103012
+  - 103013
+  - 103014
+  - 103015
+  - 103016
+  thlb_ha: 186466.0
+  blocks: 136461
+  profile_total_m3: 125560000.0
+  source_label: tsa01_btc_bundle_si156
+mode: merge_into_lane_base

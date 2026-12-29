@@ -43,7 +43,7 @@ a VRI stand is a homogeneous management unit, not a land-base polygon.
 | tsa-03 | Bulkley | 84864 | 500034.0 | 11224.2 | 27 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-04 | Cassiar | 162287 | 3023269.4 | 3717.0 | 5 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-05 | Cranbrook | 124098 | 782343.8 | 607.3 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
-| tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated | — |
+| tsa-07 | Golden | 67528 | 432677.0 | 775.6 | 0 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-08 | Fort Nelson | 1131884 | 5741212.0 | 8569.8 | 161 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-09 | Invermere | 71442 | 577004.3 | 1167.6 | 2 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |
 | tsa-10 | Kalum | 16949 | 158318.0 | 1923.6 | 6 | raw_vri_stands | validated | documented | validated | tsr_faithful_validated |

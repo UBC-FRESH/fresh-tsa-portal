@@ -1,0 +1,70 @@
+schema_version: 1
+slug: tsa-41
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-41/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 1f0665a3246d290dfeee890da304b3c8c63fe05d45eac1871f4c31103eb721cc
+  analysis_units: 48
+  analysis_unit_ids:
+  - 4101000
+  - 4101001
+  - 4101002
+  - 4101003
+  - 4101004
+  - 4101005
+  - 4101006
+  - 4101007
+  - 4101008
+  - 4101009
+  - 4101010
+  - 4101011
+  - 4101012
+  - 4101013
+  - 4101014
+  - 4101015
+  - 4102000
+  - 4102001
+  - 4102002
+  - 4102003
+  - 4102004
+  - 4102005
+  - 4102006
+  - 4102007
+  - 4102008
+  - 4102009
+  - 4102010
+  - 4102011
+  - 4102012
+  - 4102013
+  - 4102014
+  - 4102015
+  - 4103000
+  - 4103001
+  - 4103002
+  - 4103003
+  - 4103004
+  - 4103005
+  - 4103006
+  - 4103007
+  - 4103008
+  - 4103009
+  - 4103010
+  - 4103011
+  - 4103012
+  - 4103013
+  - 4103014
+  - 4103015
+  thlb_ha: 758335.168
+  blocks: 259352
+  profile_total_m3: 292595400.0
+  source_label: model_input_bundle_tsr
+mode: merge_into_lane_base

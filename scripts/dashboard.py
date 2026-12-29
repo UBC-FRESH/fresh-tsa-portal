@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "releases/bc-scale-v1.6"
+RELEASE = "releases/bc-scale-v1.7"
 
 
 @dataclass(frozen=True)
@@ -95,6 +95,11 @@ def gates(python: str) -> tuple[Gate, ...]:
             "paths",
             (python, "scripts/check_machine_paths.py"),
             "no tracked code carries an absolute machine path",
+        ),
+        Gate(
+            "contracts",
+            (python, "scripts/check_model_contracts.py"),
+            "every instance matches its documented canonical model contract",
         ),
         Gate(
             "provenance",

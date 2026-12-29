@@ -1,0 +1,65 @@
+schema_version: 1
+slug: tsa-31
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-31/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: 4a658089f30e55de30f30659eeba7f4d11197e6bf2d7e1ebf1e50a3fe77a1c1a
+  analysis_units: 33
+  analysis_unit_ids:
+  - 3101000
+  - 3101001
+  - 3101002
+  - 3101003
+  - 3101004
+  - 3101005
+  - 3101006
+  - 3101007
+  - 3101008
+  - 3101009
+  - 3101010
+  - 3102000
+  - 3102001
+  - 3102002
+  - 3102003
+  - 3102004
+  - 3102005
+  - 3102006
+  - 3102007
+  - 3102008
+  - 3102009
+  - 3102010
+  - 3103000
+  - 3103001
+  - 3103002
+  - 3103003
+  - 3103004
+  - 3103005
+  - 3103006
+  - 3103007
+  - 3103008
+  - 3103009
+  - 3103010
+  thlb_ha: 93144.017
+  blocks: 74386
+  profile_total_m3: 113520000.0
+  source_label: tsr_regeneration_tsa31
+  regeneration_rebuild:
+    builder: build_tsa_31
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-31_table17.json
+    mapping: 'Soo September 2008 DP Table 17: total stems/ha and final mixed species composition of the 8 published FD/Cw-Sx/Hw-Ba regimes, published average site index (including SIA-adjusted Fd/Hw levels), delay 1/2, standard OAF 0.85/0.95; AU 3103007 (UNK_SX) mapped to Cw/Sx Good/Medium.'
+    caveats:
+    - 'Table 17 prints planted and natural stems/ha plus final species composition; the rebuild uses total stems/ha and final composition as one TIPSY mixed-species stand because natural-ingress species composition is not published separately.'
+    - 'Table 17 does not print OAFs; standard 0.85/0.95 is used and recorded.'
+    - 'Section 6.3.5 defers numeric genetic-gain values to the final analysis report, which is not in the public package; zero genetic worth is used and recorded.'
+    - 'The 2,770 UNK_SX polygons (SX, SI 21, 11,890 ha THLB) were previously fuzzy-matched to MH_B; the curve crosswalk maps AU 3103007 to Cw/Sx Good/Medium (SI 26) without altering the compiled AU/block tables.'
+    - 'The 33 generic AUs (11 strata x 3 SI levels) are mapped by leading-species group and SI level to the 8 published regimes; CW/YC, SX/HW and HM/HW combined composition labels are split evenly.'
+mode: merge_into_lane_base

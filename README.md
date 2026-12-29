@@ -17,13 +17,13 @@ This is a **full-coverage research portal**, not a calibrated TSA timber supply 
 ## Status
 
 - Catalog: **37/37** current TSAs.
-- Province AAC represented: **44,372,144 m³/yr**.
+- Province AAC represented: **44,390,876 m³/yr**.
 - **BC-scale status: 35 validated (34 non-TSA-07 + TSA 07), 2 GBR screening-only. The v1/v1.1 releases are withdrawn.**
 - Provenance gate: **passes** (`make check-provenance` exits 0).
-- Validated AAC total: **42,738,644 m³/yr**; validated AFLB **41,797,007 ha**; THLB **18,441,507 ha**.
-- Base-case target (200 years): **9.288B m³**, mean **46.48M m³/yr**.
-- Simulated from the seed schedules: **9.295B m³**, mean **46.48M m³/yr**; all 35 schedules are within the 5% even-flow band (max ratio 1.037).
-- Release bundle: `releases/bc-scale-v1.1/` with pinned instances, provincial rollup and `SHA256SUMS`.
+- Validated AAC total: **42,757,376 m³/yr**; validated AFLB **39,125,116 ha**; THLB **18,180,525 ha**.
+- Base-case target (200 years): **9.221B m³**; scheduled **9.225B m³**, mean **46.12M m³/yr**.
+- Simulated from the seed schedules: **9.225B m³**, mean **46.12M m³/yr**; all 35 contract-governed models meet every active published target exactly (objective 0.0, exact replay).
+- Release bundle: `releases/bc-scale-v1.7/` with pinned instances, provincial rollup and `SHA256SUMS`.
 - Portal: FastAPI app with a province map, searchable catalog, per-TSA pages, a release page, and a rich analytics dashboard.
 - Routes: `/`, `/dashboard`, `/scenario-lab`, `/release`, `/tsa/<slug>`, `/qa`, `/about`, `/api/dashboard`, `/api/scenario-lab/solve`, `/api/catalog`, `/api/health`, `/api/release`, `/docs`.
 - Maturity: validated 200-year base-case reproductions on published TSR landbases. Not AAC determinations, operational plans, or carbon claims.

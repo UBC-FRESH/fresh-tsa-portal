@@ -1,0 +1,520 @@
+{
+  "slug": "tsa-27",
+  "source": "Revelstoke TSA TSR4 Data Package November 2009 Table 32 (p. 34), Table 38 (p. 38), sections 4.2.2, 4.5, 5.3-5.4; AAC Rationale July 2011 p. 10",
+  "table": "Table 32. Regeneration and growth and yield assumptions by analysis unit - future managed stands",
+  "pages": [
+    29,
+    30,
+    31,
+    34,
+    35,
+    38
+  ],
+  "rows": [
+    {
+      "future_au": "201",
+      "description": "Douglas fir, larch, pine good",
+      "group": "fdi",
+      "site_class": "good",
+      "composition_code": "Fdi40Sx20Lw20Cw10Pw10",
+      "composition": [
+        {
+          "species": "Fdi",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        },
+        {
+          "species": "Lw",
+          "percent": 20.0
+        },
+        {
+          "species": "Cw",
+          "percent": 10.0
+        },
+        {
+          "species": "Pw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        22.1,
+        21.3
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 65
+    },
+    {
+      "future_au": "203",
+      "description": "Douglas fir, larch, pine medium",
+      "group": "fdi",
+      "site_class": "medium",
+      "composition_code": "Fdi40Sx20Lw20Pw15Cw05",
+      "composition": [
+        {
+          "species": "Fdi",
+          "percent": 40.0
+        },
+        {
+          "species": "Sx",
+          "percent": 20.0
+        },
+        {
+          "species": "Lw",
+          "percent": 20.0
+        },
+        {
+          "species": "Pw",
+          "percent": 15.0
+        },
+        {
+          "species": "Cw",
+          "percent": 5.0
+        }
+      ],
+      "published_site_index_values": [
+        19.4,
+        18.0
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 79
+    },
+    {
+      "future_au": "205",
+      "description": "Douglas fir, larch, pine poor",
+      "group": "fdi",
+      "site_class": "poor",
+      "composition_code": "Fdi50Cw30Pw20",
+      "composition": [
+        {
+          "species": "Fdi",
+          "percent": 50.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Pw",
+          "percent": 20.0
+        }
+      ],
+      "published_site_index_values": [
+        17.9,
+        17.6
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 88
+    },
+    {
+      "future_au": "207",
+      "description": "Cedar good",
+      "group": "cw",
+      "site_class": "good",
+      "composition_code": "Cw50Sx30Fdi10Hw10",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Sx",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 10.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        16.2,
+        19.5
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 78
+    },
+    {
+      "future_au": "209",
+      "description": "Cedar medium",
+      "group": "cw",
+      "site_class": "medium",
+      "composition_code": "Cw50Sx30Fdi10Hw10",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Sx",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 10.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        15.9,
+        17.0
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 84
+    },
+    {
+      "future_au": "211",
+      "description": "Cedar poor",
+      "group": "cw",
+      "site_class": "poor",
+      "composition_code": "Cw50Sx30Fdi10Hw10",
+      "composition": [
+        {
+          "species": "Cw",
+          "percent": 50.0
+        },
+        {
+          "species": "Sx",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 10.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        15.5,
+        16.3
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 86
+    },
+    {
+      "future_au": "213",
+      "description": "Hemlock good",
+      "group": "hw",
+      "site_class": "good",
+      "composition_code": "Sx40Cw30Fdi20Hw10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        17.0,
+        18.1
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 77
+    },
+    {
+      "future_au": "215",
+      "description": "Hemlock medium",
+      "group": "hw",
+      "site_class": "medium",
+      "composition_code": "Sx40Cw30Fdi20Hw10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        16.0,
+        15.3
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 86
+    },
+    {
+      "future_au": "217",
+      "description": "Hemlock poor",
+      "group": "hw",
+      "site_class": "poor",
+      "composition_code": "Sx40Fdi30Cw20Hw10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 40.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 30.0
+        },
+        {
+          "species": "Cw",
+          "percent": 20.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        12.9,
+        13.4
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 96
+    },
+    {
+      "future_au": "219",
+      "description": "Balsam, spruce good",
+      "group": "balsam_spruce",
+      "site_class": "good",
+      "composition_code": "Sx90Bl10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 90.0
+        },
+        {
+          "species": "Bl",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        17.3,
+        18.6
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 71
+    },
+    {
+      "future_au": "221",
+      "description": "Balsam, spruce medium",
+      "group": "balsam_spruce",
+      "site_class": "medium",
+      "composition_code": "Sx90Bl10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 90.0
+        },
+        {
+          "species": "Bl",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        14.4,
+        14.4
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 90
+    },
+    {
+      "future_au": "223",
+      "description": "Balsam, spruce poor",
+      "group": "balsam_spruce",
+      "site_class": "poor",
+      "composition_code": "Sx90Bl10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 90.0
+        },
+        {
+          "species": "Bl",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        11.5,
+        10.6
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 120
+    },
+    {
+      "future_au": "225",
+      "description": "Spruce (mixed) good",
+      "group": "spruce_mixed",
+      "site_class": "good",
+      "composition_code": "Sx60Cw40",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 60.0
+        },
+        {
+          "species": "Cw",
+          "percent": 40.0
+        }
+      ],
+      "published_site_index_values": [
+        19.0,
+        19.5
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 65
+    },
+    {
+      "future_au": "227",
+      "description": "Spruce (mixed) medium",
+      "group": "spruce_mixed",
+      "site_class": "medium",
+      "composition_code": "Sx60Cw30Fdi10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 60.0
+        },
+        {
+          "species": "Cw",
+          "percent": 30.0
+        },
+        {
+          "species": "Fdi",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        18.4,
+        16.5
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 70
+    },
+    {
+      "future_au": "229",
+      "description": "Spruce (mixed) poor",
+      "group": "spruce_mixed",
+      "site_class": "poor",
+      "composition_code": "Sx50Cw40Hw10",
+      "composition": [
+        {
+          "species": "Sx",
+          "percent": 50.0
+        },
+        {
+          "species": "Cw",
+          "percent": 40.0
+        },
+        {
+          "species": "Hw",
+          "percent": 10.0
+        }
+      ],
+      "published_site_index_values": [
+        12.9,
+        13.7
+      ],
+      "density": 2000,
+      "regen_delay": 2,
+      "method": "planted",
+      "oaf1_pct": 15,
+      "oaf2_pct": 5,
+      "managed_minimum_harvest_age": 100
+    }
+  ],
+  "genetic_worth_pct_by_species": {
+    "Fdi": 8.9,
+    "Lw": 28.0,
+    "Sx": 13.2,
+    "Cw": 0.0,
+    "Hw": 0.0,
+    "Pw": 0.0,
+    "Bl": 0.0
+  },
+  "notes": [
+    "All future managed 200-series regimes: planted 100%, density 2000 stems/ha, OAF 15/5, regen delay 2 years (Table 32, p. 34).",
+    "Table 32 prints two average site-index values per regime (e.g. 22.1 / 21.3); the rebuild uses the mean of the paired published values because the generic model AUs aggregate the paired inventory-site classes.",
+    "Table 38 2009 base-case net genetic worth for future managed stands: Fdi 8.9%, Lw 28.0%, Sx 13.2%; all other species zero.",
+    "Site-index adjustment (section 4.2.2 pp. 29-30) uses SIBEC/PEM and growth-intercept adjusted inventory values; Table 27 reports the adjusted SI averages.",
+    "Table 40 (pp. 33-34) publishes managed minimum harvest ages for the 200-series future managed units; the paired natural-age-class values are averaged and used as the treatment minimum ages."
+  ]
+}

@@ -1,0 +1,57 @@
+schema_version: 1
+slug: tsa-15
+status: canonical
+documented_in:
+- docs/BC_SCALE.md
+canonical:
+  dataset: ws4/build/compiled-tsr
+  dataset_kind: compiled_dataset
+  run: ws4/runs/base_case_tsr
+  summary: ws4/runs/base_case_tsr/summary.json
+  profile: ws4/targets/base_case_profile.csv
+  targets: ws4/targets/base_case.yaml
+  curve_bundle: tsa-instances-consistent/tsa-15/provenance/model_input_bundle_tsr
+  curve_bundle_kind: bundle
+  curve_bundle_sha256: cf3437f29511261aeb8ed6864b48f00f1060892fdb39b7baf70af9cfdbb047e3
+  analysis_units: 27
+  analysis_unit_ids:
+  - 1501000
+  - 1501001
+  - 1501002
+  - 1501003
+  - 1501004
+  - 1501005
+  - 1501006
+  - 1501007
+  - 1501008
+  - 1502000
+  - 1502001
+  - 1502002
+  - 1502003
+  - 1502004
+  - 1502005
+  - 1502006
+  - 1502007
+  - 1502008
+  - 1503000
+  - 1503001
+  - 1503002
+  - 1503003
+  - 1503004
+  - 1503005
+  - 1503006
+  - 1503007
+  - 1503008
+  thlb_ha: 163040.0
+  blocks: 155390
+  profile_total_m3: 31135900.0
+  source_label: tsr_regeneration_tsa15
+  regeneration_rebuild:
+    builder: build_tsa_15
+    assumptions_file: data/tsr_regeneration_assumptions/tsa-15_documented_defaults.json
+    mapping: 'Lillooet January 2021 DP documented defaults: model AU leading VRI species, planted 1200 stems/ha, 1-year delay, standard OAF 0.85/0.95, Table 42 species genetic gain, provincial biophysical site-productivity-layer SI sampled area-weighted per AU species band, and Table 38 minimum harvest ages 60 (pine) / 80 (non-pine); no generic raw-VRI SI.'
+    caveats:
+    - 'The January 2021 DP says future managed composition and density come from RESULTS summaries; RESULTS is not in the public package, so the rebuild uses the model AU leading VRI species, 1200 stems/ha, planted, 1-year delay as documented defaults.'
+    - 'The DP says the Lillooet provincial site-productivity layer is based on a biophysical model because the PEM failed accuracy checks; the rebuild samples that layer rather than raw VRI SI.'
+    - 'Table 42 gives average net genetic gain for Fdc, Fdi, Lw, Pl, Se, Ss and Sw; unlisted species (Bl, Pa, Py) receive zero gain.'
+mode: merge_into_lane_base
